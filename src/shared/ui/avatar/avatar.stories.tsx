@@ -1,11 +1,11 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
-import { Avatar } from './avatar';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
+import { Avatar } from "./avatar";
 
 const meta: Meta = {
-  title: 'DesignSystem/DataDisplay/Avatar',
-  tags: ['autodocs'],
+  title: "DesignSystem/DataDisplay/Avatar",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -13,7 +13,7 @@ type Story = StoryObj;
 
 export const FallbackInitials: Story = {
   render: () => (
-    <div className={css({ display: 'flex', alignItems: 'center', gap: '3' })}>
+    <div className={css({ display: "flex", alignItems: "center", gap: "3" })}>
       <Avatar.Root size="sm">
         <Avatar.Fallback>RT</Avatar.Fallback>
       </Avatar.Root>
@@ -27,7 +27,7 @@ export const FallbackInitials: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('RT')).toBeVisible();
-    await expect(canvas.getByText('PV')).toBeVisible();
+    await expect(canvas.getByText("RT")).toBeVisible();
+    await expect(canvas.getByText("PV")).toBeVisible();
   },
 };

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
-import { css } from 'styled-system/css';
-import { COMPONENT_REGISTRY } from '../../../shared/catalog/component-registry';
-import { Badge, Button, Card, Code, Heading, Input, Text } from '../../../shared/ui';
+import { useMemo, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { css } from "styled-system/css";
+import { COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry";
+import { Badge, Button, Card, Code, Heading, Input, Text } from "../../../shared/ui";
 
 const PRESET_SNIPPET = `import { defineConfig } from '@pandacss/dev';
 import presetBase from '@pandacss/preset-base';
@@ -17,123 +17,123 @@ export default defineConfig({
 });`;
 
 const rootStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '6',
+  display: "flex",
+  flexDirection: "column",
+  gap: "6",
 });
 
 const headerStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1.5',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
-  pb: '5',
+  display: "flex",
+  flexDirection: "column",
+  gap: "1.5",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
+  pb: "5",
 });
 
 const splitLayout = css({
-  display: 'grid',
-  gridTemplateColumns: { base: '1fr', lg: '280px minmax(0, 1fr)' },
-  gap: '5',
-  alignItems: 'start',
+  display: "grid",
+  gridTemplateColumns: { base: "1fr", lg: "280px minmax(0, 1fr)" },
+  gap: "5",
+  alignItems: "start",
 });
 
 const listPanel = css({
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  overflow: 'hidden',
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  overflow: "hidden",
 });
 
 const listSearchWrap = css({
-  p: '3',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
+  p: "3",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
 });
 
 const listScroll = css({
-  maxH: '360px',
-  overflowY: 'auto',
-  display: 'flex',
-  flexDirection: 'column',
+  maxH: "360px",
+  overflowY: "auto",
+  display: "flex",
+  flexDirection: "column",
 });
 
 const listItemBase = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  w: 'full',
-  px: '3.5',
-  py: '2.5',
-  fontSize: 'xs',
-  textAlign: 'left',
-  cursor: 'pointer',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
-  transition: 'background-color 140ms ease, color 140ms ease',
-  _last: { borderBottomWidth: '0' },
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  w: "full",
+  px: "3.5",
+  py: "2.5",
+  fontSize: "xs",
+  textAlign: "left",
+  cursor: "pointer",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
+  transition: "background-color 140ms ease, color 140ms ease",
+  _last: { borderBottomWidth: "0" },
   _focusVisible: {
-    outline: '2px solid',
-    outlineColor: 'accent.default',
-    outlineOffset: '-2px',
+    outline: "2px solid",
+    outlineColor: "accent.default",
+    outlineOffset: "-2px",
   },
 });
 
 const listItemActive = css({
-  bg: 'bg.subtle',
-  color: 'accent.hover',
-  fontWeight: '600',
+  bg: "bg.subtle",
+  color: "accent.hover",
+  fontWeight: "600",
 });
 
 const listItemIdle = css({
-  bg: 'transparent',
-  color: 'fg.default',
-  _hover: { bg: 'bg.subtle' },
+  bg: "transparent",
+  color: "fg.default",
+  _hover: { bg: "bg.subtle" },
 });
 
 const codeBlock = css({
-  display: 'block',
-  whiteSpace: 'pre-wrap',
-  overflowX: 'auto',
-  p: '4',
-  borderRadius: 'sm',
-  bg: 'bg.canvas',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  lineHeight: '1.6',
+  display: "block",
+  whiteSpace: "pre-wrap",
+  overflowX: "auto",
+  p: "4",
+  borderRadius: "sm",
+  bg: "bg.canvas",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  lineHeight: "1.6",
 });
 
 const partsRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '1.5',
-  mt: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "1.5",
+  mt: "2",
 });
 
 const headerRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
 });
 
-const iconSm = css({ h: '3.5', w: '3.5' });
-const recipeBadge = css({ fontFamily: 'mono', fontSize: '2xs', color: 'fg.muted' });
-const detailStack = css({ display: 'flex', flexDirection: 'column', gap: '4' });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const recipeBadge = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
+const detailStack = css({ display: "flex", flexDirection: "column", gap: "4" });
 
 export function ArchitectureView() {
-  const [filter, setFilter] = useState('');
+  const [filter, setFilter] = useState("");
   const [selectedId, setSelectedId] = useState(COMPONENT_REGISTRY[0].id);
-  const [copiedTarget, setCopiedTarget] = useState<'snippet' | 'preset' | null>(null);
+  const [copiedTarget, setCopiedTarget] = useState<"snippet" | "preset" | null>(null);
 
   const visibleItems = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -142,14 +142,14 @@ export function ArchitectureView() {
       (item) =>
         item.name.toLowerCase().includes(q) ||
         item.engine.toLowerCase().includes(q) ||
-        item.recipeType.toLowerCase().includes(q)
+        item.recipeType.toLowerCase().includes(q),
     );
   }, [filter]);
 
   const activeItem =
     COMPONENT_REGISTRY.find((item) => item.id === selectedId) ?? COMPONENT_REGISTRY[0];
 
-  const handleCopy = async (text: string, target: 'snippet' | 'preset') => {
+  const handleCopy = async (text: string, target: "snippet" | "preset") => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -186,7 +186,7 @@ export function ArchitectureView() {
                 <button
                   key={item.id}
                   type="button"
-                  aria-current={isSelected ? 'true' : undefined}
+                  aria-current={isSelected ? "true" : undefined}
                   onClick={() => {
                     setSelectedId(item.id);
                     setCopiedTarget(null);
@@ -232,9 +232,9 @@ export function ArchitectureView() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleCopy(activeItem.usage, 'snippet')}
+                      onClick={() => handleCopy(activeItem.usage, "snippet")}
                     >
-                      {copiedTarget === 'snippet' ? (
+                      {copiedTarget === "snippet" ? (
                         <>
                           <Check className={iconSm} aria-hidden="true" />
                           Copied
@@ -265,9 +265,9 @@ export function ArchitectureView() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleCopy(PRESET_SNIPPET, 'preset')}
+                  onClick={() => handleCopy(PRESET_SNIPPET, "preset")}
                 >
-                  {copiedTarget === 'preset' ? (
+                  {copiedTarget === "preset" ? (
                     <>
                       <Check className={iconSm} aria-hidden="true" />
                       Copied

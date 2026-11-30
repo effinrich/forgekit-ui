@@ -1,85 +1,85 @@
-import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { css } from 'styled-system/css';
-import { BLOCK_CATEGORIES, BLOCK_REGISTRY } from '../../../shared/blocks/block-registry';
-import type { BlockCategory, DocsRoute } from '../../../shared/types/design-system';
-import { Button } from '../../../shared/ui';
-import { BlockShowcaseCard } from './partials/block-showcase-card';
+import { useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import { css } from "styled-system/css";
+import { BLOCK_CATEGORIES, BLOCK_REGISTRY } from "../../../shared/blocks/block-registry";
+import type { BlockCategory, DocsRoute } from "../../../shared/types/design-system";
+import { Button } from "../../../shared/ui";
+import { BlockShowcaseCard } from "./partials/block-showcase-card";
 
 interface BlocksViewProps {
   selectedBlockId?: string;
   onNavigate: (route: DocsRoute) => void;
 }
 
-const pageStack = css({ display: 'flex', flexDirection: 'column', gap: '6' });
+const pageStack = css({ display: "flex", flexDirection: "column", gap: "6" });
 const headerBlock = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2.5',
-  pb: '5',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2.5",
+  pb: "5",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
 });
 const titleStyle = css({
-  fontFamily: 'display',
-  fontSize: '2xl',
-  fontWeight: '700',
-  letterSpacing: '-0.02em',
-  color: 'fg.strong',
-  margin: '0',
+  fontFamily: "display",
+  fontSize: "2xl",
+  fontWeight: "700",
+  letterSpacing: "-0.02em",
+  color: "fg.strong",
+  margin: "0",
 });
 const leadStyle = css({
-  fontSize: 'sm',
-  color: 'fg.muted',
-  lineHeight: '1.6',
-  maxW: '2xl',
-  margin: '0',
+  fontSize: "sm",
+  color: "fg.muted",
+  lineHeight: "1.6",
+  maxW: "2xl",
+  margin: "0",
 });
 const filterBar = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "2",
 });
 const pillBtnBase = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '2',
-  px: '3',
-  py: '1.5',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  fontSize: 'xs',
-  fontWeight: '500',
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
-  transition: 'border-color 140ms ease, background-color 140ms ease, color 140ms ease',
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "2",
+  px: "3",
+  py: "1.5",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  fontSize: "xs",
+  fontWeight: "500",
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+  transition: "border-color 140ms ease, background-color 140ms ease, color 140ms ease",
 });
 const pillBtnActive = css({
-  borderColor: 'accent.default',
-  bg: 'bg.subtle',
-  color: 'accent.hover',
-  fontWeight: '600',
+  borderColor: "accent.default",
+  bg: "bg.subtle",
+  color: "accent.hover",
+  fontWeight: "600",
 });
 const pillBtnIdle = css({
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  color: 'fg.muted',
-  _hover: { borderColor: 'border.strong', color: 'fg.default' },
+  borderColor: "border.default",
+  bg: "bg.panel",
+  color: "fg.muted",
+  _hover: { borderColor: "border.strong", color: "fg.default" },
 });
 const countMono = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  fontVariantNumeric: 'tabular-nums',
-  opacity: '0.8',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  fontVariantNumeric: "tabular-nums",
+  opacity: "0.8",
 });
-const blocksStack = css({ display: 'flex', flexDirection: 'column', gap: '6' });
-const iconSm = css({ h: '3.5', w: '3.5' });
+const blocksStack = css({ display: "flex", flexDirection: "column", gap: "6" });
+const iconSm = css({ h: "3.5", w: "3.5" });
 
 export function BlocksView({ selectedBlockId, onNavigate }: BlocksViewProps) {
-  const [activeCategory, setActiveCategory] = useState<'all' | BlockCategory>('all');
+  const [activeCategory, setActiveCategory] = useState<"all" | BlockCategory>("all");
 
   const focusedBlock = selectedBlockId
     ? BLOCK_REGISTRY.find((block) => block.id === selectedBlockId)
@@ -87,7 +87,7 @@ export function BlocksView({ selectedBlockId, onNavigate }: BlocksViewProps) {
 
   const visibleBlocks = focusedBlock
     ? [focusedBlock]
-    : activeCategory === 'all'
+    : activeCategory === "all"
       ? BLOCK_REGISTRY
       : BLOCK_REGISTRY.filter((block) => block.category === activeCategory);
 
@@ -96,14 +96,14 @@ export function BlocksView({ selectedBlockId, onNavigate }: BlocksViewProps) {
       <header className={headerBlock}>
         {focusedBlock && (
           <div>
-            <Button variant="ghost" size="sm" onClick={() => onNavigate({ kind: 'blocks' })}>
+            <Button variant="ghost" size="sm" onClick={() => onNavigate({ kind: "blocks" })}>
               <ArrowLeft className={iconSm} aria-hidden="true" />
               <span>All Blocks ({BLOCK_REGISTRY.length})</span>
             </Button>
           </div>
         )}
         <h1 className={titleStyle}>
-          {focusedBlock ? `${focusedBlock.name} Block` : 'Page Blocks & Sections'}
+          {focusedBlock ? `${focusedBlock.name} Block` : "Page Blocks & Sections"}
         </h1>
         <p className={leadStyle}>
           Free, open-code page sections composed exclusively from ForgeKit Ark UI v5 + Panda CSS v2
@@ -117,9 +117,9 @@ export function BlocksView({ selectedBlockId, onNavigate }: BlocksViewProps) {
           <button
             type="button"
             role="tab"
-            aria-selected={activeCategory === 'all'}
-            onClick={() => setActiveCategory('all')}
-            className={`${pillBtnBase} ${activeCategory === 'all' ? pillBtnActive : pillBtnIdle}`}
+            aria-selected={activeCategory === "all"}
+            onClick={() => setActiveCategory("all")}
+            className={`${pillBtnBase} ${activeCategory === "all" ? pillBtnActive : pillBtnIdle}`}
           >
             <span>All Blocks</span>
             <span className={countMono}>{BLOCK_REGISTRY.length}</span>

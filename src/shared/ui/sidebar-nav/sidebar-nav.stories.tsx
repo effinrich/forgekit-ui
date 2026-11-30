@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { SidebarNav } from './sidebar-nav';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { SidebarNav } from "./sidebar-nav";
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/SidebarNav',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/SidebarNav",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -13,7 +13,7 @@ type Story = StoryObj;
 
 export const GroupedSectionNavigation: Story = {
   render: () => (
-    <div className={css({ maxW: 'xs' })}>
+    <div className={css({ maxW: "xs" })}>
       <SidebarNav.Root aria-label="Documentation sections">
         <SidebarNav.Group>
           <SidebarNav.GroupLabel>Foundations</SidebarNav.GroupLabel>
@@ -49,11 +49,11 @@ export const GroupedSectionNavigation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole('navigation', { name: 'Documentation sections' })
+      canvas.getByRole("navigation", { name: "Documentation sections" }),
     ).toBeInTheDocument();
-    await expect(canvas.getByRole('link', { name: /Design Tokens/i })).toHaveAttribute(
-      'aria-current',
-      'page'
+    await expect(canvas.getByRole("link", { name: /Design Tokens/i })).toHaveAttribute(
+      "aria-current",
+      "page",
     );
   },
 };

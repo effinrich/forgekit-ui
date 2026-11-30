@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useThemeBuilderStyleSheet } from '../features/theme-builder/hooks';
-import { parseDocsHash, serializeDocsRoute } from '../shared/routing/docs-route';
-import { DEFAULT_THEME_CONFIG } from '../shared/theme/theme-presets';
-import type { DocsRoute, ThemeBuilderConfig, ThemeMode } from '../shared/types/design-system';
-import { THEME_BUILDER_STORAGE_KEY, THEME_STORAGE_KEY } from './consts';
+import { useCallback, useEffect, useState } from "react";
+import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks";
+import { parseDocsHash, serializeDocsRoute } from "../shared/routing/docs-route";
+import { DEFAULT_THEME_CONFIG } from "../shared/theme/theme-presets";
+import type { DocsRoute, ThemeBuilderConfig, ThemeMode } from "../shared/types/design-system";
+import { THEME_BUILDER_STORAGE_KEY, THEME_STORAGE_KEY } from "./consts";
 
 function loadInitialTheme(): ThemeMode {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'obsidian') {
+    if (stored === "light" || stored === "obsidian") {
       return stored;
     }
   } catch {
     // Ignore storage access errors
   }
-  return 'obsidian';
+  return "obsidian";
 }
 
 export function useTheme() {
@@ -23,8 +23,8 @@ export function useTheme() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
-    root.classList.toggle('dark', theme === 'obsidian');
-    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle("dark", theme === "obsidian");
+    root.classList.toggle("light", theme === "light");
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -33,7 +33,7 @@ export function useTheme() {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'obsidian' ? 'light' : 'obsidian'));
+    setTheme((prev) => (prev === "obsidian" ? "light" : "obsidian"));
   }, []);
 
   return { theme, setTheme, toggleTheme };
@@ -84,8 +84,8 @@ export function useDocsRoute() {
     const handleHashChange = () => {
       setRoute(parseDocsHash(window.location.hash));
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
   const navigate = useCallback((next: DocsRoute) => {
@@ -103,12 +103,12 @@ export function useDocsRoute() {
 export function useCommandPaletteShortcut(onToggle: () => void) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         onToggle();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onToggle]);
 }

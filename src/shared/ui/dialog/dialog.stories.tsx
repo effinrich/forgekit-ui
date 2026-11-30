@@ -1,12 +1,12 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { X } from 'lucide-react';
-import { expect, userEvent, within } from 'storybook/test';
-import { Dialog } from './dialog';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { X } from "lucide-react";
+import { expect, userEvent, within } from "storybook/test";
+import { Dialog } from "./dialog";
 
 const meta: Meta = {
-  title: 'DesignSystem/Overlay/Dialog',
-  tags: ['autodocs'],
+  title: "DesignSystem/Overlay/Dialog",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -24,7 +24,7 @@ export const OpenAndCloseDialog: Story = {
             Confirm zero inline styles and passing Storybook interaction suites before publishing.
           </Dialog.Description>
           <Dialog.CloseTrigger aria-label="Close dialog">
-            <X className={css({ h: '4', w: '4' })} aria-hidden="true" />
+            <X className={css({ h: "4", w: "4" })} aria-hidden="true" />
           </Dialog.CloseTrigger>
         </Dialog.Content>
       </Dialog.Positioner>
@@ -32,10 +32,10 @@ export const OpenAndCloseDialog: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Inspect Cutover Gate' }));
-    const dialog = await canvas.findByRole('dialog');
+    await userEvent.click(canvas.getByRole("button", { name: "Inspect Cutover Gate" }));
+    const dialog = await canvas.findByRole("dialog");
     await expect(dialog).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Close dialog' }));
+    await userEvent.click(canvas.getByRole("button", { name: "Close dialog" }));
     await expect(dialog).not.toBeVisible();
   },
 };

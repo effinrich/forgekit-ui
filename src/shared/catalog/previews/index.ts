@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
-import { DATA_DISPLAY_PREVIEWS } from './data-display-previews';
-import { FORMS_PREVIEWS } from './forms-previews';
-import { NAVIGATION_PREVIEWS } from './navigation-previews';
-import { OVERLAYS_PREVIEWS } from './overlays-previews';
-import { PRIMITIVES_PREVIEWS } from './primitives-previews';
+import type { ReactNode } from "react";
+import { DATA_DISPLAY_PREVIEWS } from "./data-display-previews";
+import { FORMS_PREVIEWS } from "./forms-previews";
+import { NAVIGATION_PREVIEWS } from "./navigation-previews";
+import { OVERLAYS_PREVIEWS } from "./overlays-previews";
+import { PRIMITIVES_PREVIEWS } from "./primitives-previews";
 
 const ALL_COMPONENT_PREVIEWS: Record<string, () => ReactNode> = {
   ...PRIMITIVES_PREVIEWS,

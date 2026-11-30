@@ -1,132 +1,132 @@
-import type { ReactNode } from 'react';
-import { type CollectionItem, createListCollection } from '@ark-ui/react/collection';
-import { Listbox as ArkListbox } from '@ark-ui/react/listbox';
-import { cx, sva } from 'styled-system/css';
-import { createSlotRecipeContext } from 'styled-system/jsx';
-import type { NoInlineStyle } from '../no-inline-style';
+import type { ReactNode } from "react";
+import { type CollectionItem, createListCollection } from "@ark-ui/react/collection";
+import { Listbox as ArkListbox } from "@ark-ui/react/listbox";
+import { cx, sva } from "styled-system/css";
+import { createSlotRecipeContext } from "styled-system/jsx";
+import type { NoInlineStyle } from "../no-inline-style";
 
 export const listboxRecipe = sva({
   slots: [
-    'root',
-    'label',
-    'input',
-    'content',
-    'itemGroup',
-    'itemGroupLabel',
-    'item',
-    'itemText',
-    'itemIndicator',
-    'empty',
-    'valueText',
+    "root",
+    "label",
+    "input",
+    "content",
+    "itemGroup",
+    "itemGroupLabel",
+    "item",
+    "itemText",
+    "itemIndicator",
+    "empty",
+    "valueText",
   ],
   base: {
     root: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '1.5',
-      width: '100%',
+      display: "flex",
+      flexDirection: "column",
+      gap: "1.5",
+      width: "100%",
     },
     label: {
-      fontSize: 'xs',
-      fontWeight: '600',
-      color: 'fg.default',
+      fontSize: "xs",
+      fontWeight: "600",
+      color: "fg.default",
     },
     input: {
-      h: '8',
-      px: '2.5',
-      borderRadius: 'md',
-      borderWidth: '1px',
-      borderStyle: 'solid',
-      borderColor: 'border.default',
-      bg: 'bg.canvas',
-      color: 'fg.strong',
-      fontSize: 'xs',
+      h: "8",
+      px: "2.5",
+      borderRadius: "md",
+      borderWidth: "1px",
+      borderStyle: "solid",
+      borderColor: "border.default",
+      bg: "bg.canvas",
+      color: "fg.strong",
+      fontSize: "xs",
       _focusVisible: {
-        outline: '2px solid',
-        outlineColor: 'accent.default',
-        outlineOffset: '1px',
+        outline: "2px solid",
+        outlineColor: "accent.default",
+        outlineOffset: "1px",
       },
     },
     content: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '0.5',
-      p: '1.5',
-      borderRadius: 'md',
-      borderWidth: '1px',
-      borderStyle: 'solid',
-      borderColor: 'border.default',
-      bg: 'bg.panel',
-      maxH: '56',
-      overflowY: 'auto',
+      display: "flex",
+      flexDirection: "column",
+      gap: "0.5",
+      p: "1.5",
+      borderRadius: "md",
+      borderWidth: "1px",
+      borderStyle: "solid",
+      borderColor: "border.default",
+      bg: "bg.panel",
+      maxH: "56",
+      overflowY: "auto",
       _focusVisible: {
-        outline: '2px solid',
-        outlineColor: 'accent.default',
-        outlineOffset: '1px',
+        outline: "2px solid",
+        outlineColor: "accent.default",
+        outlineOffset: "1px",
       },
     },
     itemGroup: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '0.5',
-      '&:not(:first-child)': {
-        mt: '1.5',
-        pt: '1.5',
-        borderTopWidth: '1px',
-        borderTopStyle: 'solid',
-        borderTopColor: 'border.subtle',
+      display: "flex",
+      flexDirection: "column",
+      gap: "0.5",
+      "&:not(:first-child)": {
+        mt: "1.5",
+        pt: "1.5",
+        borderTopWidth: "1px",
+        borderTopStyle: "solid",
+        borderTopColor: "border.subtle",
       },
     },
     itemGroupLabel: {
-      px: '2.5',
-      py: '1',
-      fontFamily: 'mono',
-      fontSize: '2xs',
-      fontWeight: '600',
-      letterSpacing: '0.06em',
-      textTransform: 'uppercase',
-      color: 'fg.subtle',
+      px: "2.5",
+      py: "1",
+      fontFamily: "mono",
+      fontSize: "2xs",
+      fontWeight: "600",
+      letterSpacing: "0.06em",
+      textTransform: "uppercase",
+      color: "fg.subtle",
     },
     item: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: '2',
-      px: '2.5',
-      py: '2',
-      borderRadius: 'sm',
-      fontSize: 'xs',
-      color: 'fg.default',
-      cursor: 'pointer',
-      transitionProperty: 'background-color, color',
-      transitionDuration: '120ms',
-      '&[data-highlighted]': { bg: 'bg.subtle', color: 'fg.strong' },
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "2",
+      px: "2.5",
+      py: "2",
+      borderRadius: "sm",
+      fontSize: "xs",
+      color: "fg.default",
+      cursor: "pointer",
+      transitionProperty: "background-color, color",
+      transitionDuration: "120ms",
+      "&[data-highlighted]": { bg: "bg.subtle", color: "fg.strong" },
       '&[data-state="checked"]': {
-        bg: 'accent.subtle',
-        color: 'accent.hover',
-        fontWeight: '600',
+        bg: "accent.subtle",
+        color: "accent.hover",
+        fontWeight: "600",
       },
-      _disabled: { opacity: '0.45', cursor: 'not-allowed' },
+      _disabled: { opacity: "0.45", cursor: "not-allowed" },
     },
     itemText: {
-      flex: '1',
+      flex: "1",
     },
     itemIndicator: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      color: 'accent.hover',
-      '&[hidden]': { display: 'none' },
+      display: "inline-flex",
+      alignItems: "center",
+      color: "accent.hover",
+      "&[hidden]": { display: "none" },
     },
     empty: {
-      py: '4',
-      textAlign: 'center',
-      fontSize: 'xs',
-      color: 'fg.subtle',
+      py: "4",
+      textAlign: "center",
+      fontSize: "xs",
+      color: "fg.subtle",
     },
     valueText: {
-      fontSize: 'xs',
-      color: 'fg.muted',
-      fontFamily: 'mono',
+      fontSize: "xs",
+      color: "fg.muted",
+      fontFamily: "mono",
     },
   },
 });
@@ -152,16 +152,16 @@ function Root<T extends CollectionItem>({ className, ...props }: ListboxRootProp
   );
 }
 
-const Label = withContext(ArkListbox.Label, 'label');
-const Input = withContext(ArkListbox.Input, 'input');
-const Content = withContext(ArkListbox.Content, 'content');
-const ItemGroup = withContext(ArkListbox.ItemGroup, 'itemGroup');
-const ItemGroupLabel = withContext(ArkListbox.ItemGroupLabel, 'itemGroupLabel');
-const Item = withContext(ArkListbox.Item, 'item');
-const ItemText = withContext(ArkListbox.ItemText, 'itemText');
-const ItemIndicator = withContext(ArkListbox.ItemIndicator, 'itemIndicator');
-const Empty = withContext(ArkListbox.Empty, 'empty');
-const ValueText = withContext(ArkListbox.ValueText, 'valueText');
+const Label = withContext(ArkListbox.Label, "label");
+const Input = withContext(ArkListbox.Input, "input");
+const Content = withContext(ArkListbox.Content, "content");
+const ItemGroup = withContext(ArkListbox.ItemGroup, "itemGroup");
+const ItemGroupLabel = withContext(ArkListbox.ItemGroupLabel, "itemGroupLabel");
+const Item = withContext(ArkListbox.Item, "item");
+const ItemText = withContext(ArkListbox.ItemText, "itemText");
+const ItemIndicator = withContext(ArkListbox.ItemIndicator, "itemIndicator");
+const Empty = withContext(ArkListbox.Empty, "empty");
+const ValueText = withContext(ArkListbox.ValueText, "valueText");
 
 export const Listbox = {
   Root,

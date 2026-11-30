@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from 'lucide-react';
-import { css } from 'styled-system/css';
+import { useState } from "react";
+import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Accordion,
   ActionBar,
@@ -16,12 +16,12 @@ import {
   Toc,
   TreeView,
   createTreeCollection,
-} from '../../../../shared/ui';
+} from "../../../../shared/ui";
 
 const tocItems = [
-  { value: 'tokens', depth: 2, label: 'Semantic Tokens' },
-  { value: 'dual-theme', depth: 3, label: 'Obsidian & Light' },
-  { value: 'recipes', depth: 2, label: 'Slot Recipes' },
+  { value: "tokens", depth: 2, label: "Semantic Tokens" },
+  { value: "dual-theme", depth: 3, label: "Obsidian & Light" },
+  { value: "recipes", depth: 2, label: "Slot Recipes" },
 ];
 
 interface FileNode {
@@ -34,24 +34,24 @@ const treeCollection = createTreeCollection<FileNode>({
   nodeToValue: (node) => node.id,
   nodeToString: (node) => node.name,
   rootNode: {
-    id: 'root',
-    name: 'root',
+    id: "root",
+    name: "root",
     children: [
       {
-        id: 'preset',
-        name: 'src/preset',
+        id: "preset",
+        name: "src/preset",
         children: [
-          { id: 'preset-index', name: 'index.ts' },
-          { id: 'preset-meta', name: 'tokens-metadata.ts' },
+          { id: "preset-index", name: "index.ts" },
+          { id: "preset-meta", name: "tokens-metadata.ts" },
         ],
       },
       {
-        id: 'ui',
-        name: 'src/shared/ui',
+        id: "ui",
+        name: "src/shared/ui",
         children: [
-          { id: 'ui-card', name: 'card/card.tsx' },
-          { id: 'ui-drawer', name: 'drawer/drawer.tsx' },
-          { id: 'ui-search-select', name: 'search-select/search-select.tsx' },
+          { id: "ui-card", name: "card/card.tsx" },
+          { id: "ui-drawer", name: "drawer/drawer.tsx" },
+          { id: "ui-search-select", name: "search-select/search-select.tsx" },
         ],
       },
     ],
@@ -59,52 +59,52 @@ const treeCollection = createTreeCollection<FileNode>({
 });
 
 const gridStyles = css({
-  display: 'grid',
-  gridTemplateColumns: { base: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
-  gap: '4',
+  display: "grid",
+  gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
+  gap: "4",
 });
 
 const tileStyles = css({
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  p: '4',
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  p: "4",
 });
 
 const tileHeaderStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  mb: '3',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  mb: "3",
 });
 
 const tileTitleStyles = css({
-  fontFamily: 'display',
-  fontSize: 'xs',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "xs",
+  fontWeight: "600",
+  color: "fg.strong",
 });
 
 const tileMetaStyles = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
 });
 
-const stackStyles = css({ display: 'flex', flexDirection: 'column', gap: '4' });
-const actionsRowStyles = css({ display: 'flex', alignItems: 'center', gap: '2' });
-const iconSmStyles = css({ h: '3.5', w: '3.5' });
-const iconMdStyles = css({ h: '4', w: '4' });
-const folderIconStyles = css({ h: '3.5', w: '3.5', color: 'accent.default' });
-const fileIconStyles = css({ h: '3.5', w: '3.5', color: 'fg.muted' });
+const stackStyles = css({ display: "flex", flexDirection: "column", gap: "4" });
+const actionsRowStyles = css({ display: "flex", alignItems: "center", gap: "2" });
+const iconSmStyles = css({ h: "3.5", w: "3.5" });
+const iconMdStyles = css({ h: "4", w: "4" });
+const folderIconStyles = css({ h: "3.5", w: "3.5", color: "accent.default" });
+const fileIconStyles = css({ h: "3.5", w: "3.5", color: "fg.muted" });
 
-const selectedNoteStyles = css({ fontFamily: 'mono', fontSize: '2xs', color: 'fg.muted' });
+const selectedNoteStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
 
 export function NavigationShowcase() {
   const [selectedCount, setSelectedCount] = useState(3);
-  const [activeNav, setActiveNav] = useState('components');
+  const [activeNav, setActiveNav] = useState("components");
 
   return (
     <div className={gridStyles}>
@@ -114,7 +114,7 @@ export function NavigationShowcase() {
           <span className={tileMetaStyles}>outline · subtle · flush</span>
         </div>
         <div className={stackStyles}>
-          <Accordion.Root variant="outline" defaultValue={['preset']} collapsible>
+          <Accordion.Root variant="outline" defaultValue={["preset"]} collapsible>
             <Accordion.Item value="preset">
               <Accordion.ItemTrigger>
                 <span>Composable Panda Preset</span>
@@ -224,7 +224,7 @@ export function NavigationShowcase() {
         </div>
         <div className={stackStyles}>
           <SegmentGroup.Root defaultValue="all">
-            {['all', 'cva', 'sva'].map((value) => (
+            {["all", "cva", "sva"].map((value) => (
               <SegmentGroup.Item key={value} value={value}>
                 <SegmentGroup.ItemText>{value.toUpperCase()}</SegmentGroup.ItemText>
                 <SegmentGroup.ItemControl />
@@ -238,7 +238,7 @@ export function NavigationShowcase() {
             <Pagination.Context>
               {(api) =>
                 api.pages.map((page, index) =>
-                  page.type === 'page' ? (
+                  page.type === "page" ? (
                     <Pagination.Item key={page.value} type="page" value={page.value}>
                       {page.value}
                     </Pagination.Item>
@@ -246,7 +246,7 @@ export function NavigationShowcase() {
                     <Pagination.Ellipsis key={`e-${index}`} index={index}>
                       &#8230;
                     </Pagination.Ellipsis>
-                  )
+                  ),
                 )
               }
             </Pagination.Context>
@@ -262,7 +262,7 @@ export function NavigationShowcase() {
         </div>
         <Steps.Root count={3} defaultStep={0}>
           <Steps.List>
-            {['Preset', 'Recipes', 'Verify'].map((label, index) => (
+            {["Preset", "Recipes", "Verify"].map((label, index) => (
               <Steps.Item key={label} index={index}>
                 <Steps.Trigger>
                   <Steps.Indicator>{index + 1}</Steps.Indicator>
@@ -291,7 +291,7 @@ export function NavigationShowcase() {
           <h3 className={tileTitleStyles}>TreeView</h3>
           <span className={tileMetaStyles}>Ark TreeView</span>
         </div>
-        <TreeView.Root collection={treeCollection} defaultExpandedValue={['preset', 'ui']}>
+        <TreeView.Root collection={treeCollection} defaultExpandedValue={["preset", "ui"]}>
           <TreeView.Tree>
             {treeCollection.rootNode.children?.map((branch, branchIdx) => (
               <TreeView.NodeProvider key={branch.id} node={branch} indexPath={[branchIdx]}>
@@ -414,14 +414,14 @@ export function NavigationShowcase() {
             <SidebarNav.GroupLabel>Design System</SidebarNav.GroupLabel>
             <SidebarNav.List>
               {[
-                { id: 'components', label: 'Components', count: '84' },
-                { id: 'tokens', label: 'Semantic Tokens', count: '34' },
-                { id: 'stories', label: 'Browser Stories', count: '88' },
+                { id: "components", label: "Components", count: "84" },
+                { id: "tokens", label: "Semantic Tokens", count: "34" },
+                { id: "stories", label: "Browser Stories", count: "88" },
               ].map((entry) => (
                 <SidebarNav.Item key={entry.id}>
                   <SidebarNav.Link
                     href={`#${entry.id}`}
-                    aria-current={activeNav === entry.id ? 'page' : undefined}
+                    aria-current={activeNav === entry.id ? "page" : undefined}
                     onClick={(event) => {
                       event.preventDefault();
                       setActiveNav(entry.id);

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 import {
   Check,
   ChevronLeft,
@@ -9,8 +9,8 @@ import {
   RotateCcw,
   Sparkles,
   TrendingUp,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Avatar,
   Button,
@@ -28,55 +28,55 @@ import {
   Table,
   Timeline,
   Timer,
-} from '../../ui';
+} from "../../ui";
 
-const boxMd = css({ w: 'full', maxW: 'lg' });
+const boxMd = css({ w: "full", maxW: "lg" });
 const cardGrid = css({
-  display: 'grid',
-  gridTemplateColumns: { base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
-  gap: '3',
-  w: 'full',
+  display: "grid",
+  gridTemplateColumns: { base: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+  gap: "3",
+  w: "full",
 });
-const rowGap = css({ display: 'flex', alignItems: 'center', gap: '3' });
-const stackSm = css({ display: 'flex', flexDirection: 'column', gap: '2', w: 'full', maxW: 'sm' });
-const betweenRow = css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between' });
-const codeAccent = css({ fontFamily: 'mono', fontSize: '2xs', color: 'accent.hover' });
-const mutedCopy = css({ mt: '1', fontSize: 'xs', color: 'fg.muted' });
-const slideTitle = css({ fontSize: 'sm', fontWeight: '600', color: 'fg.strong', mt: '1' });
+const rowGap = css({ display: "flex", alignItems: "center", gap: "3" });
+const stackSm = css({ display: "flex", flexDirection: "column", gap: "2", w: "full", maxW: "sm" });
+const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" });
+const codeAccent = css({ fontFamily: "mono", fontSize: "2xs", color: "accent.hover" });
+const mutedCopy = css({ mt: "1", fontSize: "xs", color: "fg.muted" });
+const slideTitle = css({ fontSize: "sm", fontWeight: "600", color: "fg.strong", mt: "1" });
 const scrollRow = css({
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  py: '1.5',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
-  _last: { borderBottomWidth: '0' },
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  py: "1.5",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
+  _last: { borderBottomWidth: "0" },
 });
-const iconXs = css({ h: '3', w: '3' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '5', w: '5' });
+const iconXs = css({ h: "3", w: "3" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "5", w: "5" });
 
 const slides = [
-  { title: 'Zero-Runtime Extraction', detail: 'Panda CSS v2 compiles recipes at build time.' },
-  { title: 'Ark UI v5 Machines', detail: 'Keyboard navigation and focus traps via Zag.js.' },
-  { title: 'Dual-Theme Semantics', detail: 'Obsidian dark and Alabaster high-contrast light.' },
+  { title: "Zero-Runtime Extraction", detail: "Panda CSS v2 compiles recipes at build time." },
+  { title: "Ark UI v5 Machines", detail: "Keyboard navigation and focus traps via Zag.js." },
+  { title: "Dual-Theme Semantics", detail: "Obsidian dark and Alabaster high-contrast light." },
 ];
 
 const tokenJson = {
-  brand: 'ForgeKit UI',
+  brand: "ForgeKit UI",
   components: 84,
   inlineStyles: 0,
-  themes: { obsidian: '#090C10', light: '#F8FAFC' },
+  themes: { obsidian: "#090C10", light: "#F8FAFC" },
 };
 
 const marqueeTokens = [
-  'bg.canvas',
-  'bg.panel',
-  'fg.strong',
-  'accent.default',
-  'status.emerald.fg',
-  'border.subtle',
+  "bg.canvas",
+  "bg.panel",
+  "fg.strong",
+  "accent.default",
+  "status.emerald.fg",
+  "border.subtle",
 ];
 
 export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
@@ -175,7 +175,7 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
   ),
   splitter: () => (
     <div className={boxMd}>
-      <Splitter.Root panels={[{ id: 'left' }, { id: 'right' }]} defaultSize={[48, 52]}>
+      <Splitter.Root panels={[{ id: "left" }, { id: "right" }]} defaultSize={[48, 52]}>
         <Splitter.Panel id="left">
           <p className={codeAccent}>src/preset/index.ts</p>
           <p className={mutedCopy}>Reusable semantic token preset.</p>
@@ -188,20 +188,20 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
       </Splitter.Root>
     </div>
   ),
-  'scroll-area': () => (
+  "scroll-area": () => (
     <div className={boxMd}>
       <ScrollArea.Root>
         <ScrollArea.Viewport>
           <ScrollArea.Content>
             {[
-              'bg.canvas',
-              'bg.panel',
-              'bg.subtle',
-              'fg.strong',
-              'fg.default',
-              'border.default',
-              'accent.default',
-              'shadows.elevated',
+              "bg.canvas",
+              "bg.panel",
+              "bg.subtle",
+              "fg.strong",
+              "fg.default",
+              "border.default",
+              "accent.default",
+              "shadows.elevated",
             ].map((token) => (
               <div key={token} className={scrollRow}>
                 {token}
@@ -239,7 +239,7 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
       </Stat.Root>
     </div>
   ),
-  'empty-state': () => (
+  "empty-state": () => (
     <div className={boxMd}>
       <EmptyState.Root size="sm">
         <EmptyState.Icon>
@@ -291,7 +291,7 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
       </Carousel.Root>
     </div>
   ),
-  'json-tree-view': () => (
+  "json-tree-view": () => (
     <div className={boxMd}>
       <JsonTreeView.Root data={tokenJson} defaultExpandedDepth={2}>
         <JsonTreeView.Tree arrow={<ChevronRight className={iconXs} aria-hidden="true" />} />

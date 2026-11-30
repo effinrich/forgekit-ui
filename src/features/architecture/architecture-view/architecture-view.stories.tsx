@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { ArchitectureView } from './architecture-view';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { ArchitectureView } from "./architecture-view";
 
 const meta: Meta<typeof ArchitectureView> = {
-  title: 'Studio/ArchitectureView',
+  title: "Studio/ArchitectureView",
   component: ArchitectureView,
 };
 
@@ -14,15 +14,15 @@ export const InspectRecipeAndCopySnippet: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    const searchInput = canvas.getByRole('textbox', { name: /Search component recipes/i });
-    await userEvent.type(searchInput, 'Table');
+    const searchInput = canvas.getByRole("textbox", { name: /Search component recipes/i });
+    await userEvent.type(searchInput, "Table");
 
-    await userEvent.click(canvas.getByRole('button', { name: /^Table\b/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Table\b/ }));
     await expect(
-      canvas.getByText(/High-density data table with tabular numerals/i)
+      canvas.getByText(/High-density data table with tabular numerals/i),
     ).toBeInTheDocument();
 
-    await userEvent.click(canvas.getByRole('button', { name: /Copy TSX/i }));
-    await expect(canvas.getByRole('button', { name: /Copied/i })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: /Copy TSX/i }));
+    await expect(canvas.getByRole("button", { name: /Copied/i })).toBeInTheDocument();
   },
 };

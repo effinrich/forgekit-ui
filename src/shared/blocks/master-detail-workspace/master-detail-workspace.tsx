@@ -1,98 +1,98 @@
-import { useMemo, useState } from 'react';
-import { Check, Search, X } from 'lucide-react';
-import { createListCollection } from '@ark-ui/react/listbox';
-import { css } from 'styled-system/css';
-import { ActionBar, Badge, Button, Card, Input, Listbox, Splitter, Status } from '../../ui';
+import { useMemo, useState } from "react";
+import { Check, Search, X } from "lucide-react";
+import { createListCollection } from "@ark-ui/react/listbox";
+import { css } from "styled-system/css";
+import { ActionBar, Badge, Button, Card, Input, Listbox, Splitter, Status } from "../../ui";
 
 interface QueueItem {
   id: string;
   title: string;
   author: string;
-  status: 'ready' | 'review' | 'blocked';
+  status: "ready" | "review" | "blocked";
   summary: string;
   filesChanged: number;
 }
 
 const QUEUE_ITEMS: QueueItem[] = [
   {
-    id: 'pr-418',
-    title: 'Add W3C DTCG token export to Theme Builder',
-    author: 'maya.chen',
-    status: 'ready',
-    summary: 'Serializes Obsidian and Alabaster semantic colors into W3C Design Tokens JSON.',
+    id: "pr-418",
+    title: "Add W3C DTCG token export to Theme Builder",
+    author: "maya.chen",
+    status: "ready",
+    summary: "Serializes Obsidian and Alabaster semantic colors into W3C Design Tokens JSON.",
     filesChanged: 4,
   },
   {
-    id: 'pr-419',
-    title: 'Wire local stdio MCP server tools for 84 primitives',
-    author: 'rich.t',
-    status: 'review',
-    summary: 'Registers list_components, get_component, search_components, and get_tokens.',
+    id: "pr-419",
+    title: "Wire local stdio MCP server tools for 84 primitives",
+    author: "rich.t",
+    status: "review",
+    summary: "Registers list_components, get_component, search_components, and get_tokens.",
     filesChanged: 6,
   },
   {
-    id: 'pr-420',
-    title: 'Migrate legacy Drawer scrim to semantic bg.backdrop',
-    author: 'alex.r',
-    status: 'blocked',
-    summary: 'Awaiting Chromium contrast check on light-mode elevation borders.',
+    id: "pr-420",
+    title: "Migrate legacy Drawer scrim to semantic bg.backdrop",
+    author: "alex.r",
+    status: "blocked",
+    summary: "Awaiting Chromium contrast check on light-mode elevation borders.",
     filesChanged: 2,
   },
 ];
 
 const shell = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '3',
-  w: 'full',
-  containerType: 'inline-size',
+  display: "flex",
+  flexDirection: "column",
+  gap: "3",
+  w: "full",
+  containerType: "inline-size",
 });
 
 const splitterWrap = css({
-  w: 'full',
-  '@container (max-width: 540px)': {
+  w: "full",
+  "@container (max-width: 540px)": {
     '& [data-scope="splitter"][data-part="root"]': {
-      flexDirection: 'column !important',
+      flexDirection: "column !important",
     },
     '& [data-scope="splitter"][data-part="panel"]': {
-      flex: 'none !important',
-      width: '100% !important',
-      borderBottomWidth: '1px',
-      borderBottomStyle: 'solid',
-      borderBottomColor: 'border.subtle',
+      flex: "none !important",
+      width: "100% !important",
+      borderBottomWidth: "1px",
+      borderBottomStyle: "solid",
+      borderBottomColor: "border.subtle",
     },
     '& [data-scope="splitter"][data-part="resize-trigger"]': {
-      display: 'none !important',
+      display: "none !important",
     },
   },
 });
 
 const paneStack = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '3',
-  height: '100%',
-  minW: '0',
+  display: "flex",
+  flexDirection: "column",
+  gap: "3",
+  height: "100%",
+  minW: "0",
 });
 
-const searchWrap = css({ position: 'relative', display: 'flex', alignItems: 'center' });
+const searchWrap = css({ position: "relative", display: "flex", alignItems: "center" });
 const searchIcon = css({
-  position: 'absolute',
-  left: '2.5',
-  h: '3.5',
-  w: '3.5',
-  color: 'fg.subtle',
-  pointerEvents: 'none',
+  position: "absolute",
+  left: "2.5",
+  h: "3.5",
+  w: "3.5",
+  color: "fg.subtle",
+  pointerEvents: "none",
 });
-const searchInput = css({ pl: '8' });
-const metaRow = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2' });
-const bodyCopy = css({ fontSize: 'sm', color: 'fg.default', lineHeight: '1.6', margin: '0' });
-const monoMeta = css({ fontFamily: 'mono', fontSize: 'xs', color: 'fg.muted' });
-const barWrap = css({ display: 'flex', justifyContent: 'center', w: 'full' });
-const iconSm = css({ h: '3.5', w: '3.5' });
+const searchInput = css({ pl: "8" });
+const metaRow = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" });
+const bodyCopy = css({ fontSize: "sm", color: "fg.default", lineHeight: "1.6", margin: "0" });
+const monoMeta = css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" });
+const barWrap = css({ display: "flex", justifyContent: "center", w: "full" });
+const iconSm = css({ h: "3.5", w: "3.5" });
 
 export function MasterDetailWorkspace() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([QUEUE_ITEMS[0].id]);
   const [approvedIds, setApprovedIds] = useState<string[]>([]);
 
@@ -103,7 +103,7 @@ export function MasterDetailWorkspace() {
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.author.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q)
+        item.id.toLowerCase().includes(q),
     );
   }, [query]);
 
@@ -114,7 +114,7 @@ export function MasterDetailWorkspace() {
         itemToString: (item) => item.title,
         itemToValue: (item) => item.id,
       }),
-    [filtered]
+    [filtered],
   );
 
   const activeItem =
@@ -125,7 +125,7 @@ export function MasterDetailWorkspace() {
   return (
     <div className={shell}>
       <div className={splitterWrap}>
-        <Splitter.Root panels={[{ id: 'list' }, { id: 'detail' }]} defaultSize={[42, 58]}>
+        <Splitter.Root panels={[{ id: "list" }, { id: "detail" }]} defaultSize={[42, 58]}>
           <Splitter.Panel id="list">
             <div className={paneStack}>
               <div className={searchWrap}>
@@ -173,15 +173,15 @@ export function MasterDetailWorkspace() {
                   <Badge tone="neutral">{activeItem.id}</Badge>
                   <Status.Root
                     tone={
-                      isApproved || activeItem.status === 'ready'
-                        ? 'emerald'
-                        : activeItem.status === 'review'
-                          ? 'amber'
-                          : 'crimson'
+                      isApproved || activeItem.status === "ready"
+                        ? "emerald"
+                        : activeItem.status === "review"
+                          ? "amber"
+                          : "crimson"
                     }
                   >
                     <Status.Dot />
-                    <Status.Label>{isApproved ? 'Approved' : activeItem.status}</Status.Label>
+                    <Status.Label>{isApproved ? "Approved" : activeItem.status}</Status.Label>
                   </Status.Root>
                 </div>
                 <Card.Title>{activeItem.title}</Card.Title>
@@ -211,7 +211,7 @@ export function MasterDetailWorkspace() {
                 size="sm"
                 onClick={() =>
                   setApprovedIds((prev) =>
-                    prev.includes(activeItem.id) ? prev : [...prev, activeItem.id]
+                    prev.includes(activeItem.id) ? prev : [...prev, activeItem.id],
                   )
                 }
               >

@@ -1,37 +1,37 @@
-import { ark } from '@ark-ui/react/factory';
-import { cva } from 'styled-system/css';
-import { styled, type ComponentProps } from 'styled-system/jsx';
-import type { NoInlineStyle } from '../no-inline-style';
+import { ark } from "@ark-ui/react/factory";
+import { cva } from "styled-system/css";
+import { styled, type ComponentProps } from "styled-system/jsx";
+import type { NoInlineStyle } from "../no-inline-style";
 
 export const iconRecipe = cva({
   base: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
     flexShrink: 0,
-    color: 'currentColor',
-    '& svg': {
-      width: '100%',
-      height: '100%',
+    color: "currentColor",
+    "& svg": {
+      width: "100%",
+      height: "100%",
     },
   },
   variants: {
     size: {
-      xs: { w: '3.5', h: '3.5' },
-      sm: { w: '4', h: '4' },
-      md: { w: '5', h: '5' },
-      lg: { w: '6', h: '6' },
+      xs: { w: "3.5", h: "3.5" },
+      sm: { w: "4", h: "4" },
+      md: { w: "5", h: "5" },
+      lg: { w: "6", h: "6" },
     },
     tone: {
-      inherit: { color: 'currentColor' },
-      accent: { color: 'accent.default' },
-      muted: { color: 'fg.muted' },
-      danger: { color: 'danger.fg' },
+      inherit: { color: "currentColor" },
+      accent: { color: "accent.default" },
+      muted: { color: "fg.muted" },
+      danger: { color: "danger.fg" },
     },
   },
   defaultVariants: {
-    size: 'sm',
-    tone: 'inherit',
+    size: "sm",
+    tone: "inherit",
   },
 });
 

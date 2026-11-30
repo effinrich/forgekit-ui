@@ -1,17 +1,17 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { Steps } from './steps';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { Steps } from "./steps";
 
 const phases = [
-  { title: 'Tokens', description: 'Define obsidian & emerald semantic tokens.' },
-  { title: 'Recipes', description: 'Author 84 Ark UI v5 + Panda CSS v2 slot recipes.' },
-  { title: 'Verify', description: 'Pass Oxlint, TypeScript, and Storybook tests.' },
+  { title: "Tokens", description: "Define obsidian & emerald semantic tokens." },
+  { title: "Recipes", description: "Author 84 Ark UI v5 + Panda CSS v2 slot recipes." },
+  { title: "Verify", description: "Pass Oxlint, TypeScript, and Storybook tests." },
 ];
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/Steps',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/Steps",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -19,7 +19,7 @@ type Story = StoryObj;
 
 export const AdvanceSteps: Story = {
   render: () => (
-    <div className={css({ maxW: 'lg' })}>
+    <div className={css({ maxW: "lg" })}>
       <Steps.Root count={phases.length}>
         <Steps.List>
           {phases.map((phase, index) => (
@@ -38,7 +38,7 @@ export const AdvanceSteps: Story = {
           </Steps.Content>
         ))}
         <Steps.CompletedContent>ForgeKit verification complete.</Steps.CompletedContent>
-        <div className={css({ display: 'flex', alignItems: 'center', gap: '2' })}>
+        <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
           <Steps.PrevTrigger>Back</Steps.PrevTrigger>
           <Steps.NextTrigger>Next</Steps.NextTrigger>
         </div>
@@ -47,10 +47,10 @@ export const AdvanceSteps: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Define obsidian & emerald semantic tokens.')).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await expect(canvas.getByText("Define obsidian & emerald semantic tokens.")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Next" }));
     await expect(
-      canvas.getByText('Author 84 Ark UI v5 + Panda CSS v2 slot recipes.')
+      canvas.getByText("Author 84 Ark UI v5 + Panda CSS v2 slot recipes."),
     ).toBeVisible();
   },
 };

@@ -1,9 +1,9 @@
 const rawBlockSources = import.meta.glob<string>(
-  ['./*/*.tsx', '!./*/*.stories.tsx', '!./*/*.test.tsx'],
+  ["./*/*.tsx", "!./*/*.stories.tsx", "!./*/*.test.tsx"],
   {
-    query: '?raw',
-    import: 'default',
-  }
+    query: "?raw",
+    import: "default",
+  },
 );
 
 export async function loadBlockSource(blockId: string): Promise<string> {

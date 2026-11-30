@@ -1,2 +1,2 @@
-export { obsidianPreset } from './preset';
-export * from './shared/ui';
+export { obsidianPreset } from "./preset";
+export * from "./shared/ui";

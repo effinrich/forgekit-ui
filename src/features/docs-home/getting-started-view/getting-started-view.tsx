@@ -1,54 +1,54 @@
-import { ArrowRight, Check, Copy } from 'lucide-react';
-import { css } from 'styled-system/css';
-import type { DocsRoute } from '../../../shared/types/design-system';
-import { Button, Clipboard, Code } from '../../../shared/ui';
+import { ArrowRight, Check, Copy } from "lucide-react";
+import { css } from "styled-system/css";
+import type { DocsRoute } from "../../../shared/types/design-system";
+import { Button, Clipboard, Code } from "../../../shared/ui";
 
 interface GettingStartedViewProps {
   onNavigate: (route: DocsRoute) => void;
 }
 
-const stack = css({ display: 'flex', flexDirection: 'column', gap: '8' });
+const stack = css({ display: "flex", flexDirection: "column", gap: "8" });
 const headerBlock = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2',
-  pb: '6',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2",
+  pb: "6",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
 });
 const titleStyle = css({
-  fontFamily: 'display',
-  fontSize: '2xl',
-  fontWeight: '700',
-  letterSpacing: '-0.02em',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "2xl",
+  fontWeight: "700",
+  letterSpacing: "-0.02em",
+  color: "fg.strong",
 });
-const leadStyle = css({ fontSize: 'sm', color: 'fg.muted', lineHeight: '1.6', maxW: '2xl' });
-const stepSection = css({ display: 'flex', flexDirection: 'column', gap: '3' });
+const leadStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" });
+const stepSection = css({ display: "flex", flexDirection: "column", gap: "3" });
 const stepTitle = css({
-  fontFamily: 'display',
-  fontSize: 'md',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "md",
+  fontWeight: "600",
+  color: "fg.strong",
 });
-const prose = css({ fontSize: 'sm', color: 'fg.default', lineHeight: '1.6' });
+const prose = css({ fontSize: "sm", color: "fg.default", lineHeight: "1.6" });
 const codeBlock = css({
-  p: '4',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  overflowX: 'auto',
-  lineHeight: '1.65',
+  p: "4",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  overflowX: "auto",
+  lineHeight: "1.65",
 });
-const footerRow = css({ display: 'flex', flexWrap: 'wrap', gap: '3', pt: '2' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const footerRow = css({ display: "flex", flexWrap: "wrap", gap: "3", pt: "2" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 const PANDA_CONFIG_SNIPPET = `import { defineConfig } from '@pandacss/dev';
 import { obsidianPreset } from './src/preset';
@@ -81,7 +81,7 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
       <section id="install" className={stepSection}>
         <h2 className={stepTitle}>01. Install Dependencies</h2>
         <p className={prose}>
-          ForgeKit UI requires only <Code>@ark-ui/react</Code>, <Code>@pandacss/dev</Code>, and{' '}
+          ForgeKit UI requires only <Code>@ark-ui/react</Code>, <Code>@pandacss/dev</Code>, and{" "}
           <Code>lucide-react</Code> for icons. No Tailwind CSS or CSS-in-JS runtime is loaded.
         </p>
         <Clipboard.Root value="npm install @ark-ui/react @pandacss/dev lucide-react">
@@ -107,7 +107,7 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
       <section id="preset" className={stepSection}>
         <h2 className={stepTitle}>02. Wire the ForgeKit Panda Preset</h2>
         <p className={prose}>
-          Register the preset in <Code>panda.config.ts</Code>, then run{' '}
+          Register the preset in <Code>panda.config.ts</Code>, then run{" "}
           <Code>npm run panda:codegen &amp;&amp; npm run panda:css</Code>. You can also export a
           customized preset directly from the Theme Builder.
         </p>
@@ -119,7 +119,7 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
       <section id="theming" className={stepSection}>
         <h2 className={stepTitle}>03. Enable Dual-Theme Switching</h2>
         <p className={prose}>
-          Semantic tokens resolve automatically through CSS custom properties when toggling{' '}
+          Semantic tokens resolve automatically through CSS custom properties when toggling{" "}
           <Code>data-theme</Code> on the document root.
         </p>
         <pre className={codeBlock}>
@@ -131,15 +131,15 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
         <Button
           variant="solid"
           size="sm"
-          onClick={() => onNavigate({ kind: 'component', componentId: 'button' })}
+          onClick={() => onNavigate({ kind: "component", componentId: "button" })}
         >
           <span>Explore Button Component</span>
           <ArrowRight className={iconSm} aria-hidden="true" />
         </Button>
-        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: 'themes' })}>
+        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "themes" })}>
           Customize in Theme Builder
         </Button>
-        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: 'ai-mcp' })}>
+        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "ai-mcp" })}>
           Set up AI Skills &amp; MCP
         </Button>
       </div>

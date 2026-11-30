@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { Status } from './status';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { Status } from "./status";
 
 const meta: Meta = {
-  title: 'DesignSystem/Primitives/Status',
-  tags: ['autodocs'],
+  title: "DesignSystem/Primitives/Status",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -13,7 +13,7 @@ type Story = StoryObj;
 
 export const LiveSystemStatuses: Story = {
   render: () => (
-    <div className={css({ display: 'flex', flexWrap: 'wrap', gap: '4' })}>
+    <div className={css({ display: "flex", flexWrap: "wrap", gap: "4" })}>
       <Status.Root tone="emerald">
         <Status.Dot>
           <Status.Pulse />
@@ -36,7 +36,7 @@ export const LiveSystemStatuses: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('CSSgen Operational')).toBeInTheDocument();
-    await expect(canvas.getByText('Lint Violation')).toBeInTheDocument();
+    await expect(canvas.getByText("CSSgen Operational")).toBeInTheDocument();
+    await expect(canvas.getByText("Lint Violation")).toBeInTheDocument();
   },
 };

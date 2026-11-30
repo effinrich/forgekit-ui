@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from "react";
 import {
   Check,
   ChevronDown,
@@ -9,8 +9,8 @@ import {
   Square,
   ThumbsDown,
   ThumbsUp,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Avatar,
   Badge,
@@ -24,7 +24,7 @@ import {
   Status,
   Textarea,
   createSelectCollection,
-} from '../../ui';
+} from "../../ui";
 
 interface CitationSource {
   id: string;
@@ -36,7 +36,7 @@ interface CitationSource {
 
 interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   author: string;
   initials: string;
   content: string;
@@ -45,63 +45,63 @@ interface ChatMessage {
   latencySec?: string;
   reasoning?: string[];
   citations?: CitationSource[];
-  feedback?: 'up' | 'down' | null;
+  feedback?: "up" | "down" | null;
 }
 
 const MODELS = [
-  { label: 'Gemini 2.5 Pro', value: 'gemini-2.5-pro' },
-  { label: 'Claude Sonnet 4', value: 'claude-sonnet-4' },
-  { label: 'GPT-4.1', value: 'gpt-4.1' },
+  { label: "Gemini 2.5 Pro", value: "gemini-2.5-pro" },
+  { label: "Claude Sonnet 4", value: "claude-sonnet-4" },
+  { label: "GPT-4.1", value: "gpt-4.1" },
 ];
 
 const MODEL_COLLECTION = createSelectCollection({ items: MODELS });
 
 const STARTER_PROMPTS = [
-  'Audit Dialog anatomy for zero-inline-style compliance',
-  'Map semantic tokens for an Alabaster Light alert card',
-  'Generate an accessible SearchSelect filter bar',
+  "Audit Dialog anatomy for zero-inline-style compliance",
+  "Map semantic tokens for an Alabaster Light alert card",
+  "Generate an accessible SearchSelect filter bar",
 ];
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
-    id: 'msg-1',
-    role: 'user',
-    author: 'Rich',
-    initials: 'RT',
+    id: "msg-1",
+    role: "user",
+    author: "Rich",
+    initials: "RT",
     content:
-      'Build a compact release status card in ForgeKit UI using semantic tokens and compound anatomy without any inline styles.',
+      "Build a compact release status card in ForgeKit UI using semantic tokens and compound anatomy without any inline styles.",
   },
   {
-    id: 'msg-2',
-    role: 'assistant',
-    author: 'ForgeKit Copilot',
-    initials: 'FK',
-    model: 'gemini-2.5-pro',
+    id: "msg-2",
+    role: "assistant",
+    author: "ForgeKit Copilot",
+    initials: "FK",
+    model: "gemini-2.5-pro",
     tokens: 148,
-    latencySec: '0.8s',
+    latencySec: "0.8s",
     reasoning: [
-      'Queried forgekit://registry for Card, Status, Separator, and Button slot contracts.',
-      'Verified Separator requires compound <Separator.Root><Separator.Line /></Separator.Root>.',
-      'Ran validate_snippet: 0 inline styles, 0 hardcoded hex values, 100% semantic tokens.',
+      "Queried forgekit://registry for Card, Status, Separator, and Button slot contracts.",
+      "Verified Separator requires compound <Separator.Root><Separator.Line /></Separator.Root>.",
+      "Ran validate_snippet: 0 inline styles, 0 hardcoded hex values, 100% semantic tokens.",
     ],
     content:
       'Use Card.Root with variant="outline", pair Status.Root (tone="emerald") with an explicit text label, and separate header metadata using Separator.Root and Separator.Line. All surfaces resolve automatically across Obsidian Dark and Alabaster Light via bg.panel and border.default.',
     citations: [
       {
-        id: '1',
-        label: '[1]',
-        title: 'Card Slot Recipe',
-        path: 'src/shared/ui/card/card.tsx',
+        id: "1",
+        label: "[1]",
+        title: "Card Slot Recipe",
+        path: "src/shared/ui/card/card.tsx",
         excerpt:
-          'Slots: Root, Header, Title, Description, Body, Footer · variants: outline | elevated | subtle.',
+          "Slots: Root, Header, Title, Description, Body, Footer · variants: outline | elevated | subtle.",
       },
       {
-        id: '2',
-        label: '[2]',
-        title: 'Semantic Token Contract',
-        path: 'src/preset/tokens-metadata.ts',
+        id: "2",
+        label: "[2]",
+        title: "Semantic Token Contract",
+        path: "src/preset/tokens-metadata.ts",
         excerpt:
-          'Use bg.panel, fg.strong, border.default, and accent.default instead of raw hex literals.',
+          "Use bg.panel, fg.strong, border.default, and accent.default instead of raw hex literals.",
       },
     ],
     feedback: null,
@@ -109,310 +109,310 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 ];
 
 const shellRoot = css({
-  containerType: 'inline-size',
-  width: '100%',
+  containerType: "inline-size",
+  width: "100%",
 });
 
 const workspaceCard = css({
-  display: 'flex',
-  flexDirection: 'column',
-  width: '100%',
-  overflow: 'hidden',
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  overflow: "hidden",
 });
 
 const topBar = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
-  flexWrap: 'wrap',
-  px: '4',
-  py: '3',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
-  bg: 'bg.panel',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
+  flexWrap: "wrap",
+  px: "4",
+  py: "3",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
+  bg: "bg.panel",
 });
 
 const topBarTitleGroup = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '0.5',
-  minW: '0',
+  display: "flex",
+  flexDirection: "column",
+  gap: "0.5",
+  minW: "0",
 });
 
 const topBarHeading = css({
-  fontFamily: 'display',
-  fontSize: 'sm',
-  fontWeight: '600',
-  color: 'fg.strong',
-  margin: '0',
+  fontFamily: "display",
+  fontSize: "sm",
+  fontWeight: "600",
+  color: "fg.strong",
+  margin: "0",
 });
 
 const topBarMeta = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
-  fontVariantNumeric: 'tabular-nums',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
+  fontVariantNumeric: "tabular-nums",
 });
 
 const topBarControls = css({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '2',
-  flexWrap: 'wrap',
-  '@container (max-width: 540px)': {
-    width: '100%',
-    justifyContent: 'space-between',
+  display: "flex",
+  alignItems: "center",
+  gap: "2",
+  flexWrap: "wrap",
+  "@container (max-width: 540px)": {
+    width: "100%",
+    justifyContent: "space-between",
   },
 });
 
 const modelSelectWrap = css({
-  w: '44',
-  '@container (max-width: 540px)': {
-    flex: '1',
-    minW: '36',
+  w: "44",
+  "@container (max-width: 540px)": {
+    flex: "1",
+    minW: "36",
   },
 });
 
 const threadScroll = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '4',
-  p: '4',
-  bg: 'bg.canvas',
-  maxH: '26rem',
-  overflowY: 'auto',
+  display: "flex",
+  flexDirection: "column",
+  gap: "4",
+  p: "4",
+  bg: "bg.canvas",
+  maxH: "26rem",
+  overflowY: "auto",
 });
 
 const messageRow = css({
-  display: 'flex',
-  alignItems: 'flex-start',
-  gap: '3',
-  minW: '0',
+  display: "flex",
+  alignItems: "flex-start",
+  gap: "3",
+  minW: "0",
 });
 
 const messageColumn = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2',
-  flex: '1',
-  minW: '0',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2",
+  flex: "1",
+  minW: "0",
 });
 
 const messageHeader = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
-  flexWrap: 'wrap',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
+  flexWrap: "wrap",
 });
 
 const authorName = css({
-  fontSize: 'xs',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontSize: "xs",
+  fontWeight: "600",
+  color: "fg.strong",
 });
 
 const metaMono = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
-  fontVariantNumeric: 'tabular-nums',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
+  fontVariantNumeric: "tabular-nums",
 });
 
 const userBubble = css({
-  px: '3.5',
-  py: '2.5',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.subtle',
-  fontSize: 'sm',
-  color: 'fg.strong',
-  lineHeight: '1.6',
+  px: "3.5",
+  py: "2.5",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.subtle",
+  fontSize: "sm",
+  color: "fg.strong",
+  lineHeight: "1.6",
 });
 
 const assistantBody = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2.5',
-  px: '3.5',
-  py: '3',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2.5",
+  px: "3.5",
+  py: "3",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
 });
 
 const assistantText = css({
-  fontSize: 'sm',
-  color: 'fg.default',
-  lineHeight: '1.65',
-  margin: '0',
+  fontSize: "sm",
+  color: "fg.default",
+  lineHeight: "1.65",
+  margin: "0",
 });
 
 const reasoningList = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1.5',
-  margin: '0',
-  pl: '4',
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
-  lineHeight: '1.55',
+  display: "flex",
+  flexDirection: "column",
+  gap: "1.5",
+  margin: "0",
+  pl: "4",
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
+  lineHeight: "1.55",
 });
 
 const reasoningTitle = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '2',
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "2",
 });
 
 const citationsRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  flexWrap: 'wrap',
-  gap: '2',
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: "2",
 });
 
 const citationsLabel = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.subtle',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.subtle",
+  textTransform: "uppercase",
+  letterSpacing: "0.06em",
 });
 
 const citationTrigger = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  px: '1.5',
-  py: '0.5',
-  borderRadius: 'xs',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.subtle',
-  color: 'accent.hover',
-  textDecoration: 'none',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  px: "1.5",
+  py: "0.5",
+  borderRadius: "xs",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.subtle",
+  color: "accent.hover",
+  textDecoration: "none",
 });
 
 const citationCardStack = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1.5',
+  display: "flex",
+  flexDirection: "column",
+  gap: "1.5",
 });
 
 const citationTitle = css({
-  fontSize: 'xs',
-  fontWeight: '600',
-  color: 'fg.strong',
-  margin: '0',
+  fontSize: "xs",
+  fontWeight: "600",
+  color: "fg.strong",
+  margin: "0",
 });
 
 const citationPath = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'accent.hover',
-  wordBreak: 'break-all',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "accent.hover",
+  wordBreak: "break-all",
 });
 
 const citationExcerpt = css({
-  fontSize: 'xs',
-  color: 'fg.muted',
-  lineHeight: '1.5',
-  margin: '0',
+  fontSize: "xs",
+  color: "fg.muted",
+  lineHeight: "1.5",
+  margin: "0",
 });
 
 const messageActions = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
-  flexWrap: 'wrap',
-  pt: '1',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
+  flexWrap: "wrap",
+  pt: "1",
 });
 
 const actionButtons = css({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1.5',
+  display: "flex",
+  alignItems: "center",
+  gap: "1.5",
 });
 
 const compactCopyTrigger = css({
-  h: '7',
-  px: '2',
-  fontSize: '2xs',
+  h: "7",
+  px: "2",
+  fontSize: "2xs",
 });
 
 const composerFooter = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2.5',
-  p: '4',
-  borderTopWidth: '1px',
-  borderTopStyle: 'solid',
-  borderTopColor: 'border.default',
-  bg: 'bg.panel',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2.5",
+  p: "4",
+  borderTopWidth: "1px",
+  borderTopStyle: "solid",
+  borderTopColor: "border.default",
+  bg: "bg.panel",
 });
 
 const startersRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '1.5',
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "1.5",
 });
 
 const composerControls = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
-  flexWrap: 'wrap',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
+  flexWrap: "wrap",
 });
 
 const composerTextarea = css({
-  minH: '16',
+  minH: "16",
 });
 
-const iconXs = css({ h: '3.5', w: '3.5', flexShrink: 0 });
-const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover', flexShrink: 0 });
-const activeFeedback = css({ color: 'accent.hover', borderColor: 'accent.default' });
+const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 });
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 });
+const activeFeedback = css({ color: "accent.hover", borderColor: "accent.default" });
 
 function buildAssistantReply(prompt: string, model: string): ChatMessage {
   const lower = prompt.toLowerCase();
   const isTokenQuery =
-    lower.includes('token') || lower.includes('alabaster') || lower.includes('light');
+    lower.includes("token") || lower.includes("alabaster") || lower.includes("light");
   const isSearchQuery =
-    lower.includes('search') || lower.includes('filter') || lower.includes('select');
+    lower.includes("search") || lower.includes("filter") || lower.includes("select");
 
   if (isTokenQuery) {
     return {
       id: `msg-${Date.now()}`,
-      role: 'assistant',
-      author: 'ForgeKit Copilot',
-      initials: 'FK',
+      role: "assistant",
+      author: "ForgeKit Copilot",
+      initials: "FK",
       model,
       tokens: 132,
-      latencySec: '0.6s',
+      latencySec: "0.6s",
       reasoning: [
-        'Loaded semantic color tokens via get_tokens MCP tool.',
-        'Verified WCAG AA contrast for Alabaster Light (bg.panel #FFFFFF vs fg.strong #090C10).',
-        'Validated snippet with validate_snippet: 0 errors.',
+        "Loaded semantic color tokens via get_tokens MCP tool.",
+        "Verified WCAG AA contrast for Alabaster Light (bg.panel #FFFFFF vs fg.strong #090C10).",
+        "Validated snippet with validate_snippet: 0 errors.",
       ],
       content:
         'Bind alert surfaces to bg.panel with border.default and semantic status.amber.fg / status.crimson.fg accents. Because ForgeKit swaps CSS custom properties under data-theme="light", zero dark-mode overrides are required.',
       citations: [
         {
-          id: '1',
-          label: '[1]',
-          title: 'Alabaster Light Semantic Tokens',
-          path: 'src/preset/tokens-metadata.ts',
+          id: "1",
+          label: "[1]",
+          title: "Alabaster Light Semantic Tokens",
+          path: "src/preset/tokens-metadata.ts",
           excerpt:
-            'bg.panel resolves to #11161D in Obsidian Dark and #FFFFFF in Alabaster High-Contrast Light.',
+            "bg.panel resolves to #11161D in Obsidian Dark and #FFFFFF in Alabaster High-Contrast Light.",
         },
       ],
       feedback: null,
@@ -422,26 +422,26 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
   if (isSearchQuery) {
     return {
       id: `msg-${Date.now()}`,
-      role: 'assistant',
-      author: 'ForgeKit Copilot',
-      initials: 'FK',
+      role: "assistant",
+      author: "ForgeKit Copilot",
+      initials: "FK",
       model,
       tokens: 164,
-      latencySec: '0.7s',
+      latencySec: "0.7s",
       reasoning: [
         'Fetched SearchSelect anatomy via get_component("search-select").',
-        'Confirmed createListCollection keyboard navigation and clear trigger slots.',
-        'Verified zero inline styles and valid forgekit-ui imports.',
+        "Confirmed createListCollection keyboard navigation and clear trigger slots.",
+        "Verified zero inline styles and valid forgekit-ui imports.",
       ],
       content:
-        'Compose SearchSelect.Root with a createListCollection source, wrap SearchSelect.Input and SearchSelect.Trigger inside SearchSelect.Control, and render options inside SearchSelect.Positioner > SearchSelect.Content for full ARIA combobox semantics.',
+        "Compose SearchSelect.Root with a createListCollection source, wrap SearchSelect.Input and SearchSelect.Trigger inside SearchSelect.Control, and render options inside SearchSelect.Positioner > SearchSelect.Content for full ARIA combobox semantics.",
       citations: [
         {
-          id: '1',
-          label: '[1]',
-          title: 'SearchSelect Recipe',
-          path: 'src/shared/ui/search-select/search-select.tsx',
-          excerpt: 'Combines Ark UI Combobox state machine with Panda CSS sva slot tokens.',
+          id: "1",
+          label: "[1]",
+          title: "SearchSelect Recipe",
+          path: "src/shared/ui/search-select/search-select.tsx",
+          excerpt: "Combines Ark UI Combobox state machine with Panda CSS sva slot tokens.",
         },
       ],
       feedback: null,
@@ -450,33 +450,33 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
 
   return {
     id: `msg-${Date.now()}`,
-    role: 'assistant',
-    author: 'ForgeKit Copilot',
-    initials: 'FK',
+    role: "assistant",
+    author: "ForgeKit Copilot",
+    initials: "FK",
     model,
     tokens: 156,
-    latencySec: '0.7s',
+    latencySec: "0.7s",
     reasoning: [
       `Checked registry.json anatomy and variant unions for "${prompt.slice(0, 48)}".`,
-      'Confirmed Dialog.Root -> Backdrop -> Positioner -> Content -> CloseTrigger hierarchy.',
-      'Ran validate_snippet: passed with 0 errors and 0 warnings.',
+      "Confirmed Dialog.Root -> Backdrop -> Positioner -> Content -> CloseTrigger hierarchy.",
+      "Ran validate_snippet: passed with 0 errors and 0 warnings.",
     ],
     content:
-      'Checked against ForgeKit registry.json: compose Dialog.Root with Dialog.Trigger, Dialog.Backdrop, Dialog.Positioner, and Dialog.Content, and move all layout rules into Panda css() declarations so NoInlineStyle<P> and Oxlint stay green.',
+      "Checked against ForgeKit registry.json: compose Dialog.Root with Dialog.Trigger, Dialog.Backdrop, Dialog.Positioner, and Dialog.Content, and move all layout rules into Panda css() declarations so NoInlineStyle<P> and Oxlint stay green.",
     citations: [
       {
-        id: '1',
-        label: '[1]',
-        title: 'Dialog Anatomy Contract',
-        path: 'src/shared/ui/dialog/dialog.tsx',
-        excerpt: 'Slots: backdrop, positioner, content, title, description, closeTrigger.',
+        id: "1",
+        label: "[1]",
+        title: "Dialog Anatomy Contract",
+        path: "src/shared/ui/dialog/dialog.tsx",
+        excerpt: "Slots: backdrop, positioner, content, title, description, closeTrigger.",
       },
       {
-        id: '2',
-        label: '[2]',
-        title: 'Zero-Inline-Style Rule',
-        path: 'src/shared/ui/no-inline-style.ts',
-        excerpt: 'Strips style from every exported component prop type at compile time.',
+        id: "2",
+        label: "[2]",
+        title: "Zero-Inline-Style Rule",
+        path: "src/shared/ui/no-inline-style.ts",
+        excerpt: "Strips style from every exported component prop type at compile time.",
       },
     ],
     feedback: null,
@@ -484,13 +484,13 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
 }
 
 export function AiChatWorkspace() {
-  const [selectedModel, setSelectedModel] = useState<string[]>(['gemini-2.5-pro']);
+  const [selectedModel, setSelectedModel] = useState<string[]>(["gemini-2.5-pro"]);
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const activeModel = selectedModel[0] ?? 'gemini-2.5-pro';
+  const activeModel = selectedModel[0] ?? "gemini-2.5-pro";
   const totalTokens = messages.reduce((sum, item) => sum + (item.tokens ?? 0), 0);
 
   function cancelPendingTimer() {
@@ -506,14 +506,14 @@ export function AiChatWorkspace() {
 
     const userTurn: ChatMessage = {
       id: `user-${Date.now()}`,
-      role: 'user',
-      author: 'Rich',
-      initials: 'RT',
+      role: "user",
+      author: "Rich",
+      initials: "RT",
       content: trimmed,
     };
 
     setMessages((prev) => [...prev, userTurn]);
-    setDraft('');
+    setDraft("");
     setIsGenerating(true);
 
     cancelPendingTimer();
@@ -534,19 +534,19 @@ export function AiChatWorkspace() {
     cancelPendingTimer();
     setIsGenerating(false);
     setMessages(INITIAL_MESSAGES);
-    setDraft('');
+    setDraft("");
   }
 
-  function handleFeedback(messageId: string, next: 'up' | 'down') {
+  function handleFeedback(messageId: string, next: "up" | "down") {
     setMessages((prev) =>
       prev.map((item) =>
-        item.id === messageId ? { ...item, feedback: item.feedback === next ? null : next } : item
-      )
+        item.id === messageId ? { ...item, feedback: item.feedback === next ? null : next } : item,
+      ),
     );
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       submitPrompt(draft);
     }
@@ -619,7 +619,7 @@ export function AiChatWorkspace() {
                   )}
                 </div>
 
-                {message.role === 'user' ? (
+                {message.role === "user" ? (
                   <div className={userBubble}>{message.content}</div>
                 ) : (
                   <div className={assistantBody}>
@@ -629,7 +629,7 @@ export function AiChatWorkspace() {
                           <span className={reasoningTitle}>
                             <Sparkles className={iconAccent} aria-hidden="true" />
                             <span>
-                              Reasoning trace ({message.reasoning.length} checks ·{' '}
+                              Reasoning trace ({message.reasoning.length} checks ·{" "}
                               {message.latencySec})
                             </span>
                           </span>
@@ -702,9 +702,9 @@ export function AiChatWorkspace() {
                           variant="outline"
                           size="sm"
                           aria-label="Mark response helpful"
-                          aria-pressed={message.feedback === 'up'}
-                          className={message.feedback === 'up' ? activeFeedback : undefined}
-                          onClick={() => handleFeedback(message.id, 'up')}
+                          aria-pressed={message.feedback === "up"}
+                          className={message.feedback === "up" ? activeFeedback : undefined}
+                          onClick={() => handleFeedback(message.id, "up")}
                         >
                           <ThumbsUp className={iconXs} aria-hidden="true" />
                         </Button>
@@ -713,9 +713,9 @@ export function AiChatWorkspace() {
                           variant="outline"
                           size="sm"
                           aria-label="Mark response unhelpful"
-                          aria-pressed={message.feedback === 'down'}
-                          className={message.feedback === 'down' ? activeFeedback : undefined}
-                          onClick={() => handleFeedback(message.id, 'down')}
+                          aria-pressed={message.feedback === "down"}
+                          className={message.feedback === "down" ? activeFeedback : undefined}
+                          onClick={() => handleFeedback(message.id, "down")}
                         >
                           <ThumbsDown className={iconXs} aria-hidden="true" />
                         </Button>

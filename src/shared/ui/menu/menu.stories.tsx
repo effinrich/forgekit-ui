@@ -1,14 +1,14 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
-import { Menu } from './menu';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, userEvent, within } from "storybook/test";
+import { Menu } from "./menu";
 
 function ActionMenu() {
-  const [selected, setSelected] = useState('None');
+  const [selected, setSelected] = useState("None");
 
   return (
-    <div className={css({ display: 'flex', alignItems: 'center', gap: '4' })}>
+    <div className={css({ display: "flex", alignItems: "center", gap: "4" })}>
       <Menu.Root onSelect={(details) => setSelected(details.value)}>
         <Menu.Trigger>Build Actions</Menu.Trigger>
         <Menu.Positioner>
@@ -23,7 +23,7 @@ function ActionMenu() {
           </Menu.Content>
         </Menu.Positioner>
       </Menu.Root>
-      <output className={css({ fontFamily: 'mono', fontSize: 'xs', color: 'fg.muted' })}>
+      <output className={css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" })}>
         Last: {selected}
       </output>
     </div>
@@ -31,8 +31,8 @@ function ActionMenu() {
 }
 
 const meta: Meta = {
-  title: 'DesignSystem/Overlay/Menu',
-  tags: ['autodocs'],
+  title: "DesignSystem/Overlay/Menu",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -42,9 +42,9 @@ export const SelectMenuItem: Story = {
   render: () => <ActionMenu />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Build Actions' }));
-    const item = await canvas.findByRole('menuitem', { name: 'Run Oxlint' });
+    await userEvent.click(canvas.getByRole("button", { name: "Build Actions" }));
+    const item = await canvas.findByRole("menuitem", { name: "Run Oxlint" });
     await userEvent.click(item);
-    await expect(canvas.getByRole('status')).toHaveTextContent('Last: oxlint');
+    await expect(canvas.getByRole("status")).toHaveTextContent("Last: oxlint");
   },
 };

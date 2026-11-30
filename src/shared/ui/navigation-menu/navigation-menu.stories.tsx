@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChevronDown } from 'lucide-react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { NavigationMenu } from './navigation-menu';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ChevronDown } from "lucide-react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { NavigationMenu } from "./navigation-menu";
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/NavigationMenu',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/NavigationMenu",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -19,7 +19,7 @@ export const OpenDropdownNavSection: Story = {
         <NavigationMenu.Item value="components">
           <NavigationMenu.Trigger>
             <span>Components</span>
-            <ChevronDown className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+            <ChevronDown className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
           </NavigationMenu.Trigger>
           <NavigationMenu.Content>
             <NavigationMenu.Link href="#forms">Form Controls</NavigationMenu.Link>
@@ -34,10 +34,10 @@ export const OpenDropdownNavSection: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'Components' });
+    const trigger = canvas.getByRole("button", { name: "Components" });
     await userEvent.click(trigger);
     await waitFor(() => {
-      expect(canvas.getByRole('link', { name: 'Form Controls' })).toBeVisible();
+      expect(canvas.getByRole("link", { name: "Form Controls" })).toBeVisible();
     });
   },
 };

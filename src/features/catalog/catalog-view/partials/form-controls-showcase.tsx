@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   AlignCenter,
   AlignLeft,
@@ -16,8 +16,8 @@ import {
   Trash2,
   Upload,
   X,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   AngleSlider,
   Checkbox,
@@ -50,96 +50,96 @@ import {
   createListboxCollection,
   createSelectCollection,
   parseColor,
-} from '../../../../shared/ui';
+} from "../../../../shared/ui";
 
 const gridStyles = css({
-  display: 'grid',
+  display: "grid",
   gridTemplateColumns: {
-    base: '1fr',
-    md: 'repeat(2, minmax(0, 1fr))',
-    lg: 'repeat(3, minmax(0, 1fr))',
+    base: "1fr",
+    md: "repeat(2, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))",
   },
-  gap: '4',
+  gap: "4",
 });
 
 const tileStyles = css({
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  p: '4',
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  p: "4",
 });
 
 const tileHeaderStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  mb: '3',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  mb: "3",
 });
 
 const tileTitleStyles = css({
-  fontFamily: 'display',
-  fontSize: 'xs',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "xs",
+  fontWeight: "600",
+  color: "fg.strong",
 });
 
 const tileMetaStyles = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
 });
 
-const stackSmStyles = css({ display: 'flex', flexDirection: 'column', gap: '2.5' });
-const stackMdStyles = css({ display: 'flex', flexDirection: 'column', gap: '3' });
+const stackSmStyles = css({ display: "flex", flexDirection: "column", gap: "2.5" });
+const stackMdStyles = css({ display: "flex", flexDirection: "column", gap: "3" });
 const betweenStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
 });
-const stepperGridStyles = css({ display: 'grid', gridTemplateRows: 'repeat(2, minmax(0, 1fr))' });
-const iconXsStyles = css({ h: '3', w: '3' });
-const iconSmStyles = css({ h: '3.5', w: '3.5' });
-const iconMdStyles = css({ h: '4', w: '4' });
-const accentIconMd = css({ h: '4', w: '4', color: 'accent.hover' });
+const stepperGridStyles = css({ display: "grid", gridTemplateRows: "repeat(2, minmax(0, 1fr))" });
+const iconXsStyles = css({ h: "3", w: "3" });
+const iconSmStyles = css({ h: "3.5", w: "3.5" });
+const iconMdStyles = css({ h: "4", w: "4" });
+const accentIconMd = css({ h: "4", w: "4", color: "accent.hover" });
 
 const groupedSelectItems = [
-  { label: 'Obsidian Dark', value: 'obsidian', group: 'Themes' },
-  { label: 'High-Contrast Light', value: 'light', group: 'Themes' },
-  { label: 'Panda CSS v2', value: 'panda-v2', group: 'Engine' },
-  { label: 'Ark UI v5', value: 'ark-v5', group: 'Engine' },
+  { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
+  { label: "High-Contrast Light", value: "light", group: "Themes" },
+  { label: "Panda CSS v2", value: "panda-v2", group: "Engine" },
+  { label: "Ark UI v5", value: "ark-v5", group: "Engine" },
 ];
 
 const selectCollection = createSelectCollection({ items: groupedSelectItems });
 
 const searchSelectOptions = [
-  { label: 'Ark UI v5', value: 'ark', description: 'Accessible Zag.js state machines' },
-  { label: 'Panda CSS v2', value: 'panda', description: 'Zero-runtime static atomic CSS' },
-  { label: 'Storybook 11', value: 'storybook', description: 'Component docs & browser runner' },
-  { label: 'Oxlint', value: 'oxlint', description: 'Rust linter enforcing zero inline styles' },
+  { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
+  { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
+  { label: "Storybook 11", value: "storybook", description: "Component docs & browser runner" },
+  { label: "Oxlint", value: "oxlint", description: "Rust linter enforcing zero inline styles" },
 ];
 
 const autocompleteOptions = [
-  { label: 'Accordion', value: 'accordion' },
-  { label: 'AlertDialog', value: 'alert-dialog' },
-  { label: 'CommandPalette', value: 'command-palette' },
-  { label: 'DatePicker', value: 'date-picker' },
-  { label: 'SearchSelect', value: 'search-select' },
+  { label: "Accordion", value: "accordion" },
+  { label: "AlertDialog", value: "alert-dialog" },
+  { label: "CommandPalette", value: "command-palette" },
+  { label: "DatePicker", value: "date-picker" },
+  { label: "SearchSelect", value: "search-select" },
 ];
 
 const listboxCollection = createListboxCollection({
   items: [
-    { label: 'Obsidian Dark', value: 'obsidian' },
-    { label: 'Alabaster Light', value: 'light' },
-    { label: 'Zero Inline Styles', value: 'no-inline' },
+    { label: "Obsidian Dark", value: "obsidian" },
+    { label: "Alabaster Light", value: "light" },
+    { label: "Zero Inline Styles", value: "no-inline" },
   ],
 });
 
-const colorSwatches = ['#10B981', '#047857', '#F59E0B', '#EF4444', '#38BDF8'];
+const colorSwatches = ["#10B981", "#047857", "#F59E0B", "#EF4444", "#38BDF8"];
 
 const cropPreviewSvg =
-  'data:image/svg+xml;utf8,' +
+  "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
       <defs>
@@ -152,13 +152,13 @@ const cropPreviewSvg =
       <rect width="600" height="360" fill="url(#g)"/>
       <circle cx="300" cy="180" r="95" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-opacity="0.45"/>
       <rect x="205" y="110" width="190" height="140" rx="8" fill="none" stroke="#34D399" stroke-width="3"/>
-    </svg>`
+    </svg>`,
   );
 
 export function FormControlsShowcase() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const filteredItems = autocompleteOptions.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase())
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
   );
   const comboboxCollection = createComboboxCollection({ items: filteredItems });
 
@@ -169,7 +169,7 @@ export function FormControlsShowcase() {
           <h3 className={tileTitleStyles}>Grouped Select Menu</h3>
           <span className={tileMetaStyles}>Ark Select</span>
         </div>
-        <Select.Root collection={selectCollection} defaultValue={['obsidian']} size="md">
+        <Select.Root collection={selectCollection} defaultValue={["obsidian"]} size="md">
           <Select.Label>Preset Target</Select.Label>
           <Select.Control>
             <Select.Trigger>
@@ -182,7 +182,7 @@ export function FormControlsShowcase() {
           </Select.Control>
           <Select.Positioner>
             <Select.Content>
-              {['Themes', 'Engine'].map((group) => (
+              {["Themes", "Engine"].map((group) => (
                 <Select.ItemGroup key={group}>
                   <Select.ItemGroupLabel>{group}</Select.ItemGroupLabel>
                   {groupedSelectItems
@@ -258,7 +258,7 @@ export function FormControlsShowcase() {
           <h3 className={tileTitleStyles}>TagsInput</h3>
           <span className={tileMetaStyles}>Ark TagsInput</span>
         </div>
-        <TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>
+        <TagsInput.Root defaultValue={["ark-ui", "panda-v2"]}>
           <TagsInput.Context>
             {(api) => (
               <>
@@ -388,7 +388,7 @@ export function FormControlsShowcase() {
             placeholder="Document semantic token intent..."
             aria-label="Token notes"
           />
-          <ToggleGroup.Root defaultValue={['left']}>
+          <ToggleGroup.Root defaultValue={["left"]}>
             <ToggleGroup.Item value="left" aria-label="Align left">
               <AlignLeft className={iconSmStyles} aria-hidden="true" />
             </ToggleGroup.Item>
@@ -429,8 +429,8 @@ export function FormControlsShowcase() {
           <RadioGroup.Root defaultValue="sva">
             <RadioGroup.Label>Recipe Strategy</RadioGroup.Label>
             {[
-              { value: 'cva', label: 'Atomic cva primitive' },
-              { value: 'sva', label: 'Multi-slot sva compound' },
+              { value: "cva", label: "Atomic cva primitive" },
+              { value: "sva", label: "Multi-slot sva compound" },
             ].map((option) => (
               <RadioGroup.Item key={option.value} value={option.value}>
                 <RadioGroup.ItemControl />
@@ -567,7 +567,7 @@ export function FormControlsShowcase() {
         <Listbox.Root
           collection={listboxCollection}
           selectionMode="multiple"
-          defaultValue={['obsidian']}
+          defaultValue={["obsidian"]}
         >
           <Listbox.Label>Active Preset Flags</Listbox.Label>
           <Listbox.Content>
@@ -589,7 +589,7 @@ export function FormControlsShowcase() {
           <span className={tileMetaStyles}>Ark UI v5</span>
         </div>
         <div className={stackMdStyles}>
-          <ColorPicker.Root defaultValue={parseColor('#10B981')}>
+          <ColorPicker.Root defaultValue={parseColor("#10B981")}>
             <ColorPicker.Label>Accent Token Swatch</ColorPicker.Label>
             <ColorPicker.Control>
               <ColorPicker.Trigger aria-label="Open accent color picker">
@@ -631,9 +631,9 @@ export function FormControlsShowcase() {
                         {({ highlighted }) => (
                           <Star
                             className={css({
-                              h: '4',
-                              w: '4',
-                              fill: highlighted ? 'currentColor' : 'none',
+                              h: "4",
+                              w: "4",
+                              fill: highlighted ? "currentColor" : "none",
                             })}
                             aria-hidden="true"
                           />

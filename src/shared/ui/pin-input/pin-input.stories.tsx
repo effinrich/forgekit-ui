@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { PinInput } from './pin-input';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { PinInput } from "./pin-input";
 
 const meta: Meta = {
-  title: 'DesignSystem/Form/PinInput',
-  tags: ['autodocs'],
+  title: "DesignSystem/Form/PinInput",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -24,10 +24,10 @@ export const TypePinCode: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const inputs = canvas.getAllByRole('textbox');
+    const inputs = canvas.getAllByRole("textbox");
     await expect(inputs).toHaveLength(4);
-    await userEvent.type(inputs[0], '2026');
-    await expect(inputs[0]).toHaveValue('2');
-    await expect(inputs[3]).toHaveValue('6');
+    await userEvent.type(inputs[0], "2026");
+    await expect(inputs[0]).toHaveValue("2");
+    await expect(inputs[3]).toHaveValue("6");
   },
 };

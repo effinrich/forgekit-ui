@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Moon, Sun } from 'lucide-react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { Button } from '../button/button';
-import { Swap } from './swap';
+import { useState } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Moon, Sun } from "lucide-react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { Button } from "../button/button";
+import { Swap } from "./swap";
 
 const meta: Meta = {
-  title: 'DesignSystem/Primitives/Swap',
-  tags: ['autodocs'],
+  title: "DesignSystem/Primitives/Swap",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -26,13 +26,13 @@ function ThemeIconSwapDemo() {
     >
       <Swap.Root swap={swapped}>
         <Swap.Indicator type="on">
-          <Sun className={css({ h: '4', w: '4', color: 'status.amber.fg' })} aria-hidden="true" />
+          <Sun className={css({ h: "4", w: "4", color: "status.amber.fg" })} aria-hidden="true" />
         </Swap.Indicator>
         <Swap.Indicator type="off">
-          <Moon className={css({ h: '4', w: '4', color: 'accent.hover' })} aria-hidden="true" />
+          <Moon className={css({ h: "4", w: "4", color: "accent.hover" })} aria-hidden="true" />
         </Swap.Indicator>
       </Swap.Root>
-      <span>{swapped ? 'Alabaster Light' : 'Obsidian Dark'}</span>
+      <span>{swapped ? "Alabaster Light" : "Obsidian Dark"}</span>
     </Button>
   );
 }
@@ -41,12 +41,12 @@ export const AnimatedIconSwap: Story = {
   render: () => <ThemeIconSwapDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const btn = canvas.getByRole('button', { name: 'Obsidian Dark' });
+    const btn = canvas.getByRole("button", { name: "Obsidian Dark" });
     await userEvent.click(btn);
     await waitFor(() => {
-      expect(canvas.getByRole('button', { name: 'Alabaster Light' })).toHaveAttribute(
-        'aria-pressed',
-        'true'
+      expect(canvas.getByRole("button", { name: "Alabaster Light" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
       );
     });
   },

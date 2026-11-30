@@ -23,7 +23,9 @@
     "accessibility"
   ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist-lib/index.js",
   "module": "./dist-lib/index.js",
   "types": "./dist-lib/types/src/lib/index.d.ts",
@@ -124,6 +126,7 @@
     "motion": "^12.23.24",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "playwright": "^1.65.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",

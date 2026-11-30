@@ -1,12 +1,12 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check } from 'lucide-react';
-import { expect, userEvent, within } from 'storybook/test';
-import { Checkbox } from './checkbox';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Check } from "lucide-react";
+import { expect, userEvent, within } from "storybook/test";
+import { Checkbox } from "./checkbox";
 
 const meta: Meta = {
-  title: 'DesignSystem/Form/Checkbox',
-  tags: ['autodocs'],
+  title: "DesignSystem/Form/Checkbox",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -17,7 +17,7 @@ export const ToggleCheckbox: Story = {
     <Checkbox.Root>
       <Checkbox.Control>
         <Checkbox.Indicator>
-          <Check className={css({ h: '3', w: '3' })} aria-hidden="true" />
+          <Check className={css({ h: "3", w: "3" })} aria-hidden="true" />
         </Checkbox.Indicator>
       </Checkbox.Control>
       <Checkbox.Label>Enforce Omit&lt;..., &apos;style&apos;&gt;</Checkbox.Label>
@@ -26,7 +26,7 @@ export const ToggleCheckbox: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const checkbox = canvas.getByRole('checkbox');
+    const checkbox = canvas.getByRole("checkbox");
     await expect(checkbox).not.toBeChecked();
     await userEvent.click(canvas.getByText(/Enforce Omit/i));
     await expect(checkbox).toBeChecked();

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { GripHorizontal, Maximize2, Minimize2, X } from 'lucide-react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { FloatingPanel } from './floating-panel';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { GripHorizontal, Maximize2, Minimize2, X } from "lucide-react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { FloatingPanel } from "./floating-panel";
 
 const meta: Meta = {
-  title: 'DesignSystem/Overlay/FloatingPanel',
-  tags: ['autodocs'],
+  title: "DesignSystem/Overlay/FloatingPanel",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -20,18 +20,18 @@ export const DraggableInspectorPanel: Story = {
         <FloatingPanel.Content>
           <FloatingPanel.Header>
             <FloatingPanel.DragTrigger>
-              <GripHorizontal className={css({ h: '3.5', w: '3.5', color: 'fg.subtle' })} />
+              <GripHorizontal className={css({ h: "3.5", w: "3.5", color: "fg.subtle" })} />
               <FloatingPanel.Title>Token Inspector</FloatingPanel.Title>
             </FloatingPanel.DragTrigger>
             <FloatingPanel.Control>
               <FloatingPanel.StageTrigger stage="minimized" aria-label="Minimize panel">
-                <Minimize2 className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+                <Minimize2 className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
               </FloatingPanel.StageTrigger>
               <FloatingPanel.StageTrigger stage="maximized" aria-label="Maximize panel">
-                <Maximize2 className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+                <Maximize2 className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
               </FloatingPanel.StageTrigger>
               <FloatingPanel.CloseTrigger aria-label="Close panel">
-                <X className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+                <X className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
               </FloatingPanel.CloseTrigger>
             </FloatingPanel.Control>
           </FloatingPanel.Header>
@@ -47,11 +47,11 @@ export const DraggableInspectorPanel: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Open Token Inspector' }));
+    await userEvent.click(canvas.getByRole("button", { name: "Open Token Inspector" }));
     await waitFor(() => {
       expect(canvas.getByText(/Inspect live CSS custom properties/i)).toBeVisible();
     });
-    await userEvent.click(canvas.getByRole('button', { name: 'Close panel' }));
+    await userEvent.click(canvas.getByRole("button", { name: "Close panel" }));
     await waitFor(() => {
       expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible();
     });

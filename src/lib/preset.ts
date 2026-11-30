@@ -1,4 +1,4 @@
-export { forgekitPreset, obsidianPreset } from '../preset';
+export { forgekitPreset, obsidianPreset } from "../preset";
 export {
   PALETTE_GROUPS,
   SEMANTIC_COLOR_TOKENS,
@@ -6,4 +6,4 @@ export {
   type PaletteGroup,
   type PaletteSwatch,
   type SemanticTokenEntry,
-} from '../preset/tokens-metadata';
+} from "../preset/tokens-metadata";

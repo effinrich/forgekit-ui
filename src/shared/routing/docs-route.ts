@@ -1,80 +1,80 @@
-import { BLOCK_REGISTRY } from '../blocks/block-registry';
-import { COMPONENT_REGISTRY } from '../catalog/component-registry';
-import type { ComponentCategory, DocsRoute } from '../types/design-system';
+import { BLOCK_REGISTRY } from "../blocks/block-registry";
+import { COMPONENT_REGISTRY } from "../catalog/component-registry";
+import type { ComponentCategory, DocsRoute } from "../types/design-system";
 
 const VALID_CATEGORIES = new Set<ComponentCategory>([
-  'primitives',
-  'forms',
-  'overlays',
-  'navigation',
-  'data-display',
+  "primitives",
+  "forms",
+  "overlays",
+  "navigation",
+  "data-display",
 ]);
 
 export function parseDocsHash(rawHash: string): DocsRoute {
-  const cleaned = rawHash.replace(/^#\/?/, '').trim();
-  if (!cleaned || cleaned === 'docs') {
-    return { kind: 'home' };
+  const cleaned = rawHash.replace(/^#\/?/, "").trim();
+  if (!cleaned || cleaned === "docs") {
+    return { kind: "home" };
   }
-  if (cleaned === 'docs/getting-started' || cleaned === 'getting-started') {
-    return { kind: 'getting-started' };
+  if (cleaned === "docs/getting-started" || cleaned === "getting-started") {
+    return { kind: "getting-started" };
   }
-  if (cleaned === 'docs/tokens' || cleaned === 'tokens') {
-    return { kind: 'tokens' };
+  if (cleaned === "docs/tokens" || cleaned === "tokens") {
+    return { kind: "tokens" };
   }
-  if (cleaned === 'docs/architecture' || cleaned === 'architecture') {
-    return { kind: 'architecture' };
+  if (cleaned === "docs/architecture" || cleaned === "architecture") {
+    return { kind: "architecture" };
   }
-  if (cleaned === 'themes' || cleaned === 'docs/themes') {
-    return { kind: 'themes' };
+  if (cleaned === "themes" || cleaned === "docs/themes") {
+    return { kind: "themes" };
   }
-  if (cleaned === 'ai-mcp' || cleaned === 'docs/ai-mcp') {
-    return { kind: 'ai-mcp' };
+  if (cleaned === "ai-mcp" || cleaned === "docs/ai-mcp") {
+    return { kind: "ai-mcp" };
   }
-  if (cleaned === 'blocks' || cleaned === 'docs/blocks') {
-    return { kind: 'blocks' };
+  if (cleaned === "blocks" || cleaned === "docs/blocks") {
+    return { kind: "blocks" };
   }
-  if (cleaned.startsWith('blocks/') || cleaned.startsWith('docs/blocks/')) {
-    const id = cleaned.replace(/^(?:docs\/)?blocks\//, '');
+  if (cleaned.startsWith("blocks/") || cleaned.startsWith("docs/blocks/")) {
+    const id = cleaned.replace(/^(?:docs\/)?blocks\//, "");
     const exists = BLOCK_REGISTRY.some((item) => item.id === id);
-    return exists ? { kind: 'blocks', blockId: id } : { kind: 'blocks' };
+    return exists ? { kind: "blocks", blockId: id } : { kind: "blocks" };
   }
-  if (cleaned === 'docs/components' || cleaned === 'components') {
-    return { kind: 'overview' };
+  if (cleaned === "docs/components" || cleaned === "components") {
+    return { kind: "overview" };
   }
-  if (cleaned.startsWith('docs/components/category/')) {
-    const cat = cleaned.slice('docs/components/category/'.length) as ComponentCategory;
-    return VALID_CATEGORIES.has(cat) ? { kind: 'overview', category: cat } : { kind: 'overview' };
+  if (cleaned.startsWith("docs/components/category/")) {
+    const cat = cleaned.slice("docs/components/category/".length) as ComponentCategory;
+    return VALID_CATEGORIES.has(cat) ? { kind: "overview", category: cat } : { kind: "overview" };
   }
-  if (cleaned.startsWith('docs/components/')) {
-    const id = cleaned.slice('docs/components/'.length);
+  if (cleaned.startsWith("docs/components/")) {
+    const id = cleaned.slice("docs/components/".length);
     const exists = COMPONENT_REGISTRY.some((item) => item.id === id);
     if (exists) {
-      return { kind: 'component', componentId: id };
+      return { kind: "component", componentId: id };
     }
-    return { kind: 'overview' };
+    return { kind: "overview" };
   }
-  return { kind: 'home' };
+  return { kind: "home" };
 }
 
 export function serializeDocsRoute(route: DocsRoute): string {
   switch (route.kind) {
-    case 'home':
-      return '#/docs';
-    case 'getting-started':
-      return '#/docs/getting-started';
-    case 'overview':
-      return route.category ? `#/docs/components/category/${route.category}` : '#/docs/components';
-    case 'component':
+    case "home":
+      return "#/docs";
+    case "getting-started":
+      return "#/docs/getting-started";
+    case "overview":
+      return route.category ? `#/docs/components/category/${route.category}` : "#/docs/components";
+    case "component":
       return `#/docs/components/${route.componentId}`;
-    case 'blocks':
-      return route.blockId ? `#/blocks/${route.blockId}` : '#/blocks';
-    case 'tokens':
-      return '#/docs/tokens';
-    case 'architecture':
-      return '#/docs/architecture';
-    case 'themes':
-      return '#/themes';
-    case 'ai-mcp':
-      return '#/ai-mcp';
+    case "blocks":
+      return route.blockId ? `#/blocks/${route.blockId}` : "#/blocks";
+    case "tokens":
+      return "#/docs/tokens";
+    case "architecture":
+      return "#/docs/architecture";
+    case "themes":
+      return "#/themes";
+    case "ai-mcp":
+      return "#/ai-mcp";
   }
 }

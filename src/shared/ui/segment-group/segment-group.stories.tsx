@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { SegmentGroup } from './segment-group';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { SegmentGroup } from "./segment-group";
 
 const options = [
-  { label: 'All', value: 'all' },
-  { label: 'Primitives', value: 'primitives' },
-  { label: 'Overlays', value: 'overlays' },
+  { label: "All", value: "all" },
+  { label: "Primitives", value: "primitives" },
+  { label: "Overlays", value: "overlays" },
 ];
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/SegmentGroup',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/SegmentGroup",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -31,9 +31,9 @@ export const SelectSegment: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const overlaysRadio = canvas.getByRole('radio', { name: 'Overlays' });
+    const overlaysRadio = canvas.getByRole("radio", { name: "Overlays" });
     await expect(overlaysRadio).not.toBeChecked();
-    await userEvent.click(canvas.getByText('Overlays'));
+    await userEvent.click(canvas.getByText("Overlays"));
     await expect(overlaysRadio).toBeChecked();
   },
 };

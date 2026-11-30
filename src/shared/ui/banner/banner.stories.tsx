@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Sparkles, X } from 'lucide-react';
-import { expect, userEvent, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { Banner } from './banner';
+import { useState } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Sparkles, X } from "lucide-react";
+import { expect, userEvent, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { Banner } from "./banner";
 
 const meta: Meta = {
-  title: 'DesignSystem/Overlay/Banner',
-  tags: ['autodocs'],
+  title: "DesignSystem/Overlay/Banner",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -18,7 +18,7 @@ function DismissibleBannerDemo() {
 
   if (!visible) {
     return (
-      <output className={css({ fontFamily: 'mono', fontSize: 'xs', color: 'fg.muted' })}>
+      <output className={css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" })}>
         Banner dismissed
       </output>
     );
@@ -26,9 +26,9 @@ function DismissibleBannerDemo() {
 
   return (
     <Banner.Root tone="success" aria-label="Release announcement">
-      <div className={css({ display: 'flex', alignItems: 'center', gap: '2.5', flex: '1' })}>
+      <div className={css({ display: "flex", alignItems: "center", gap: "2.5", flex: "1" })}>
         <Banner.Icon>
-          <Sparkles className={css({ h: '4', w: '4' })} aria-hidden="true" />
+          <Sparkles className={css({ h: "4", w: "4" })} aria-hidden="true" />
         </Banner.Icon>
         <Banner.Content>
           <Banner.Title>ForgeKit UI v0.1</Banner.Title>
@@ -43,7 +43,7 @@ function DismissibleBannerDemo() {
           aria-label="Dismiss announcement"
           onClick={() => setVisible(false)}
         >
-          <X className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+          <X className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
         </Banner.CloseTrigger>
       </Banner.Actions>
     </Banner.Root>
@@ -54,8 +54,8 @@ export const DismissibleSystemBanner: Story = {
   render: () => <DismissibleBannerDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('ForgeKit UI v0.1')).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole('button', { name: 'Dismiss announcement' }));
-    await expect(canvas.getByText('Banner dismissed')).toBeInTheDocument();
+    await expect(canvas.getByText("ForgeKit UI v0.1")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Dismiss announcement" }));
+    await expect(canvas.getByText("Banner dismissed")).toBeInTheDocument();
   },
 };

@@ -1,33 +1,33 @@
-import { Swap as ArkSwap } from '@ark-ui/react/swap';
-import { sva } from 'styled-system/css';
-import { createSlotRecipeContext, type ComponentProps } from 'styled-system/jsx';
-import type { NoInlineStyle } from '../no-inline-style';
+import { Swap as ArkSwap } from "@ark-ui/react/swap";
+import { sva } from "styled-system/css";
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
+import type { NoInlineStyle } from "../no-inline-style";
 
 export const swapRecipe = sva({
-  slots: ['root', 'indicator'],
+  slots: ["root", "indicator"],
   base: {
     root: {
-      position: 'relative',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
+      position: "relative",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
     },
     indicator: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
       '&[data-state="open"]': {
-        animation: 'swapIn 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+        animation: "swapIn 180ms cubic-bezier(0.16, 1, 0.3, 1)",
       },
-      '&[hidden]': { display: 'none' },
+      "&[hidden]": { display: "none" },
     },
   },
 });
 
 const { withProvider, withContext } = createSlotRecipeContext(swapRecipe);
 
-const Root = withProvider(ArkSwap.Root, 'root');
-const Indicator = withContext(ArkSwap.Indicator, 'indicator');
+const Root = withProvider(ArkSwap.Root, "root");
+const Indicator = withContext(ArkSwap.Indicator, "indicator");
 
 export type SwapRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
 

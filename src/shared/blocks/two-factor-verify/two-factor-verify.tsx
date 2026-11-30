@@ -1,31 +1,31 @@
-import { useState } from 'react';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
-import { css } from 'styled-system/css';
-import { Alert, Button, Card, PinInput, Separator, Timer } from '../../ui';
+import { useState } from "react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { css } from "styled-system/css";
+import { Alert, Button, Card, PinInput, Separator, Timer } from "../../ui";
 
-const centerWrap = css({ w: 'full', maxW: 'md', mx: 'auto' });
-const stack = css({ display: 'flex', flexDirection: 'column', gap: '4' });
-const headerRow = css({ display: 'flex', alignItems: 'center', gap: '2' });
+const centerWrap = css({ w: "full", maxW: "md", mx: "auto" });
+const stack = css({ display: "flex", flexDirection: "column", gap: "4" });
+const headerRow = css({ display: "flex", alignItems: "center", gap: "2" });
 const timerRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
 });
-const hintCopy = css({ fontSize: 'xs', color: 'fg.muted', margin: '0' });
-const iconMd = css({ h: '4', w: '4' });
-const iconAccent = css({ h: '4', w: '4', color: 'accent.hover' });
+const hintCopy = css({ fontSize: "xs", color: "fg.muted", margin: "0" });
+const iconMd = css({ h: "4", w: "4" });
+const iconAccent = css({ h: "4", w: "4", color: "accent.hover" });
 
 export function TwoFactorVerify() {
-  const [code, setCode] = useState<string[]>(['', '', '', '', '', '']);
-  const [status, setStatus] = useState<'idle' | 'verified' | 'resent'>('idle');
+  const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
+  const [status, setStatus] = useState<"idle" | "verified" | "resent">("idle");
 
-  const joined = code.join('');
+  const joined = code.join("");
 
   const handleVerify = () => {
     if (joined.length === 6) {
-      setStatus('verified');
+      setStatus("verified");
     }
   };
 
@@ -47,11 +47,11 @@ export function TwoFactorVerify() {
               value={code}
               onValueChange={(details) => {
                 setCode(details.value);
-                if (details.valueAsString.length < 6 && status === 'verified') {
-                  setStatus('idle');
+                if (details.valueAsString.length < 6 && status === "verified") {
+                  setStatus("idle");
                 }
               }}
-              onValueComplete={() => setStatus('verified')}
+              onValueComplete={() => setStatus("verified")}
             >
               <PinInput.Label>Authenticator Code</PinInput.Label>
               <PinInput.Control>
@@ -62,7 +62,7 @@ export function TwoFactorVerify() {
               <PinInput.HiddenInput />
             </PinInput.Root>
 
-            {status === 'verified' && (
+            {status === "verified" && (
               <Alert.Root tone="success">
                 <Alert.Icon>
                   <CheckCircle2 className={iconMd} aria-hidden="true" />
@@ -76,7 +76,7 @@ export function TwoFactorVerify() {
               </Alert.Root>
             )}
 
-            {status === 'resent' && (
+            {status === "resent" && (
               <Alert.Root tone="info">
                 <Alert.Content>
                   <Alert.Title>Recovery code dispatched</Alert.Title>
@@ -105,7 +105,7 @@ export function TwoFactorVerify() {
                     <Timer.Item type="seconds" />
                   </Timer.Area>
                   <Timer.Control>
-                    <Timer.ActionTrigger action="restart" onClick={() => setStatus('resent')}>
+                    <Timer.ActionTrigger action="restart" onClick={() => setStatus("resent")}>
                       Resend Backup Code
                     </Timer.ActionTrigger>
                   </Timer.Control>

@@ -27,5 +27,16 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
+  "include": [
+    ".storybook/**/*",
+    "src/**/*",
+    "scripts/**/*",
+    "bin/**/*",
+    "styled-system/**/*",
+    "*.ts",
+    "*.tsx",
+    "*.mts",
+    "*.mjs"
+  ],
   "exclude": ["dist", "dist-lib", "storybook-static", "public"]
 }

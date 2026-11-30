@@ -1,159 +1,159 @@
-import { useMemo, useState } from 'react';
-import { Check, ChevronsUpDown, Search, X } from 'lucide-react';
-import { createListCollection } from '@ark-ui/react/select';
-import { css } from 'styled-system/css';
-import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from '../../ui';
+import { useMemo, useState } from "react";
+import { Check, ChevronsUpDown, Search, X } from "lucide-react";
+import { createListCollection } from "@ark-ui/react/select";
+import { css } from "styled-system/css";
+import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from "../../ui";
 
 interface AuditRecord {
   id: string;
   event: string;
   actor: string;
-  status: 'passed' | 'warning';
+  status: "passed" | "warning";
   timestamp: string;
   payload: string;
 }
 
 const AUDIT_RECORDS: AuditRecord[] = [
   {
-    id: 'evt-101',
-    event: 'panda.cssgen',
-    actor: 'ci-runner',
-    status: 'passed',
-    timestamp: '2026-11-30 08:12:04',
+    id: "evt-101",
+    event: "panda.cssgen",
+    actor: "ci-runner",
+    status: "passed",
+    timestamp: "2026-11-30 08:12:04",
     payload: '{"files":215,"bytes":71569,"diagnostics":0}',
   },
   {
-    id: 'evt-102',
-    event: 'theme.export.dtcg',
-    actor: 'rich@forgekit.dev',
-    status: 'passed',
-    timestamp: '2026-11-30 08:18:22',
+    id: "evt-102",
+    event: "theme.export.dtcg",
+    actor: "rich@forgekit.dev",
+    status: "passed",
+    timestamp: "2026-11-30 08:18:22",
     payload: '{"package":"forgekit-ui","neutral":"obsidian","accent":"emerald"}',
   },
   {
-    id: 'evt-103',
-    event: 'a11y.contrast.audit',
-    actor: 'maya@forgekit.dev',
-    status: 'warning',
-    timestamp: '2026-11-30 08:21:09',
+    id: "evt-103",
+    event: "a11y.contrast.audit",
+    actor: "maya@forgekit.dev",
+    status: "warning",
+    timestamp: "2026-11-30 08:21:09",
     payload: '{"pair":"amber.400/bg.canvas","ratio":4.3,"threshold":4.5}',
   },
   {
-    id: 'evt-104',
-    event: 'mcp.tools.sync',
-    actor: 'ci-runner',
-    status: 'passed',
-    timestamp: '2026-11-30 08:25:41',
+    id: "evt-104",
+    event: "mcp.tools.sync",
+    actor: "ci-runner",
+    status: "passed",
+    timestamp: "2026-11-30 08:25:41",
     payload: '{"components":84,"blocks":8,"resources":3}',
   },
   {
-    id: 'evt-105',
-    event: 'storybook.chromium',
-    actor: 'ci-runner',
-    status: 'passed',
-    timestamp: '2026-11-30 08:30:11',
+    id: "evt-105",
+    event: "storybook.chromium",
+    actor: "ci-runner",
+    status: "passed",
+    timestamp: "2026-11-30 08:30:11",
     payload: '{"files":92,"passed":94,"failed":0}',
   },
   {
-    id: 'evt-106',
-    event: 'oxlint.zero-inline',
-    actor: 'ci-runner',
-    status: 'passed',
-    timestamp: '2026-11-30 08:34:55',
+    id: "evt-106",
+    event: "oxlint.zero-inline",
+    actor: "ci-runner",
+    status: "passed",
+    timestamp: "2026-11-30 08:34:55",
     payload: '{"warnings":0,"errors":0,"inlineStyleViolations":0}',
   },
 ];
 
 const STATUS_FILTER = createListCollection({
   items: [
-    { label: 'All statuses', value: 'all' },
-    { label: 'Passed only', value: 'passed' },
-    { label: 'Warnings only', value: 'warning' },
+    { label: "All statuses", value: "all" },
+    { label: "Passed only", value: "passed" },
+    { label: "Warnings only", value: "warning" },
   ],
 });
 
 const PAGE_SIZE = 3;
 
 const stack = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '3.5',
-  w: 'full',
-  containerType: 'inline-size',
+  display: "flex",
+  flexDirection: "column",
+  gap: "3.5",
+  w: "full",
+  containerType: "inline-size",
 });
 const toolbar = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
 });
 const searchWrap = css({
-  position: 'relative',
-  w: 'full',
-  minW: '0',
-  display: 'flex',
-  alignItems: 'center',
-  '@container (min-width: 480px)': {
-    flex: '1',
-    w: 'auto',
-    minW: '14rem',
+  position: "relative",
+  w: "full",
+  minW: "0",
+  display: "flex",
+  alignItems: "center",
+  "@container (min-width: 480px)": {
+    flex: "1",
+    w: "auto",
+    minW: "14rem",
   },
 });
 const searchIcon = css({
-  position: 'absolute',
-  left: '2.5',
-  h: '3.5',
-  w: '3.5',
-  color: 'fg.subtle',
-  pointerEvents: 'none',
+  position: "absolute",
+  left: "2.5",
+  h: "3.5",
+  w: "3.5",
+  color: "fg.subtle",
+  pointerEvents: "none",
 });
-const searchInput = css({ pl: '8' });
+const searchInput = css({ pl: "8" });
 const filterWrap = css({
-  w: 'full',
-  '@container (min-width: 480px)': {
-    w: '12rem',
+  w: "full",
+  "@container (min-width: 480px)": {
+    w: "12rem",
     flexShrink: 0,
   },
 });
-const tableScrollWrap = css({ w: 'full', overflowX: 'auto', borderRadius: 'md' });
-const mono = css({ fontFamily: 'mono', fontSize: 'xs', fontVariantNumeric: 'tabular-nums' });
+const tableScrollWrap = css({ w: "full", overflowX: "auto", borderRadius: "md" });
+const mono = css({ fontFamily: "mono", fontSize: "xs", fontVariantNumeric: "tabular-nums" });
 const footerBar = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
 });
-const countText = css({ fontFamily: 'mono', fontSize: 'xs', color: 'fg.muted' });
+const countText = css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" });
 const prePayload = css({
-  p: '3',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  overflowX: 'auto',
-  margin: '0',
+  p: "3",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  overflowX: "auto",
+  margin: "0",
 });
-const drawerMeta = css({ display: 'flex', flexDirection: 'column', gap: '3' });
-const iconXs = css({ h: '3', w: '3' });
-const iconSm = css({ h: '3.5', w: '3.5' });
+const drawerMeta = css({ display: "flex", flexDirection: "column", gap: "3" });
+const iconXs = css({ h: "3", w: "3" });
+const iconSm = css({ h: "3.5", w: "3.5" });
 
 export function DataTableInspector() {
-  const [query, setQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string[]>(['all']);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string[]>(["all"]);
   const [page, setPage] = useState(1);
   const [inspected, setInspected] = useState<AuditRecord | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const activeStatus = statusFilter[0] ?? 'all';
+    const activeStatus = statusFilter[0] ?? "all";
     return AUDIT_RECORDS.filter((row) => {
-      if (activeStatus !== 'all' && row.status !== activeStatus) return false;
+      if (activeStatus !== "all" && row.status !== activeStatus) return false;
       if (!q) return true;
       return (
         row.event.toLowerCase().includes(q) ||
@@ -238,9 +238,9 @@ export function DataTableInspector() {
                 </Table.Cell>
                 <Table.Cell>{row.actor}</Table.Cell>
                 <Table.Cell>
-                  <Status.Root tone={row.status === 'passed' ? 'emerald' : 'amber'}>
+                  <Status.Root tone={row.status === "passed" ? "emerald" : "amber"}>
                     <Status.Dot />
-                    <Status.Label>{row.status === 'passed' ? 'Passed' : 'Warning'}</Status.Label>
+                    <Status.Label>{row.status === "passed" ? "Passed" : "Warning"}</Status.Label>
                   </Status.Root>
                 </Table.Cell>
                 <Table.Cell>
@@ -269,7 +269,7 @@ export function DataTableInspector() {
           <Pagination.Context>
             {(api) =>
               api.pages.map((p, index) =>
-                p.type === 'page' ? (
+                p.type === "page" ? (
                   <Pagination.Item key={p.value} type="page" value={p.value}>
                     {p.value}
                   </Pagination.Item>
@@ -277,7 +277,7 @@ export function DataTableInspector() {
                   <Pagination.Ellipsis key={`e-${index}`} index={index}>
                     …
                   </Pagination.Ellipsis>
-                )
+                ),
               )
             }
           </Pagination.Context>
@@ -297,7 +297,7 @@ export function DataTableInspector() {
         <Drawer.Positioner>
           <Drawer.Content aria-label="Audit record inspector">
             <Drawer.Header>
-              <Drawer.Title>{inspected?.event ?? 'Record'}</Drawer.Title>
+              <Drawer.Title>{inspected?.event ?? "Record"}</Drawer.Title>
               <Drawer.Description>{inspected?.timestamp}</Drawer.Description>
               <Drawer.CloseTrigger aria-label="Close inspector">
                 <X className={iconSm} aria-hidden="true" />

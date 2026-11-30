@@ -1,13 +1,13 @@
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Copy, Download } from 'lucide-react';
-import { css } from 'styled-system/css';
-import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from '../../../shared/catalog/component-registry';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Copy, Download } from "lucide-react";
+import { css } from "styled-system/css";
+import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry";
 import {
   getAdjacentComponents,
   getComponentA11yNotes,
   getComponentAnatomyRows,
-} from '../../../shared/catalog/component-source-loader';
-import { renderComponentPreview } from '../../../shared/catalog/previews';
-import type { DocsRoute } from '../../../shared/types/design-system';
+} from "../../../shared/catalog/component-source-loader";
+import { renderComponentPreview } from "../../../shared/catalog/previews";
+import type { DocsRoute } from "../../../shared/types/design-system";
 import {
   Breadcrumb,
   Button,
@@ -17,109 +17,109 @@ import {
   Skeleton,
   Table,
   Tabs,
-} from '../../../shared/ui';
-import { useComponentSource } from '../hooks';
+} from "../../../shared/ui";
+import { useComponentSource } from "../hooks";
 
 interface ComponentDocViewProps {
   componentId: string;
   onNavigate: (route: DocsRoute) => void;
 }
 
-const pageStack = css({ display: 'flex', flexDirection: 'column', gap: '8' });
+const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" });
 const headerBlock = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2.5',
-  pb: '6',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2.5",
+  pb: "6",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
 });
 const titleStyle = css({
-  fontFamily: 'display',
-  fontSize: '2xl',
-  fontWeight: '700',
-  letterSpacing: '-0.02em',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "2xl",
+  fontWeight: "700",
+  letterSpacing: "-0.02em",
+  color: "fg.strong",
 });
-const summaryStyle = css({ fontSize: 'sm', color: 'fg.muted', lineHeight: '1.6', maxW: '2xl' });
+const summaryStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" });
 const metaRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: '2',
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.subtle',
-  fontVariantNumeric: 'tabular-nums',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "2",
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.subtle",
+  fontVariantNumeric: "tabular-nums",
 });
-const sectionBlock = css({ display: 'flex', flexDirection: 'column', gap: '3' });
+const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3" });
 const sectionTitle = css({
-  fontFamily: 'display',
-  fontSize: 'md',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "md",
+  fontWeight: "600",
+  color: "fg.strong",
 });
 const previewStage = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  minH: '12rem',
-  p: { base: '5', md: '8' },
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minH: "12rem",
+  p: { base: "5", md: "8" },
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
 });
-const codeWrap = css({ display: 'flex', flexDirection: 'column', gap: '2.5' });
+const codeWrap = css({ display: "flex", flexDirection: "column", gap: "2.5" });
 const codeToolbar = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
 });
-const codeFileLabel = css({ fontFamily: 'mono', fontSize: '2xs', color: 'fg.muted' });
-const toolbarActions = css({ display: 'flex', alignItems: 'center', gap: '2' });
+const codeFileLabel = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
+const toolbarActions = css({ display: "flex", alignItems: "center", gap: "2" });
 const preBlock = css({
-  p: '4',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  overflowX: 'auto',
-  maxH: '24rem',
-  overflowY: 'auto',
-  lineHeight: '1.6',
-  margin: '0',
+  p: "4",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  overflowX: "auto",
+  maxH: "24rem",
+  overflowY: "auto",
+  lineHeight: "1.6",
+  margin: "0",
 });
 const a11yList = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2',
-  pl: '4',
-  fontSize: 'sm',
-  color: 'fg.default',
-  lineHeight: '1.6',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2",
+  pl: "4",
+  fontSize: "sm",
+  color: "fg.default",
+  lineHeight: "1.6",
 });
 const pagerRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '3',
-  pt: '6',
-  borderTopWidth: '1px',
-  borderTopStyle: 'solid',
-  borderTopColor: 'border.default',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "3",
+  pt: "6",
+  borderTopWidth: "1px",
+  borderTopStyle: "solid",
+  borderTopColor: "border.default",
 });
-const skeletonStack = css({ display: 'flex', flexDirection: 'column', gap: '2', p: '4' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const skeletonStack = css({ display: "flex", flexDirection: "column", gap: "2", p: "4" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewProps) {
   const item =
@@ -142,7 +142,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
                 href="#/docs/components"
                 onClick={(event) => {
                   event.preventDefault();
-                  onNavigate({ kind: 'overview' });
+                  onNavigate({ kind: "overview" });
                 }}
               >
                 Components
@@ -157,7 +157,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
                   href={`#/docs/components/category/${category.id}`}
                   onClick={(event) => {
                     event.preventDefault();
-                    onNavigate({ kind: 'overview', category: category.id });
+                    onNavigate({ kind: "overview", category: category.id });
                   }}
                 >
                   {category.label}
@@ -181,7 +181,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
           <span>Panda {item.recipeType}</span>
           <span aria-hidden="true">·</span>
           <span>
-            {item.parts.length} {item.parts.length === 1 ? 'part' : 'parts'}
+            {item.parts.length} {item.parts.length === 1 ? "part" : "parts"}
           </span>
           <span aria-hidden="true">·</span>
           <span>
@@ -235,7 +235,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
                   src/shared/ui/{item.id}/{item.id}.tsx
                 </span>
                 <div className={toolbarActions}>
-                  <Clipboard.Root value={source ?? ''}>
+                  <Clipboard.Root value={source ?? ""}>
                     <Clipboard.Trigger aria-label={`Copy ${item.name} recipe source`}>
                       <Clipboard.Indicator
                         copied={
@@ -253,7 +253,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
                   <DownloadTrigger
                     variant="outline"
                     size="sm"
-                    data={source ?? ''}
+                    data={source ?? ""}
                     fileName={`${item.id}.tsx`}
                     mimeType="text/plain"
                   >
@@ -320,7 +320,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
           <Button
             variant="outline"
             size="sm"
-            onClick={() => onNavigate({ kind: 'component', componentId: prev.id })}
+            onClick={() => onNavigate({ kind: "component", componentId: prev.id })}
           >
             <ArrowLeft className={iconSm} aria-hidden="true" />
             <span>{prev.name}</span>
@@ -332,7 +332,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
           <Button
             variant="outline"
             size="sm"
-            onClick={() => onNavigate({ kind: 'component', componentId: next.id })}
+            onClick={() => onNavigate({ kind: "component", componentId: next.id })}
           >
             <span>{next.name}</span>
             <ArrowRight className={iconSm} aria-hidden="true" />

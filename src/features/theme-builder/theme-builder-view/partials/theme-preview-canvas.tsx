@@ -1,6 +1,6 @@
-import { Check, CheckCircle2, TrendingUp } from 'lucide-react';
-import { css } from 'styled-system/css';
-import type { ThemeBuilderConfig } from '../../../../shared/types/design-system';
+import { Check, CheckCircle2, TrendingUp } from "lucide-react";
+import { css } from "styled-system/css";
+import type { ThemeBuilderConfig } from "../../../../shared/types/design-system";
 import {
   Alert,
   Badge,
@@ -14,7 +14,7 @@ import {
   Switch,
   Table,
   Tabs,
-} from '../../../../shared/ui';
+} from "../../../../shared/ui";
 
 interface ThemePreviewCanvasProps {
   config: ThemeBuilderConfig;
@@ -27,28 +27,28 @@ interface ThemePreviewCanvasProps {
 }
 
 const canvasFrame = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '4',
-  p: { base: '4', md: '5' },
-  borderRadius: 'lg',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  color: 'fg.default',
-  fontFamily: 'sans',
+  display: "flex",
+  flexDirection: "column",
+  gap: "4",
+  p: { base: "4", md: "5" },
+  borderRadius: "lg",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  color: "fg.default",
+  fontFamily: "sans",
 });
 const topGrid = css({
-  display: 'grid',
-  gridTemplateColumns: { base: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
-  gap: '4',
+  display: "grid",
+  gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
+  gap: "4",
 });
-const rowWrap = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2' });
-const stackMd = css({ display: 'flex', flexDirection: 'column', gap: '3' });
-const betweenRow = css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between' });
-const iconXs = css({ h: '3', w: '3' });
-const iconMd = css({ h: '4', w: '4' });
+const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" });
+const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" });
+const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" });
+const iconXs = css({ h: "3", w: "3" });
+const iconMd = css({ h: "4", w: "4" });
 
 export function ThemePreviewCanvas({
   config,
@@ -143,9 +143,9 @@ export function ThemePreviewCanvas({
               <div className={stackMd}>
                 <div className={rowWrap}>
                   <Badge tone="emerald">
-                    {config.includeLightTheme ? 'Dual Theme' : 'Dark Only'}
+                    {config.includeLightTheme ? "Dual Theme" : "Dark Only"}
                   </Badge>
-                  <Badge tone="neutral">{config.packageName.trim() || 'forgekit-ui'}</Badge>
+                  <Badge tone="neutral">{config.packageName.trim() || "forgekit-ui"}</Badge>
                   <Status.Root tone="emerald">
                     <Status.Dot />
                     <Status.Label>Live tokens</Status.Label>

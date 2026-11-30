@@ -1,55 +1,55 @@
-import { useState } from 'react';
-import { Check, CheckCircle2, ChevronsUpDown, X } from 'lucide-react';
-import { createListCollection } from '@ark-ui/react/select';
-import { css } from 'styled-system/css';
-import { Badge, Card, Field, Select, Steps, TagsInput } from '../../ui';
+import { useState } from "react";
+import { Check, CheckCircle2, ChevronsUpDown, X } from "lucide-react";
+import { createListCollection } from "@ark-ui/react/select";
+import { css } from "styled-system/css";
+import { Badge, Card, Field, Select, Steps, TagsInput } from "../../ui";
 
 const REGION_COLLECTION = createListCollection({
   items: [
-    { label: 'US East (Virginia)', value: 'us-east-1' },
-    { label: 'EU Central (Frankfurt)', value: 'eu-central-1' },
-    { label: 'AP Northeast (Tokyo)', value: 'ap-northeast-1' },
+    { label: "US East (Virginia)", value: "us-east-1" },
+    { label: "EU Central (Frankfurt)", value: "eu-central-1" },
+    { label: "AP Northeast (Tokyo)", value: "ap-northeast-1" },
   ],
 });
 
 const WIZARD_STEPS = [
-  { title: 'Workspace', description: 'Identity & region' },
-  { title: 'Team Invites', description: 'Collaborators' },
-  { title: 'Review', description: 'Confirm & launch' },
+  { title: "Workspace", description: "Identity & region" },
+  { title: "Team Invites", description: "Collaborators" },
+  { title: "Review", description: "Confirm & launch" },
 ];
 
-const wrap = css({ w: 'full', maxW: '2xl', mx: 'auto' });
-const stack = css({ display: 'flex', flexDirection: 'column', gap: '3.5' });
+const wrap = css({ w: "full", maxW: "2xl", mx: "auto" });
+const stack = css({ display: "flex", flexDirection: "column", gap: "3.5" });
 const summaryRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  py: '2',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.subtle',
-  fontSize: 'xs',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  py: "2",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.subtle",
+  fontSize: "xs",
 });
-const summaryKey = css({ color: 'fg.muted' });
-const summaryVal = css({ fontFamily: 'mono', fontWeight: '600', color: 'fg.strong' });
+const summaryKey = css({ color: "fg.muted" });
+const summaryVal = css({ fontFamily: "mono", fontWeight: "600", color: "fg.strong" });
 const footerNav = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  pt: '2',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  pt: "2",
 });
-const completeRow = css({ display: 'flex', alignItems: 'center', gap: '2', fontWeight: '600' });
-const iconXs = css({ h: '3', w: '3' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '4', w: '4' });
+const completeRow = css({ display: "flex", alignItems: "center", gap: "2", fontWeight: "600" });
+const iconXs = css({ h: "3", w: "3" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "4", w: "4" });
 
 export function OnboardingWizard() {
-  const [workspaceName, setWorkspaceName] = useState('ForgeKit Design Ops');
-  const [region, setRegion] = useState<string[]>(['us-east-1']);
-  const [invites, setInvites] = useState<string[]>(['maya@forgekit.dev', 'alex@forgekit.dev']);
+  const [workspaceName, setWorkspaceName] = useState("ForgeKit Design Ops");
+  const [region, setRegion] = useState<string[]>(["us-east-1"]);
+  const [invites, setInvites] = useState<string[]>(["maya@forgekit.dev", "alex@forgekit.dev"]);
 
   const regionLabel =
-    REGION_COLLECTION.items.find((item) => item.value === region[0])?.label ?? 'US East (Virginia)';
+    REGION_COLLECTION.items.find((item) => item.value === region[0])?.label ?? "US East (Virginia)";
 
   return (
     <div className={wrap}>
@@ -155,7 +155,7 @@ export function OnboardingWizard() {
               <div className={stack}>
                 <div className={summaryRow}>
                   <span className={summaryKey}>Workspace</span>
-                  <span className={summaryVal}>{workspaceName || 'Untitled Workspace'}</span>
+                  <span className={summaryVal}>{workspaceName || "Untitled Workspace"}</span>
                 </div>
                 <div className={summaryRow}>
                   <span className={summaryKey}>Region</span>
@@ -172,7 +172,7 @@ export function OnboardingWizard() {
               <div className={completeRow}>
                 <CheckCircle2 className={iconMd} aria-hidden="true" />
                 <span>
-                  Workspace &ldquo;{workspaceName}&rdquo; provisioned in {regionLabel} with{' '}
+                  Workspace &ldquo;{workspaceName}&rdquo; provisioned in {regionLabel} with{" "}
                   {invites.length} invite(s).
                 </span>
               </div>

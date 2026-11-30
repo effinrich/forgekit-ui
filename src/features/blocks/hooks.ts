@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { loadBlockSource } from '../../shared/blocks/block-source-loader';
+import { useEffect, useState } from "react";
+import { loadBlockSource } from "../../shared/blocks/block-source-loader";
 
 interface LoadedBlockState {
   blockId: string;

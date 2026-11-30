@@ -1,4 +1,4 @@
-@import './styles/panda.css';
+@import "./styles/panda.css";
 
 @layer base {
   html {
@@ -10,7 +10,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html[data-theme='light'],
+  html[data-theme="light"],
   html.light {
     color-scheme: light;
   }

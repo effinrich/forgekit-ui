@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { Pagination } from './pagination';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { Pagination } from "./pagination";
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/Pagination',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/Pagination",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -17,7 +17,7 @@ export const NavigatePages: Story = {
       <Pagination.Context>
         {(pagination) =>
           pagination.pages.map((page, index) =>
-            page.type === 'page' ? (
+            page.type === "page" ? (
               <Pagination.Item key={index} {...page}>
                 {page.value}
               </Pagination.Item>
@@ -25,7 +25,7 @@ export const NavigatePages: Story = {
               <Pagination.Ellipsis key={index} index={index}>
                 &#8230;
               </Pagination.Ellipsis>
-            )
+            ),
           )
         }
       </Pagination.Context>
@@ -34,8 +34,8 @@ export const NavigatePages: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const page2 = canvas.getByRole('button', { name: 'page 2' });
+    const page2 = canvas.getByRole("button", { name: "page 2" });
     await userEvent.click(page2);
-    await expect(page2).toHaveAttribute('aria-current', 'page');
+    await expect(page2).toHaveAttribute("aria-current", "page");
   },
 };

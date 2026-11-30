@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { Tabs } from './tabs';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { Tabs } from "./tabs";
 
 const meta: Meta = {
-  title: 'DesignSystem/Navigation/Tabs',
-  tags: ['autodocs'],
+  title: "DesignSystem/Navigation/Tabs",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -25,8 +25,8 @@ export const SwitchTabs: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Slot recipes extracted via Panda CSS v2.')).toBeVisible();
-    await userEvent.click(canvas.getByRole('tab', { name: 'Tokens' }));
-    await expect(canvas.getByText('Obsidian & emerald semantic token contract.')).toBeVisible();
+    await expect(canvas.getByText("Slot recipes extracted via Panda CSS v2.")).toBeVisible();
+    await userEvent.click(canvas.getByRole("tab", { name: "Tokens" }));
+    await expect(canvas.getByText("Obsidian & emerald semantic token contract.")).toBeVisible();
   },
 };

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, Layers, Sparkles } from 'lucide-react';
-import { expect, within } from 'storybook/test';
-import { css } from 'styled-system/css';
-import { Timeline } from './timeline';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Check, Layers, Sparkles } from "lucide-react";
+import { expect, within } from "storybook/test";
+import { css } from "styled-system/css";
+import { Timeline } from "./timeline";
 
 const meta: Meta = {
-  title: 'DesignSystem/DataDisplay/Timeline',
-  tags: ['autodocs'],
+  title: "DesignSystem/DataDisplay/Timeline",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -14,12 +14,12 @@ type Story = StoryObj;
 
 export const ReleaseMilestoneTimeline: Story = {
   render: () => (
-    <div className={css({ maxW: 'md' })}>
+    <div className={css({ maxW: "md" })}>
       <Timeline.Root>
         <Timeline.Item>
           <Timeline.Connector>
             <Timeline.Indicator data-tone="emerald">
-              <Check className={css({ h: '3', w: '3' })} aria-hidden="true" />
+              <Check className={css({ h: "3", w: "3" })} aria-hidden="true" />
             </Timeline.Indicator>
             <Timeline.Line />
           </Timeline.Connector>
@@ -35,7 +35,7 @@ export const ReleaseMilestoneTimeline: Story = {
         <Timeline.Item>
           <Timeline.Connector>
             <Timeline.Indicator data-tone="emerald">
-              <Layers className={css({ h: '3', w: '3' })} aria-hidden="true" />
+              <Layers className={css({ h: "3", w: "3" })} aria-hidden="true" />
             </Timeline.Indicator>
             <Timeline.Line />
           </Timeline.Connector>
@@ -51,7 +51,7 @@ export const ReleaseMilestoneTimeline: Story = {
         <Timeline.Item>
           <Timeline.Connector>
             <Timeline.Indicator data-tone="amber">
-              <Sparkles className={css({ h: '3', w: '3' })} aria-hidden="true" />
+              <Sparkles className={css({ h: "3", w: "3" })} aria-hidden="true" />
             </Timeline.Indicator>
             <Timeline.Line />
           </Timeline.Connector>
@@ -68,7 +68,7 @@ export const ReleaseMilestoneTimeline: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Tier 1 — Core Interactive Primitives')).toBeInTheDocument();
-    await expect(canvas.getByText('v3.0 · 84 components')).toBeInTheDocument();
+    await expect(canvas.getByText("Tier 1 — Core Interactive Primitives")).toBeInTheDocument();
+    await expect(canvas.getByText("v3.0 · 84 components")).toBeInTheDocument();
   },
 };

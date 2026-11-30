@@ -1,62 +1,62 @@
-import { useState, type FormEvent } from 'react';
-import { Check, CheckCircle2, Eye, EyeOff, KeyRound } from 'lucide-react';
-import { css } from 'styled-system/css';
-import { Alert, Button, Card, Checkbox, Field, PasswordInput, Separator, Tabs } from '../../ui';
+import { useState, type FormEvent } from "react";
+import { Check, CheckCircle2, Eye, EyeOff, KeyRound } from "lucide-react";
+import { css } from "styled-system/css";
+import { Alert, Button, Card, Checkbox, Field, PasswordInput, Separator, Tabs } from "../../ui";
 
 const centerWrap = css({
-  w: 'full',
-  maxW: 'md',
-  mx: 'auto',
+  w: "full",
+  maxW: "md",
+  mx: "auto",
 });
 
 const formStack = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '3.5',
+  display: "flex",
+  flexDirection: "column",
+  gap: "3.5",
 });
 
 const rowBetween = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
 });
 
 const ssoGrid = css({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-  gap: '2',
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: "2",
 });
 
-const iconXs = css({ h: '3', w: '3' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '4', w: '4' });
+const iconXs = css({ h: "3", w: "3" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "4", w: "4" });
 
 export function AuthSignIn() {
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [email, setEmail] = useState('rich@forgekit.dev');
-  const [password, setPassword] = useState('');
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("rich@forgekit.dev");
+  const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email.includes('@')) {
-      setError('Enter a valid work email address.');
+    if (!email.includes("@")) {
+      setError("Enter a valid work email address.");
       setSubmittedMessage(null);
       return;
     }
     if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
+      setError("Password must be at least 8 characters.");
       setSubmittedMessage(null);
       return;
     }
     setError(null);
     setSubmittedMessage(
-      mode === 'signin'
-        ? `Authenticated ${email}${remember ? ' (session remembered)' : ''}.`
-        : `Workspace account provisioned for ${email}.`
+      mode === "signin"
+        ? `Authenticated ${email}${remember ? " (session remembered)" : ""}.`
+        : `Workspace account provisioned for ${email}.`,
     );
   };
 
@@ -73,7 +73,7 @@ export function AuthSignIn() {
           <Tabs.Root
             value={mode}
             onValueChange={(details) => {
-              if (details.value === 'signin' || details.value === 'signup') {
+              if (details.value === "signin" || details.value === "signup") {
                 setMode(details.value);
                 setError(null);
                 setSubmittedMessage(null);
@@ -87,7 +87,7 @@ export function AuthSignIn() {
 
             <Tabs.Content value={mode}>
               <form onSubmit={handleSubmit} className={formStack} noValidate>
-                <Field.Root invalid={Boolean(error && !email.includes('@'))}>
+                <Field.Root invalid={Boolean(error && !email.includes("@"))}>
                   <Field.Label>Work Email</Field.Label>
                   <Field.Input
                     type="email"
@@ -95,7 +95,7 @@ export function AuthSignIn() {
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="name@company.com"
                   />
-                  {error && !email.includes('@') && <Field.ErrorText>{error}</Field.ErrorText>}
+                  {error && !email.includes("@") && <Field.ErrorText>{error}</Field.ErrorText>}
                 </Field.Root>
 
                 <PasswordInput.Root>
@@ -131,7 +131,7 @@ export function AuthSignIn() {
                   </Checkbox.Root>
                 </div>
 
-                {error && email.includes('@') && (
+                {error && email.includes("@") && (
                   <Alert.Root tone="danger">
                     <Alert.Content>
                       <Alert.Title>Validation failed</Alert.Title>
@@ -153,7 +153,7 @@ export function AuthSignIn() {
                 )}
 
                 <Button type="submit" variant="solid" size="md">
-                  {mode === 'signin' ? 'Sign In to Workspace' : 'Create Workspace Account'}
+                  {mode === "signin" ? "Sign In to Workspace" : "Create Workspace Account"}
                 </Button>
 
                 <Separator.Root>
@@ -167,7 +167,7 @@ export function AuthSignIn() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => setSubmittedMessage('SSO passkey challenge dispatched.')}
+                    onClick={() => setSubmittedMessage("SSO passkey challenge dispatched.")}
                   >
                     <KeyRound className={iconSm} aria-hidden="true" />
                     <span>Passkey</span>
@@ -176,7 +176,7 @@ export function AuthSignIn() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => setSubmittedMessage('GitHub Enterprise OAuth initiated.')}
+                    onClick={() => setSubmittedMessage("GitHub Enterprise OAuth initiated.")}
                   >
                     <span>GitHub SSO</span>
                   </Button>

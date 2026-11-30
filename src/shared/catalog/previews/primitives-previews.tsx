@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -11,8 +11,8 @@ import {
   Sun,
   Volume2,
   VolumeX,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Badge,
   Button,
@@ -30,21 +30,21 @@ import {
   Swap,
   Text,
   Toggle,
-} from '../../ui';
+} from "../../ui";
 
-const rowWrap = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2.5' });
-const colStack = css({ display: 'flex', flexDirection: 'column', gap: '3', w: 'full', maxW: 'md' });
+const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" });
+const colStack = css({ display: "flex", flexDirection: "column", gap: "3", w: "full", maxW: "md" });
 const vSepRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '3',
-  h: '6',
-  fontSize: 'xs',
-  color: 'fg.muted',
+  display: "flex",
+  alignItems: "center",
+  gap: "3",
+  h: "6",
+  fontSize: "xs",
+  color: "fg.muted",
 });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '4', w: '4' });
-const accentSm = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "4", w: "4" });
+const accentSm = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 function SwapPreview() {
   const [swapped, setSwapped] = useState(false);
@@ -63,7 +63,7 @@ function SwapPreview() {
           <Moon className={iconSm} aria-hidden="true" />
         </Swap.Indicator>
       </Swap.Root>
-      <span>{swapped ? 'Alabaster Light' : 'Obsidian Dark'}</span>
+      <span>{swapped ? "Alabaster Light" : "Obsidian Dark"}</span>
     </Button>
   );
 }
@@ -85,7 +85,7 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       </Button>
     </div>
   ),
-  'icon-button': () => (
+  "icon-button": () => (
     <div className={rowWrap}>
       <IconButton variant="solid" size="sm" aria-label="Add token">
         <Plus className={iconMd} aria-hidden="true" />
@@ -224,7 +224,7 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       </Toggle.Root>
     </div>
   ),
-  'qr-code': () => (
+  "qr-code": () => (
     <QrCode.Root value="https://forgekit.ui/preset" size="sm">
       <QrCode.Frame aria-label="ForgeKit preset QR code">
         <QrCode.Pattern />
@@ -235,12 +235,12 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       </QrCode.DownloadTrigger>
     </QrCode.Root>
   ),
-  'download-trigger': () => (
+  "download-trigger": () => (
     <div className={rowWrap}>
       <DownloadTrigger
         variant="solid"
         size="sm"
-        data={JSON.stringify({ preset: 'forgekit', components: 84 }, null, 2)}
+        data={JSON.stringify({ preset: "forgekit", components: 84 }, null, 2)}
         fileName="forgekit-preset.json"
         mimeType="application/json"
       >

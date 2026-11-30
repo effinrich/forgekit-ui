@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from "react";
 import {
   AlignCenter,
   AlignLeft,
@@ -16,8 +16,8 @@ import {
   Trash2,
   Upload,
   X,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   AngleSlider,
   Checkbox,
@@ -50,51 +50,51 @@ import {
   createListboxCollection,
   createSelectCollection,
   parseColor,
-} from '../../ui';
+} from "../../ui";
 
-const boxSm = css({ w: 'full', maxW: 'sm' });
-const boxMd = css({ w: 'full', maxW: 'md' });
-const betweenRow = css({ display: 'flex', alignItems: 'center', justifyContent: 'space-between' });
-const stepperGrid = css({ display: 'grid', gridTemplateRows: 'repeat(2, minmax(0, 1fr))' });
-const iconXs = css({ h: '3', w: '3' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '4', w: '4' });
-const accentMd = css({ h: '4', w: '4', color: 'accent.hover' });
+const boxSm = css({ w: "full", maxW: "sm" });
+const boxMd = css({ w: "full", maxW: "md" });
+const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" });
+const stepperGrid = css({ display: "grid", gridTemplateRows: "repeat(2, minmax(0, 1fr))" });
+const iconXs = css({ h: "3", w: "3" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "4", w: "4" });
+const accentMd = css({ h: "4", w: "4", color: "accent.hover" });
 
 const selectItems = [
-  { label: 'Obsidian Dark', value: 'obsidian', group: 'Themes' },
-  { label: 'Alabaster Light', value: 'light', group: 'Themes' },
-  { label: 'Panda CSS v2', value: 'panda', group: 'Engine' },
-  { label: 'Ark UI v5', value: 'ark', group: 'Engine' },
+  { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
+  { label: "Alabaster Light", value: "light", group: "Themes" },
+  { label: "Panda CSS v2", value: "panda", group: "Engine" },
+  { label: "Ark UI v5", value: "ark", group: "Engine" },
 ];
 const selectCollection = createSelectCollection({ items: selectItems });
 
 const searchOptions = [
-  { label: 'Ark UI v5', value: 'ark', description: 'Accessible Zag.js state machines' },
-  { label: 'Panda CSS v2', value: 'panda', description: 'Zero-runtime static atomic CSS' },
-  { label: 'ForgeKit MCP', value: 'mcp', description: 'Local stdio server for 84 recipes' },
+  { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
+  { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
+  { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 84 recipes" },
 ];
 
 const comboItems = [
-  { label: 'Accordion', value: 'accordion' },
-  { label: 'CommandPalette', value: 'command-palette' },
-  { label: 'DatePicker', value: 'date-picker' },
-  { label: 'SearchSelect', value: 'search-select' },
-  { label: 'SignaturePad', value: 'signature-pad' },
+  { label: "Accordion", value: "accordion" },
+  { label: "CommandPalette", value: "command-palette" },
+  { label: "DatePicker", value: "date-picker" },
+  { label: "SearchSelect", value: "search-select" },
+  { label: "SignaturePad", value: "signature-pad" },
 ];
 
 const listboxCollection = createListboxCollection({
   items: [
-    { label: 'Obsidian Dark', value: 'obsidian' },
-    { label: 'Alabaster Light', value: 'light' },
-    { label: 'Zero Inline Styles', value: 'no-inline' },
+    { label: "Obsidian Dark", value: "obsidian" },
+    { label: "Alabaster Light", value: "light" },
+    { label: "Zero Inline Styles", value: "no-inline" },
   ],
 });
 
-const swatches = ['#10B981', '#2563EB', '#D97706', '#E11D48', '#7C3AED'];
+const swatches = ["#10B981", "#2563EB", "#D97706", "#E11D48", "#7C3AED"];
 
 const cropSvg =
-  'data:image/svg+xml;utf8,' +
+  "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
       <defs>
@@ -107,13 +107,13 @@ const cropSvg =
       <rect width="600" height="360" fill="url(#fg)"/>
       <circle cx="300" cy="180" r="90" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-opacity="0.45"/>
       <rect x="200" y="105" width="200" height="150" rx="8" fill="none" stroke="#34D399" stroke-width="3"/>
-    </svg>`
+    </svg>`,
   );
 
 function ComboboxPreview() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const filtered = comboItems.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase())
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
   );
   const collection = createComboboxCollection({ items: filtered });
   return (
@@ -203,12 +203,12 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <Switch.HiddenInput />
     </Switch.Root>
   ),
-  'radio-group': () => (
+  "radio-group": () => (
     <RadioGroup.Root defaultValue="sva">
       <RadioGroup.Label>Recipe Strategy</RadioGroup.Label>
       {[
-        { value: 'cva', label: 'Atomic cva primitive' },
-        { value: 'sva', label: 'Multi-slot sva compound' },
+        { value: "cva", label: "Atomic cva primitive" },
+        { value: "sva", label: "Multi-slot sva compound" },
       ].map((option) => (
         <RadioGroup.Item key={option.value} value={option.value}>
           <RadioGroup.ItemControl />
@@ -220,7 +220,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
   ),
   select: () => (
     <div className={boxSm}>
-      <Select.Root collection={selectCollection} defaultValue={['obsidian']} size="md">
+      <Select.Root collection={selectCollection} defaultValue={["obsidian"]} size="md">
         <Select.Label>Preset Target</Select.Label>
         <Select.Control>
           <Select.Trigger>
@@ -233,7 +233,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
         </Select.Control>
         <Select.Positioner>
           <Select.Content>
-            {['Themes', 'Engine'].map((group) => (
+            {["Themes", "Engine"].map((group) => (
               <Select.ItemGroup key={group}>
                 <Select.ItemGroupLabel>{group}</Select.ItemGroupLabel>
                 {selectItems
@@ -254,7 +254,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </Select.Root>
     </div>
   ),
-  'search-select': () => (
+  "search-select": () => (
     <div className={boxSm}>
       <SearchSelect
         label="Stack Primitive"
@@ -283,7 +283,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </Slider.Root>
     </div>
   ),
-  'number-input': () => (
+  "number-input": () => (
     <div className={boxSm}>
       <NumberInput.Root defaultValue="84" min={1} max={200}>
         <NumberInput.Label>Component Count</NumberInput.Label>
@@ -301,7 +301,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </NumberInput.Root>
     </div>
   ),
-  'pin-input': () => (
+  "pin-input": () => (
     <PinInput.Root count={4}>
       <PinInput.Label>Release Verification PIN</PinInput.Label>
       <PinInput.Control>
@@ -312,7 +312,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <PinInput.HiddenInput />
     </PinInput.Root>
   ),
-  'date-picker': () => (
+  "date-picker": () => (
     <div className={boxSm}>
       <DatePicker.Root>
         <DatePicker.Label>Target Release Date</DatePicker.Label>
@@ -368,9 +368,9 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </DatePicker.Root>
     </div>
   ),
-  'tags-input': () => (
+  "tags-input": () => (
     <div className={boxSm}>
-      <TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>
+      <TagsInput.Root defaultValue={["ark-ui", "panda-v2"]}>
         <TagsInput.Context>
           {(api) => (
             <>
@@ -396,7 +396,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </TagsInput.Root>
     </div>
   ),
-  'password-input': () => (
+  "password-input": () => (
     <div className={boxSm}>
       <PasswordInput.Root>
         <PasswordInput.Label>Registry Token</PasswordInput.Label>
@@ -411,7 +411,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </PasswordInput.Root>
     </div>
   ),
-  'file-upload': () => (
+  "file-upload": () => (
     <div className={boxMd}>
       <FileUpload.Root maxFiles={3}>
         <FileUpload.Label>Token Preset Upload</FileUpload.Label>
@@ -441,8 +441,8 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </FileUpload.Root>
     </div>
   ),
-  'toggle-group': () => (
-    <ToggleGroup.Root defaultValue={['left']}>
+  "toggle-group": () => (
+    <ToggleGroup.Root defaultValue={["left"]}>
       <ToggleGroup.Item value="left" aria-label="Align left">
         <AlignLeft className={iconSm} aria-hidden="true" />
       </ToggleGroup.Item>
@@ -484,7 +484,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <Listbox.Root
         collection={listboxCollection}
         selectionMode="multiple"
-        defaultValue={['obsidian']}
+        defaultValue={["obsidian"]}
       >
         <Listbox.Label>Active Preset Flags</Listbox.Label>
         <Listbox.Content>
@@ -500,9 +500,9 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </Listbox.Root>
     </div>
   ),
-  'color-picker': () => (
+  "color-picker": () => (
     <div className={boxSm}>
-      <ColorPicker.Root defaultValue={parseColor('#10B981')}>
+      <ColorPicker.Root defaultValue={parseColor("#10B981")}>
         <ColorPicker.Label>Accent Token Swatch</ColorPicker.Label>
         <ColorPicker.Control>
           <ColorPicker.Trigger aria-label="Open accent color picker">
@@ -534,7 +534,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </ColorPicker.Root>
     </div>
   ),
-  'rating-group': () => (
+  "rating-group": () => (
     <RatingGroup.Root count={5} defaultValue={4}>
       <RatingGroup.Label>Recipe DX Rating</RatingGroup.Label>
       <RatingGroup.Control>
@@ -546,9 +546,9 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
                   {({ highlighted }) => (
                     <Star
                       className={css({
-                        h: '4',
-                        w: '4',
-                        fill: highlighted ? 'currentColor' : 'none',
+                        h: "4",
+                        w: "4",
+                        fill: highlighted ? "currentColor" : "none",
                       })}
                       aria-hidden="true"
                     />
@@ -562,7 +562,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <RatingGroup.HiddenInput />
     </RatingGroup.Root>
   ),
-  'angle-slider': () => (
+  "angle-slider": () => (
     <AngleSlider.Root defaultValue={45} step={15}>
       <AngleSlider.Label>Gradient Angle</AngleSlider.Label>
       <AngleSlider.Control>
@@ -577,7 +577,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <AngleSlider.HiddenInput />
     </AngleSlider.Root>
   ),
-  'date-input': () => (
+  "date-input": () => (
     <div className={boxSm}>
       <DateInput.Root locale="en-US">
         <DateInput.Label>Release Target</DateInput.Label>
@@ -596,7 +596,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </DateInput.Root>
     </div>
   ),
-  'signature-pad': () => (
+  "signature-pad": () => (
     <div className={boxMd}>
       <SignaturePad.Root>
         <SignaturePad.Label>Release Sign-off</SignaturePad.Label>
@@ -611,7 +611,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </SignaturePad.Root>
     </div>
   ),
-  'image-cropper': () => (
+  "image-cropper": () => (
     <div className={boxMd}>
       <ImageCropper.Root>
         <ImageCropper.Viewport>

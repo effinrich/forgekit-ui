@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { loadComponentSource } from '../../shared/catalog/component-source-loader';
+import { useEffect, useState } from "react";
+import { loadComponentSource } from "../../shared/catalog/component-source-loader";
 
 interface LoadedSourceState {
   componentId: string;

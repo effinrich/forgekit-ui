@@ -1,168 +1,168 @@
-import { useState } from 'react';
-import { Check, Copy, Download, Monitor, Smartphone, Tablet } from 'lucide-react';
-import { css, cva } from 'styled-system/css';
-import { renderBlockPreview } from '../../../../shared/blocks';
-import type { BlockCatalogItem } from '../../../../shared/types/design-system';
-import { Badge, Clipboard, Code, DownloadTrigger, Skeleton, Tabs } from '../../../../shared/ui';
-import { useBlockSource } from '../../hooks';
+import { useState } from "react";
+import { Check, Copy, Download, Monitor, Smartphone, Tablet } from "lucide-react";
+import { css, cva } from "styled-system/css";
+import { renderBlockPreview } from "../../../../shared/blocks";
+import type { BlockCatalogItem } from "../../../../shared/types/design-system";
+import { Badge, Clipboard, Code, DownloadTrigger, Skeleton, Tabs } from "../../../../shared/ui";
+import { useBlockSource } from "../../hooks";
 
-type ViewportSize = 'desktop' | 'tablet' | 'mobile';
+type ViewportSize = "desktop" | "tablet" | "mobile";
 
 interface BlockShowcaseCardProps {
   block: BlockCatalogItem;
 }
 
 const cardShell = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '4',
-  p: { base: '4', md: '5' },
-  borderRadius: 'lg',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
+  display: "flex",
+  flexDirection: "column",
+  gap: "4",
+  p: { base: "4", md: "5" },
+  borderRadius: "lg",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
 });
 
 const headerRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  justifyContent: 'space-between',
-  gap: '3',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "flex-start",
+  justifyContent: "space-between",
+  gap: "3",
 });
 
-const titleRow = css({ display: 'flex', alignItems: 'center', gap: '2', flexWrap: 'wrap' });
+const titleRow = css({ display: "flex", alignItems: "center", gap: "2", flexWrap: "wrap" });
 const blockTitle = css({
-  fontFamily: 'display',
-  fontSize: 'md',
-  fontWeight: '700',
-  color: 'fg.strong',
-  margin: '0',
+  fontFamily: "display",
+  fontSize: "md",
+  fontWeight: "700",
+  color: "fg.strong",
+  margin: "0",
 });
 const blockSummary = css({
-  mt: '1',
-  fontSize: 'xs',
-  color: 'fg.muted',
-  lineHeight: '1.55',
-  maxW: '2xl',
-  margin: '0',
+  mt: "1",
+  fontSize: "xs",
+  color: "fg.muted",
+  lineHeight: "1.55",
+  maxW: "2xl",
+  margin: "0",
 });
 const primitivesRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: '1.5',
-  mt: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "1.5",
+  mt: "2",
 });
 const toolbarRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2.5',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2.5",
 });
 const viewportGroup = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '1',
-  p: '0.5',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "1",
+  p: "0.5",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
 });
 const vpBtnBase = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '1.5',
-  px: '2',
-  py: '1',
-  borderRadius: 'sm',
-  fontSize: '2xs',
-  fontWeight: '600',
-  border: 'none',
-  cursor: 'pointer',
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "1.5",
+  px: "2",
+  py: "1",
+  borderRadius: "sm",
+  fontSize: "2xs",
+  fontWeight: "600",
+  border: "none",
+  cursor: "pointer",
 });
-const vpBtnActive = css({ bg: 'bg.subtle', color: 'accent.hover' });
-const vpBtnIdle = css({ bg: 'transparent', color: 'fg.muted', _hover: { color: 'fg.strong' } });
+const vpBtnActive = css({ bg: "bg.subtle", color: "accent.hover" });
+const vpBtnIdle = css({ bg: "transparent", color: "fg.muted", _hover: { color: "fg.strong" } });
 
-const actionsRow = css({ display: 'flex', alignItems: 'center', gap: '2' });
+const actionsRow = css({ display: "flex", alignItems: "center", gap: "2" });
 
 const previewBackdrop = css({
-  p: { base: '3', md: '5' },
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  overflowX: 'auto',
+  p: { base: "3", md: "5" },
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  overflowX: "auto",
 });
 
 const viewportFrame = cva({
   base: {
-    mx: 'auto',
-    w: 'full',
-    containerType: 'inline-size',
-    transition: 'max-width 180ms ease',
+    mx: "auto",
+    w: "full",
+    containerType: "inline-size",
+    transition: "max-width 180ms ease",
   },
   variants: {
     viewport: {
-      desktop: { maxW: 'full' },
+      desktop: { maxW: "full" },
       tablet: {
-        maxW: '38rem',
-        p: '2',
-        borderRadius: 'lg',
-        borderWidth: '1px',
-        borderStyle: 'dashed',
-        borderColor: 'border.strong',
-        bg: 'bg.panel',
+        maxW: "38rem",
+        p: "2",
+        borderRadius: "lg",
+        borderWidth: "1px",
+        borderStyle: "dashed",
+        borderColor: "border.strong",
+        bg: "bg.panel",
       },
       mobile: {
-        maxW: '23.5rem',
-        p: '2',
-        borderRadius: 'lg',
-        borderWidth: '1px',
-        borderStyle: 'dashed',
-        borderColor: 'border.strong',
-        bg: 'bg.panel',
+        maxW: "23.5rem",
+        p: "2",
+        borderRadius: "lg",
+        borderWidth: "1px",
+        borderStyle: "dashed",
+        borderColor: "border.strong",
+        bg: "bg.panel",
       },
     },
   },
   defaultVariants: {
-    viewport: 'desktop',
+    viewport: "desktop",
   },
 });
 
 const preBlock = css({
-  p: '4',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  overflowX: 'auto',
-  maxH: '24rem',
-  overflowY: 'auto',
-  lineHeight: '1.6',
-  margin: '0',
+  p: "4",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  overflowX: "auto",
+  maxH: "24rem",
+  overflowY: "auto",
+  lineHeight: "1.6",
+  margin: "0",
 });
-const skeletonStack = css({ display: 'flex', flexDirection: 'column', gap: '2', p: '4' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const skeletonStack = css({ display: "flex", flexDirection: "column", gap: "2", p: "4" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 const VIEWPORT_OPTIONS: Array<{ id: ViewportSize; label: string; icon: typeof Monitor }> = [
-  { id: 'desktop', label: 'Desktop', icon: Monitor },
-  { id: 'tablet', label: 'Tablet', icon: Tablet },
-  { id: 'mobile', label: 'Mobile', icon: Smartphone },
+  { id: "desktop", label: "Desktop", icon: Monitor },
+  { id: "tablet", label: "Tablet", icon: Tablet },
+  { id: "mobile", label: "Mobile", icon: Smartphone },
 ];
 
 export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
-  const [viewport, setViewport] = useState<ViewportSize>('desktop');
+  const [viewport, setViewport] = useState<ViewportSize>("desktop");
   const { source, loading } = useBlockSource(block.id);
 
   return (
@@ -209,7 +209,7 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
               })}
             </fieldset>
 
-            <Clipboard.Root value={source ?? ''}>
+            <Clipboard.Root value={source ?? ""}>
               <Clipboard.Trigger aria-label={`Copy ${block.name} source`}>
                 <Clipboard.Indicator
                   copied={
@@ -228,7 +228,7 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
             <DownloadTrigger
               variant="outline"
               size="sm"
-              data={source ?? ''}
+              data={source ?? ""}
               fileName={`${block.id}.tsx`}
               mimeType="text/plain"
             >

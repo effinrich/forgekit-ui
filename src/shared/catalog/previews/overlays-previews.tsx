@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from 'lucide-react';
-import { css } from 'styled-system/css';
+import { useState, type ReactNode } from "react";
+import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Alert,
   AlertDialog,
@@ -22,46 +22,46 @@ import {
   createToaster,
   useTour,
   type TourStepDetails,
-} from '../../ui';
+} from "../../ui";
 
-const previewToaster = createToaster({ placement: 'bottom-end', overlap: true, gap: 12 });
+const previewToaster = createToaster({ placement: "bottom-end", overlap: true, gap: 12 });
 
-const rowWrap = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2.5' });
-const colStack = css({ display: 'flex', flexDirection: 'column', gap: '2', w: 'full', maxW: 'md' });
-const outputStyle = css({ fontFamily: 'mono', fontSize: '2xs', color: 'fg.muted' });
-const hoverTitle = css({ fontSize: 'xs', fontWeight: '600', color: 'fg.strong' });
-const hoverBody = css({ mt: '1', fontSize: 'xs', color: 'fg.muted' });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconMd = css({ h: '4', w: '4' });
+const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" });
+const colStack = css({ display: "flex", flexDirection: "column", gap: "2", w: "full", maxW: "md" });
+const outputStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
+const hoverTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" });
+const hoverBody = css({ mt: "1", fontSize: "xs", color: "fg.muted" });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconMd = css({ h: "4", w: "4" });
 
 const paletteActions = [
-  { id: 'theme', label: 'Toggle Obsidian / Light Theme', group: 'Theme', shortcut: 'T' },
-  { id: 'tokens', label: 'Inspect Semantic Tokens', group: 'Docs', shortcut: 'G T' },
-  { id: 'mcp', label: 'Open AI & MCP Hub', group: 'AI', shortcut: 'G M' },
+  { id: "theme", label: "Toggle Obsidian / Light Theme", group: "Theme", shortcut: "T" },
+  { id: "tokens", label: "Inspect Semantic Tokens", group: "Docs", shortcut: "G T" },
+  { id: "mcp", label: "Open AI & MCP Hub", group: "AI", shortcut: "G M" },
 ];
 
 const tourSteps: TourStepDetails[] = [
   {
-    id: 'welcome',
-    type: 'dialog',
-    title: 'ForgeKit Guided Tour',
-    description: 'Walk through 84 Ark UI v5 + Panda CSS v2 components with zero inline styles.',
-    actions: [{ label: 'Next', action: 'next' }],
+    id: "welcome",
+    type: "dialog",
+    title: "ForgeKit Guided Tour",
+    description: "Walk through 84 Ark UI v5 + Panda CSS v2 components with zero inline styles.",
+    actions: [{ label: "Next", action: "next" }],
   },
   {
-    id: 'finish',
-    type: 'dialog',
-    title: 'Static CSS Layers',
-    description: 'Every recipe compiles cleanly to atomic CSS layers with dual-theme tokens.',
+    id: "finish",
+    type: "dialog",
+    title: "Static CSS Layers",
+    description: "Every recipe compiles cleanly to atomic CSS layers with dual-theme tokens.",
     actions: [
-      { label: 'Back', action: 'prev' },
-      { label: 'Done', action: 'dismiss' },
+      { label: "Back", action: "prev" },
+      { label: "Done", action: "dismiss" },
     ],
   },
 ];
 
 function MenuPreview() {
-  const [selected, setSelected] = useState('None');
+  const [selected, setSelected] = useState("None");
   return (
     <div className={colStack}>
       <Menu.Root onSelect={(details) => setSelected(details.value)}>
@@ -81,7 +81,7 @@ function MenuPreview() {
 }
 
 function CommandPalettePreview() {
-  const [last, setLast] = useState('None');
+  const [last, setLast] = useState("None");
   return (
     <div className={colStack}>
       <CommandPalette actions={paletteActions} onSelectAction={(a) => setLast(a.label)} />
@@ -177,7 +177,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
       </Dialog.Positioner>
     </Dialog.Root>
   ),
-  'alert-dialog': () => (
+  "alert-dialog": () => (
     <AlertDialog.Root>
       <AlertDialog.Trigger>Delete Preset</AlertDialog.Trigger>
       <AlertDialog.Backdrop />
@@ -197,7 +197,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
   ),
   drawer: () => (
     <div className={rowWrap}>
-      {(['right', 'left', 'bottom'] as const).map((placement) => (
+      {(["right", "left", "bottom"] as const).map((placement) => (
         <Drawer.Root key={placement} placement={placement} size="md">
           <Drawer.Trigger>Open {placement}</Drawer.Trigger>
           <Drawer.Backdrop />
@@ -221,7 +221,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
       ))}
     </div>
   ),
-  'command-palette': () => <CommandPalettePreview />,
+  "command-palette": () => <CommandPalettePreview />,
   popover: () => (
     <Popover.Root>
       <Popover.Trigger>Inspect Token</Popover.Trigger>
@@ -246,7 +246,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
       </Tooltip.Positioner>
     </Tooltip.Root>
   ),
-  'hover-card': () => (
+  "hover-card": () => (
     <HoverCard.Root openDelay={120}>
       <HoverCard.Trigger asChild>
         <a href="#/docs/architecture">@ark-ui/react@5</a>
@@ -262,7 +262,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
     </HoverCard.Root>
   ),
   menu: () => <MenuPreview />,
-  'context-menu': () => <ContextMenuPreview />,
+  "context-menu": () => <ContextMenuPreview />,
   toast: () => (
     <div>
       <Button
@@ -270,9 +270,9 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         size="sm"
         onClick={() =>
           previewToaster.create({
-            title: 'Recipe verified',
-            description: 'Zero inline styles detected across 84 ForgeKit components.',
-            type: 'success',
+            title: "Recipe verified",
+            description: "Zero inline styles detected across 84 ForgeKit components.",
+            type: "success",
           })
         }
       >
@@ -304,7 +304,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
       </Alert.Root>
     </div>
   ),
-  'floating-panel': () => (
+  "floating-panel": () => (
     <FloatingPanel.Root defaultSize={{ width: 320, height: 170 }}>
       <FloatingPanel.Trigger>Launch Inspector</FloatingPanel.Trigger>
       <FloatingPanel.Positioner>

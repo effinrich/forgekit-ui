@@ -1,35 +1,35 @@
-import { ark } from '@ark-ui/react/factory';
-import { cva } from 'styled-system/css';
-import { styled, type ComponentProps } from 'styled-system/jsx';
-import type { NoInlineStyle } from '../no-inline-style';
+import { ark } from "@ark-ui/react/factory";
+import { cva } from "styled-system/css";
+import { styled, type ComponentProps } from "styled-system/jsx";
+import type { NoInlineStyle } from "../no-inline-style";
 
 export const textRecipe = cva({
   base: {
-    fontFamily: 'sans',
-    lineHeight: '1.5',
-    '&[data-truncate]': {
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
-      whiteSpace: 'nowrap',
+    fontFamily: "sans",
+    lineHeight: "1.5",
+    "&[data-truncate]": {
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
     },
   },
   variants: {
     size: {
-      xs: { fontSize: 'xs' },
-      sm: { fontSize: 'sm' },
-      md: { fontSize: 'md' },
-      lg: { fontSize: 'lg' },
+      xs: { fontSize: "xs" },
+      sm: { fontSize: "sm" },
+      md: { fontSize: "md" },
+      lg: { fontSize: "lg" },
     },
     tone: {
-      default: { color: 'fg.default' },
-      muted: { color: 'fg.muted' },
-      subtle: { color: 'fg.subtle' },
-      accent: { color: 'accent.hover' },
+      default: { color: "fg.default" },
+      muted: { color: "fg.muted" },
+      subtle: { color: "fg.subtle" },
+      accent: { color: "accent.hover" },
     },
   },
   defaultVariants: {
-    size: 'sm',
-    tone: 'default',
+    size: "sm",
+    tone: "default",
   },
 });
 
@@ -40,5 +40,5 @@ export type TextProps = NoInlineStyle<ComponentProps<typeof StyledText>> & {
 };
 
 export function Text({ truncate, ...props }: TextProps) {
-  return <StyledText data-truncate={truncate ? '' : undefined} {...props} />;
+  return <StyledText data-truncate={truncate ? "" : undefined} {...props} />;
 }

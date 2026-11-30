@@ -1,12 +1,12 @@
-import { css } from 'styled-system/css';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { X } from 'lucide-react';
-import { expect, userEvent, within } from 'storybook/test';
-import { Popover } from './popover';
+import { css } from "styled-system/css";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { X } from "lucide-react";
+import { expect, userEvent, within } from "storybook/test";
+import { Popover } from "./popover";
 
 const meta: Meta = {
-  title: 'DesignSystem/Overlay/Popover',
-  tags: ['autodocs'],
+  title: "DesignSystem/Overlay/Popover",
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -23,7 +23,7 @@ export const TogglePopover: Story = {
             Obsidian canvas #090C10 paired with emerald #10B981 interactive states.
           </Popover.Description>
           <Popover.CloseTrigger aria-label="Close popover">
-            <X className={css({ h: '3.5', w: '3.5' })} aria-hidden="true" />
+            <X className={css({ h: "3.5", w: "3.5" })} aria-hidden="true" />
           </Popover.CloseTrigger>
         </Popover.Content>
       </Popover.Positioner>
@@ -31,8 +31,8 @@ export const TogglePopover: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Token Reference' }));
-    await expect(await canvas.findByText('Semantic Tokens')).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Close popover' }));
+    await userEvent.click(canvas.getByRole("button", { name: "Token Reference" }));
+    await expect(await canvas.findByText("Semantic Tokens")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Close popover" }));
   },
 };

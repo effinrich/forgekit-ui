@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -11,8 +11,8 @@ import {
   Sun,
   Volume2,
   VolumeX,
-} from 'lucide-react';
-import { css } from 'styled-system/css';
+} from "lucide-react";
+import { css } from "styled-system/css";
 import {
   Badge,
   Button,
@@ -30,77 +30,77 @@ import {
   Swap,
   Text,
   Toggle,
-} from '../../../../shared/ui';
+} from "../../../../shared/ui";
 
 const gridStyles = css({
-  display: 'grid',
+  display: "grid",
   gridTemplateColumns: {
-    base: '1fr',
-    md: 'repeat(2, minmax(0, 1fr))',
-    lg: 'repeat(3, minmax(0, 1fr))',
+    base: "1fr",
+    md: "repeat(2, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))",
   },
-  gap: '4',
+  gap: "4",
 });
 
 const tileStyles = css({
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
-  p: '4',
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  p: "4",
 });
 
 const tileHeaderStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  mb: '3',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  mb: "3",
 });
 
 const tileTitleStyles = css({
-  fontFamily: 'display',
-  fontSize: 'xs',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "xs",
+  fontWeight: "600",
+  color: "fg.strong",
 });
 
 const tileMetaStyles = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  color: 'fg.muted',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  color: "fg.muted",
 });
 
 const rowWrapStyles = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "2",
 });
 
 const stackStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2.5',
+  display: "flex",
+  flexDirection: "column",
+  gap: "2.5",
 });
 
 const verticalSepRow = css({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '3',
-  h: '6',
-  fontSize: 'xs',
-  color: 'fg.muted',
+  display: "flex",
+  alignItems: "center",
+  gap: "3",
+  h: "6",
+  fontSize: "xs",
+  color: "fg.muted",
 });
 
-const iconSizeStyles = css({ h: '4', w: '4' });
-const smallIconStyles = css({ h: '3.5', w: '3.5' });
-const accentIconStyles = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const iconSizeStyles = css({ h: "4", w: "4" });
+const smallIconStyles = css({ h: "3.5", w: "3.5" });
+const accentIconStyles = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 const presetExportPayload = JSON.stringify(
-  { preset: 'forgekit-ui', components: 84, inlineStyles: 0 },
+  { preset: "forgekit-ui", components: 84, inlineStyles: 0 },
   null,
-  2
+  2,
 );
 
 export function PrimitivesShowcase() {
@@ -328,7 +328,7 @@ export function PrimitivesShowcase() {
                 <Moon className={smallIconStyles} aria-hidden="true" />
               </Swap.Indicator>
             </Swap.Root>
-            <span>{swapped ? 'Alabaster Light' : 'Obsidian Dark'}</span>
+            <span>{swapped ? "Alabaster Light" : "Obsidian Dark"}</span>
           </Button>
         </div>
       </section>

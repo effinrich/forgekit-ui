@@ -1,30 +1,30 @@
-import { ark } from '@ark-ui/react/factory';
-import { cva } from 'styled-system/css';
-import { styled, type ComponentProps } from 'styled-system/jsx';
-import type { NoInlineStyle } from '../no-inline-style';
+import { ark } from "@ark-ui/react/factory";
+import { cva } from "styled-system/css";
+import { styled, type ComponentProps } from "styled-system/jsx";
+import type { NoInlineStyle } from "../no-inline-style";
 
 export const codeRecipe = cva({
   base: {
-    fontFamily: 'mono',
-    fontSize: 'xs',
-    px: '1.5',
-    py: '0.5',
-    borderRadius: 'sm',
-    color: 'accent.hover',
+    fontFamily: "mono",
+    fontSize: "xs",
+    px: "1.5",
+    py: "0.5",
+    borderRadius: "sm",
+    color: "accent.hover",
   },
   variants: {
     variant: {
-      subtle: { bg: 'bg.subtle' },
+      subtle: { bg: "bg.subtle" },
       outline: {
-        bg: 'bg.panel',
-        borderWidth: '1px',
-        borderStyle: 'solid',
-        borderColor: 'border.default',
+        bg: "bg.panel",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "border.default",
       },
     },
   },
   defaultVariants: {
-    variant: 'subtle',
+    variant: "subtle",
   },
 });
 

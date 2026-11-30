@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Check, Copy, Download, RotateCcw } from 'lucide-react';
-import { css } from 'styled-system/css';
+import { useState } from "react";
+import { Check, Copy, Download, RotateCcw } from "lucide-react";
+import { css } from "styled-system/css";
 import {
   ACCENT_PRESETS,
   DEFAULT_THEME_CONFIG,
@@ -11,14 +11,14 @@ import {
   exportDtcgJson,
   exportPandaPresetTs,
   getPresetSlug,
-} from '../../../shared/theme/theme-presets';
+} from "../../../shared/theme/theme-presets";
 import type {
   AccentPresetId,
   NeutralPresetId,
   RadiusScaleId,
   ThemeBuilderConfig,
   TypographyPresetId,
-} from '../../../shared/types/design-system';
+} from "../../../shared/types/design-system";
 import {
   Button,
   Clipboard,
@@ -28,143 +28,143 @@ import {
   Switch,
   Tabs,
   parseColor,
-} from '../../../shared/ui';
-import { ThemePreviewCanvas } from './partials/theme-preview-canvas';
+} from "../../../shared/ui";
+import { ThemePreviewCanvas } from "./partials/theme-preview-canvas";
 
 interface ThemeBuilderViewProps {
   config: ThemeBuilderConfig;
   onChange: (next: ThemeBuilderConfig) => void;
 }
 
-const pageStack = css({ display: 'flex', flexDirection: 'column', gap: '8' });
+const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" });
 const headerRow = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-end',
-  justifyContent: 'space-between',
-  gap: '4',
-  pb: '6',
-  borderBottomWidth: '1px',
-  borderBottomStyle: 'solid',
-  borderBottomColor: 'border.default',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "flex-end",
+  justifyContent: "space-between",
+  gap: "4",
+  pb: "6",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
 });
 const titleStyle = css({
-  fontFamily: 'display',
-  fontSize: '2xl',
-  fontWeight: '700',
-  letterSpacing: '-0.02em',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "2xl",
+  fontWeight: "700",
+  letterSpacing: "-0.02em",
+  color: "fg.strong",
 });
 const leadStyle = css({
-  mt: '1.5',
-  fontSize: 'sm',
-  color: 'fg.muted',
-  maxW: '2xl',
-  lineHeight: '1.6',
+  mt: "1.5",
+  fontSize: "sm",
+  color: "fg.muted",
+  maxW: "2xl",
+  lineHeight: "1.6",
 });
 const workspaceGrid = css({
-  display: 'grid',
-  gridTemplateColumns: { base: '1fr', xl: '320px minmax(0, 1fr)' },
-  gap: '6',
-  alignItems: 'start',
+  display: "grid",
+  gridTemplateColumns: { base: "1fr", xl: "320px minmax(0, 1fr)" },
+  gap: "6",
+  alignItems: "start",
 });
 const controlsPanel = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '5',
-  p: '4',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.panel',
+  display: "flex",
+  flexDirection: "column",
+  gap: "5",
+  p: "4",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
 });
-const controlGroup = css({ display: 'flex', flexDirection: 'column', gap: '2' });
+const controlGroup = css({ display: "flex", flexDirection: "column", gap: "2" });
 const controlLabel = css({
-  fontFamily: 'mono',
-  fontSize: '2xs',
-  fontWeight: '600',
-  color: 'fg.muted',
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
+  fontFamily: "mono",
+  fontSize: "2xs",
+  fontWeight: "600",
+  color: "fg.muted",
+  letterSpacing: "0.06em",
+  textTransform: "uppercase",
 });
 const optionGrid2 = css({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-  gap: '2',
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: "2",
 });
 const optionButtonBase = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
-  px: '3',
-  py: '2',
-  borderRadius: 'sm',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  fontSize: 'xs',
-  fontWeight: '500',
-  cursor: 'pointer',
-  textAlign: 'left',
-  transition: 'border-color 140ms ease, background-color 140ms ease',
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
+  px: "3",
+  py: "2",
+  borderRadius: "sm",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  fontSize: "xs",
+  fontWeight: "500",
+  cursor: "pointer",
+  textAlign: "left",
+  transition: "border-color 140ms ease, background-color 140ms ease",
 });
 const optionButtonActive = css({
-  borderColor: 'accent.default',
-  bg: 'accent.subtle',
-  color: 'fg.strong',
-  fontWeight: '600',
+  borderColor: "accent.default",
+  bg: "accent.subtle",
+  color: "fg.strong",
+  fontWeight: "600",
 });
 const optionButtonIdle = css({
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  color: 'fg.muted',
-  _hover: { borderColor: 'border.strong', color: 'fg.strong' },
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  color: "fg.muted",
+  _hover: { borderColor: "border.strong", color: "fg.strong" },
 });
-const typographyList = css({ display: 'flex', flexDirection: 'column', gap: '2' });
-const typeSub = css({ display: 'block', fontFamily: 'mono', fontSize: '2xs', color: 'fg.subtle' });
-const exportSection = css({ display: 'flex', flexDirection: 'column', gap: '3' });
+const typographyList = css({ display: "flex", flexDirection: "column", gap: "2" });
+const typeSub = css({ display: "block", fontFamily: "mono", fontSize: "2xs", color: "fg.subtle" });
+const exportSection = css({ display: "flex", flexDirection: "column", gap: "3" });
 const exportHeader = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '2',
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
 });
 const exportTitle = css({
-  fontFamily: 'display',
-  fontSize: 'md',
-  fontWeight: '600',
-  color: 'fg.strong',
+  fontFamily: "display",
+  fontSize: "md",
+  fontWeight: "600",
+  color: "fg.strong",
 });
-const toolbarActions = css({ display: 'flex', alignItems: 'center', gap: '2' });
+const toolbarActions = css({ display: "flex", alignItems: "center", gap: "2" });
 const preBlock = css({
-  p: '4',
-  borderRadius: 'md',
-  borderWidth: '1px',
-  borderStyle: 'solid',
-  borderColor: 'border.default',
-  bg: 'bg.canvas',
-  fontFamily: 'mono',
-  fontSize: 'xs',
-  color: 'fg.default',
-  overflowX: 'auto',
-  maxH: '20rem',
-  overflowY: 'auto',
-  lineHeight: '1.6',
-  margin: '0',
+  p: "4",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.canvas",
+  fontFamily: "mono",
+  fontSize: "xs",
+  color: "fg.default",
+  overflowX: "auto",
+  maxH: "20rem",
+  overflowY: "auto",
+  lineHeight: "1.6",
+  margin: "0",
 });
-const iconSm = css({ h: '3.5', w: '3.5' });
-const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+const iconSm = css({ h: "3.5", w: "3.5" });
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
 
 function jumpToExport() {
-  document.getElementById('export')?.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById("export")?.scrollIntoView({ behavior: "smooth" });
 }
 
 export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
   const [status, setStatus] = useState({
-    title: 'Tokens synchronized',
-    description: 'Zero inline styles injected into component markup.',
+    title: "Tokens synchronized",
+    description: "Zero inline styles injected into component markup.",
   });
 
   const pandaCode = exportPandaPresetTs(config);
@@ -180,13 +180,13 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
   const handleReset = () => {
     onChange(DEFAULT_THEME_CONFIG);
     setStatus({
-      title: 'Reset to Obsidian defaults',
-      description: 'Restored forgekit-ui, Obsidian neutral ramp, Emerald accent, and dual themes.',
+      title: "Reset to Obsidian defaults",
+      description: "Restored forgekit-ui, Obsidian neutral ramp, Emerald accent, and dual themes.",
     });
   };
 
   const handleSavePreset = () => {
-    const pkg = config.packageName.trim() || 'forgekit-ui';
+    const pkg = config.packageName.trim() || "forgekit-ui";
     onChange({ ...config, packageName: pkg });
     setStatus({
       title: `Preset saved for ${pkg}`,
@@ -260,7 +260,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
               onValueChange={(details) =>
                 onChange({
                   ...config,
-                  accent: 'custom',
+                  accent: "custom",
                   customAccentHex: details.valueAsString,
                 })
               }
@@ -383,21 +383,21 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
 
           {[
             {
-              id: 'panda',
+              id: "panda",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}-preset.ts`,
-              mimeType: 'text/plain',
+              mimeType: "text/plain",
               content: pandaCode,
             },
             {
-              id: 'css',
+              id: "css",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}.css`,
-              mimeType: 'text/css',
+              mimeType: "text/css",
               content: cssCode,
             },
             {
-              id: 'json',
+              id: "json",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}.tokens.json`,
-              mimeType: 'application/json',
+              mimeType: "application/json",
               content: jsonCode,
             },
           ].map((artifact) => (

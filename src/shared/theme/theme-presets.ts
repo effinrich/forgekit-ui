@@ -4,7 +4,7 @@ import type {
   RadiusScaleId,
   ThemeBuilderConfig,
   TypographyPresetId,
-} from '../types/design-system';
+} from "../types/design-system";
 
 export interface NeutralRamp {
   id: NeutralPresetId;
@@ -39,7 +39,7 @@ export interface NeutralRamp {
 }
 
 export interface AccentPreset {
-  id: Exclude<AccentPresetId, 'custom'>;
+  id: Exclude<AccentPresetId, "custom">;
   label: string;
   swatch: string;
   dark: { default: string; hover: string; subtle: string; fg: string };
@@ -62,260 +62,260 @@ export interface TypographyPreset {
 }
 
 export const DEFAULT_THEME_CONFIG: ThemeBuilderConfig = {
-  neutral: 'obsidian',
-  accent: 'emerald',
-  customAccentHex: '#10B981',
-  radius: 'md',
-  typography: 'obsidian',
+  neutral: "obsidian",
+  accent: "emerald",
+  customAccentHex: "#10B981",
+  radius: "md",
+  typography: "obsidian",
   applyGlobally: false,
-  packageName: 'forgekit-ui',
+  packageName: "forgekit-ui",
   includeLightTheme: true,
   enforceZeroInlineStyles: true,
 };
 
 export const NEUTRAL_PRESETS: NeutralRamp[] = [
   {
-    id: 'obsidian',
-    label: 'Obsidian',
-    description: 'Signature deep blue-charcoal dark paired with crisp Alabaster light.',
+    id: "obsidian",
+    label: "Obsidian",
+    description: "Signature deep blue-charcoal dark paired with crisp Alabaster light.",
     dark: {
-      canvas: '#090C10',
-      panel: '#11161D',
-      subtle: '#161D26',
-      muted: '#1C2430',
-      borderSubtle: '#1C2430',
-      borderDefault: '#222B36',
-      borderStrong: '#303C4B',
-      fgStrong: '#F0F6FC',
-      fgDefault: '#E6EDF3',
-      fgMuted: '#8B949E',
-      fgSubtle: '#526071',
+      canvas: "#090C10",
+      panel: "#11161D",
+      subtle: "#161D26",
+      muted: "#1C2430",
+      borderSubtle: "#1C2430",
+      borderDefault: "#222B36",
+      borderStrong: "#303C4B",
+      fgStrong: "#F0F6FC",
+      fgDefault: "#E6EDF3",
+      fgMuted: "#8B949E",
+      fgSubtle: "#526071",
     },
     light: {
-      canvas: '#F8FAFC',
-      panel: '#FFFFFF',
-      subtle: '#F1F5F9',
-      muted: '#E2E8F0',
-      borderSubtle: '#E2E8F0',
-      borderDefault: '#CBD5E1',
-      borderStrong: '#94A3B8',
-      fgStrong: '#090C10',
-      fgDefault: '#0F172A',
-      fgMuted: '#334155',
-      fgSubtle: '#475569',
+      canvas: "#F8FAFC",
+      panel: "#FFFFFF",
+      subtle: "#F1F5F9",
+      muted: "#E2E8F0",
+      borderSubtle: "#E2E8F0",
+      borderDefault: "#CBD5E1",
+      borderStrong: "#94A3B8",
+      fgStrong: "#090C10",
+      fgDefault: "#0F172A",
+      fgMuted: "#334155",
+      fgSubtle: "#475569",
     },
   },
   {
-    id: 'slate',
-    label: 'Slate',
-    description: 'Cool architectural blue-gray surfaces tuned for dense developer workspaces.',
+    id: "slate",
+    label: "Slate",
+    description: "Cool architectural blue-gray surfaces tuned for dense developer workspaces.",
     dark: {
-      canvas: '#0B1120',
-      panel: '#0F172A',
-      subtle: '#1E293B',
-      muted: '#273549',
-      borderSubtle: '#1E293B',
-      borderDefault: '#334155',
-      borderStrong: '#475569',
-      fgStrong: '#F8FAFC',
-      fgDefault: '#E2E8F0',
-      fgMuted: '#94A3B8',
-      fgSubtle: '#64748B',
+      canvas: "#0B1120",
+      panel: "#0F172A",
+      subtle: "#1E293B",
+      muted: "#273549",
+      borderSubtle: "#1E293B",
+      borderDefault: "#334155",
+      borderStrong: "#475569",
+      fgStrong: "#F8FAFC",
+      fgDefault: "#E2E8F0",
+      fgMuted: "#94A3B8",
+      fgSubtle: "#64748B",
     },
     light: {
-      canvas: '#F8FAFC',
-      panel: '#FFFFFF',
-      subtle: '#F1F5F9',
-      muted: '#E2E8F0',
-      borderSubtle: '#E2E8F0',
-      borderDefault: '#CBD5E1',
-      borderStrong: '#94A3B8',
-      fgStrong: '#020617',
-      fgDefault: '#0F172A',
-      fgMuted: '#334155',
-      fgSubtle: '#64748B',
+      canvas: "#F8FAFC",
+      panel: "#FFFFFF",
+      subtle: "#F1F5F9",
+      muted: "#E2E8F0",
+      borderSubtle: "#E2E8F0",
+      borderDefault: "#CBD5E1",
+      borderStrong: "#94A3B8",
+      fgStrong: "#020617",
+      fgDefault: "#0F172A",
+      fgMuted: "#334155",
+      fgSubtle: "#64748B",
     },
   },
   {
-    id: 'zinc',
-    label: 'Zinc',
-    description: 'Achromatic graphite neutrals with zero hue tint for clinical focus.',
+    id: "zinc",
+    label: "Zinc",
+    description: "Achromatic graphite neutrals with zero hue tint for clinical focus.",
     dark: {
-      canvas: '#09090B',
-      panel: '#121215',
-      subtle: '#18181B',
-      muted: '#27272A',
-      borderSubtle: '#1F1F23',
-      borderDefault: '#27272A',
-      borderStrong: '#3F3F46',
-      fgStrong: '#FAFAFA',
-      fgDefault: '#E4E4E7',
-      fgMuted: '#A1A1AA',
-      fgSubtle: '#71717A',
+      canvas: "#09090B",
+      panel: "#121215",
+      subtle: "#18181B",
+      muted: "#27272A",
+      borderSubtle: "#1F1F23",
+      borderDefault: "#27272A",
+      borderStrong: "#3F3F46",
+      fgStrong: "#FAFAFA",
+      fgDefault: "#E4E4E7",
+      fgMuted: "#A1A1AA",
+      fgSubtle: "#71717A",
     },
     light: {
-      canvas: '#FAFAFA',
-      panel: '#FFFFFF',
-      subtle: '#F4F4F5',
-      muted: '#E4E4E7',
-      borderSubtle: '#E4E4E7',
-      borderDefault: '#D4D4D8',
-      borderStrong: '#A1A1AA',
-      fgStrong: '#09090B',
-      fgDefault: '#18181B',
-      fgMuted: '#3F3F46',
-      fgSubtle: '#52525B',
+      canvas: "#FAFAFA",
+      panel: "#FFFFFF",
+      subtle: "#F4F4F5",
+      muted: "#E4E4E7",
+      borderSubtle: "#E4E4E7",
+      borderDefault: "#D4D4D8",
+      borderStrong: "#A1A1AA",
+      fgStrong: "#09090B",
+      fgDefault: "#18181B",
+      fgMuted: "#3F3F46",
+      fgSubtle: "#52525B",
     },
   },
   {
-    id: 'stone',
-    label: 'Stone',
-    description: 'Subtle warm mineral neutrals calibrated for long-form technical docs.',
+    id: "stone",
+    label: "Stone",
+    description: "Subtle warm mineral neutrals calibrated for long-form technical docs.",
     dark: {
-      canvas: '#0C0A09',
-      panel: '#161311',
-      subtle: '#1C1917',
-      muted: '#292524',
-      borderSubtle: '#221E1C',
-      borderDefault: '#292524',
-      borderStrong: '#44403C',
-      fgStrong: '#FAFAF9',
-      fgDefault: '#E7E5E4',
-      fgMuted: '#A8A29E',
-      fgSubtle: '#78716C',
+      canvas: "#0C0A09",
+      panel: "#161311",
+      subtle: "#1C1917",
+      muted: "#292524",
+      borderSubtle: "#221E1C",
+      borderDefault: "#292524",
+      borderStrong: "#44403C",
+      fgStrong: "#FAFAF9",
+      fgDefault: "#E7E5E4",
+      fgMuted: "#A8A29E",
+      fgSubtle: "#78716C",
     },
     light: {
-      canvas: '#FAFAF9',
-      panel: '#FFFFFF',
-      subtle: '#F5F5F4',
-      muted: '#E7E5E4',
-      borderSubtle: '#E7E5E4',
-      borderDefault: '#D6D3D1',
-      borderStrong: '#A8A29E',
-      fgStrong: '#0C0A09',
-      fgDefault: '#1C1917',
-      fgMuted: '#44403C',
-      fgSubtle: '#57534E',
+      canvas: "#FAFAF9",
+      panel: "#FFFFFF",
+      subtle: "#F5F5F4",
+      muted: "#E7E5E4",
+      borderSubtle: "#E7E5E4",
+      borderDefault: "#D6D3D1",
+      borderStrong: "#A8A29E",
+      fgStrong: "#0C0A09",
+      fgDefault: "#1C1917",
+      fgMuted: "#44403C",
+      fgSubtle: "#57534E",
     },
   },
 ];
 
 export const ACCENT_PRESETS: AccentPreset[] = [
   {
-    id: 'emerald',
-    label: 'Emerald',
-    swatch: '#10B981',
+    id: "emerald",
+    label: "Emerald",
+    swatch: "#10B981",
     dark: {
-      default: '#10B981',
-      hover: '#34D399',
-      subtle: 'rgba(16, 185, 129, 0.14)',
-      fg: '#06130E',
+      default: "#10B981",
+      hover: "#34D399",
+      subtle: "rgba(16, 185, 129, 0.14)",
+      fg: "#06130E",
     },
     light: {
-      default: '#047857',
-      hover: '#065F46',
-      subtle: 'rgba(4, 120, 87, 0.10)',
-      fg: '#FFFFFF',
+      default: "#047857",
+      hover: "#065F46",
+      subtle: "rgba(4, 120, 87, 0.10)",
+      fg: "#FFFFFF",
     },
   },
   {
-    id: 'cobalt',
-    label: 'Cobalt',
-    swatch: '#2563EB',
+    id: "cobalt",
+    label: "Cobalt",
+    swatch: "#2563EB",
     dark: {
-      default: '#3B82F6',
-      hover: '#60A5FA',
-      subtle: 'rgba(59, 130, 246, 0.15)',
-      fg: '#040B1A',
+      default: "#3B82F6",
+      hover: "#60A5FA",
+      subtle: "rgba(59, 130, 246, 0.15)",
+      fg: "#040B1A",
     },
     light: {
-      default: '#1D4ED8',
-      hover: '#1E40AF',
-      subtle: 'rgba(29, 78, 216, 0.10)',
-      fg: '#FFFFFF',
+      default: "#1D4ED8",
+      hover: "#1E40AF",
+      subtle: "rgba(29, 78, 216, 0.10)",
+      fg: "#FFFFFF",
     },
   },
   {
-    id: 'amber',
-    label: 'Amber',
-    swatch: '#D97706',
+    id: "amber",
+    label: "Amber",
+    swatch: "#D97706",
     dark: {
-      default: '#F59E0B',
-      hover: '#FBBF24',
-      subtle: 'rgba(245, 158, 11, 0.15)',
-      fg: '#170E02',
+      default: "#F59E0B",
+      hover: "#FBBF24",
+      subtle: "rgba(245, 158, 11, 0.15)",
+      fg: "#170E02",
     },
     light: {
-      default: '#B45309',
-      hover: '#92400E',
-      subtle: 'rgba(180, 83, 9, 0.10)',
-      fg: '#FFFFFF',
+      default: "#B45309",
+      hover: "#92400E",
+      subtle: "rgba(180, 83, 9, 0.10)",
+      fg: "#FFFFFF",
     },
   },
   {
-    id: 'rose',
-    label: 'Rose',
-    swatch: '#E11D48',
+    id: "rose",
+    label: "Rose",
+    swatch: "#E11D48",
     dark: {
-      default: '#F43F5E',
-      hover: '#FB7185',
-      subtle: 'rgba(244, 63, 94, 0.15)',
-      fg: '#1A040A',
+      default: "#F43F5E",
+      hover: "#FB7185",
+      subtle: "rgba(244, 63, 94, 0.15)",
+      fg: "#1A040A",
     },
     light: {
-      default: '#BE123C',
-      hover: '#9F1239',
-      subtle: 'rgba(190, 18, 60, 0.10)',
-      fg: '#FFFFFF',
+      default: "#BE123C",
+      hover: "#9F1239",
+      subtle: "rgba(190, 18, 60, 0.10)",
+      fg: "#FFFFFF",
     },
   },
   {
-    id: 'violet',
-    label: 'Violet',
-    swatch: '#7C3AED',
+    id: "violet",
+    label: "Violet",
+    swatch: "#7C3AED",
     dark: {
-      default: '#8B5CF6',
-      hover: '#A78BFA',
-      subtle: 'rgba(139, 92, 246, 0.16)',
-      fg: '#0E051F',
+      default: "#8B5CF6",
+      hover: "#A78BFA",
+      subtle: "rgba(139, 92, 246, 0.16)",
+      fg: "#0E051F",
     },
     light: {
-      default: '#6D28D9',
-      hover: '#5B21B6',
-      subtle: 'rgba(109, 40, 217, 0.10)',
-      fg: '#FFFFFF',
+      default: "#6D28D9",
+      hover: "#5B21B6",
+      subtle: "rgba(109, 40, 217, 0.10)",
+      fg: "#FFFFFF",
     },
   },
 ];
 
 export const RADIUS_PRESETS: RadiusScalePreset[] = [
-  { id: 'none', label: 'Sharp (0px)', values: { xs: '0px', sm: '0px', md: '0px', lg: '0px' } },
-  { id: 'sm', label: 'Compact (4px)', values: { xs: '2px', sm: '3px', md: '4px', lg: '6px' } },
-  { id: 'md', label: 'Balanced (6px)', values: { xs: '2px', sm: '4px', md: '6px', lg: '8px' } },
-  { id: 'lg', label: 'Soft (10px)', values: { xs: '4px', sm: '6px', md: '10px', lg: '14px' } },
+  { id: "none", label: "Sharp (0px)", values: { xs: "0px", sm: "0px", md: "0px", lg: "0px" } },
+  { id: "sm", label: "Compact (4px)", values: { xs: "2px", sm: "3px", md: "4px", lg: "6px" } },
+  { id: "md", label: "Balanced (6px)", values: { xs: "2px", sm: "4px", md: "6px", lg: "8px" } },
+  { id: "lg", label: "Soft (10px)", values: { xs: "4px", sm: "6px", md: "10px", lg: "14px" } },
 ];
 
 export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
   {
-    id: 'obsidian',
-    label: 'Obsidian Default',
-    pairLabel: 'Plus Jakarta Sans + Public Sans',
+    id: "obsidian",
+    label: "Obsidian Default",
+    pairLabel: "Plus Jakarta Sans + Public Sans",
     display: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
     sans: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
   },
   {
-    id: 'editorial',
-    label: 'Editorial Grotesque',
-    pairLabel: 'Bricolage Grotesque + DM Sans',
+    id: "editorial",
+    label: "Editorial Grotesque",
+    pairLabel: "Bricolage Grotesque + DM Sans",
     display: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif",
     sans: "'DM Sans', ui-sans-serif, system-ui, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
   },
   {
-    id: 'technical',
-    label: 'Technical Mono-First',
-    pairLabel: 'Manrope + Public Sans',
+    id: "technical",
+    label: "Technical Mono-First",
+    pairLabel: "Manrope + Public Sans",
     display: "'Manrope', ui-sans-serif, system-ui, sans-serif",
     sans: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -323,14 +323,14 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
 ];
 
 function parseHexToRgb(hex: string): [number, number, number] {
-  const clean = hex.replace('#', '').trim();
+  const clean = hex.replace("#", "").trim();
   const normalized =
     clean.length === 3
       ? clean
-          .split('')
+          .split("")
           .map((ch) => `${ch}${ch}`)
-          .join('')
-      : clean.padEnd(6, '0').slice(0, 6);
+          .join("")
+      : clean.padEnd(6, "0").slice(0, 6);
   const num = Number.parseInt(normalized, 16);
   if (Number.isNaN(num)) {
     return [16, 185, 129];
@@ -344,10 +344,10 @@ function clampByte(v: number): number {
 
 function rgbToHex(r: number, g: number, b: number): string {
   return (
-    '#' +
+    "#" +
     [clampByte(r), clampByte(g), clampByte(b)]
-      .map((channel) => channel.toString(16).padStart(2, '0'))
-      .join('')
+      .map((channel) => channel.toString(16).padStart(2, "0"))
+      .join("")
       .toUpperCase()
   );
 }
@@ -361,17 +361,17 @@ function relativeLuminance(r: number, g: number, b: number): number {
   return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
 }
 
-function deriveCustomAccent(hex: string): AccentPreset['dark'] & {
-  light: AccentPreset['light'];
+function deriveCustomAccent(hex: string): AccentPreset["dark"] & {
+  light: AccentPreset["light"];
 } {
   const [r, g, b] = parseHexToRgb(hex);
   const darkDefault = rgbToHex(r, g, b);
   const darkHover = rgbToHex(r + (255 - r) * 0.22, g + (255 - g) * 0.22, b + (255 - b) * 0.22);
   const lightDefault = rgbToHex(r * 0.72, g * 0.72, b * 0.72);
   const lightHover = rgbToHex(r * 0.58, g * 0.58, b * 0.58);
-  const darkFg = relativeLuminance(r, g, b) > 0.32 ? '#090C10' : '#FFFFFF';
+  const darkFg = relativeLuminance(r, g, b) > 0.32 ? "#090C10" : "#FFFFFF";
   const [lr, lg, lb] = parseHexToRgb(lightDefault);
-  const lightFg = relativeLuminance(lr, lg, lb) > 0.42 ? '#090C10' : '#FFFFFF';
+  const lightFg = relativeLuminance(lr, lg, lb) > 0.42 ? "#090C10" : "#FFFFFF";
 
   return {
     default: darkDefault,
@@ -395,7 +395,7 @@ export function resolveThemeTokens(config: ThemeBuilderConfig) {
     TYPOGRAPHY_PRESETS.find((preset) => preset.id === config.typography) ?? TYPOGRAPHY_PRESETS[0];
 
   const accentResolved =
-    config.accent === 'custom'
+    config.accent === "custom"
       ? (() => {
           const derived = deriveCustomAccent(config.customAccentHex);
           return {
@@ -419,15 +419,15 @@ export function resolveThemeTokens(config: ThemeBuilderConfig) {
 
 export function buildThemeOverrideCss(
   config: ThemeBuilderConfig,
-  scope: 'preview' | 'global'
+  scope: "preview" | "global",
 ): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config);
   const darkSelector =
-    scope === 'global'
+    scope === "global"
       ? ':root, [data-theme="obsidian"]'
       : '[data-theme-preview="true"], [data-theme="obsidian"] [data-theme-preview="true"]';
   const lightSelector =
-    scope === 'global'
+    scope === "global"
       ? '[data-theme="light"], .light'
       : '[data-theme="light"] [data-theme-preview="true"], .light [data-theme-preview="true"]';
 
@@ -478,15 +478,15 @@ ${lightSelector} {
 
 export function getPresetSlug(packageName: string): string {
   const trimmed = packageName.trim();
-  if (!trimmed || trimmed === 'forgekit-ui') {
-    return 'forgekit';
+  if (!trimmed || trimmed === "forgekit-ui") {
+    return "forgekit";
   }
   const normalized = trimmed
     .toLowerCase()
-    .replace(/^@/, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return normalized || 'forgekit';
+    .replace(/^@/, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return normalized || "forgekit";
 }
 
 function formatSemanticColorValue(dark: string, light: string, includeLight: boolean): string {
@@ -498,12 +498,12 @@ function formatSemanticColorValue(dark: string, light: string, includeLight: boo
 
 export function exportPandaPresetTs(config: ThemeBuilderConfig): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || 'forgekit-ui';
+  const pkg = config.packageName.trim() || "forgekit-ui";
   const slug = getPresetSlug(pkg);
   const includeLight = config.includeLightTheme;
   const contractNote = config.enforceZeroInlineStyles
     ? `\n// Contract: Zero inline styles (pair with NoInlineStyle<P> + Oxlint react/forbid-dom-props)`
-    : '';
+    : "";
   const conditionsBlock = includeLight
     ? `  conditions: {
     extend: {
@@ -574,70 +574,70 @@ ${conditionsBlock}
 }
 
 export function exportCssVariables(config: ThemeBuilderConfig): string {
-  const pkg = config.packageName.trim() || 'forgekit-ui';
-  const fullCss = buildThemeOverrideCss(config, 'global');
+  const pkg = config.packageName.trim() || "forgekit-ui";
+  const fullCss = buildThemeOverrideCss(config, "global");
   const cssBody = config.includeLightTheme ? fullCss : fullCss.split('\n\n[data-theme="light"]')[0];
   const contractHeader = config.enforceZeroInlineStyles
-    ? ' · Zero inline style contract enabled'
-    : '';
+    ? " · Zero inline style contract enabled"
+    : "";
   return `/* ${pkg} — Generated CSS Custom Properties${contractHeader} */\n${cssBody}\n`;
 }
 
 export function exportDtcgJson(config: ThemeBuilderConfig): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || 'forgekit-ui';
+  const pkg = config.packageName.trim() || "forgekit-ui";
   const obsidianColors = {
     bg: {
-      canvas: { $type: 'color', $value: neutral.dark.canvas },
-      panel: { $type: 'color', $value: neutral.dark.panel },
-      subtle: { $type: 'color', $value: neutral.dark.subtle },
-      muted: { $type: 'color', $value: neutral.dark.muted },
+      canvas: { $type: "color", $value: neutral.dark.canvas },
+      panel: { $type: "color", $value: neutral.dark.panel },
+      subtle: { $type: "color", $value: neutral.dark.subtle },
+      muted: { $type: "color", $value: neutral.dark.muted },
     },
     fg: {
-      strong: { $type: 'color', $value: neutral.dark.fgStrong },
-      default: { $type: 'color', $value: neutral.dark.fgDefault },
-      muted: { $type: 'color', $value: neutral.dark.fgMuted },
-      subtle: { $type: 'color', $value: neutral.dark.fgSubtle },
+      strong: { $type: "color", $value: neutral.dark.fgStrong },
+      default: { $type: "color", $value: neutral.dark.fgDefault },
+      muted: { $type: "color", $value: neutral.dark.fgMuted },
+      subtle: { $type: "color", $value: neutral.dark.fgSubtle },
     },
     border: {
-      subtle: { $type: 'color', $value: neutral.dark.borderSubtle },
-      default: { $type: 'color', $value: neutral.dark.borderDefault },
-      strong: { $type: 'color', $value: neutral.dark.borderStrong },
+      subtle: { $type: "color", $value: neutral.dark.borderSubtle },
+      default: { $type: "color", $value: neutral.dark.borderDefault },
+      strong: { $type: "color", $value: neutral.dark.borderStrong },
     },
     accent: {
-      default: { $type: 'color', $value: accent.dark.default },
-      hover: { $type: 'color', $value: accent.dark.hover },
-      subtle: { $type: 'color', $value: accent.dark.subtle },
-      fg: { $type: 'color', $value: accent.dark.fg },
+      default: { $type: "color", $value: accent.dark.default },
+      hover: { $type: "color", $value: accent.dark.hover },
+      subtle: { $type: "color", $value: accent.dark.subtle },
+      fg: { $type: "color", $value: accent.dark.fg },
     },
   };
   const lightColors = {
     bg: {
-      canvas: { $type: 'color', $value: neutral.light.canvas },
-      panel: { $type: 'color', $value: neutral.light.panel },
-      subtle: { $type: 'color', $value: neutral.light.subtle },
-      muted: { $type: 'color', $value: neutral.light.muted },
+      canvas: { $type: "color", $value: neutral.light.canvas },
+      panel: { $type: "color", $value: neutral.light.panel },
+      subtle: { $type: "color", $value: neutral.light.subtle },
+      muted: { $type: "color", $value: neutral.light.muted },
     },
     fg: {
-      strong: { $type: 'color', $value: neutral.light.fgStrong },
-      default: { $type: 'color', $value: neutral.light.fgDefault },
-      muted: { $type: 'color', $value: neutral.light.fgMuted },
-      subtle: { $type: 'color', $value: neutral.light.fgSubtle },
+      strong: { $type: "color", $value: neutral.light.fgStrong },
+      default: { $type: "color", $value: neutral.light.fgDefault },
+      muted: { $type: "color", $value: neutral.light.fgMuted },
+      subtle: { $type: "color", $value: neutral.light.fgSubtle },
     },
     border: {
-      subtle: { $type: 'color', $value: neutral.light.borderSubtle },
-      default: { $type: 'color', $value: neutral.light.borderDefault },
-      strong: { $type: 'color', $value: neutral.light.borderStrong },
+      subtle: { $type: "color", $value: neutral.light.borderSubtle },
+      default: { $type: "color", $value: neutral.light.borderDefault },
+      strong: { $type: "color", $value: neutral.light.borderStrong },
     },
     accent: {
-      default: { $type: 'color', $value: accent.light.default },
-      hover: { $type: 'color', $value: accent.light.hover },
-      subtle: { $type: 'color', $value: accent.light.subtle },
-      fg: { $type: 'color', $value: accent.light.fg },
+      default: { $type: "color", $value: accent.light.default },
+      hover: { $type: "color", $value: accent.light.hover },
+      subtle: { $type: "color", $value: accent.light.subtle },
+      fg: { $type: "color", $value: accent.light.fg },
     },
   };
   const dtcg = {
-    $schema: 'https://design-tokens.github.io/community-group/format/',
+    $schema: "https://design-tokens.github.io/community-group/format/",
     forgekit: {
       meta: {
         packageName: pkg,
@@ -652,15 +652,15 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
         ? { obsidian: obsidianColors, light: lightColors }
         : { obsidian: obsidianColors },
       radius: {
-        xs: { $type: 'dimension', $value: radius.values.xs },
-        sm: { $type: 'dimension', $value: radius.values.sm },
-        md: { $type: 'dimension', $value: radius.values.md },
-        lg: { $type: 'dimension', $value: radius.values.lg },
+        xs: { $type: "dimension", $value: radius.values.xs },
+        sm: { $type: "dimension", $value: radius.values.sm },
+        md: { $type: "dimension", $value: radius.values.md },
+        lg: { $type: "dimension", $value: radius.values.lg },
       },
       fontFamily: {
-        display: { $type: 'fontFamily', $value: typography.display },
-        sans: { $type: 'fontFamily', $value: typography.sans },
-        mono: { $type: 'fontFamily', $value: typography.mono },
+        display: { $type: "fontFamily", $value: typography.display },
+        sans: { $type: "fontFamily", $value: typography.sans },
+        mono: { $type: "fontFamily", $value: typography.mono },
       },
     },
   };
