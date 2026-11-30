@@ -23,8 +23,8 @@ npx skills add effinrich/forgekit-ui
 npx skills add chakra-ui/panda
 
 # 4. Scaffold open-code Page Blocks via CLI
-npx @forgekit/ui list
-npx @forgekit/ui add ai-chat-workspace --dir src/components/blocks`,
+npx forgekit-ui list
+npx forgekit-ui add ai-chat-workspace --dir src/components/blocks`,
   },
   {
     id: 'cursor',
@@ -134,7 +134,7 @@ export const FORGEKIT_MCP_TOOLS = [
     name: 'validate_snippet',
     args: 'code (string)',
     description:
-      'Validates generated TSX against zero-inline-styles, semantic tokens, valid @forgekit/ui imports, and compound sva anatomy.',
+      'Validates generated TSX against zero-inline-styles, semantic tokens, valid forgekit-ui imports, and compound sva anatomy.',
   },
 ] as const;
 
@@ -147,9 +147,9 @@ export const UPSTREAM_LINKS = [
   },
   {
     label: 'ForgeKit Block CLI',
-    command: 'npx @forgekit/ui add ai-chat-workspace',
+    command: 'npx forgekit-ui add ai-chat-workspace',
     detail:
-      'Scaffolds any of the 10 open-code Page Blocks into your repo with @forgekit/ui imports.',
+      'Scaffolds any of the 10 open-code Page Blocks into your repo with forgekit-ui imports.',
   },
   {
     label: 'Ark UI MCP',

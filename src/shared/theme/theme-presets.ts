@@ -68,7 +68,7 @@ export const DEFAULT_THEME_CONFIG: ThemeBuilderConfig = {
   radius: 'md',
   typography: 'obsidian',
   applyGlobally: false,
-  packageName: '@forgekit/ui',
+  packageName: 'forgekit-ui',
   includeLightTheme: true,
   enforceZeroInlineStyles: true,
 };
@@ -478,7 +478,7 @@ ${lightSelector} {
 
 export function getPresetSlug(packageName: string): string {
   const trimmed = packageName.trim();
-  if (!trimmed || trimmed === '@forgekit/ui') {
+  if (!trimmed || trimmed === 'forgekit-ui') {
     return 'forgekit';
   }
   const normalized = trimmed
@@ -498,7 +498,7 @@ function formatSemanticColorValue(dark: string, light: string, includeLight: boo
 
 export function exportPandaPresetTs(config: ThemeBuilderConfig): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || '@forgekit/ui';
+  const pkg = config.packageName.trim() || 'forgekit-ui';
   const slug = getPresetSlug(pkg);
   const includeLight = config.includeLightTheme;
   const contractNote = config.enforceZeroInlineStyles
@@ -574,7 +574,7 @@ ${conditionsBlock}
 }
 
 export function exportCssVariables(config: ThemeBuilderConfig): string {
-  const pkg = config.packageName.trim() || '@forgekit/ui';
+  const pkg = config.packageName.trim() || 'forgekit-ui';
   const fullCss = buildThemeOverrideCss(config, 'global');
   const cssBody = config.includeLightTheme ? fullCss : fullCss.split('\n\n[data-theme="light"]')[0];
   const contractHeader = config.enforceZeroInlineStyles
@@ -585,7 +585,7 @@ export function exportCssVariables(config: ThemeBuilderConfig): string {
 
 export function exportDtcgJson(config: ThemeBuilderConfig): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || '@forgekit/ui';
+  const pkg = config.packageName.trim() || 'forgekit-ui';
   const obsidianColors = {
     bg: {
       canvas: { $type: 'color', $value: neutral.dark.canvas },

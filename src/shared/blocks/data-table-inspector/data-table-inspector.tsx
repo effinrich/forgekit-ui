@@ -28,7 +28,7 @@ const AUDIT_RECORDS: AuditRecord[] = [
     actor: 'rich@forgekit.dev',
     status: 'passed',
     timestamp: '2026-11-30 08:18:22',
-    payload: '{"package":"@forgekit/ui","neutral":"obsidian","accent":"emerald"}',
+    payload: '{"package":"forgekit-ui","neutral":"obsidian","accent":"emerald"}',
   },
   {
     id: 'evt-103',

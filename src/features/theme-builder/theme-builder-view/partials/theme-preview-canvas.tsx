@@ -76,7 +76,7 @@ export function ThemePreviewCanvas({
                 <Field.Input
                   value={config.packageName}
                   onChange={(event) => onChange({ ...config, packageName: event.target.value })}
-                  placeholder="@forgekit/ui"
+                  placeholder="forgekit-ui"
                 />
                 <Field.HelperText>
                   Sets the exported preset slug, CSS header, and DTCG package metadata.
@@ -145,7 +145,7 @@ export function ThemePreviewCanvas({
                   <Badge tone="emerald">
                     {config.includeLightTheme ? 'Dual Theme' : 'Dark Only'}
                   </Badge>
-                  <Badge tone="neutral">{config.packageName.trim() || '@forgekit/ui'}</Badge>
+                  <Badge tone="neutral">{config.packageName.trim() || 'forgekit-ui'}</Badge>
                   <Status.Root tone="emerald">
                     <Status.Dot />
                     <Status.Label>Live tokens</Status.Label>

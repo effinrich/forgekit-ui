@@ -4,17 +4,17 @@
 
 ## Documentation & Machine-Readable Endpoints
 
-- Structured Component & Block Registry: /registry.json (`@forgekit/ui/registry.json`)
-- Full API & Token Reference: /llms-full.txt (`@forgekit/ui/llms-full.txt`)
-- Agent Skill Definition: /SKILL.md (`@forgekit/ui/SKILL.md`)
+- Structured Component & Block Registry: /registry.json (`forgekit-ui/registry.json`)
+- Full API & Token Reference: /llms-full.txt (`forgekit-ui/llms-full.txt`)
+- Agent Skill Definition: /SKILL.md (`forgekit-ui/SKILL.md`)
 - Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
 - Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
 
 ## CLI & Agent Skills
 
 - Install ForgeKit Agent Skill: `npx skills add effinrich/forgekit-ui`
-- List Blocks & Components: `npx @forgekit/ui list`
-- Scaffold an Open-Code Block: `npx @forgekit/ui add ai-chat-workspace`
+- List Blocks & Components: `npx forgekit-ui list`
+- Scaffold an Open-Code Block: `npx forgekit-ui add ai-chat-workspace`
 - Official Panda CSS Agent Skills: `npx skills add chakra-ui/panda`
 
 ## Local & Upstream MCP Servers

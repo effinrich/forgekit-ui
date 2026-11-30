@@ -139,8 +139,8 @@ function readInstallableBlockSource(blockId: string): string {
   const filePath = path.resolve(process.cwd(), `src/shared/blocks/${blockId}/${blockId}.tsx`);
   const raw = readFileSync(filePath, 'utf8');
   return raw
-    .replace(/from\s+['"]\.\.\/\.\.\/ui['"]/g, "from '@forgekit/ui'")
-    .replace(/from\s+['"]\.\.\/\.\.\/types\/design-system['"]/g, "from '@forgekit/ui/blocks'");
+    .replace(/from\s+['"]\.\.\/\.\.\/ui['"]/g, "from 'forgekit-ui'")
+    .replace(/from\s+['"]\.\.\/\.\.\/types\/design-system['"]/g, "from 'forgekit-ui/blocks'");
 }
 
 function buildRegistryJson() {
@@ -153,7 +153,7 @@ function buildRegistryJson() {
       engine: item.engine,
       recipeType: item.recipeType,
       compound: item.recipeType === 'sva' && item.parts.length > 1,
-      importStatement: `import { ${item.name} } from '@forgekit/ui';`,
+      importStatement: `import { ${item.name} } from 'forgekit-ui';`,
       sourcePath: `src/shared/ui/${item.id}/${item.id}.tsx`,
       parts: item.parts,
       variants: schema.variants,
@@ -167,8 +167,8 @@ function buildRegistryJson() {
     id: block.id,
     name: block.name,
     category: block.category,
-    importStatement: `import { ${block.name} } from '@forgekit/ui/blocks';`,
-    cliCommand: `npx @forgekit/ui add ${block.id}`,
+    importStatement: `import { ${block.name} } from 'forgekit-ui/blocks';`,
+    cliCommand: `npx forgekit-ui add ${block.id}`,
     sourcePath: `src/shared/blocks/${block.id}/${block.id}.tsx`,
     primitives: block.primitives,
     summary: block.summary,
@@ -176,7 +176,7 @@ function buildRegistryJson() {
 
   return {
     $schema: 'https://forgekit-ui.dev/schemas/registry.v1.json',
-    name: '@forgekit/ui',
+    name: 'forgekit-ui',
     repository: 'https://github.com/effinrich/forgekit-ui',
     version: '0.1.0',
     engine: {
@@ -267,17 +267,17 @@ function buildLlmsTxt(): string {
 
 ## Documentation & Machine-Readable Endpoints
 
-- Structured Component & Block Registry: /registry.json (\`@forgekit/ui/registry.json\`)
-- Full API & Token Reference: /llms-full.txt (\`@forgekit/ui/llms-full.txt\`)
-- Agent Skill Definition: /SKILL.md (\`@forgekit/ui/SKILL.md\`)
+- Structured Component & Block Registry: /registry.json (\`forgekit-ui/registry.json\`)
+- Full API & Token Reference: /llms-full.txt (\`forgekit-ui/llms-full.txt\`)
+- Agent Skill Definition: /SKILL.md (\`forgekit-ui/SKILL.md\`)
 - Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
 - Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
 
 ## CLI & Agent Skills
 
 - Install ForgeKit Agent Skill: \`npx skills add effinrich/forgekit-ui\`
-- List Blocks & Components: \`npx @forgekit/ui list\`
-- Scaffold an Open-Code Block: \`npx @forgekit/ui add ai-chat-workspace\`
+- List Blocks & Components: \`npx forgekit-ui list\`
+- Scaffold an Open-Code Block: \`npx forgekit-ui add ai-chat-workspace\`
 - Official Panda CSS Agent Skills: \`npx skills add chakra-ui/panda\`
 
 ## Local & Upstream MCP Servers
@@ -325,7 +325,7 @@ function buildLlmsFullTxt(): string {
 - **Summary**: ${item.summary}
 
 \`\`\`tsx
-import { ${item.name} } from '@forgekit/ui';
+import { ${item.name} } from 'forgekit-ui';
 
 ${item.usage}
 \`\`\`
@@ -337,7 +337,7 @@ ${item.usage}
 
 - **ID**: \`${block.id}\`
 - **Category**: ${block.category}
-- **CLI Scaffold**: \`npx @forgekit/ui add ${block.id}\`
+- **CLI Scaffold**: \`npx forgekit-ui add ${block.id}\`
 - **Primitives Composed**: ${block.primitives.map((p) => `\`${p}\``).join(', ')}
 - **Source**: \`src/shared/blocks/${block.id}/${block.id}.tsx\`
 - **Summary**: ${block.summary}
@@ -352,7 +352,7 @@ ${item.usage}
 2. **Pure Panda CSS v2**: Use \`css()\`, \`cva()\`, \`sva()\`, and \`createSlotRecipeContext\` backed by \`forgekitPreset\` / \`obsidianPreset\`.
 3. **Headless State Machines**: Interactive primitives wrap \`@ark-ui/react@5.40.1\` subpaths.
 4. **Dual-Theme Semantics**: Toggle \`data-theme="obsidian"\` + \`.dark\` vs \`data-theme="light"\` + \`.light\` on \`document.documentElement\`.
-5. **Validate Before Returning Code**: Run the MCP \`validate_snippet\` tool on generated TSX to verify zero inline styles, valid \`@forgekit/ui\` imports, semantic tokens, and compound anatomy.
+5. **Validate Before Returning Code**: Run the MCP \`validate_snippet\` tool on generated TSX to verify zero inline styles, valid \`forgekit-ui\` imports, semantic tokens, and compound anatomy.
 
 ## Semantic Color Tokens
 
@@ -410,9 +410,9 @@ Use this skill alongside upstream \`@ark-ui/mcp\`, \`@pandacss/mcp\`, and \`npx 
 ## CLI Scaffolding
 
 \`\`\`bash
-npx @forgekit/ui list
-npx @forgekit/ui add ai-chat-workspace --dir src/components/blocks
-npx @forgekit/ui init-skill
+npx forgekit-ui list
+npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
+npx forgekit-ui init-skill
 \`\`\`
 
 ## Component Inventory (${COMPONENT_REGISTRY.length} Components)
@@ -422,7 +422,7 @@ ${categorySummary}
 ## Quick Usage Pattern
 
 \`\`\`tsx
-import { Button, Card, Separator, Status } from '@forgekit/ui';
+import { Button, Card, Separator, Status } from 'forgekit-ui';
 
 export function ReleaseCard() {
   return (
@@ -463,7 +463,7 @@ Run \`npm run mcp\` (stdio) to query live repository state:
 - \`get_tokens\`: Inspect Obsidian Dark and Alabaster Light semantic tokens and typography scale.
 - \`list_blocks\`: Filter all ${BLOCK_REGISTRY.length} free open-code page blocks by category (\`shells\`, \`auth\`, \`forms\`, \`saas\`, \`ai\`).
 - \`get_block\`: Retrieve composed primitives and full TypeScript source for a page block.
-- \`validate_snippet\`: Lint generated TSX for zero-inline-styles, semantic tokens, valid \`@forgekit/ui\` imports, and compound anatomy rules.
+- \`validate_snippet\`: Lint generated TSX for zero-inline-styles, semantic tokens, valid \`forgekit-ui\` imports, and compound anatomy rules.
 
 MCP Resources: \`forgekit://registry\`, \`forgekit://skill\`, \`forgekit://llms\`, \`forgekit://tokens\`.
 `;

@@ -181,12 +181,12 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
     onChange(DEFAULT_THEME_CONFIG);
     setStatus({
       title: 'Reset to Obsidian defaults',
-      description: 'Restored @forgekit/ui, Obsidian neutral ramp, Emerald accent, and dual themes.',
+      description: 'Restored forgekit-ui, Obsidian neutral ramp, Emerald accent, and dual themes.',
     });
   };
 
   const handleSavePreset = () => {
-    const pkg = config.packageName.trim() || '@forgekit/ui';
+    const pkg = config.packageName.trim() || 'forgekit-ui';
     onChange({ ...config, packageName: pkg });
     setStatus({
       title: `Preset saved for ${pkg}`,

@@ -1,6 +1,6 @@
 {
   "$schema": "https://forgekit-ui.dev/schemas/registry.v1.json",
-  "name": "@forgekit/ui",
+  "name": "forgekit-ui",
   "repository": "https://github.com/effinrich/forgekit-ui",
   "version": "0.1.0",
   "engine": {
@@ -244,7 +244,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Button } from '@forgekit/ui';",
+      "importStatement": "import { Button } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/button/button.tsx",
       "parts": [
         "Button"
@@ -276,7 +276,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { IconButton } from '@forgekit/ui';",
+      "importStatement": "import { IconButton } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/icon-button/icon-button.tsx",
       "parts": [
         "IconButton"
@@ -307,7 +307,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Badge } from '@forgekit/ui';",
+      "importStatement": "import { Badge } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/badge/badge.tsx",
       "parts": [
         "Badge"
@@ -333,7 +333,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Text } from '@forgekit/ui';",
+      "importStatement": "import { Text } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/text/text.tsx",
       "parts": [
         "Text"
@@ -366,7 +366,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Heading } from '@forgekit/ui';",
+      "importStatement": "import { Heading } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/heading/heading.tsx",
       "parts": [
         "Heading"
@@ -392,7 +392,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Icon } from '@forgekit/ui';",
+      "importStatement": "import { Icon } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/icon/icon.tsx",
       "parts": [
         "Icon"
@@ -425,7 +425,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Link } from '@forgekit/ui';",
+      "importStatement": "import { Link } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/link/link.tsx",
       "parts": [
         "Link"
@@ -450,7 +450,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Code } from '@forgekit/ui';",
+      "importStatement": "import { Code } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/code/code.tsx",
       "parts": [
         "Code"
@@ -474,7 +474,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Kbd } from '@forgekit/ui';",
+      "importStatement": "import { Kbd } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/kbd/kbd.tsx",
       "parts": [
         "Kbd"
@@ -498,7 +498,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Input } from '@forgekit/ui';",
+      "importStatement": "import { Input } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/input/input.tsx",
       "parts": [
         "Input"
@@ -523,7 +523,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Textarea } from '@forgekit/ui';",
+      "importStatement": "import { Textarea } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/textarea/textarea.tsx",
       "parts": [
         "Textarea"
@@ -547,7 +547,7 @@
       "engine": "Ark UI Field",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Field } from '@forgekit/ui';",
+      "importStatement": "import { Field } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/field/field.tsx",
       "parts": [
         "Root",
@@ -569,7 +569,7 @@
       "engine": "Ark UI Checkbox",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Checkbox } from '@forgekit/ui';",
+      "importStatement": "import { Checkbox } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/checkbox/checkbox.tsx",
       "parts": [
         "Root",
@@ -590,7 +590,7 @@
       "engine": "Ark UI Switch",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Switch } from '@forgekit/ui';",
+      "importStatement": "import { Switch } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/switch/switch.tsx",
       "parts": [
         "Root",
@@ -611,7 +611,7 @@
       "engine": "Ark UI RadioGroup",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { RadioGroup } from '@forgekit/ui';",
+      "importStatement": "import { RadioGroup } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/radio-group/radio-group.tsx",
       "parts": [
         "Root",
@@ -633,7 +633,7 @@
       "engine": "Ark UI Select",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Select } from '@forgekit/ui';",
+      "importStatement": "import { Select } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/select/select.tsx",
       "parts": [
         "Root",
@@ -665,7 +665,7 @@
       "engine": "Ark UI Combobox",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Combobox } from '@forgekit/ui';",
+      "importStatement": "import { Combobox } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/combobox/combobox.tsx",
       "parts": [
         "Root",
@@ -689,7 +689,7 @@
       "engine": "Ark UI Slider",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Slider } from '@forgekit/ui';",
+      "importStatement": "import { Slider } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/slider/slider.tsx",
       "parts": [
         "Root",
@@ -712,7 +712,7 @@
       "engine": "Ark UI NumberInput",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { NumberInput } from '@forgekit/ui';",
+      "importStatement": "import { NumberInput } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/number-input/number-input.tsx",
       "parts": [
         "Root",
@@ -734,7 +734,7 @@
       "engine": "Ark UI PinInput",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { PinInput } from '@forgekit/ui';",
+      "importStatement": "import { PinInput } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/pin-input/pin-input.tsx",
       "parts": [
         "Root",
@@ -755,7 +755,7 @@
       "engine": "Ark UI DatePicker",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { DatePicker } from '@forgekit/ui';",
+      "importStatement": "import { DatePicker } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/date-picker/date-picker.tsx",
       "parts": [
         "Root",
@@ -779,7 +779,7 @@
       "engine": "Ark UI Dialog",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Dialog } from '@forgekit/ui';",
+      "importStatement": "import { Dialog } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/dialog/dialog.tsx",
       "parts": [
         "Root",
@@ -803,7 +803,7 @@
       "engine": "Ark UI Dialog",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Drawer } from '@forgekit/ui';",
+      "importStatement": "import { Drawer } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/drawer/drawer.tsx",
       "parts": [
         "Root",
@@ -842,7 +842,7 @@
       "engine": "Ark UI Popover",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Popover } from '@forgekit/ui';",
+      "importStatement": "import { Popover } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/popover/popover.tsx",
       "parts": [
         "Root",
@@ -865,7 +865,7 @@
       "engine": "Ark UI Tooltip",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Tooltip } from '@forgekit/ui';",
+      "importStatement": "import { Tooltip } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/tooltip/tooltip.tsx",
       "parts": [
         "Root",
@@ -885,7 +885,7 @@
       "engine": "Ark UI HoverCard",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { HoverCard } from '@forgekit/ui';",
+      "importStatement": "import { HoverCard } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/hover-card/hover-card.tsx",
       "parts": [
         "Root",
@@ -905,7 +905,7 @@
       "engine": "Ark UI Menu",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Menu } from '@forgekit/ui';",
+      "importStatement": "import { Menu } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/menu/menu.tsx",
       "parts": [
         "Root",
@@ -927,7 +927,7 @@
       "engine": "Ark UI Toast",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Toast } from '@forgekit/ui';",
+      "importStatement": "import { Toast } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/toast/toast.tsx",
       "parts": [
         "Toaster",
@@ -949,7 +949,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Alert } from '@forgekit/ui';",
+      "importStatement": "import { Alert } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/alert/alert.tsx",
       "parts": [
         "Root",
@@ -979,7 +979,7 @@
       "engine": "Ark UI Tabs",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Tabs } from '@forgekit/ui';",
+      "importStatement": "import { Tabs } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/tabs/tabs.tsx",
       "parts": [
         "Root",
@@ -999,7 +999,7 @@
       "engine": "Ark UI Accordion",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Accordion } from '@forgekit/ui';",
+      "importStatement": "import { Accordion } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/accordion/accordion.tsx",
       "parts": [
         "Root",
@@ -1033,7 +1033,7 @@
       "engine": "Ark UI Pagination",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Pagination } from '@forgekit/ui';",
+      "importStatement": "import { Pagination } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/pagination/pagination.tsx",
       "parts": [
         "Root",
@@ -1055,7 +1055,7 @@
       "engine": "Ark UI SegmentGroup",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { SegmentGroup } from '@forgekit/ui';",
+      "importStatement": "import { SegmentGroup } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/segment-group/segment-group.tsx",
       "parts": [
         "Root",
@@ -1076,7 +1076,7 @@
       "engine": "Ark UI Steps",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Steps } from '@forgekit/ui';",
+      "importStatement": "import { Steps } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/steps/steps.tsx",
       "parts": [
         "Root",
@@ -1101,7 +1101,7 @@
       "engine": "Ark UI TreeView",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { TreeView } from '@forgekit/ui';",
+      "importStatement": "import { TreeView } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/tree-view/tree-view.tsx",
       "parts": [
         "Root",
@@ -1124,7 +1124,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Card } from '@forgekit/ui';",
+      "importStatement": "import { Card } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/card/card.tsx",
       "parts": [
         "Root",
@@ -1161,7 +1161,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Table } from '@forgekit/ui';",
+      "importStatement": "import { Table } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/table/table.tsx",
       "parts": [
         "Root",
@@ -1184,7 +1184,7 @@
       "engine": "Ark UI Avatar",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Avatar } from '@forgekit/ui';",
+      "importStatement": "import { Avatar } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/avatar/avatar.tsx",
       "parts": [
         "Root",
@@ -1211,7 +1211,7 @@
       "engine": "Ark UI Progress",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Progress } from '@forgekit/ui';",
+      "importStatement": "import { Progress } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/progress/progress.tsx",
       "parts": [
         "Root",
@@ -1240,7 +1240,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Skeleton } from '@forgekit/ui';",
+      "importStatement": "import { Skeleton } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/skeleton/skeleton.tsx",
       "parts": [
         "Skeleton"
@@ -1272,7 +1272,7 @@
       "engine": "Panda cva",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { Spinner } from '@forgekit/ui';",
+      "importStatement": "import { Spinner } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/spinner/spinner.tsx",
       "parts": [
         "Spinner"
@@ -1297,7 +1297,7 @@
       "engine": "Ark UI Splitter",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Splitter } from '@forgekit/ui';",
+      "importStatement": "import { Splitter } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/splitter/splitter.tsx",
       "parts": [
         "Root",
@@ -1316,7 +1316,7 @@
       "engine": "Ark UI Clipboard",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Clipboard } from '@forgekit/ui';",
+      "importStatement": "import { Clipboard } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/clipboard/clipboard.tsx",
       "parts": [
         "Root",
@@ -1338,7 +1338,7 @@
       "engine": "Ark Popover + Listbox",
       "recipeType": "sva",
       "compound": false,
-      "importStatement": "import { SearchSelect } from '@forgekit/ui';",
+      "importStatement": "import { SearchSelect } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/search-select/search-select.tsx",
       "parts": [
         "SearchSelect"
@@ -1355,7 +1355,7 @@
       "engine": "Ark UI TagsInput",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { TagsInput } from '@forgekit/ui';",
+      "importStatement": "import { TagsInput } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/tags-input/tags-input.tsx",
       "parts": [
         "Root",
@@ -1379,7 +1379,7 @@
       "engine": "Ark UI PasswordInput",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { PasswordInput } from '@forgekit/ui';",
+      "importStatement": "import { PasswordInput } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/password-input/password-input.tsx",
       "parts": [
         "Root",
@@ -1401,7 +1401,7 @@
       "engine": "Ark UI FileUpload",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { FileUpload } from '@forgekit/ui';",
+      "importStatement": "import { FileUpload } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/file-upload/file-upload.tsx",
       "parts": [
         "Root",
@@ -1426,7 +1426,7 @@
       "engine": "Ark UI ToggleGroup",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ToggleGroup } from '@forgekit/ui';",
+      "importStatement": "import { ToggleGroup } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/toggle-group/toggle-group.tsx",
       "parts": [
         "Root",
@@ -1444,7 +1444,7 @@
       "engine": "Ark UI Fieldset",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Fieldset } from '@forgekit/ui';",
+      "importStatement": "import { Fieldset } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/fieldset/fieldset.tsx",
       "parts": [
         "Root",
@@ -1464,7 +1464,7 @@
       "engine": "Ark UI Editable",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Editable } from '@forgekit/ui';",
+      "importStatement": "import { Editable } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/editable/editable.tsx",
       "parts": [
         "Root",
@@ -1489,7 +1489,7 @@
       "engine": "Ark UI Dialog",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { AlertDialog } from '@forgekit/ui';",
+      "importStatement": "import { AlertDialog } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/alert-dialog/alert-dialog.tsx",
       "parts": [
         "Root",
@@ -1515,7 +1515,7 @@
       "engine": "Ark Dialog + Listbox",
       "recipeType": "sva",
       "compound": false,
-      "importStatement": "import { CommandPalette } from '@forgekit/ui';",
+      "importStatement": "import { CommandPalette } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/command-palette/command-palette.tsx",
       "parts": [
         "CommandPalette"
@@ -1532,7 +1532,7 @@
       "engine": "Ark UI Menu",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ContextMenu } from '@forgekit/ui';",
+      "importStatement": "import { ContextMenu } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/context-menu/context-menu.tsx",
       "parts": [
         "Root",
@@ -1557,7 +1557,7 @@
       "engine": "Ark UI Collapsible",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Collapsible } from '@forgekit/ui';",
+      "importStatement": "import { Collapsible } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/collapsible/collapsible.tsx",
       "parts": [
         "Root",
@@ -1577,7 +1577,7 @@
       "engine": "Ark UI NavigationMenu",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { NavigationMenu } from '@forgekit/ui';",
+      "importStatement": "import { NavigationMenu } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/navigation-menu/navigation-menu.tsx",
       "parts": [
         "Root",
@@ -1599,7 +1599,7 @@
       "engine": "Ark UI ScrollArea",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ScrollArea } from '@forgekit/ui';",
+      "importStatement": "import { ScrollArea } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/scroll-area/scroll-area.tsx",
       "parts": [
         "Root",
@@ -1621,7 +1621,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Separator } from '@forgekit/ui';",
+      "importStatement": "import { Separator } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/separator/separator.tsx",
       "parts": [
         "Root",
@@ -1653,7 +1653,7 @@
       "engine": "Ark UI Toggle",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Toggle } from '@forgekit/ui';",
+      "importStatement": "import { Toggle } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/toggle/toggle.tsx",
       "parts": [
         "Root",
@@ -1686,7 +1686,7 @@
       "engine": "Ark UI QrCode",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { QrCode } from '@forgekit/ui';",
+      "importStatement": "import { QrCode } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/qr-code/qr-code.tsx",
       "parts": [
         "Root",
@@ -1715,7 +1715,7 @@
       "engine": "Ark UI Listbox",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Listbox } from '@forgekit/ui';",
+      "importStatement": "import { Listbox } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/listbox/listbox.tsx",
       "parts": [
         "Root",
@@ -1741,7 +1741,7 @@
       "engine": "Ark UI ColorPicker",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ColorPicker } from '@forgekit/ui';",
+      "importStatement": "import { ColorPicker } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/color-picker/color-picker.tsx",
       "parts": [
         "Root",
@@ -1773,7 +1773,7 @@
       "engine": "Ark UI RatingGroup",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { RatingGroup } from '@forgekit/ui';",
+      "importStatement": "import { RatingGroup } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/rating-group/rating-group.tsx",
       "parts": [
         "Root",
@@ -1796,7 +1796,7 @@
       "engine": "Ark UI FloatingPanel",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { FloatingPanel } from '@forgekit/ui';",
+      "importStatement": "import { FloatingPanel } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/floating-panel/floating-panel.tsx",
       "parts": [
         "Root",
@@ -1824,7 +1824,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Banner } from '@forgekit/ui';",
+      "importStatement": "import { Banner } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/banner/banner.tsx",
       "parts": [
         "Root",
@@ -1857,7 +1857,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Breadcrumb } from '@forgekit/ui';",
+      "importStatement": "import { Breadcrumb } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/breadcrumb/breadcrumb.tsx",
       "parts": [
         "Root",
@@ -1879,7 +1879,7 @@
       "engine": "Ark UI Toc",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Toc } from '@forgekit/ui';",
+      "importStatement": "import { Toc } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/toc/toc.tsx",
       "parts": [
         "Root",
@@ -1902,7 +1902,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Stat } from '@forgekit/ui';",
+      "importStatement": "import { Stat } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/stat/stat.tsx",
       "parts": [
         "Root",
@@ -1932,7 +1932,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { EmptyState } from '@forgekit/ui';",
+      "importStatement": "import { EmptyState } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/empty-state/empty-state.tsx",
       "parts": [
         "Root",
@@ -1961,7 +1961,7 @@
       "engine": "Ark UI Carousel",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Carousel } from '@forgekit/ui';",
+      "importStatement": "import { Carousel } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/carousel/carousel.tsx",
       "parts": [
         "Root",
@@ -1986,7 +1986,7 @@
       "engine": "Ark UI JsonTreeView",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { JsonTreeView } from '@forgekit/ui';",
+      "importStatement": "import { JsonTreeView } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/json-tree-view/json-tree-view.tsx",
       "parts": [
         "Root",
@@ -2004,7 +2004,7 @@
       "engine": "Ark UI DownloadTrigger",
       "recipeType": "cva",
       "compound": false,
-      "importStatement": "import { DownloadTrigger } from '@forgekit/ui';",
+      "importStatement": "import { DownloadTrigger } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/download-trigger/download-trigger.tsx",
       "parts": [
         "DownloadTrigger"
@@ -2035,7 +2035,7 @@
       "engine": "Ark UI Swap",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Swap } from '@forgekit/ui';",
+      "importStatement": "import { Swap } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/swap/swap.tsx",
       "parts": [
         "Root",
@@ -2053,7 +2053,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Status } from '@forgekit/ui';",
+      "importStatement": "import { Status } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/status/status.tsx",
       "parts": [
         "Root",
@@ -2087,7 +2087,7 @@
       "engine": "Ark UI AngleSlider",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { AngleSlider } from '@forgekit/ui';",
+      "importStatement": "import { AngleSlider } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/angle-slider/angle-slider.tsx",
       "parts": [
         "Root",
@@ -2111,7 +2111,7 @@
       "engine": "Ark UI DateInput",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { DateInput } from '@forgekit/ui';",
+      "importStatement": "import { DateInput } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/date-input/date-input.tsx",
       "parts": [
         "Root",
@@ -2134,7 +2134,7 @@
       "engine": "Ark UI SignaturePad",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { SignaturePad } from '@forgekit/ui';",
+      "importStatement": "import { SignaturePad } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/signature-pad/signature-pad.tsx",
       "parts": [
         "Root",
@@ -2157,7 +2157,7 @@
       "engine": "Ark UI ImageCropper",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ImageCropper } from '@forgekit/ui';",
+      "importStatement": "import { ImageCropper } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/image-cropper/image-cropper.tsx",
       "parts": [
         "Root",
@@ -2180,7 +2180,7 @@
       "engine": "Ark UI Tour",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Tour } from '@forgekit/ui';",
+      "importStatement": "import { Tour } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/tour/tour.tsx",
       "parts": [
         "Root",
@@ -2210,7 +2210,7 @@
       "engine": "Ark UI Dialog",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Sheet } from '@forgekit/ui';",
+      "importStatement": "import { Sheet } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/sheet/sheet.tsx",
       "parts": [
         "Root",
@@ -2238,7 +2238,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { ActionBar } from '@forgekit/ui';",
+      "importStatement": "import { ActionBar } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/action-bar/action-bar.tsx",
       "parts": [
         "Root",
@@ -2259,7 +2259,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { SidebarNav } from '@forgekit/ui';",
+      "importStatement": "import { SidebarNav } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/sidebar-nav/sidebar-nav.tsx",
       "parts": [
         "Root",
@@ -2282,7 +2282,7 @@
       "engine": "Ark UI Timer",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Timer } from '@forgekit/ui';",
+      "importStatement": "import { Timer } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/timer/timer.tsx",
       "parts": [
         "Root",
@@ -2305,7 +2305,7 @@
       "engine": "Ark UI Marquee",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Marquee } from '@forgekit/ui';",
+      "importStatement": "import { Marquee } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/marquee/marquee.tsx",
       "parts": [
         "Root",
@@ -2327,7 +2327,7 @@
       "engine": "Panda sva",
       "recipeType": "sva",
       "compound": true,
-      "importStatement": "import { Timeline } from '@forgekit/ui';",
+      "importStatement": "import { Timeline } from 'forgekit-ui';",
       "sourcePath": "src/shared/ui/timeline/timeline.tsx",
       "parts": [
         "Root",
@@ -2351,8 +2351,8 @@
       "id": "dashboard-shell",
       "name": "DashboardShell",
       "category": "shells",
-      "importStatement": "import { DashboardShell } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add dashboard-shell",
+      "importStatement": "import { DashboardShell } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add dashboard-shell",
       "sourcePath": "src/shared/blocks/dashboard-shell/dashboard-shell.tsx",
       "primitives": [
         "SidebarNav",
@@ -2370,8 +2370,8 @@
       "id": "master-detail-workspace",
       "name": "MasterDetailWorkspace",
       "category": "shells",
-      "importStatement": "import { MasterDetailWorkspace } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add master-detail-workspace",
+      "importStatement": "import { MasterDetailWorkspace } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add master-detail-workspace",
       "sourcePath": "src/shared/blocks/master-detail-workspace/master-detail-workspace.tsx",
       "primitives": [
         "Splitter",
@@ -2389,8 +2389,8 @@
       "id": "auth-sign-in",
       "name": "AuthSignIn",
       "category": "auth",
-      "importStatement": "import { AuthSignIn } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add auth-sign-in",
+      "importStatement": "import { AuthSignIn } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add auth-sign-in",
       "sourcePath": "src/shared/blocks/auth-sign-in/auth-sign-in.tsx",
       "primitives": [
         "Card",
@@ -2408,8 +2408,8 @@
       "id": "two-factor-verify",
       "name": "TwoFactorVerify",
       "category": "auth",
-      "importStatement": "import { TwoFactorVerify } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add two-factor-verify",
+      "importStatement": "import { TwoFactorVerify } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add two-factor-verify",
       "sourcePath": "src/shared/blocks/two-factor-verify/two-factor-verify.tsx",
       "primitives": [
         "Card",
@@ -2425,8 +2425,8 @@
       "id": "onboarding-wizard",
       "name": "OnboardingWizard",
       "category": "forms",
-      "importStatement": "import { OnboardingWizard } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add onboarding-wizard",
+      "importStatement": "import { OnboardingWizard } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add onboarding-wizard",
       "sourcePath": "src/shared/blocks/onboarding-wizard/onboarding-wizard.tsx",
       "primitives": [
         "Steps",
@@ -2444,8 +2444,8 @@
       "id": "settings-page-section",
       "name": "SettingsPageSection",
       "category": "forms",
-      "importStatement": "import { SettingsPageSection } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add settings-page-section",
+      "importStatement": "import { SettingsPageSection } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add settings-page-section",
       "sourcePath": "src/shared/blocks/settings-page-section/settings-page-section.tsx",
       "primitives": [
         "Fieldset",
@@ -2463,8 +2463,8 @@
       "id": "pricing-section",
       "name": "PricingSection",
       "category": "saas",
-      "importStatement": "import { PricingSection } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add pricing-section",
+      "importStatement": "import { PricingSection } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add pricing-section",
       "sourcePath": "src/shared/blocks/pricing-section/pricing-section.tsx",
       "primitives": [
         "SegmentGroup",
@@ -2480,8 +2480,8 @@
       "id": "data-table-inspector",
       "name": "DataTableInspector",
       "category": "saas",
-      "importStatement": "import { DataTableInspector } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add data-table-inspector",
+      "importStatement": "import { DataTableInspector } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add data-table-inspector",
       "sourcePath": "src/shared/blocks/data-table-inspector/data-table-inspector.tsx",
       "primitives": [
         "Input",
@@ -2499,8 +2499,8 @@
       "id": "ai-chat-workspace",
       "name": "AiChatWorkspace",
       "category": "ai",
-      "importStatement": "import { AiChatWorkspace } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add ai-chat-workspace",
+      "importStatement": "import { AiChatWorkspace } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add ai-chat-workspace",
       "sourcePath": "src/shared/blocks/ai-chat-workspace/ai-chat-workspace.tsx",
       "primitives": [
         "Card",
@@ -2521,8 +2521,8 @@
       "id": "ai-agent-run-inspector",
       "name": "AiAgentRunInspector",
       "category": "ai",
-      "importStatement": "import { AiAgentRunInspector } from '@forgekit/ui/blocks';",
-      "cliCommand": "npx @forgekit/ui add ai-agent-run-inspector",
+      "importStatement": "import { AiAgentRunInspector } from 'forgekit-ui/blocks';",
+      "cliCommand": "npx forgekit-ui add ai-agent-run-inspector",
       "sourcePath": "src/shared/blocks/ai-agent-run-inspector/ai-agent-run-inspector.tsx",
       "primitives": [
         "Card",

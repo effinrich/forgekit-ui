@@ -28,9 +28,9 @@ Use this skill alongside upstream `@ark-ui/mcp`, `@pandacss/mcp`, and `npx skill
 ## CLI Scaffolding
 
 ```bash
-npx @forgekit/ui list
-npx @forgekit/ui add ai-chat-workspace --dir src/components/blocks
-npx @forgekit/ui init-skill
+npx forgekit-ui list
+npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
+npx forgekit-ui init-skill
 ```
 
 ## Component Inventory (84 Components)
@@ -44,7 +44,7 @@ npx @forgekit/ui init-skill
 ## Quick Usage Pattern
 
 ```tsx
-import { Button, Card, Separator, Status } from '@forgekit/ui';
+import { Button, Card, Separator, Status } from 'forgekit-ui';
 
 export function ReleaseCard() {
   return (
@@ -94,6 +94,6 @@ Run `npm run mcp` (stdio) to query live repository state:
 - `get_tokens`: Inspect Obsidian Dark and Alabaster Light semantic tokens and typography scale.
 - `list_blocks`: Filter all 10 free open-code page blocks by category (`shells`, `auth`, `forms`, `saas`, `ai`).
 - `get_block`: Retrieve composed primitives and full TypeScript source for a page block.
-- `validate_snippet`: Lint generated TSX for zero-inline-styles, semantic tokens, valid `@forgekit/ui` imports, and compound anatomy rules.
+- `validate_snippet`: Lint generated TSX for zero-inline-styles, semantic tokens, valid `forgekit-ui` imports, and compound anatomy rules.
 
 MCP Resources: `forgekit://registry`, `forgekit://skill`, `forgekit://llms`, `forgekit://tokens`.

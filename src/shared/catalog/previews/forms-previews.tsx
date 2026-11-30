@@ -167,7 +167,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
     <div className={boxSm}>
       <Field.Root>
         <Field.Label>Preset Namespace</Field.Label>
-        <Field.Input defaultValue="@forgekit/ui" />
+        <Field.Input defaultValue="forgekit-ui" />
         <Field.HelperText>Exported via definePreset() with dark/light semantics.</Field.HelperText>
       </Field.Root>
     </div>

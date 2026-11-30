@@ -87,12 +87,10 @@ function validateForgeKitSnippet(code: string): {
     match = rawHtmlRe.exec(code);
   }
 
-  // 3. Validate named imports from @forgekit/ui or local shared/ui
-  const importRe = /import\s*\{([^}]+)\}\s*from\s*['"](@forgekit\/ui(?:\/blocks)?|\.{1,2}\/(?:\.\.\/)*(?:shared\/)?ui(?:'|")|['"]\.\/shared\/ui)['"]/g;
+  // 3. Validate named imports from forgekit-ui or local shared/ui
   const normalizedImportRe =
-    /import\s*\{([^}]+)\}\s*from\s*['"](@forgekit\/ui(?:\/blocks)?|(?:\.\.?\/)+(?:shared\/)?ui)['"]/g;
+    /import\s*\{([^}]+)\}\s*from\s*['"]((?:@forgekit\/ui|forgekit-ui)(?:\/blocks)?|(?:\.\.?\/)+(?:shared\/)?ui)['"]/g;
   match = normalizedImportRe.exec(code);
-  void importRe;
   while (match !== null) {
     const specifierList = match[1];
     const sourceModule = match[2];
@@ -297,7 +295,7 @@ server.registerTool(
           text: JSON.stringify(
             {
               ...entry,
-              importStatement: `import { ${entry.name} } from '@forgekit/ui';`,
+              importStatement: `import { ${entry.name} } from 'forgekit-ui';`,
               variants: schema.variants,
               defaultVariants: schema.defaultVariants,
               source,
@@ -454,8 +452,8 @@ server.registerTool(
           text: JSON.stringify(
             {
               ...entry,
-              importStatement: `import { ${entry.name} } from '@forgekit/ui/blocks';`,
-              cliCommand: `npx @forgekit/ui add ${entry.id}`,
+              importStatement: `import { ${entry.name} } from 'forgekit-ui/blocks';`,
+              cliCommand: `npx forgekit-ui add ${entry.id}`,
               source,
             },
             null,
@@ -472,7 +470,7 @@ server.registerTool(
   {
     title: 'Validate ForgeKit TSX Snippet',
     description:
-      'Validate generated React/TSX code against ForgeKit UI rules: zero inline styles, valid @forgekit/ui imports, compound sva anatomy (e.g. Separator.Root/Line, Card.Root, Dialog.Root), and semantic-token-only styling.',
+      'Validate generated React/TSX code against ForgeKit UI rules: zero inline styles, valid forgekit-ui imports, compound sva anatomy (e.g. Separator.Root/Line, Card.Root, Dialog.Root), and semantic-token-only styling.',
     inputSchema: {
       code: z.string().min(1).describe('TSX snippet to validate against ForgeKit UI contracts'),
     },

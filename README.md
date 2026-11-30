@@ -4,7 +4,7 @@
 
 # ForgeKit UI
 
-**ForgeKit UI** (`@forgekit/ui`, `effinrich/forgekit-ui`) is a pure **Ark UI v5 + Panda CSS v2** React component kit and open-code Page Blocks library with dual **Obsidian Dark** & **Alabaster High-Contrast Light** semantic tokens, a live Theme Builder & Exporter, and built-in AI/MCP tooling.
+**ForgeKit UI** (`forgekit-ui`, `effinrich/forgekit-ui`) is a pure **Ark UI v5 + Panda CSS v2** React component kit and open-code Page Blocks library with dual **Obsidian Dark** & **Alabaster High-Contrast Light** semantic tokens, a live Theme Builder & Exporter, and built-in AI/MCP tooling.
 
 ## Highlights
 
@@ -32,7 +32,7 @@ Open `http://localhost:3000` to browse the ForgeKit UI docs, interactive compone
 | --- | --- |
 | `npm run dev` | Start Vite dev server on port 3000 |
 | `npm run build` | Production docs build (`vite build` -> `dist/`) |
-| `npm run build:lib` | Build publishable `@forgekit/ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
+| `npm run build:lib` | Build publishable `forgekit-ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
 | `npm run pack:check` | Run `build:lib` and preview exact npm tarball contents (`npm pack --dry-run`) |
 | `npm run panda:codegen` | Regenerate Panda CSS `styled-system/` helpers |
 | `npm run panda:css` | Extract atomic CSS into `src/styles/panda.css` |
@@ -46,21 +46,21 @@ Open `http://localhost:3000` to browse the ForgeKit UI docs, interactive compone
 | `npm run generate:ai` | Regenerate `public/registry.json`, `public/block-sources.json`, `public/llms.txt`, `public/llms-full.txt`, root `SKILL.md`, and TS bindings |
 | `npm run mcp` | Start the local ForgeKit UI stdio MCP server (7 tools + 4 resources) |
 
-## Package Exports & CLI (`@forgekit/ui`)
+## Package Exports & CLI (`forgekit-ui`)
 
 ```tsx
-import '@forgekit/ui/styles.css';
-import { Button, Dialog, SearchSelect } from '@forgekit/ui';
-import { AiChatWorkspace, AiAgentRunInspector, DashboardShell } from '@forgekit/ui/blocks';
+import 'forgekit-ui/styles.css';
+import { Button, Dialog, SearchSelect } from 'forgekit-ui';
+import { AiChatWorkspace, AiAgentRunInspector, DashboardShell } from 'forgekit-ui/blocks';
 ```
 
 Scaffold open-code blocks or install the agent skill directly:
 
 ```bash
 npx skills add effinrich/forgekit-ui
-npx @forgekit/ui list
-npx @forgekit/ui add ai-chat-workspace --dir src/components/blocks
-npx @forgekit/ui init-skill
+npx forgekit-ui list
+npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
+npx forgekit-ui init-skill
 ```
 
 Optional Panda CSS v2 preset integration (`panda.config.ts`):
@@ -68,14 +68,14 @@ Optional Panda CSS v2 preset integration (`panda.config.ts`):
 ```ts
 import { defineConfig } from '@pandacss/dev';
 import presetBase from '@pandacss/preset-base';
-import { forgekitPreset } from '@forgekit/ui/preset';
+import { forgekitPreset } from 'forgekit-ui/preset';
 
 export default defineConfig({
   presets: [presetBase, forgekitPreset],
 });
 ```
 
-Machine-readable AI exports are also bundled in the package: `@forgekit/ui/registry.json`, `@forgekit/ui/SKILL.md`, `@forgekit/ui/llms.txt`, and `@forgekit/ui/llms-full.txt`.
+Machine-readable AI exports are also bundled in the package: `forgekit-ui/registry.json`, `forgekit-ui/SKILL.md`, `forgekit-ui/llms.txt`, and `forgekit-ui/llms-full.txt`.
 
 ## Project Structure
 

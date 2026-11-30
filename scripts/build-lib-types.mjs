@@ -66,5 +66,5 @@ function rewriteStyledSystemImports(dir) {
 
 const rewritten = rewriteStyledSystemImports(typesDir);
 console.log(
-  `Emitted @forgekit/ui TypeScript declarations in dist-lib/types (rewrote styled-system imports in ${rewritten} .d.ts files).`
+  `Emitted forgekit-ui TypeScript declarations in dist-lib/types (rewrote styled-system imports in ${rewritten} .d.ts files).`
 );

@@ -1,6 +1,5 @@
 {
-  "name": "@forgekit/ui",
-  "private": true,
+  "name": "forgekit-ui",
   "version": "0.1.0",
   "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
   "repository": {
@@ -25,6 +24,7 @@
   "module": "./dist-lib/index.js",
   "types": "./dist-lib/types/src/lib/index.d.ts",
   "bin": {
+    "forgekit-ui": "./bin/forgekit.mjs",
     "forgekit": "./bin/forgekit.mjs"
   },
   "exports": {
@@ -92,41 +92,39 @@
       "optional": true
     }
   },
-  "dependencies": {
+  "devDependencies": {
     "@ark-ui/react": "^5.40.1",
     "@google/genai": "^2.4.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@pandacss/dev": "^2.6.0",
     "@pandacss/preset-base": "^2.6.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
     "@storybook/addon-a11y": "11.0.0-beta.3",
     "@storybook/addon-docs": "11.0.0-beta.3",
     "@storybook/addon-vitest": "11.0.0-beta.3",
     "@storybook/react-vite": "11.0.0-beta.3",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser-playwright": "^5.1.1",
     "autoprefixer": "^10.4.21",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "playwright": "^1.65.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
     "storybook": "11.0.0-beta.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vite": "^8.3.0",
+    "vitest": "^5.1.1",
+    "zod": "^4.6.7"
   }
 }

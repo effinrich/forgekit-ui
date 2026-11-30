@@ -6,7 +6,7 @@
 2. **Pure Panda CSS v2**: Use `css()`, `cva()`, `sva()`, and `createSlotRecipeContext` backed by `forgekitPreset` / `obsidianPreset`.
 3. **Headless State Machines**: Interactive primitives wrap `@ark-ui/react@5.40.1` subpaths.
 4. **Dual-Theme Semantics**: Toggle `data-theme="obsidian"` + `.dark` vs `data-theme="light"` + `.light` on `document.documentElement`.
-5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool on generated TSX to verify zero inline styles, valid `@forgekit/ui` imports, semantic tokens, and compound anatomy.
+5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool on generated TSX to verify zero inline styles, valid `forgekit-ui` imports, semantic tokens, and compound anatomy.
 
 ## Semantic Color Tokens
 
@@ -36,7 +36,7 @@
 
 - **ID**: `dashboard-shell`
 - **Category**: shells
-- **CLI Scaffold**: `npx @forgekit/ui add dashboard-shell`
+- **CLI Scaffold**: `npx forgekit-ui add dashboard-shell`
 - **Primitives Composed**: `SidebarNav`, `Drawer`, `Avatar`, `Menu`, `Stat`, `Table`, `Badge`, `Button`
 - **Source**: `src/shared/blocks/dashboard-shell/dashboard-shell.tsx`
 - **Summary**: Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table.
@@ -45,7 +45,7 @@
 
 - **ID**: `master-detail-workspace`
 - **Category**: shells
-- **CLI Scaffold**: `npx @forgekit/ui add master-detail-workspace`
+- **CLI Scaffold**: `npx forgekit-ui add master-detail-workspace`
 - **Primitives Composed**: `Splitter`, `Input`, `Listbox`, `Card`, `Badge`, `Status`, `ActionBar`, `Button`
 - **Source**: `src/shared/blocks/master-detail-workspace/master-detail-workspace.tsx`
 - **Summary**: Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar.
@@ -54,7 +54,7 @@
 
 - **ID**: `auth-sign-in`
 - **Category**: auth
-- **CLI Scaffold**: `npx @forgekit/ui add auth-sign-in`
+- **CLI Scaffold**: `npx forgekit-ui add auth-sign-in`
 - **Primitives Composed**: `Card`, `Tabs`, `Field`, `PasswordInput`, `Checkbox`, `Separator`, `Alert`, `Button`
 - **Source**: `src/shared/blocks/auth-sign-in/auth-sign-in.tsx`
 - **Summary**: Sign-in and account registration card with Tabs, validated Field inputs, PasswordInput reveal toggle, Checkbox, and SSO Separator.
@@ -63,7 +63,7 @@
 
 - **ID**: `two-factor-verify`
 - **Category**: auth
-- **CLI Scaffold**: `npx @forgekit/ui add two-factor-verify`
+- **CLI Scaffold**: `npx forgekit-ui add two-factor-verify`
 - **Primitives Composed**: `Card`, `PinInput`, `Timer`, `Alert`, `Button`, `Separator`
 - **Source**: `src/shared/blocks/two-factor-verify/two-factor-verify.tsx`
 - **Summary**: Six-digit MFA verification card composing PinInput, live resend countdown Timer, backup-code toggle, and status Alert.
@@ -72,7 +72,7 @@
 
 - **ID**: `onboarding-wizard`
 - **Category**: forms
-- **CLI Scaffold**: `npx @forgekit/ui add onboarding-wizard`
+- **CLI Scaffold**: `npx forgekit-ui add onboarding-wizard`
 - **Primitives Composed**: `Steps`, `Field`, `Select`, `TagsInput`, `Card`, `Badge`, `Alert`, `Button`
 - **Source**: `src/shared/blocks/onboarding-wizard/onboarding-wizard.tsx`
 - **Summary**: Interactive 3-step workspace onboarding flow using Steps, Field, Select, TagsInput team invites, and review confirmation.
@@ -81,7 +81,7 @@
 
 - **ID**: `settings-page-section`
 - **Category**: forms
-- **CLI Scaffold**: `npx @forgekit/ui add settings-page-section`
+- **CLI Scaffold**: `npx forgekit-ui add settings-page-section`
 - **Primitives Composed**: `Fieldset`, `Field`, `FileUpload`, `Switch`, `AlertDialog`, `Card`, `Alert`, `Button`
 - **Source**: `src/shared/blocks/settings-page-section/settings-page-section.tsx`
 - **Summary**: Account and workspace settings layout with Fieldset, Avatar FileUpload, notification Switch rows, and AlertDialog danger zone.
@@ -90,7 +90,7 @@
 
 - **ID**: `pricing-section`
 - **Category**: saas
-- **CLI Scaffold**: `npx @forgekit/ui add pricing-section`
+- **CLI Scaffold**: `npx forgekit-ui add pricing-section`
 - **Primitives Composed**: `SegmentGroup`, `Card`, `Badge`, `Separator`, `Alert`, `Button`
 - **Source**: `src/shared/blocks/pricing-section/pricing-section.tsx`
 - **Summary**: Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback.
@@ -99,7 +99,7 @@
 
 - **ID**: `data-table-inspector`
 - **Category**: saas
-- **CLI Scaffold**: `npx @forgekit/ui add data-table-inspector`
+- **CLI Scaffold**: `npx forgekit-ui add data-table-inspector`
 - **Primitives Composed**: `Input`, `Select`, `Table`, `Pagination`, `Drawer`, `Badge`, `Status`, `Button`
 - **Source**: `src/shared/blocks/data-table-inspector/data-table-inspector.tsx`
 - **Summary**: Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record.
@@ -108,7 +108,7 @@
 
 - **ID**: `ai-chat-workspace`
 - **Category**: ai
-- **CLI Scaffold**: `npx @forgekit/ui add ai-chat-workspace`
+- **CLI Scaffold**: `npx forgekit-ui add ai-chat-workspace`
 - **Primitives Composed**: `Card`, `Avatar`, `Select`, `Collapsible`, `HoverCard`, `Clipboard`, `Textarea`, `Separator`, `Status`, `Badge`, `Button`
 - **Source**: `src/shared/blocks/ai-chat-workspace/ai-chat-workspace.tsx`
 - **Summary**: Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters.
@@ -117,7 +117,7 @@
 
 - **ID**: `ai-agent-run-inspector`
 - **Category**: ai
-- **CLI Scaffold**: `npx @forgekit/ui add ai-agent-run-inspector`
+- **CLI Scaffold**: `npx forgekit-ui add ai-agent-run-inspector`
 - **Primitives Composed**: `Card`, `Progress`, `Tabs`, `Collapsible`, `JsonTreeView`, `Status`, `Clipboard`, `Separator`, `Badge`, `Button`
 - **Source**: `src/shared/blocks/ai-agent-run-inspector/ai-agent-run-inspector.tsx`
 - **Summary**: Multi-step MCP agent execution inspector with context token budget Progress bar, status filter Tabs, Collapsible tool steps, live JsonTreeView payloads, and trace export.
@@ -136,7 +136,7 @@
 - **Summary**: Primary, outline, ghost, and danger actions with focus-visible rings.
 
 ```tsx
-import { Button } from '@forgekit/ui';
+import { Button } from 'forgekit-ui';
 
 <Button variant="solid" size="md">Save Changes</Button>
 ```
@@ -152,7 +152,7 @@ import { Button } from '@forgekit/ui';
 - **Summary**: Square icon-only trigger requiring an accessible aria-label.
 
 ```tsx
-import { IconButton } from '@forgekit/ui';
+import { IconButton } from 'forgekit-ui';
 
 <IconButton variant="outline" aria-label="Add item"><Plus /></IconButton>
 ```
@@ -168,7 +168,7 @@ import { IconButton } from '@forgekit/ui';
 - **Summary**: Compact status indicator with neutral, emerald, amber, and crimson tones.
 
 ```tsx
-import { Badge } from '@forgekit/ui';
+import { Badge } from 'forgekit-ui';
 
 <Badge tone="emerald">Verified</Badge>
 ```
@@ -184,7 +184,7 @@ import { Badge } from '@forgekit/ui';
 - **Summary**: Semantic body typography supporting size and tone variants.
 
 ```tsx
-import { Text } from '@forgekit/ui';
+import { Text } from 'forgekit-ui';
 
 <Text size="sm" tone="muted">Statically extracted via Panda CSS v2.</Text>
 ```
@@ -200,7 +200,7 @@ import { Text } from '@forgekit/ui';
 - **Summary**: Display headings rendered in Plus Jakarta Sans with balanced wrapping.
 
 ```tsx
-import { Heading } from '@forgekit/ui';
+import { Heading } from 'forgekit-ui';
 
 <Heading size="lg">Semantic Design Tokens</Heading>
 ```
@@ -216,7 +216,7 @@ import { Heading } from '@forgekit/ui';
 - **Summary**: Consistent sizing and semantic color wrapper for SVG icons.
 
 ```tsx
-import { Icon } from '@forgekit/ui';
+import { Icon } from 'forgekit-ui';
 
 <Icon size="md" tone="accent"><Sparkles /></Icon>
 ```
@@ -232,7 +232,7 @@ import { Icon } from '@forgekit/ui';
 - **Summary**: Accessible inline navigation link with hover underline and accent tones.
 
 ```tsx
-import { Link } from '@forgekit/ui';
+import { Link } from 'forgekit-ui';
 
 <Link href="#tokens" tone="accent">Inspect tokens</Link>
 ```
@@ -248,7 +248,7 @@ import { Link } from '@forgekit/ui';
 - **Summary**: Inline monospace code token rendered in JetBrains Mono.
 
 ```tsx
-import { Code } from '@forgekit/ui';
+import { Code } from 'forgekit-ui';
 
 <Code>definePreset(obsidianPreset)</Code>
 ```
@@ -264,7 +264,7 @@ import { Code } from '@forgekit/ui';
 - **Summary**: Keyboard shortcut keycap with subtle border elevation.
 
 ```tsx
-import { Kbd } from '@forgekit/ui';
+import { Kbd } from 'forgekit-ui';
 
 <Kbd>⌘K</Kbd>
 ```
@@ -280,7 +280,7 @@ import { Kbd } from '@forgekit/ui';
 - **Summary**: Single-line text input with size variants and semantic invalid state.
 
 ```tsx
-import { Input } from '@forgekit/ui';
+import { Input } from 'forgekit-ui';
 
 <Input size="md" placeholder="Search components..." />
 ```
@@ -296,7 +296,7 @@ import { Input } from '@forgekit/ui';
 - **Summary**: Multi-line text area with focus-visible and resize constraints.
 
 ```tsx
-import { Textarea } from '@forgekit/ui';
+import { Textarea } from 'forgekit-ui';
 
 <Textarea rows={3} placeholder="Document token rationale..." />
 ```
@@ -311,7 +311,7 @@ import { Textarea } from '@forgekit/ui';
 - **Summary**: Accessible form field linking label, helper text, and error message via ARIA.
 
 ```tsx
-import { Field } from '@forgekit/ui';
+import { Field } from 'forgekit-ui';
 
 <Field.Root>
   <Field.Label>Package Name</Field.Label>
@@ -330,7 +330,7 @@ import { Field } from '@forgekit/ui';
 - **Summary**: Tri-state accessible checkbox with data-state checked styling.
 
 ```tsx
-import { Checkbox } from '@forgekit/ui';
+import { Checkbox } from 'forgekit-ui';
 
 <Checkbox.Root defaultChecked>
   <Checkbox.Control><Checkbox.Indicator><Check /></Checkbox.Indicator></Checkbox.Control>
@@ -349,7 +349,7 @@ import { Checkbox } from '@forgekit/ui';
 - **Summary**: Binary toggle switch animated strictly via compositor transform.
 
 ```tsx
-import { Switch } from '@forgekit/ui';
+import { Switch } from 'forgekit-ui';
 
 <Switch.Root>
   <Switch.Control><Switch.Thumb /></Switch.Control>
@@ -368,7 +368,7 @@ import { Switch } from '@forgekit/ui';
 - **Summary**: Arrow-key navigable radio group with roving focus.
 
 ```tsx
-import { RadioGroup } from '@forgekit/ui';
+import { RadioGroup } from 'forgekit-ui';
 
 <RadioGroup.Root defaultValue="obsidian">
   <RadioGroup.Item value="obsidian">
@@ -390,7 +390,7 @@ import { RadioGroup } from '@forgekit/ui';
 - **Summary**: Type-safe generic listbox select powered by createListCollection.
 
 ```tsx
-import { Select } from '@forgekit/ui';
+import { Select } from 'forgekit-ui';
 
 <Select.Root collection={collection}>
   <Select.Control><Select.Trigger><Select.ValueText /></Select.Trigger></Select.Control>
@@ -408,7 +408,7 @@ import { Select } from '@forgekit/ui';
 - **Summary**: Searchable autocomplete combobox with live collection filtering.
 
 ```tsx
-import { Combobox } from '@forgekit/ui';
+import { Combobox } from 'forgekit-ui';
 
 <Combobox.Root collection={collection} onInputValueChange={onFilter}>
   <Combobox.Control><Combobox.Input /><Combobox.Trigger /></Combobox.Control>
@@ -426,7 +426,7 @@ import { Combobox } from '@forgekit/ui';
 - **Summary**: Keyboard-accessible range slider with live value readout.
 
 ```tsx
-import { Slider } from '@forgekit/ui';
+import { Slider } from 'forgekit-ui';
 
 <Slider.Root defaultValue={[65]}>
   <Slider.Control><Slider.Track><Slider.Range /></Slider.Track><Slider.Thumb index={0} /></Slider.Control>
@@ -443,7 +443,7 @@ import { Slider } from '@forgekit/ui';
 - **Summary**: Precision numeric stepper with min/max clamping and spin buttons.
 
 ```tsx
-import { NumberInput } from '@forgekit/ui';
+import { NumberInput } from 'forgekit-ui';
 
 <NumberInput.Root defaultValue="42" min={1} max={100}>
   <NumberInput.Control><NumberInput.Input /></NumberInput.Control>
@@ -460,7 +460,7 @@ import { NumberInput } from '@forgekit/ui';
 - **Summary**: Segmented OTP / verification code input with auto-advance and paste support.
 
 ```tsx
-import { PinInput } from '@forgekit/ui';
+import { PinInput } from 'forgekit-ui';
 
 <PinInput.Root count={4}>
   <PinInput.Control>{[0, 1, 2, 3].map((i) => <PinInput.Input key={i} index={i} />)}</PinInput.Control>
@@ -477,7 +477,7 @@ import { PinInput } from '@forgekit/ui';
 - **Summary**: Calendar date picker with keyboard grid navigation and month/year views.
 
 ```tsx
-import { DatePicker } from '@forgekit/ui';
+import { DatePicker } from 'forgekit-ui';
 
 <DatePicker.Root>
   <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger /></DatePicker.Control>
@@ -495,7 +495,7 @@ import { DatePicker } from '@forgekit/ui';
 - **Summary**: Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.
 
 ```tsx
-import { Dialog } from '@forgekit/ui';
+import { Dialog } from 'forgekit-ui';
 
 <Dialog.Root>
   <Dialog.Trigger>Open Dialog</Dialog.Trigger>
@@ -515,7 +515,7 @@ import { Dialog } from '@forgekit/ui';
 - **Summary**: Edge-docked slide-over sheet supporting left and right placements.
 
 ```tsx
-import { Drawer } from '@forgekit/ui';
+import { Drawer } from 'forgekit-ui';
 
 <Drawer.Root placement="right">
   <Drawer.Trigger>Inspect</Drawer.Trigger>
@@ -534,7 +534,7 @@ import { Drawer } from '@forgekit/ui';
 - **Summary**: Anchored floating panel with collision detection and outside-click dismissal.
 
 ```tsx
-import { Popover } from '@forgekit/ui';
+import { Popover } from 'forgekit-ui';
 
 <Popover.Root>
   <Popover.Trigger>Details</Popover.Trigger>
@@ -552,7 +552,7 @@ import { Popover } from '@forgekit/ui';
 - **Summary**: Hover and focus micro-hint with configurable open delay.
 
 ```tsx
-import { Tooltip } from '@forgekit/ui';
+import { Tooltip } from 'forgekit-ui';
 
 <Tooltip.Root>
   <Tooltip.Trigger>Hover</Tooltip.Trigger>
@@ -570,7 +570,7 @@ import { Tooltip } from '@forgekit/ui';
 - **Summary**: Rich preview surface revealed on pointer hover or keyboard focus.
 
 ```tsx
-import { HoverCard } from '@forgekit/ui';
+import { HoverCard } from 'forgekit-ui';
 
 <HoverCard.Root>
   <HoverCard.Trigger asChild><a href="#ark">@ark-ui/react</a></HoverCard.Trigger>
@@ -588,7 +588,7 @@ import { HoverCard } from '@forgekit/ui';
 - **Summary**: Dropdown action menu with typeahead search and arrow-key navigation.
 
 ```tsx
-import { Menu } from '@forgekit/ui';
+import { Menu } from 'forgekit-ui';
 
 <Menu.Root onSelect={handleSelect}>
   <Menu.Trigger>Actions</Menu.Trigger>
@@ -606,7 +606,7 @@ import { Menu } from '@forgekit/ui';
 - **Summary**: Imperative toast queue with accessible live regions and auto-dismiss.
 
 ```tsx
-import { Toast } from '@forgekit/ui';
+import { Toast } from 'forgekit-ui';
 
 const toaster = createToaster({ placement: 'bottom-end' });
 toaster.create({ title: 'Copied', type: 'success' });
@@ -623,7 +623,7 @@ toaster.create({ title: 'Copied', type: 'success' });
 - **Summary**: Inline contextual callout supporting info, success, warning, and danger tones.
 
 ```tsx
-import { Alert } from '@forgekit/ui';
+import { Alert } from 'forgekit-ui';
 
 <Alert.Root tone="success" role="alert">
   <Alert.Content><Alert.Title>Ready</Alert.Title><Alert.Description>Dual-theme verified.</Alert.Description></Alert.Content>
@@ -640,7 +640,7 @@ import { Alert } from '@forgekit/ui';
 - **Summary**: Accessible tabbed panel switching with active indicator border.
 
 ```tsx
-import { Tabs } from '@forgekit/ui';
+import { Tabs } from 'forgekit-ui';
 
 <Tabs.Root defaultValue="tokens">
   <Tabs.List><Tabs.Trigger value="tokens">Tokens</Tabs.Trigger></Tabs.List>
@@ -659,7 +659,7 @@ import { Tabs } from '@forgekit/ui';
 - **Summary**: Collapsible disclosure stack supporting single or multiple open panels.
 
 ```tsx
-import { Accordion } from '@forgekit/ui';
+import { Accordion } from 'forgekit-ui';
 
 <Accordion.Root collapsible>
   <Accordion.Item value="preset">
@@ -679,7 +679,7 @@ import { Accordion } from '@forgekit/ui';
 - **Summary**: Page sequence navigation with automatic ellipsis truncation.
 
 ```tsx
-import { Pagination } from '@forgekit/ui';
+import { Pagination } from 'forgekit-ui';
 
 <Pagination.Root count={120} pageSize={10} siblingCount={1}>...</Pagination.Root>
 ```
@@ -694,7 +694,7 @@ import { Pagination } from '@forgekit/ui';
 - **Summary**: Compact segmented mode selector styled via data-state="checked".
 
 ```tsx
-import { SegmentGroup } from '@forgekit/ui';
+import { SegmentGroup } from 'forgekit-ui';
 
 <SegmentGroup.Root defaultValue="all">
   <SegmentGroup.Item value="all"><SegmentGroup.ItemText>All</SegmentGroup.ItemText><SegmentGroup.ItemHiddenInput /></SegmentGroup.Item>
@@ -711,7 +711,7 @@ import { SegmentGroup } from '@forgekit/ui';
 - **Summary**: Multi-step guided workflow indicator with completion states.
 
 ```tsx
-import { Steps } from '@forgekit/ui';
+import { Steps } from 'forgekit-ui';
 
 <Steps.Root count={3} defaultStep={0}>...</Steps.Root>
 ```
@@ -726,7 +726,7 @@ import { Steps } from '@forgekit/ui';
 - **Summary**: Hierarchical keyboard-navigable tree view backed by createTreeCollection.
 
 ```tsx
-import { TreeView } from '@forgekit/ui';
+import { TreeView } from 'forgekit-ui';
 
 <TreeView.Root collection={treeCollection}><TreeView.Tree>...</TreeView.Tree></TreeView.Root>
 ```
@@ -742,7 +742,7 @@ import { TreeView } from '@forgekit/ui';
 - **Summary**: Structured single-elevation panel with semantic header, body, and footer slots.
 
 ```tsx
-import { Card } from '@forgekit/ui';
+import { Card } from 'forgekit-ui';
 
 <Card.Root>
   <Card.Header><Card.Title>Preset</Card.Title></Card.Header>
@@ -760,7 +760,7 @@ import { Card } from '@forgekit/ui';
 - **Summary**: High-density data table with tabular numerals and subtle row hover state.
 
 ```tsx
-import { Table } from '@forgekit/ui';
+import { Table } from 'forgekit-ui';
 
 <Table.Root>
   <Table.Head><Table.Row><Table.Header>Token</Table.Header></Table.Row></Table.Head>
@@ -779,7 +779,7 @@ import { Table } from '@forgekit/ui';
 - **Summary**: User avatar with graceful initials fallback across sm, md, and lg sizes.
 
 ```tsx
-import { Avatar } from '@forgekit/ui';
+import { Avatar } from 'forgekit-ui';
 
 <Avatar.Root size="md"><Avatar.Fallback>DS</Avatar.Fallback></Avatar.Root>
 ```
@@ -795,7 +795,7 @@ import { Avatar } from '@forgekit/ui';
 - **Summary**: Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.
 
 ```tsx
-import { Progress } from '@forgekit/ui';
+import { Progress } from 'forgekit-ui';
 
 <Progress.Root value={80} min={0} max={100}>
   <Progress.Track><Progress.Range /></Progress.Track>
@@ -813,7 +813,7 @@ import { Progress } from '@forgekit/ui';
 - **Summary**: Loading shimmer placeholder with composable height and width variants.
 
 ```tsx
-import { Skeleton } from '@forgekit/ui';
+import { Skeleton } from 'forgekit-ui';
 
 <Skeleton height="sm" width="half" />
 ```
@@ -829,7 +829,7 @@ import { Skeleton } from '@forgekit/ui';
 - **Summary**: Accessible status spinner using Panda keyframe rotation.
 
 ```tsx
-import { Spinner } from '@forgekit/ui';
+import { Spinner } from 'forgekit-ui';
 
 <Spinner size="md" label="Loading tokens" />
 ```
@@ -844,7 +844,7 @@ import { Spinner } from '@forgekit/ui';
 - **Summary**: Pointer and keyboard resizable split-pane layout container.
 
 ```tsx
-import { Splitter } from '@forgekit/ui';
+import { Splitter } from 'forgekit-ui';
 
 <Splitter.Root panels={[{ id: 'a' }, { id: 'b' }]} defaultSize={[50, 50]}>
   <Splitter.Panel id="a">Left</Splitter.Panel>
@@ -863,7 +863,7 @@ import { Splitter } from '@forgekit/ui';
 - **Summary**: Copy-to-clipboard control with timed copied feedback indicator.
 
 ```tsx
-import { Clipboard } from '@forgekit/ui';
+import { Clipboard } from 'forgekit-ui';
 
 <Clipboard.Root value="npm i @ark-ui/react @pandacss/dev">
   <Clipboard.Control><Clipboard.Input readOnly /><Clipboard.Trigger>Copy</Clipboard.Trigger></Clipboard.Control>
@@ -880,7 +880,7 @@ import { Clipboard } from '@forgekit/ui';
 - **Summary**: Button-triggered popover menu with internal search box, match highlighting, and clear action.
 
 ```tsx
-import { SearchSelect } from '@forgekit/ui';
+import { SearchSelect } from 'forgekit-ui';
 
 <SearchSelect label="Stack Primitive" options={options} placeholder="Choose..." />
 ```
@@ -895,7 +895,7 @@ import { SearchSelect } from '@forgekit/ui';
 - **Summary**: Multi-tag chip input with keyboard creation, backspace removal, and inline edit.
 
 ```tsx
-import { TagsInput } from '@forgekit/ui';
+import { TagsInput } from 'forgekit-ui';
 
 <TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>...</TagsInput.Root>
 ```
@@ -910,7 +910,7 @@ import { TagsInput } from '@forgekit/ui';
 - **Summary**: Accessible password field with show/hide visibility toggle.
 
 ```tsx
-import { PasswordInput } from '@forgekit/ui';
+import { PasswordInput } from 'forgekit-ui';
 
 <PasswordInput.Root>
   <PasswordInput.Label>Token</PasswordInput.Label>
@@ -928,7 +928,7 @@ import { PasswordInput } from '@forgekit/ui';
 - **Summary**: Drag-and-drop file upload zone with accepted file list and delete actions.
 
 ```tsx
-import { FileUpload } from '@forgekit/ui';
+import { FileUpload } from 'forgekit-ui';
 
 <FileUpload.Root maxFiles={3}><FileUpload.Dropzone><FileUpload.Trigger>Browse</FileUpload.Trigger></FileUpload.Dropzone></FileUpload.Root>
 ```
@@ -943,7 +943,7 @@ import { FileUpload } from '@forgekit/ui';
 - **Summary**: Single or multi-select toolbar toggle buttons with pressed state styling.
 
 ```tsx
-import { ToggleGroup } from '@forgekit/ui';
+import { ToggleGroup } from 'forgekit-ui';
 
 <ToggleGroup.Root defaultValue={['left']}><ToggleGroup.Item value="left">Left</ToggleGroup.Item></ToggleGroup.Root>
 ```
@@ -958,7 +958,7 @@ import { ToggleGroup } from '@forgekit/ui';
 - **Summary**: Semantic HTML fieldset and legend wrapper with shared helper and error messaging.
 
 ```tsx
-import { Fieldset } from '@forgekit/ui';
+import { Fieldset } from 'forgekit-ui';
 
 <Fieldset.Root><Fieldset.Legend>Preset Metadata</Fieldset.Legend><Fieldset.HelperText>...</Fieldset.HelperText></Fieldset.Root>
 ```
@@ -973,7 +973,7 @@ import { Fieldset } from '@forgekit/ui';
 - **Summary**: Inline click-to-edit text field with Save and Cancel triggers.
 
 ```tsx
-import { Editable } from '@forgekit/ui';
+import { Editable } from 'forgekit-ui';
 
 <Editable.Root defaultValue="ForgeKit UI"><Editable.Area><Editable.Input /><Editable.Preview /></Editable.Area></Editable.Root>
 ```
@@ -988,7 +988,7 @@ import { Editable } from '@forgekit/ui';
 - **Summary**: Destructive confirmation dialog enforcing role="alertdialog" and explicit user confirmation.
 
 ```tsx
-import { AlertDialog } from '@forgekit/ui';
+import { AlertDialog } from 'forgekit-ui';
 
 <AlertDialog.Root><AlertDialog.Trigger>Delete</AlertDialog.Trigger>...</AlertDialog.Root>
 ```
@@ -1003,7 +1003,7 @@ import { AlertDialog } from '@forgekit/ui';
 - **Summary**: Searchable ⌘K command launcher with Highlight match indicators and keyboard navigation.
 
 ```tsx
-import { CommandPalette } from '@forgekit/ui';
+import { CommandPalette } from 'forgekit-ui';
 
 <CommandPalette actions={actions} onSelectAction={handleRun} />
 ```
@@ -1018,7 +1018,7 @@ import { CommandPalette } from '@forgekit/ui';
 - **Summary**: Right-click context menu supporting checkable and radio menu items.
 
 ```tsx
-import { ContextMenu } from '@forgekit/ui';
+import { ContextMenu } from 'forgekit-ui';
 
 <ContextMenu.Root><ContextMenu.ContextTrigger>Right-click</ContextMenu.ContextTrigger>...</ContextMenu.Root>
 ```
@@ -1033,7 +1033,7 @@ import { ContextMenu } from '@forgekit/ui';
 - **Summary**: Animated single-panel disclosure with smooth height transition and rotating chevron.
 
 ```tsx
-import { Collapsible } from '@forgekit/ui';
+import { Collapsible } from 'forgekit-ui';
 
 <Collapsible.Root><Collapsible.Trigger>Details</Collapsible.Trigger><Collapsible.Content>...</Collapsible.Content></Collapsible.Root>
 ```
@@ -1048,7 +1048,7 @@ import { Collapsible } from '@forgekit/ui';
 - **Summary**: Accessible top-bar dropdown navigation menu with keyboard arrow traversal.
 
 ```tsx
-import { NavigationMenu } from '@forgekit/ui';
+import { NavigationMenu } from 'forgekit-ui';
 
 <NavigationMenu.Root><NavigationMenu.List><NavigationMenu.Item value="docs">...</NavigationMenu.Item></NavigationMenu.List></NavigationMenu.Root>
 ```
@@ -1063,7 +1063,7 @@ import { NavigationMenu } from '@forgekit/ui';
 - **Summary**: Cross-browser custom styled scroll container backed by Ark UI ScrollArea.
 
 ```tsx
-import { ScrollArea } from '@forgekit/ui';
+import { ScrollArea } from 'forgekit-ui';
 
 <ScrollArea.Root><ScrollArea.Viewport><ScrollArea.Content>...</ScrollArea.Content></ScrollArea.Viewport><ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar></ScrollArea.Root>
 ```
@@ -1079,7 +1079,7 @@ import { ScrollArea } from '@forgekit/ui';
 - **Summary**: Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.
 
 ```tsx
-import { Separator } from '@forgekit/ui';
+import { Separator } from 'forgekit-ui';
 
 <Separator.Root tone="strong"><Separator.Line /><Separator.Label>Section</Separator.Label><Separator.Line /></Separator.Root>
 ```
@@ -1095,7 +1095,7 @@ import { Separator } from '@forgekit/ui';
 - **Summary**: Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.
 
 ```tsx
-import { Toggle } from '@forgekit/ui';
+import { Toggle } from 'forgekit-ui';
 
 <Toggle.Root variant="outline" aria-label="Pin"><Toggle.Indicator>Pinned</Toggle.Indicator></Toggle.Root>
 ```
@@ -1111,7 +1111,7 @@ import { Toggle } from '@forgekit/ui';
 - **Summary**: Theme-adaptive SVG QR code generator with built-in SVG download trigger.
 
 ```tsx
-import { QrCode } from '@forgekit/ui';
+import { QrCode } from 'forgekit-ui';
 
 <QrCode.Root value="https://obsidian-ui.dev"><QrCode.Frame><QrCode.Pattern /></QrCode.Frame></QrCode.Root>
 ```
@@ -1126,7 +1126,7 @@ import { QrCode } from '@forgekit/ui';
 - **Summary**: Standalone accessible scrollable option list with grouped items and multi-select support.
 
 ```tsx
-import { Listbox } from '@forgekit/ui';
+import { Listbox } from 'forgekit-ui';
 
 <Listbox.Root collection={collection} selectionMode="multiple"><Listbox.Content>...</Listbox.Content></Listbox.Root>
 ```
@@ -1141,7 +1141,7 @@ import { Listbox } from '@forgekit/ui';
 - **Summary**: Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.
 
 ```tsx
-import { ColorPicker } from '@forgekit/ui';
+import { ColorPicker } from 'forgekit-ui';
 
 <ColorPicker.Root defaultValue={parseColor('#10B981')}><ColorPicker.Control>...</ColorPicker.Control></ColorPicker.Root>
 ```
@@ -1156,7 +1156,7 @@ import { ColorPicker } from '@forgekit/ui';
 - **Summary**: Keyboard-navigable star rating input with accessible radio semantics and highlight state.
 
 ```tsx
-import { RatingGroup } from '@forgekit/ui';
+import { RatingGroup } from 'forgekit-ui';
 
 <RatingGroup.Root count={5} defaultValue={4}><RatingGroup.Control>...</RatingGroup.Control></RatingGroup.Root>
 ```
@@ -1171,7 +1171,7 @@ import { RatingGroup } from '@forgekit/ui';
 - **Summary**: Draggable, resizable floating inspector window with minimize, maximize, and close stages.
 
 ```tsx
-import { FloatingPanel } from '@forgekit/ui';
+import { FloatingPanel } from 'forgekit-ui';
 
 <FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}><FloatingPanel.Trigger>Inspect</FloatingPanel.Trigger>...</FloatingPanel.Root>
 ```
@@ -1187,7 +1187,7 @@ import { FloatingPanel } from '@forgekit/ui';
 - **Summary**: Full-width system announcement strip with five semantic tones and dismissible action slot.
 
 ```tsx
-import { Banner } from '@forgekit/ui';
+import { Banner } from 'forgekit-ui';
 
 <Banner.Root tone="success"><Banner.Content><Banner.Title>v2 Ready</Banner.Title></Banner.Content></Banner.Root>
 ```
@@ -1202,7 +1202,7 @@ import { Banner } from '@forgekit/ui';
 - **Summary**: Semantic navigation trail with aria-current page indicator and chevron separators.
 
 ```tsx
-import { Breadcrumb } from '@forgekit/ui';
+import { Breadcrumb } from 'forgekit-ui';
 
 <Breadcrumb.Root aria-label="Breadcrumb"><Breadcrumb.List>...</Breadcrumb.List></Breadcrumb.Root>
 ```
@@ -1217,7 +1217,7 @@ import { Breadcrumb } from '@forgekit/ui';
 - **Summary**: Active-heading Table of Contents navigator with depth indentation and focus indicator.
 
 ```tsx
-import { Toc } from '@forgekit/ui';
+import { Toc } from 'forgekit-ui';
 
 <Toc.Root items={headings}><Toc.Nav><Toc.Title>On This Page</Toc.Title><Toc.List>...</Toc.List></Toc.Nav></Toc.Root>
 ```
@@ -1233,7 +1233,7 @@ import { Toc } from '@forgekit/ui';
 - **Summary**: KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.
 
 ```tsx
-import { Stat } from '@forgekit/ui';
+import { Stat } from 'forgekit-ui';
 
 <Stat.Root><Stat.Label>Components</Stat.Label><Stat.ValueRow><Stat.ValueText>70</Stat.ValueText></Stat.ValueRow></Stat.Root>
 ```
@@ -1249,7 +1249,7 @@ import { Stat } from '@forgekit/ui';
 - **Summary**: Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.
 
 ```tsx
-import { EmptyState } from '@forgekit/ui';
+import { EmptyState } from 'forgekit-ui';
 
 <EmptyState.Root size="md"><EmptyState.Title>No presets yet</EmptyState.Title><EmptyState.Actions>...</EmptyState.Actions></EmptyState.Root>
 ```
@@ -1264,7 +1264,7 @@ import { EmptyState } from '@forgekit/ui';
 - **Summary**: Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.
 
 ```tsx
-import { Carousel } from '@forgekit/ui';
+import { Carousel } from 'forgekit-ui';
 
 <Carousel.Root slideCount={3}><Carousel.ItemGroup>...</Carousel.ItemGroup><Carousel.Control>...</Carousel.Control></Carousel.Root>
 ```
@@ -1279,7 +1279,7 @@ import { Carousel } from '@forgekit/ui';
 - **Summary**: Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.
 
 ```tsx
-import { JsonTreeView } from '@forgekit/ui';
+import { JsonTreeView } from 'forgekit-ui';
 
 <JsonTreeView.Root data={tokens} defaultExpandedDepth={2}><JsonTreeView.Tree /></JsonTreeView.Root>
 ```
@@ -1295,7 +1295,7 @@ import { JsonTreeView } from '@forgekit/ui';
 - **Summary**: One-click client-side file export trigger supporting strings, Blobs, and lazy async generators.
 
 ```tsx
-import { DownloadTrigger } from '@forgekit/ui';
+import { DownloadTrigger } from 'forgekit-ui';
 
 <DownloadTrigger data={json} fileName="tokens.json" mimeType="application/json">Export JSON</DownloadTrigger>
 ```
@@ -1310,7 +1310,7 @@ import { DownloadTrigger } from '@forgekit/ui';
 - **Summary**: Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.
 
 ```tsx
-import { Swap } from '@forgekit/ui';
+import { Swap } from 'forgekit-ui';
 
 <Swap.Root swap={active}><Swap.Indicator type="on">...</Swap.Indicator><Swap.Indicator type="off">...</Swap.Indicator></Swap.Root>
 ```
@@ -1326,7 +1326,7 @@ import { Swap } from '@forgekit/ui';
 - **Summary**: Live presence and system health indicator dot with optional pulsing ring and semantic tones.
 
 ```tsx
-import { Status } from '@forgekit/ui';
+import { Status } from 'forgekit-ui';
 
 <Status.Root tone="emerald"><Status.Dot><Status.Pulse /></Status.Dot><Status.Label>Operational</Status.Label></Status.Root>
 ```
@@ -1341,7 +1341,7 @@ import { Status } from '@forgekit/ui';
 - **Summary**: Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.
 
 ```tsx
-import { AngleSlider } from '@forgekit/ui';
+import { AngleSlider } from 'forgekit-ui';
 
 <AngleSlider.Root defaultValue={45}><AngleSlider.Control><AngleSlider.Thumb /></AngleSlider.Control><AngleSlider.ValueText /></AngleSlider.Root>
 ```
@@ -1356,7 +1356,7 @@ import { AngleSlider } from '@forgekit/ui';
 - **Summary**: Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.
 
 ```tsx
-import { DateInput } from '@forgekit/ui';
+import { DateInput } from 'forgekit-ui';
 
 <DateInput.Root><DateInput.Control><DateInput.SegmentGroup>...</DateInput.SegmentGroup></DateInput.Control></DateInput.Root>
 ```
@@ -1371,7 +1371,7 @@ import { DateInput } from '@forgekit/ui';
 - **Summary**: Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.
 
 ```tsx
-import { SignaturePad } from '@forgekit/ui';
+import { SignaturePad } from 'forgekit-ui';
 
 <SignaturePad.Root><SignaturePad.Control><SignaturePad.Segment /><SignaturePad.Guide /><SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger></SignaturePad.Control></SignaturePad.Root>
 ```
@@ -1386,7 +1386,7 @@ import { SignaturePad } from '@forgekit/ui';
 - **Summary**: Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.
 
 ```tsx
-import { ImageCropper } from '@forgekit/ui';
+import { ImageCropper } from 'forgekit-ui';
 
 <ImageCropper.Root><ImageCropper.Viewport><ImageCropper.Image src="..." /><ImageCropper.Selection>...</ImageCropper.Selection></ImageCropper.Viewport></ImageCropper.Root>
 ```
@@ -1401,7 +1401,7 @@ import { ImageCropper } from '@forgekit/ui';
 - **Summary**: Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.
 
 ```tsx
-import { Tour } from '@forgekit/ui';
+import { Tour } from 'forgekit-ui';
 
 <Tour.Root tour={tour}><Tour.Backdrop /><Tour.Spotlight /><Tour.Positioner><Tour.Content>...</Tour.Content></Tour.Positioner></Tour.Root>
 ```
@@ -1416,7 +1416,7 @@ import { Tour } from '@forgekit/ui';
 - **Summary**: Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.
 
 ```tsx
-import { Sheet } from '@forgekit/ui';
+import { Sheet } from 'forgekit-ui';
 
 <Sheet.Root><Sheet.Trigger>Open Sheet</Sheet.Trigger><Sheet.Backdrop /><Sheet.Positioner><Sheet.Content><Sheet.Handle />...</Sheet.Content></Sheet.Positioner></Sheet.Root>
 ```
@@ -1431,7 +1431,7 @@ import { Sheet } from '@forgekit/ui';
 - **Summary**: Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.
 
 ```tsx
-import { ActionBar } from '@forgekit/ui';
+import { ActionBar } from 'forgekit-ui';
 
 <ActionBar.Root role="toolbar"><ActionBar.SelectionBadge>3 selected</ActionBar.SelectionBadge><ActionBar.Actions>...</ActionBar.Actions></ActionBar.Root>
 ```
@@ -1446,7 +1446,7 @@ import { ActionBar } from '@forgekit/ui';
 - **Summary**: Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.
 
 ```tsx
-import { SidebarNav } from '@forgekit/ui';
+import { SidebarNav } from 'forgekit-ui';
 
 <SidebarNav.Root><SidebarNav.Group><SidebarNav.GroupLabel>Studio</SidebarNav.GroupLabel><SidebarNav.List>...</SidebarNav.List></SidebarNav.Group></SidebarNav.Root>
 ```
@@ -1461,7 +1461,7 @@ import { SidebarNav } from '@forgekit/ui';
 - **Summary**: Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.
 
 ```tsx
-import { Timer } from '@forgekit/ui';
+import { Timer } from 'forgekit-ui';
 
 <Timer.Root countdown startMs={60000}><Timer.Area><Timer.Item type="minutes" /><Timer.Separator>:</Timer.Separator><Timer.Item type="seconds" /></Timer.Area></Timer.Root>
 ```
@@ -1476,7 +1476,7 @@ import { Timer } from '@forgekit/ui';
 - **Summary**: Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.
 
 ```tsx
-import { Marquee } from '@forgekit/ui';
+import { Marquee } from 'forgekit-ui';
 
 <Marquee.Root pauseOnInteraction><Marquee.Edge side="start" /><Marquee.Viewport><Marquee.Content>...</Marquee.Content></Marquee.Viewport><Marquee.Edge side="end" /></Marquee.Root>
 ```
@@ -1491,7 +1491,7 @@ import { Marquee } from '@forgekit/ui';
 - **Summary**: Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.
 
 ```tsx
-import { Timeline } from '@forgekit/ui';
+import { Timeline } from 'forgekit-ui';
 
 <Timeline.Root><Timeline.Item><Timeline.Connector><Timeline.Indicator /><Timeline.Line /></Timeline.Connector><Timeline.Content>...</Timeline.Content></Timeline.Item></Timeline.Root>
 ```

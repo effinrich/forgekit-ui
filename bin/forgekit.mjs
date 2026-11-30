@@ -25,19 +25,19 @@ function getFlagValue(args, flag, fallback) {
 }
 
 function printHelp() {
-  console.log(`ForgeKit UI CLI (@forgekit/ui)
+  console.log(`ForgeKit UI CLI (forgekit-ui)
 
 Usage:
-  forgekit list [--components]                  List all 10 Page Blocks (or 84 components)
-  forgekit add <block-id> [--dir <path>]        Copy an open-code Page Block into your project
-  forgekit init-skill [--dir <path>]            Install SKILL.md for AI coding agents
-  forgekit mcp                                  Launch the local ForgeKit stdio MCP server
+  forgekit-ui list [--components]               List all 10 Page Blocks (or 84 components)
+  forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into your project
+  forgekit-ui init-skill [--dir <path>]         Install SKILL.md for AI coding agents
+  forgekit-ui mcp                               Launch the local ForgeKit stdio MCP server
 
 Examples:
-  npx @forgekit/ui list
-  npx @forgekit/ui add ai-chat-workspace --dir src/components/blocks
-  npx @forgekit/ui add ai-agent-run-inspector --dir src/components/blocks
-  npx @forgekit/ui init-skill --dir .agents/skills/forgekit-ui
+  npx forgekit-ui list
+  npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
+  npx forgekit-ui add ai-agent-run-inspector --dir src/components/blocks
+  npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 `);
 }
 
@@ -90,7 +90,7 @@ function cmdAdd(args) {
 
   const relOut = path.relative(process.cwd(), outFile) || outFile;
   console.log(`Added ${entry.name} -> ${relOut}`);
-  console.log(`Ensure \`@forgekit/ui\` and \`@forgekit/ui/styles.css\` are installed in your app.`);
+  console.log(`Ensure \`forgekit-ui\` and \`forgekit-ui/styles.css\` are installed in your app.`);
 }
 
 function cmdInitSkill(args) {

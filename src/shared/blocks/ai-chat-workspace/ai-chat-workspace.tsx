@@ -431,7 +431,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
       reasoning: [
         'Fetched SearchSelect anatomy via get_component("search-select").',
         'Confirmed createListCollection keyboard navigation and clear trigger slots.',
-        'Verified zero inline styles and valid @forgekit/ui imports.',
+        'Verified zero inline styles and valid forgekit-ui imports.',
       ],
       content:
         'Compose SearchSelect.Root with a createListCollection source, wrap SearchSelect.Input and SearchSelect.Trigger inside SearchSelect.Control, and render options inside SearchSelect.Positioner > SearchSelect.Content for full ARIA combobox semantics.',
