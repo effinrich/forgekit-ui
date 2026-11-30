@@ -1,0 +1,125 @@
+{
+  "name": "@forgekit/ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 8 open-code Page Blocks) with dual semantic themes, zero inline styles, and native AI/MCP tooling.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/effinrich/forgekit-ui.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "ark-ui",
+    "panda-css",
+    "design-system",
+    "ui-kit",
+    "components",
+    "blocks",
+    "mcp",
+    "accessibility"
+  ],
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/types/src/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/src/lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./blocks": {
+      "types": "./dist-lib/types/src/lib/blocks.d.ts",
+      "import": "./dist-lib/blocks.js"
+    },
+    "./preset": {
+      "types": "./dist-lib/types/src/lib/preset.d.ts",
+      "import": "./dist-lib/preset.js"
+    },
+    "./styles.css": "./dist-lib/styles.css",
+    "./llms.txt": "./public/llms.txt",
+    "./llms-full.txt": "./public/llms-full.txt",
+    "./SKILL.md": "./public/SKILL.md"
+  },
+  "files": [
+    "dist-lib",
+    "public/forgekit-logo.jpg",
+    "public/llms.txt",
+    "public/llms-full.txt",
+    "public/SKILL.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "build:lib": "npm run panda:css && vite build --config vite.lib.config.ts && node scripts/build-lib-types.mjs",
+    "pack:check": "npm run build:lib && npm pack --dry-run",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-lib server.js storybook-static",
+    "lint": "oxlint --deny-warnings && tsc --noEmit",
+    "format": "oxfmt src .storybook",
+    "format:check": "oxfmt --check src .storybook",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test:browser": "vitest run --project=storybook",
+    "panda:codegen": "panda codegen --clean",
+    "panda:css": "panda cssgen --outfile src/styles/panda.css",
+    "validate:arch": "node scripts/validate-architecture.mjs",
+    "generate:ai": "tsx scripts/generate-ai-artifacts.ts",
+    "mcp": "tsx scripts/mcp-server.ts"
+  },
+  "peerDependencies": {
+    "@ark-ui/react": "^5.40.0",
+    "@pandacss/dev": "^2.0.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@pandacss/dev": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@ark-ui/react": "^5.40.1",
+    "@google/genai": "^2.4.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@pandacss/dev": "^2.6.0",
+    "@pandacss/preset-base": "^2.6.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.0.0-beta.3",
+    "@storybook/addon-docs": "11.0.0-beta.3",
+    "@storybook/addon-vitest": "11.0.0-beta.3",
+    "@storybook/react-vite": "11.0.0-beta.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.1",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
+    "playwright": "^1.65.1",
+    "storybook": "11.0.0-beta.3",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

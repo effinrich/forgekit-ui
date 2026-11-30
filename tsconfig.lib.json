@@ -1,0 +1,33 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": false,
+    "rootDir": ".",
+    "outDir": "dist-lib/types",
+    "types": []
+  },
+  "include": [
+    "src/lib/**/*.ts",
+    "src/preset/**/*.ts",
+    "src/shared/ui/**/*.ts",
+    "src/shared/ui/**/*.tsx",
+    "src/shared/blocks/**/*.ts",
+    "src/shared/blocks/**/*.tsx",
+    "src/shared/types/design-system.ts",
+    "styled-system/**/*.d.ts"
+  ],
+  "exclude": [
+    "**/*.stories.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "src/shared/blocks/block-source-loader.ts",
+    "dist",
+    "dist-lib",
+    "storybook-static",
+    "public"
+  ]
+}

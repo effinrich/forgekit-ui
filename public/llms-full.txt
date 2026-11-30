@@ -1,0 +1,1443 @@
+# ForgeKit UI — Full Reference (84 Components + 8 Page Blocks)
+
+## Architecture Rules
+
+1. **Zero Inline Styles**: Never pass `style={...}` props. All components enforce `NoInlineStyle<P>` and Oxlint `react/forbid-dom-props`.
+2. **Pure Panda CSS v2**: Use `css()`, `cva()`, `sva()`, and `createSlotRecipeContext` backed by `obsidianPreset` / `forgekitPreset`.
+3. **Headless State Machines**: Interactive primitives wrap `@ark-ui/react@5.40.1` subpaths.
+4. **Dual-Theme Semantics**: Toggle `data-theme="obsidian"` + `.dark` vs `data-theme="light"` + `.light` on `document.documentElement`.
+
+## Semantic Color Tokens
+
+- `bg.canvas` (`--colors-bg-canvas`): Obsidian=obsidian.950 (#090C10) | Light=alabaster.50 (#F8FAFC) — Primary viewport & shell background
+- `bg.panel` (`--colors-bg-panel`): Obsidian=obsidian.900 (#11161D) | Light=alabaster.0 (#FFFFFF) — Cards, tables, inputs, popovers, dialogs
+- `bg.subtle` (`--colors-bg-subtle`): Obsidian=obsidian.850 (#161D26) | Light=alabaster.100 (#F1F5F9) — Hover surfaces, secondary controls, tracks
+- `bg.muted` (`--colors-bg-muted`): Obsidian=obsidian.800 (#1C2430) | Light=alabaster.200 (#E2E8F0) — Skeleton placeholders & pressed states
+- `fg.strong` (`--colors-fg-strong`): Obsidian=obsidian.50 (#F0F6FC) | Light=alabaster.950 (#090C10) — Headings, card titles, primary metrics
+- `fg.default` (`--colors-fg-default`): Obsidian=obsidian.100 (#E6EDF3) | Light=alabaster.900 (#0F172A) — Body copy, table cells, control labels
+- `fg.muted` (`--colors-fg-muted`): Obsidian=obsidian.400 (#8B949E) | Light=alabaster.700 (#334155) — Descriptions, table headers, secondary metadata
+- `border.default` (`--colors-border-default`): Obsidian=obsidian.700 (#222B36) | Light=alabaster.300 (#CBD5E1) — 1px structural hairlines on panels and rows
+- `border.strong` (`--colors-border-strong`): Obsidian=obsidian.600 (#303C4B) | Light=alabaster.400 (#94A3B8) — Interactive borders on hover and handles
+- `accent.default` (`--colors-accent-default`): Obsidian=emerald.500 (#10B981) | Light=emerald.700 (#047857) — Primary CTA fill, focus ring, checked indicators
+- `accent.subtle` (`--colors-accent-subtle`): Obsidian=rgba(16, 185, 129, 0.14) | Light=rgba(4, 120, 87, 0.10) — Success alert background & active highlights
+- `status.warning` (`--colors-status-warning`): Obsidian=amber.500 (#D97706) | Light=amber.700 (#B45309) — Warning borders, badges, and alert icons
+- `status.danger` (`--colors-status-danger`): Obsidian=crimson.500 (#DC2626) | Light=crimson.700 (#B91C1C) — Destructive actions and validation errors
+
+## Typography Scale
+
+- `display`: Plus Jakarta Sans (1.5rem / 700) — Headings & Section Titles
+- `sans`: Public Sans (0.875rem / 400) — UI Copy & Control Labels
+- `mono`: JetBrains Mono (0.75rem / 500) — Tokens, Code & Tabular Metrics
+
+## All 8 Page Blocks
+
+### DashboardShell
+
+- **ID**: `dashboard-shell`
+- **Category**: shells
+- **Primitives Composed**: `SidebarNav`, `Drawer`, `Avatar`, `Menu`, `Stat`, `Table`, `Badge`, `Button`
+- **Source**: `src/shared/blocks/dashboard-shell/dashboard-shell.tsx`
+- **Summary**: Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table.
+
+### MasterDetailWorkspace
+
+- **ID**: `master-detail-workspace`
+- **Category**: shells
+- **Primitives Composed**: `Splitter`, `Input`, `Listbox`, `Card`, `Badge`, `Status`, `ActionBar`, `Button`
+- **Source**: `src/shared/blocks/master-detail-workspace/master-detail-workspace.tsx`
+- **Summary**: Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar.
+
+### AuthSignIn
+
+- **ID**: `auth-sign-in`
+- **Category**: auth
+- **Primitives Composed**: `Card`, `Tabs`, `Field`, `PasswordInput`, `Checkbox`, `Separator`, `Alert`, `Button`
+- **Source**: `src/shared/blocks/auth-sign-in/auth-sign-in.tsx`
+- **Summary**: Sign-in and account registration card with Tabs, validated Field inputs, PasswordInput reveal toggle, Checkbox, and SSO Separator.
+
+### TwoFactorVerify
+
+- **ID**: `two-factor-verify`
+- **Category**: auth
+- **Primitives Composed**: `Card`, `PinInput`, `Timer`, `Alert`, `Button`, `Separator`
+- **Source**: `src/shared/blocks/two-factor-verify/two-factor-verify.tsx`
+- **Summary**: Six-digit MFA verification card composing PinInput, live resend countdown Timer, backup-code toggle, and status Alert.
+
+### OnboardingWizard
+
+- **ID**: `onboarding-wizard`
+- **Category**: forms
+- **Primitives Composed**: `Steps`, `Field`, `Select`, `TagsInput`, `Card`, `Badge`, `Alert`, `Button`
+- **Source**: `src/shared/blocks/onboarding-wizard/onboarding-wizard.tsx`
+- **Summary**: Interactive 3-step workspace onboarding flow using Steps, Field, Select, TagsInput team invites, and review confirmation.
+
+### SettingsPageSection
+
+- **ID**: `settings-page-section`
+- **Category**: forms
+- **Primitives Composed**: `Fieldset`, `Field`, `FileUpload`, `Switch`, `AlertDialog`, `Card`, `Alert`, `Button`
+- **Source**: `src/shared/blocks/settings-page-section/settings-page-section.tsx`
+- **Summary**: Account and workspace settings layout with Fieldset, Avatar FileUpload, notification Switch rows, and AlertDialog danger zone.
+
+### PricingSection
+
+- **ID**: `pricing-section`
+- **Category**: saas
+- **Primitives Composed**: `SegmentGroup`, `Card`, `Badge`, `Separator`, `Alert`, `Button`
+- **Source**: `src/shared/blocks/pricing-section/pricing-section.tsx`
+- **Summary**: Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback.
+
+### DataTableInspector
+
+- **ID**: `data-table-inspector`
+- **Category**: saas
+- **Primitives Composed**: `Input`, `Select`, `Table`, `Pagination`, `Drawer`, `Badge`, `Status`, `Button`
+- **Source**: `src/shared/blocks/data-table-inspector/data-table-inspector.tsx`
+- **Summary**: Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record.
+
+
+## All 84 Components
+
+### Button
+
+- **ID**: `button`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Button`
+- **Summary**: Primary, outline, ghost, and danger actions with focus-visible rings.
+
+```tsx
+import { Button } from './shared/ui';
+
+<Button variant="solid" size="md">Save Changes</Button>
+```
+
+### IconButton
+
+- **ID**: `icon-button`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `IconButton`
+- **Summary**: Square icon-only trigger requiring an accessible aria-label.
+
+```tsx
+import { IconButton } from './shared/ui';
+
+<IconButton variant="outline" aria-label="Add item"><Plus /></IconButton>
+```
+
+### Badge
+
+- **ID**: `badge`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Badge`
+- **Summary**: Compact status indicator with neutral, emerald, amber, and crimson tones.
+
+```tsx
+import { Badge } from './shared/ui';
+
+<Badge tone="emerald">Verified</Badge>
+```
+
+### Text
+
+- **ID**: `text`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Text`
+- **Summary**: Semantic body typography supporting size and tone variants.
+
+```tsx
+import { Text } from './shared/ui';
+
+<Text size="sm" tone="muted">Statically extracted via Panda CSS v2.</Text>
+```
+
+### Heading
+
+- **ID**: `heading`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Heading`
+- **Summary**: Display headings rendered in Plus Jakarta Sans with balanced wrapping.
+
+```tsx
+import { Heading } from './shared/ui';
+
+<Heading size="lg">Semantic Design Tokens</Heading>
+```
+
+### Icon
+
+- **ID**: `icon`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Icon`
+- **Summary**: Consistent sizing and semantic color wrapper for SVG icons.
+
+```tsx
+import { Icon } from './shared/ui';
+
+<Icon size="md" tone="accent"><Sparkles /></Icon>
+```
+
+### Link
+
+- **ID**: `link`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Link`
+- **Summary**: Accessible inline navigation link with hover underline and accent tones.
+
+```tsx
+import { Link } from './shared/ui';
+
+<Link href="#tokens" tone="accent">Inspect tokens</Link>
+```
+
+### Code
+
+- **ID**: `code`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Code`
+- **Summary**: Inline monospace code token rendered in JetBrains Mono.
+
+```tsx
+import { Code } from './shared/ui';
+
+<Code>definePreset(obsidianPreset)</Code>
+```
+
+### Kbd
+
+- **ID**: `kbd`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Kbd`
+- **Summary**: Keyboard shortcut keycap with subtle border elevation.
+
+```tsx
+import { Kbd } from './shared/ui';
+
+<Kbd>⌘K</Kbd>
+```
+
+### Input
+
+- **ID**: `input`
+- **Category**: forms
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Input`
+- **Summary**: Single-line text input with size variants and semantic invalid state.
+
+```tsx
+import { Input } from './shared/ui';
+
+<Input size="md" placeholder="Search components..." />
+```
+
+### Textarea
+
+- **ID**: `textarea`
+- **Category**: forms
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Textarea`
+- **Summary**: Multi-line text area with focus-visible and resize constraints.
+
+```tsx
+import { Textarea } from './shared/ui';
+
+<Textarea rows={3} placeholder="Document token rationale..." />
+```
+
+### Field
+
+- **ID**: `field`
+- **Category**: forms
+- **Engine**: Ark UI Field
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Input`, `Textarea`, `HelperText`, `ErrorText`
+- **Summary**: Accessible form field linking label, helper text, and error message via ARIA.
+
+```tsx
+import { Field } from './shared/ui';
+
+<Field.Root>
+  <Field.Label>Package Name</Field.Label>
+  <Field.Input defaultValue="@acme/ui" />
+  <Field.HelperText>Published ESM + Panda preset.</Field.HelperText>
+</Field.Root>
+```
+
+### Checkbox
+
+- **ID**: `checkbox`
+- **Category**: forms
+- **Engine**: Ark UI Checkbox
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Control`, `Indicator`, `Label`, `HiddenInput`
+- **Summary**: Tri-state accessible checkbox with data-state checked styling.
+
+```tsx
+import { Checkbox } from './shared/ui';
+
+<Checkbox.Root defaultChecked>
+  <Checkbox.Control><Checkbox.Indicator><Check /></Checkbox.Indicator></Checkbox.Control>
+  <Checkbox.Label>Enforce zero inline styles</Checkbox.Label>
+  <Checkbox.HiddenInput />
+</Checkbox.Root>
+```
+
+### Switch
+
+- **ID**: `switch`
+- **Category**: forms
+- **Engine**: Ark UI Switch
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Control`, `Thumb`, `Label`, `HiddenInput`
+- **Summary**: Binary toggle switch animated strictly via compositor transform.
+
+```tsx
+import { Switch } from './shared/ui';
+
+<Switch.Root>
+  <Switch.Control><Switch.Thumb /></Switch.Control>
+  <Switch.Label>Strict mode</Switch.Label>
+  <Switch.HiddenInput />
+</Switch.Root>
+```
+
+### RadioGroup
+
+- **ID**: `radio-group`
+- **Category**: forms
+- **Engine**: Ark UI RadioGroup
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Item`, `ItemControl`, `ItemText`, `ItemHiddenInput`
+- **Summary**: Arrow-key navigable radio group with roving focus.
+
+```tsx
+import { RadioGroup } from './shared/ui';
+
+<RadioGroup.Root defaultValue="obsidian">
+  <RadioGroup.Item value="obsidian">
+    <RadioGroup.ItemControl />
+    <RadioGroup.ItemText>Obsidian</RadioGroup.ItemText>
+    <RadioGroup.ItemHiddenInput />
+  </RadioGroup.Item>
+</RadioGroup.Root>
+```
+
+### Select
+
+- **ID**: `select`
+- **Category**: forms
+- **Engine**: Ark UI Select
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Trigger`, `ValueText`, `Positioner`, `Content`, `Item`
+- **Summary**: Type-safe generic listbox select powered by createListCollection.
+
+```tsx
+import { Select } from './shared/ui';
+
+<Select.Root collection={collection}>
+  <Select.Control><Select.Trigger><Select.ValueText /></Select.Trigger></Select.Control>
+  <Select.Positioner><Select.Content>...</Select.Content></Select.Positioner>
+</Select.Root>
+```
+
+### Combobox
+
+- **ID**: `combobox`
+- **Category**: forms
+- **Engine**: Ark UI Combobox
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Item`
+- **Summary**: Searchable autocomplete combobox with live collection filtering.
+
+```tsx
+import { Combobox } from './shared/ui';
+
+<Combobox.Root collection={collection} onInputValueChange={onFilter}>
+  <Combobox.Control><Combobox.Input /><Combobox.Trigger /></Combobox.Control>
+  <Combobox.Positioner><Combobox.Content>...</Combobox.Content></Combobox.Positioner>
+</Combobox.Root>
+```
+
+### Slider
+
+- **ID**: `slider`
+- **Category**: forms
+- **Engine**: Ark UI Slider
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `ValueText`, `Control`, `Track`, `Range`, `Thumb`
+- **Summary**: Keyboard-accessible range slider with live value readout.
+
+```tsx
+import { Slider } from './shared/ui';
+
+<Slider.Root defaultValue={[65]}>
+  <Slider.Control><Slider.Track><Slider.Range /></Slider.Track><Slider.Thumb index={0} /></Slider.Control>
+</Slider.Root>
+```
+
+### NumberInput
+
+- **ID**: `number-input`
+- **Category**: forms
+- **Engine**: Ark UI NumberInput
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `IncrementTrigger`, `DecrementTrigger`
+- **Summary**: Precision numeric stepper with min/max clamping and spin buttons.
+
+```tsx
+import { NumberInput } from './shared/ui';
+
+<NumberInput.Root defaultValue="42" min={1} max={100}>
+  <NumberInput.Control><NumberInput.Input /></NumberInput.Control>
+</NumberInput.Root>
+```
+
+### PinInput
+
+- **ID**: `pin-input`
+- **Category**: forms
+- **Engine**: Ark UI PinInput
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `HiddenInput`
+- **Summary**: Segmented OTP / verification code input with auto-advance and paste support.
+
+```tsx
+import { PinInput } from './shared/ui';
+
+<PinInput.Root count={4}>
+  <PinInput.Control>{[0, 1, 2, 3].map((i) => <PinInput.Input key={i} index={i} />)}</PinInput.Control>
+</PinInput.Root>
+```
+
+### DatePicker
+
+- **ID**: `date-picker`
+- **Category**: forms
+- **Engine**: Ark UI DatePicker
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Table`
+- **Summary**: Calendar date picker with keyboard grid navigation and month/year views.
+
+```tsx
+import { DatePicker } from './shared/ui';
+
+<DatePicker.Root>
+  <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger /></DatePicker.Control>
+  <DatePicker.Positioner><DatePicker.Content>...</DatePicker.Content></DatePicker.Positioner>
+</DatePicker.Root>
+```
+
+### Dialog
+
+- **ID**: `dialog`
+- **Category**: overlays
+- **Engine**: Ark UI Dialog
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Summary**: Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.
+
+```tsx
+import { Dialog } from './shared/ui';
+
+<Dialog.Root>
+  <Dialog.Trigger>Open Dialog</Dialog.Trigger>
+  <Dialog.Backdrop />
+  <Dialog.Positioner><Dialog.Content><Dialog.Title>Title</Dialog.Title></Dialog.Content></Dialog.Positioner>
+</Dialog.Root>
+```
+
+### Drawer
+
+- **ID**: `drawer`
+- **Category**: overlays
+- **Engine**: Ark UI Dialog
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Header`, `Body`, `CloseTrigger`
+- **Summary**: Edge-docked slide-over sheet supporting left and right placements.
+
+```tsx
+import { Drawer } from './shared/ui';
+
+<Drawer.Root placement="right">
+  <Drawer.Trigger>Inspect</Drawer.Trigger>
+  <Drawer.Backdrop />
+  <Drawer.Positioner><Drawer.Content>...</Drawer.Content></Drawer.Positioner>
+</Drawer.Root>
+```
+
+### Popover
+
+- **ID**: `popover`
+- **Category**: overlays
+- **Engine**: Ark UI Popover
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Summary**: Anchored floating panel with collision detection and outside-click dismissal.
+
+```tsx
+import { Popover } from './shared/ui';
+
+<Popover.Root>
+  <Popover.Trigger>Details</Popover.Trigger>
+  <Popover.Positioner><Popover.Content><Popover.Title>Token</Popover.Title></Popover.Content></Popover.Positioner>
+</Popover.Root>
+```
+
+### Tooltip
+
+- **ID**: `tooltip`
+- **Category**: overlays
+- **Engine**: Ark UI Tooltip
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Summary**: Hover and focus micro-hint with configurable open delay.
+
+```tsx
+import { Tooltip } from './shared/ui';
+
+<Tooltip.Root>
+  <Tooltip.Trigger>Hover</Tooltip.Trigger>
+  <Tooltip.Positioner><Tooltip.Content>Static Panda CSS</Tooltip.Content></Tooltip.Positioner>
+</Tooltip.Root>
+```
+
+### HoverCard
+
+- **ID**: `hover-card`
+- **Category**: overlays
+- **Engine**: Ark UI HoverCard
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Summary**: Rich preview surface revealed on pointer hover or keyboard focus.
+
+```tsx
+import { HoverCard } from './shared/ui';
+
+<HoverCard.Root>
+  <HoverCard.Trigger asChild><a href="#ark">@ark-ui/react</a></HoverCard.Trigger>
+  <HoverCard.Positioner><HoverCard.Content>...</HoverCard.Content></HoverCard.Positioner>
+</HoverCard.Root>
+```
+
+### Menu
+
+- **ID**: `menu`
+- **Category**: overlays
+- **Engine**: Ark UI Menu
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Item`, `Separator`
+- **Summary**: Dropdown action menu with typeahead search and arrow-key navigation.
+
+```tsx
+import { Menu } from './shared/ui';
+
+<Menu.Root onSelect={handleSelect}>
+  <Menu.Trigger>Actions</Menu.Trigger>
+  <Menu.Positioner><Menu.Content><Menu.Item value="copy">Copy</Menu.Item></Menu.Content></Menu.Positioner>
+</Menu.Root>
+```
+
+### Toast
+
+- **ID**: `toast`
+- **Category**: overlays
+- **Engine**: Ark UI Toast
+- **Recipe Type**: `sva`
+- **Parts**: `Toaster`, `Root`, `Title`, `Description`, `CloseTrigger`, `createToaster`
+- **Summary**: Imperative toast queue with accessible live regions and auto-dismiss.
+
+```tsx
+import { Toast } from './shared/ui';
+
+const toaster = createToaster({ placement: 'bottom-end' });
+toaster.create({ title: 'Copied', type: 'success' });
+```
+
+### Alert
+
+- **ID**: `alert`
+- **Category**: overlays
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`
+- **Summary**: Inline contextual callout supporting info, success, warning, and danger tones.
+
+```tsx
+import { Alert } from './shared/ui';
+
+<Alert.Root tone="success" role="alert">
+  <Alert.Content><Alert.Title>Ready</Alert.Title><Alert.Description>Dual-theme verified.</Alert.Description></Alert.Content>
+</Alert.Root>
+```
+
+### Tabs
+
+- **ID**: `tabs`
+- **Category**: navigation
+- **Engine**: Ark UI Tabs
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `List`, `Trigger`, `Content`
+- **Summary**: Accessible tabbed panel switching with active indicator border.
+
+```tsx
+import { Tabs } from './shared/ui';
+
+<Tabs.Root defaultValue="tokens">
+  <Tabs.List><Tabs.Trigger value="tokens">Tokens</Tabs.Trigger></Tabs.List>
+  <Tabs.Content value="tokens">...</Tabs.Content>
+</Tabs.Root>
+```
+
+### Accordion
+
+- **ID**: `accordion`
+- **Category**: navigation
+- **Engine**: Ark UI Accordion
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Item`, `ItemTrigger`, `ItemIndicator`, `ItemContent`
+- **Summary**: Collapsible disclosure stack supporting single or multiple open panels.
+
+```tsx
+import { Accordion } from './shared/ui';
+
+<Accordion.Root collapsible>
+  <Accordion.Item value="preset">
+    <Accordion.ItemTrigger>Preset Architecture</Accordion.ItemTrigger>
+    <Accordion.ItemContent>...</Accordion.ItemContent>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+### Pagination
+
+- **ID**: `pagination`
+- **Category**: navigation
+- **Engine**: Ark UI Pagination
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `PrevTrigger`, `Item`, `Ellipsis`, `NextTrigger`, `Context`
+- **Summary**: Page sequence navigation with automatic ellipsis truncation.
+
+```tsx
+import { Pagination } from './shared/ui';
+
+<Pagination.Root count={120} pageSize={10} siblingCount={1}>...</Pagination.Root>
+```
+
+### SegmentGroup
+
+- **ID**: `segment-group`
+- **Category**: navigation
+- **Engine**: Ark UI SegmentGroup
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Item`, `ItemText`, `ItemControl`, `ItemHiddenInput`
+- **Summary**: Compact segmented mode selector styled via data-state="checked".
+
+```tsx
+import { SegmentGroup } from './shared/ui';
+
+<SegmentGroup.Root defaultValue="all">
+  <SegmentGroup.Item value="all"><SegmentGroup.ItemText>All</SegmentGroup.ItemText><SegmentGroup.ItemHiddenInput /></SegmentGroup.Item>
+</SegmentGroup.Root>
+```
+
+### Steps
+
+- **ID**: `steps`
+- **Category**: navigation
+- **Engine**: Ark UI Steps
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `List`, `Item`, `Trigger`, `Indicator`, `Separator`, `Content`, `PrevTrigger`, `NextTrigger`
+- **Summary**: Multi-step guided workflow indicator with completion states.
+
+```tsx
+import { Steps } from './shared/ui';
+
+<Steps.Root count={3} defaultStep={0}>...</Steps.Root>
+```
+
+### TreeView
+
+- **ID**: `tree-view`
+- **Category**: navigation
+- **Engine**: Ark UI TreeView
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Tree`, `Branch`, `BranchControl`, `BranchTrigger`, `BranchContent`, `Item`
+- **Summary**: Hierarchical keyboard-navigable tree view backed by createTreeCollection.
+
+```tsx
+import { TreeView } from './shared/ui';
+
+<TreeView.Root collection={treeCollection}><TreeView.Tree>...</TreeView.Tree></TreeView.Root>
+```
+
+### Card
+
+- **ID**: `card`
+- **Category**: data-display
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Header`, `Title`, `Description`, `Body`, `Footer`
+- **Summary**: Structured single-elevation panel with semantic header, body, and footer slots.
+
+```tsx
+import { Card } from './shared/ui';
+
+<Card.Root>
+  <Card.Header><Card.Title>Preset</Card.Title></Card.Header>
+  <Card.Body>Adapts automatically to light and obsidian themes.</Card.Body>
+</Card.Root>
+```
+
+### Table
+
+- **ID**: `table`
+- **Category**: data-display
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Caption`, `Head`, `Body`, `Row`, `Header`, `Cell`
+- **Summary**: High-density data table with tabular numerals and subtle row hover state.
+
+```tsx
+import { Table } from './shared/ui';
+
+<Table.Root>
+  <Table.Head><Table.Row><Table.Header>Token</Table.Header></Table.Row></Table.Head>
+  <Table.Body><Table.Row><Table.Cell>bg.panel</Table.Cell></Table.Row></Table.Body>
+</Table.Root>
+```
+
+### Avatar
+
+- **ID**: `avatar`
+- **Category**: data-display
+- **Engine**: Ark UI Avatar
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Fallback`, `Image`
+- **Summary**: User avatar with graceful initials fallback across sm, md, and lg sizes.
+
+```tsx
+import { Avatar } from './shared/ui';
+
+<Avatar.Root size="md"><Avatar.Fallback>DS</Avatar.Fallback></Avatar.Root>
+```
+
+### Progress
+
+- **ID**: `progress`
+- **Category**: data-display
+- **Engine**: Ark UI Progress
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `ValueText`, `Track`, `Range`
+- **Summary**: Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.
+
+```tsx
+import { Progress } from './shared/ui';
+
+<Progress.Root value={80} min={0} max={100}>
+  <Progress.Track><Progress.Range /></Progress.Track>
+</Progress.Root>
+```
+
+### Skeleton
+
+- **ID**: `skeleton`
+- **Category**: data-display
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Skeleton`
+- **Summary**: Loading shimmer placeholder with composable height and width variants.
+
+```tsx
+import { Skeleton } from './shared/ui';
+
+<Skeleton height="sm" width="half" />
+```
+
+### Spinner
+
+- **ID**: `spinner`
+- **Category**: data-display
+- **Engine**: Panda cva
+- **Recipe Type**: `cva`
+- **Parts**: `Spinner`
+- **Summary**: Accessible status spinner using Panda keyframe rotation.
+
+```tsx
+import { Spinner } from './shared/ui';
+
+<Spinner size="md" label="Loading tokens" />
+```
+
+### Splitter
+
+- **ID**: `splitter`
+- **Category**: data-display
+- **Engine**: Ark UI Splitter
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Panel`, `ResizeTrigger`
+- **Summary**: Pointer and keyboard resizable split-pane layout container.
+
+```tsx
+import { Splitter } from './shared/ui';
+
+<Splitter.Root panels={[{ id: 'a' }, { id: 'b' }]} defaultSize={[50, 50]}>
+  <Splitter.Panel id="a">Left</Splitter.Panel>
+  <Splitter.ResizeTrigger id="a:b" />
+  <Splitter.Panel id="b">Right</Splitter.Panel>
+</Splitter.Root>
+```
+
+### Clipboard
+
+- **ID**: `clipboard`
+- **Category**: primitives
+- **Engine**: Ark UI Clipboard
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Indicator`
+- **Summary**: Copy-to-clipboard control with timed copied feedback indicator.
+
+```tsx
+import { Clipboard } from './shared/ui';
+
+<Clipboard.Root value="npm i @ark-ui/react @pandacss/dev">
+  <Clipboard.Control><Clipboard.Input readOnly /><Clipboard.Trigger>Copy</Clipboard.Trigger></Clipboard.Control>
+</Clipboard.Root>
+```
+
+### SearchSelect
+
+- **ID**: `search-select`
+- **Category**: forms
+- **Engine**: Ark Popover + Listbox
+- **Recipe Type**: `sva`
+- **Parts**: `SearchSelect`
+- **Summary**: Button-triggered popover menu with internal search box, match highlighting, and clear action.
+
+```tsx
+import { SearchSelect } from './shared/ui';
+
+<SearchSelect label="Stack Primitive" options={options} placeholder="Choose..." />
+```
+
+### TagsInput
+
+- **ID**: `tags-input`
+- **Category**: forms
+- **Engine**: Ark UI TagsInput
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Item`, `ItemPreview`, `ItemText`, `ItemDeleteTrigger`, `Input`
+- **Summary**: Multi-tag chip input with keyboard creation, backspace removal, and inline edit.
+
+```tsx
+import { TagsInput } from './shared/ui';
+
+<TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>...</TagsInput.Root>
+```
+
+### PasswordInput
+
+- **ID**: `password-input`
+- **Category**: forms
+- **Engine**: Ark UI PasswordInput
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Input`, `VisibilityTrigger`, `Indicator`
+- **Summary**: Accessible password field with show/hide visibility toggle.
+
+```tsx
+import { PasswordInput } from './shared/ui';
+
+<PasswordInput.Root>
+  <PasswordInput.Label>Token</PasswordInput.Label>
+  <PasswordInput.Control><PasswordInput.Input /><PasswordInput.VisibilityTrigger /></PasswordInput.Control>
+</PasswordInput.Root>
+```
+
+### FileUpload
+
+- **ID**: `file-upload`
+- **Category**: forms
+- **Engine**: Ark UI FileUpload
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Dropzone`, `Trigger`, `ItemGroup`, `Item`, `ItemName`, `ItemSizeText`, `ItemDeleteTrigger`
+- **Summary**: Drag-and-drop file upload zone with accepted file list and delete actions.
+
+```tsx
+import { FileUpload } from './shared/ui';
+
+<FileUpload.Root maxFiles={3}><FileUpload.Dropzone><FileUpload.Trigger>Browse</FileUpload.Trigger></FileUpload.Dropzone></FileUpload.Root>
+```
+
+### ToggleGroup
+
+- **ID**: `toggle-group`
+- **Category**: forms
+- **Engine**: Ark UI ToggleGroup
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Item`
+- **Summary**: Single or multi-select toolbar toggle buttons with pressed state styling.
+
+```tsx
+import { ToggleGroup } from './shared/ui';
+
+<ToggleGroup.Root defaultValue={['left']}><ToggleGroup.Item value="left">Left</ToggleGroup.Item></ToggleGroup.Root>
+```
+
+### Fieldset
+
+- **ID**: `fieldset`
+- **Category**: forms
+- **Engine**: Ark UI Fieldset
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Legend`, `HelperText`, `ErrorText`
+- **Summary**: Semantic HTML fieldset and legend wrapper with shared helper and error messaging.
+
+```tsx
+import { Fieldset } from './shared/ui';
+
+<Fieldset.Root><Fieldset.Legend>Preset Metadata</Fieldset.Legend><Fieldset.HelperText>...</Fieldset.HelperText></Fieldset.Root>
+```
+
+### Editable
+
+- **ID**: `editable`
+- **Category**: forms
+- **Engine**: Ark UI Editable
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Area`, `Preview`, `Input`, `Control`, `EditTrigger`, `SubmitTrigger`, `CancelTrigger`
+- **Summary**: Inline click-to-edit text field with Save and Cancel triggers.
+
+```tsx
+import { Editable } from './shared/ui';
+
+<Editable.Root defaultValue="ForgeKit UI"><Editable.Area><Editable.Input /><Editable.Preview /></Editable.Area></Editable.Root>
+```
+
+### AlertDialog
+
+- **ID**: `alert-dialog`
+- **Category**: overlays
+- **Engine**: Ark UI Dialog
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `Footer`, `CancelTrigger`, `ActionTrigger`
+- **Summary**: Destructive confirmation dialog enforcing role="alertdialog" and explicit user confirmation.
+
+```tsx
+import { AlertDialog } from './shared/ui';
+
+<AlertDialog.Root><AlertDialog.Trigger>Delete</AlertDialog.Trigger>...</AlertDialog.Root>
+```
+
+### CommandPalette
+
+- **ID**: `command-palette`
+- **Category**: overlays
+- **Engine**: Ark Dialog + Listbox
+- **Recipe Type**: `sva`
+- **Parts**: `CommandPalette`
+- **Summary**: Searchable ⌘K command launcher with Highlight match indicators and keyboard navigation.
+
+```tsx
+import { CommandPalette } from './shared/ui';
+
+<CommandPalette actions={actions} onSelectAction={handleRun} />
+```
+
+### ContextMenu
+
+- **ID**: `context-menu`
+- **Category**: overlays
+- **Engine**: Ark UI Menu
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `ContextTrigger`, `Positioner`, `Content`, `Item`, `CheckboxItem`, `RadioItemGroup`, `RadioItem`, `Separator`
+- **Summary**: Right-click context menu supporting checkable and radio menu items.
+
+```tsx
+import { ContextMenu } from './shared/ui';
+
+<ContextMenu.Root><ContextMenu.ContextTrigger>Right-click</ContextMenu.ContextTrigger>...</ContextMenu.Root>
+```
+
+### Collapsible
+
+- **ID**: `collapsible`
+- **Category**: navigation
+- **Engine**: Ark UI Collapsible
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Indicator`, `Content`
+- **Summary**: Animated single-panel disclosure with smooth height transition and rotating chevron.
+
+```tsx
+import { Collapsible } from './shared/ui';
+
+<Collapsible.Root><Collapsible.Trigger>Details</Collapsible.Trigger><Collapsible.Content>...</Collapsible.Content></Collapsible.Root>
+```
+
+### NavigationMenu
+
+- **ID**: `navigation-menu`
+- **Category**: navigation
+- **Engine**: Ark UI NavigationMenu
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `List`, `Item`, `Trigger`, `Content`, `Link`
+- **Summary**: Accessible top-bar dropdown navigation menu with keyboard arrow traversal.
+
+```tsx
+import { NavigationMenu } from './shared/ui';
+
+<NavigationMenu.Root><NavigationMenu.List><NavigationMenu.Item value="docs">...</NavigationMenu.Item></NavigationMenu.List></NavigationMenu.Root>
+```
+
+### ScrollArea
+
+- **ID**: `scroll-area`
+- **Category**: data-display
+- **Engine**: Ark UI ScrollArea
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Viewport`, `Content`, `Scrollbar`, `Thumb`, `Corner`
+- **Summary**: Cross-browser custom styled scroll container backed by Ark UI ScrollArea.
+
+```tsx
+import { ScrollArea } from './shared/ui';
+
+<ScrollArea.Root><ScrollArea.Viewport><ScrollArea.Content>...</ScrollArea.Content></ScrollArea.Viewport><ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar></ScrollArea.Root>
+```
+
+### Separator
+
+- **ID**: `separator`
+- **Category**: primitives
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Line`, `Label`
+- **Summary**: Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.
+
+```tsx
+import { Separator } from './shared/ui';
+
+<Separator.Root tone="strong"><Separator.Line /><Separator.Label>Section</Separator.Label><Separator.Line /></Separator.Root>
+```
+
+### Toggle
+
+- **ID**: `toggle`
+- **Category**: primitives
+- **Engine**: Ark UI Toggle
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Indicator`, `Context`
+- **Summary**: Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.
+
+```tsx
+import { Toggle } from './shared/ui';
+
+<Toggle.Root variant="outline" aria-label="Pin"><Toggle.Indicator>Pinned</Toggle.Indicator></Toggle.Root>
+```
+
+### QrCode
+
+- **ID**: `qr-code`
+- **Category**: primitives
+- **Engine**: Ark UI QrCode
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Frame`, `Pattern`, `Overlay`, `DownloadTrigger`
+- **Summary**: Theme-adaptive SVG QR code generator with built-in SVG download trigger.
+
+```tsx
+import { QrCode } from './shared/ui';
+
+<QrCode.Root value="https://obsidian-ui.dev"><QrCode.Frame><QrCode.Pattern /></QrCode.Frame></QrCode.Root>
+```
+
+### Listbox
+
+- **ID**: `listbox`
+- **Category**: forms
+- **Engine**: Ark UI Listbox
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Input`, `Content`, `ItemGroup`, `ItemGroupLabel`, `Item`, `ItemText`, `ItemIndicator`, `Empty`
+- **Summary**: Standalone accessible scrollable option list with grouped items and multi-select support.
+
+```tsx
+import { Listbox } from './shared/ui';
+
+<Listbox.Root collection={collection} selectionMode="multiple"><Listbox.Content>...</Listbox.Content></Listbox.Root>
+```
+
+### ColorPicker
+
+- **ID**: `color-picker`
+- **Category**: forms
+- **Engine**: Ark UI ColorPicker
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Trigger`, `Positioner`, `Content`, `Area`, `AreaBackground`, `AreaThumb`, `ChannelSlider`, `ChannelInput`, `SwatchGroup`, `SwatchTrigger`, `Swatch`, `ValueSwatch`, `ValueText`
+- **Summary**: Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.
+
+```tsx
+import { ColorPicker } from './shared/ui';
+
+<ColorPicker.Root defaultValue={parseColor('#10B981')}><ColorPicker.Control>...</ColorPicker.Control></ColorPicker.Root>
+```
+
+### RatingGroup
+
+- **ID**: `rating-group`
+- **Category**: forms
+- **Engine**: Ark UI RatingGroup
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Item`, `Context`, `ItemContext`, `HiddenInput`
+- **Summary**: Keyboard-navigable star rating input with accessible radio semantics and highlight state.
+
+```tsx
+import { RatingGroup } from './shared/ui';
+
+<RatingGroup.Root count={5} defaultValue={4}><RatingGroup.Control>...</RatingGroup.Control></RatingGroup.Root>
+```
+
+### FloatingPanel
+
+- **ID**: `floating-panel`
+- **Category**: overlays
+- **Engine**: Ark UI FloatingPanel
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Header`, `DragTrigger`, `Title`, `Control`, `StageTrigger`, `CloseTrigger`, `Body`, `ResizeTrigger`
+- **Summary**: Draggable, resizable floating inspector window with minimize, maximize, and close stages.
+
+```tsx
+import { FloatingPanel } from './shared/ui';
+
+<FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}><FloatingPanel.Trigger>Inspect</FloatingPanel.Trigger>...</FloatingPanel.Root>
+```
+
+### Banner
+
+- **ID**: `banner`
+- **Category**: overlays
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`, `Actions`, `CloseTrigger`
+- **Summary**: Full-width system announcement strip with five semantic tones and dismissible action slot.
+
+```tsx
+import { Banner } from './shared/ui';
+
+<Banner.Root tone="success"><Banner.Content><Banner.Title>v2 Ready</Banner.Title></Banner.Content></Banner.Root>
+```
+
+### Breadcrumb
+
+- **ID**: `breadcrumb`
+- **Category**: navigation
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `List`, `Item`, `Link`, `Separator`, `CurrentPage`
+- **Summary**: Semantic navigation trail with aria-current page indicator and chevron separators.
+
+```tsx
+import { Breadcrumb } from './shared/ui';
+
+<Breadcrumb.Root aria-label="Breadcrumb"><Breadcrumb.List>...</Breadcrumb.List></Breadcrumb.Root>
+```
+
+### Toc
+
+- **ID**: `toc`
+- **Category**: navigation
+- **Engine**: Ark UI Toc
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Nav`, `Title`, `List`, `Item`, `Link`, `Indicator`
+- **Summary**: Active-heading Table of Contents navigator with depth indentation and focus indicator.
+
+```tsx
+import { Toc } from './shared/ui';
+
+<Toc.Root items={headings}><Toc.Nav><Toc.Title>On This Page</Toc.Title><Toc.List>...</Toc.List></Toc.Nav></Toc.Root>
+```
+
+### Stat
+
+- **ID**: `stat`
+- **Category**: data-display
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `ValueRow`, `ValueText`, `Unit`, `HelpText`, `Trend`
+- **Summary**: KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.
+
+```tsx
+import { Stat } from './shared/ui';
+
+<Stat.Root><Stat.Label>Components</Stat.Label><Stat.ValueRow><Stat.ValueText>70</Stat.ValueText></Stat.ValueRow></Stat.Root>
+```
+
+### EmptyState
+
+- **ID**: `empty-state`
+- **Category**: data-display
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Icon`, `Title`, `Description`, `Actions`
+- **Summary**: Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.
+
+```tsx
+import { EmptyState } from './shared/ui';
+
+<EmptyState.Root size="md"><EmptyState.Title>No presets yet</EmptyState.Title><EmptyState.Actions>...</EmptyState.Actions></EmptyState.Root>
+```
+
+### Carousel
+
+- **ID**: `carousel`
+- **Category**: data-display
+- **Engine**: Ark UI Carousel
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Control`, `PrevTrigger`, `NextTrigger`, `IndicatorGroup`, `Indicator`, `ItemGroup`, `Item`, `ProgressText`
+- **Summary**: Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.
+
+```tsx
+import { Carousel } from './shared/ui';
+
+<Carousel.Root slideCount={3}><Carousel.ItemGroup>...</Carousel.ItemGroup><Carousel.Control>...</Carousel.Control></Carousel.Root>
+```
+
+### JsonTreeView
+
+- **ID**: `json-tree-view`
+- **Category**: data-display
+- **Engine**: Ark UI JsonTreeView
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Tree`
+- **Summary**: Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.
+
+```tsx
+import { JsonTreeView } from './shared/ui';
+
+<JsonTreeView.Root data={tokens} defaultExpandedDepth={2}><JsonTreeView.Tree /></JsonTreeView.Root>
+```
+
+### DownloadTrigger
+
+- **ID**: `download-trigger`
+- **Category**: primitives
+- **Engine**: Ark UI DownloadTrigger
+- **Recipe Type**: `cva`
+- **Parts**: `DownloadTrigger`
+- **Summary**: One-click client-side file export trigger supporting strings, Blobs, and lazy async generators.
+
+```tsx
+import { DownloadTrigger } from './shared/ui';
+
+<DownloadTrigger data={json} fileName="tokens.json" mimeType="application/json">Export JSON</DownloadTrigger>
+```
+
+### Swap
+
+- **ID**: `swap`
+- **Category**: primitives
+- **Engine**: Ark UI Swap
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Indicator`
+- **Summary**: Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.
+
+```tsx
+import { Swap } from './shared/ui';
+
+<Swap.Root swap={active}><Swap.Indicator type="on">...</Swap.Indicator><Swap.Indicator type="off">...</Swap.Indicator></Swap.Root>
+```
+
+### Status
+
+- **ID**: `status`
+- **Category**: primitives
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Dot`, `Pulse`, `Label`
+- **Summary**: Live presence and system health indicator dot with optional pulsing ring and semantic tones.
+
+```tsx
+import { Status } from './shared/ui';
+
+<Status.Root tone="emerald"><Status.Dot><Status.Pulse /></Status.Dot><Status.Label>Operational</Status.Label></Status.Root>
+```
+
+### AngleSlider
+
+- **ID**: `angle-slider`
+- **Category**: forms
+- **Engine**: Ark UI AngleSlider
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Thumb`, `MarkerGroup`, `Marker`, `ValueText`, `HiddenInput`
+- **Summary**: Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.
+
+```tsx
+import { AngleSlider } from './shared/ui';
+
+<AngleSlider.Root defaultValue={45}><AngleSlider.Control><AngleSlider.Thumb /></AngleSlider.Control><AngleSlider.ValueText /></AngleSlider.Root>
+```
+
+### DateInput
+
+- **ID**: `date-input`
+- **Category**: forms
+- **Engine**: Ark UI DateInput
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `SegmentGroup`, `Segment`, `Context`, `HiddenInput`
+- **Summary**: Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.
+
+```tsx
+import { DateInput } from './shared/ui';
+
+<DateInput.Root><DateInput.Control><DateInput.SegmentGroup>...</DateInput.SegmentGroup></DateInput.Control></DateInput.Root>
+```
+
+### SignaturePad
+
+- **ID**: `signature-pad`
+- **Category**: forms
+- **Engine**: Ark UI SignaturePad
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Label`, `Control`, `Segment`, `Guide`, `ClearTrigger`, `HiddenInput`
+- **Summary**: Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.
+
+```tsx
+import { SignaturePad } from './shared/ui';
+
+<SignaturePad.Root><SignaturePad.Control><SignaturePad.Segment /><SignaturePad.Guide /><SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger></SignaturePad.Control></SignaturePad.Root>
+```
+
+### ImageCropper
+
+- **ID**: `image-cropper`
+- **Category**: forms
+- **Engine**: Ark UI ImageCropper
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Viewport`, `Image`, `Selection`, `Grid`, `Handle`, `Context`
+- **Summary**: Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.
+
+```tsx
+import { ImageCropper } from './shared/ui';
+
+<ImageCropper.Root><ImageCropper.Viewport><ImageCropper.Image src="..." /><ImageCropper.Selection>...</ImageCropper.Selection></ImageCropper.Viewport></ImageCropper.Root>
+```
+
+### Tour
+
+- **ID**: `tour`
+- **Category**: overlays
+- **Engine**: Ark UI Tour
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Backdrop`, `Spotlight`, `Positioner`, `Content`, `Arrow`, `ArrowTip`, `Title`, `Description`, `ProgressText`, `Control`, `Actions`, `ActionTrigger`, `CloseTrigger`
+- **Summary**: Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.
+
+```tsx
+import { Tour } from './shared/ui';
+
+<Tour.Root tour={tour}><Tour.Backdrop /><Tour.Spotlight /><Tour.Positioner><Tour.Content>...</Tour.Content></Tour.Positioner></Tour.Root>
+```
+
+### Sheet
+
+- **ID**: `sheet`
+- **Category**: overlays
+- **Engine**: Ark UI Dialog
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `CloseTrigger`
+- **Summary**: Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.
+
+```tsx
+import { Sheet } from './shared/ui';
+
+<Sheet.Root><Sheet.Trigger>Open Sheet</Sheet.Trigger><Sheet.Backdrop /><Sheet.Positioner><Sheet.Content><Sheet.Handle />...</Sheet.Content></Sheet.Positioner></Sheet.Root>
+```
+
+### ActionBar
+
+- **ID**: `action-bar`
+- **Category**: navigation
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `SelectionBadge`, `Separator`, `Actions`, `CloseTrigger`
+- **Summary**: Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.
+
+```tsx
+import { ActionBar } from './shared/ui';
+
+<ActionBar.Root role="toolbar"><ActionBar.SelectionBadge>3 selected</ActionBar.SelectionBadge><ActionBar.Actions>...</ActionBar.Actions></ActionBar.Root>
+```
+
+### SidebarNav
+
+- **ID**: `sidebar-nav`
+- **Category**: navigation
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Group`, `GroupLabel`, `List`, `Item`, `Link`, `Badge`
+- **Summary**: Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.
+
+```tsx
+import { SidebarNav } from './shared/ui';
+
+<SidebarNav.Root><SidebarNav.Group><SidebarNav.GroupLabel>Studio</SidebarNav.GroupLabel><SidebarNav.List>...</SidebarNav.List></SidebarNav.Group></SidebarNav.Root>
+```
+
+### Timer
+
+- **ID**: `timer`
+- **Category**: data-display
+- **Engine**: Ark UI Timer
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Area`, `Item`, `Separator`, `Control`, `ActionTrigger`, `Context`
+- **Summary**: Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.
+
+```tsx
+import { Timer } from './shared/ui';
+
+<Timer.Root countdown startMs={60000}><Timer.Area><Timer.Item type="minutes" /><Timer.Separator>:</Timer.Separator><Timer.Item type="seconds" /></Timer.Area></Timer.Root>
+```
+
+### Marquee
+
+- **ID**: `marquee`
+- **Category**: data-display
+- **Engine**: Ark UI Marquee
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Viewport`, `Content`, `Item`, `Edge`, `Context`
+- **Summary**: Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.
+
+```tsx
+import { Marquee } from './shared/ui';
+
+<Marquee.Root pauseOnInteraction><Marquee.Edge side="start" /><Marquee.Viewport><Marquee.Content>...</Marquee.Content></Marquee.Viewport><Marquee.Edge side="end" /></Marquee.Root>
+```
+
+### Timeline
+
+- **ID**: `timeline`
+- **Category**: data-display
+- **Engine**: Panda sva
+- **Recipe Type**: `sva`
+- **Parts**: `Root`, `Item`, `Connector`, `Line`, `Indicator`, `Content`, `Title`, `Description`, `Meta`
+- **Summary**: Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.
+
+```tsx
+import { Timeline } from './shared/ui';
+
+<Timeline.Root><Timeline.Item><Timeline.Connector><Timeline.Indicator /><Timeline.Line /></Timeline.Connector><Timeline.Content>...</Timeline.Content></Timeline.Item></Timeline.Root>
+```
+

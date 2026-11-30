@@ -1,0 +1,6 @@
+{
+  "name": "ForgeKit UI",
+  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 8 open-code Page Blocks) with dual Obsidian Dark & Alabaster Light semantic tokens, live Theme Builder & Exporter, zero inline styles, and native AI/MCP tooling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
