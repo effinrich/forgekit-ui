@@ -9,11 +9,12 @@ const styledSystemDest = path.resolve(typesDir, 'styled-system');
 
 fs.rmSync(typesDir, { recursive: true, force: true });
 
-execFileSync(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['tsc', '-p', 'tsconfig.lib.json'],
-  { cwd: rootDir, stdio: 'inherit' }
-);
+const tscBin = path.resolve(rootDir, 'node_modules/typescript/bin/tsc');
+
+execFileSync(process.execPath, [tscBin, '-p', 'tsconfig.lib.json'], {
+  cwd: rootDir,
+  stdio: 'inherit',
+});
 
 function copyDtsFiles(srcDir, destDir) {
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {

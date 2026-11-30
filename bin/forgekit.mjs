@@ -117,10 +117,14 @@ function cmdMcp() {
     console.error('MCP server script not found in this installation.');
     process.exit(1);
   }
-  const child = spawn('npx', ['tsx', serverScript], {
-    cwd: pkgRoot,
-    stdio: 'inherit',
-  });
+  const localTsx = path.join(pkgRoot, 'node_modules/tsx/dist/cli.mjs');
+  const child = existsSync(localTsx)
+    ? spawn(process.execPath, [localTsx, serverScript], { cwd: pkgRoot, stdio: 'inherit' })
+    : spawn('npx', ['tsx', serverScript], {
+        cwd: pkgRoot,
+        stdio: 'inherit',
+        shell: process.platform === 'win32',
+      });
   child.on('exit', (code) => {
     process.exit(code ?? 0);
   });
