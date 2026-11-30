@@ -1,0 +1,106 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";var t;function n(){return(n=e((()=>{t=`import { Dialog as ArkDialog } from '@ark-ui/react/dialog';
+import { sva } from 'styled-system/css';
+import { createSlotRecipeContext, type ComponentProps } from 'styled-system/jsx';
+import type { NoInlineStyle } from '../no-inline-style';
+
+export const dialogRecipe = sva({
+  slots: ['backdrop', 'positioner', 'content', 'title', 'description', 'closeTrigger', 'trigger'],
+  base: {
+    trigger: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '2',
+      px: '3.5',
+      py: '2',
+      fontSize: 'xs',
+      fontWeight: '600',
+      borderRadius: 'md',
+      bg: 'bg.panel',
+      color: 'fg.default',
+      borderWidth: '1px',
+      borderStyle: 'solid',
+      borderColor: 'border.default',
+      cursor: 'pointer',
+      _hover: { bg: 'bg.subtle', borderColor: 'border.strong' },
+    },
+    backdrop: {
+      position: 'fixed',
+      inset: '0',
+      bg: 'bg.backdrop',
+      zIndex: 50,
+      '&[hidden], &[data-state="closed"]': { display: 'none' },
+    },
+    positioner: {
+      position: 'fixed',
+      inset: '0',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      p: '4',
+      zIndex: 51,
+      '&[hidden], &[data-state="closed"]': { display: 'none' },
+    },
+    content: {
+      position: 'relative',
+      width: '100%',
+      maxW: 'md',
+      bg: 'bg.panel',
+      borderWidth: '1px',
+      borderStyle: 'solid',
+      borderColor: 'border.default',
+      borderRadius: 'md',
+      p: '5',
+      color: 'fg.default',
+      '&[hidden], &[data-state="closed"]': { display: 'none' },
+    },
+    title: {
+      fontFamily: 'heading',
+      fontSize: 'md',
+      fontWeight: '600',
+      color: 'fg.strong',
+      mb: '1.5',
+    },
+    description: {
+      fontSize: 'sm',
+      color: 'fg.muted',
+      mb: '4',
+    },
+    closeTrigger: {
+      position: 'absolute',
+      top: '3',
+      right: '3',
+      p: '1.5',
+      borderRadius: 'sm',
+      color: 'fg.muted',
+      bg: 'transparent',
+      border: 'none',
+      cursor: 'pointer',
+      _hover: { bg: 'bg.subtle', color: 'fg.strong' },
+    },
+  },
+});
+
+const { withRootProvider, withContext } = createSlotRecipeContext(dialogRecipe);
+
+const Root = withRootProvider(ArkDialog.Root);
+const Trigger = withContext(ArkDialog.Trigger, 'trigger');
+const Backdrop = withContext(ArkDialog.Backdrop, 'backdrop');
+const Positioner = withContext(ArkDialog.Positioner, 'positioner');
+const Content = withContext(ArkDialog.Content, 'content');
+const Title = withContext(ArkDialog.Title, 'title');
+const Description = withContext(ArkDialog.Description, 'description');
+const CloseTrigger = withContext(ArkDialog.CloseTrigger, 'closeTrigger');
+
+export type DialogRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+
+export const Dialog = {
+  Root,
+  Trigger,
+  Backdrop,
+  Positioner,
+  Content,
+  Title,
+  Description,
+  CloseTrigger,
+};
+`})))()}n();export{t as default};

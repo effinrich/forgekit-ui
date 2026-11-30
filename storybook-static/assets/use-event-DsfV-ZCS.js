@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{m as t}from"./iframe-uPToTgfX.js";function n(e,t={}){let{sync:n=!1}=t,a=r(e);return(0,i.useCallback)((...e)=>n?queueMicrotask(()=>a.current?.(...e)):a.current?.(...e),[n,a])}function r(e){let t=(0,i.useRef)(e);return t.current=e,t}var i;function a(){return(a=e((()=>{i=t()})))()}export{n,a as t};

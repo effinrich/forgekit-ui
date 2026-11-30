@@ -1,0 +1,129 @@
+import { BLOCK_REGISTRY } from '../shared/blocks/block-registry';
+import { COMPONENT_REGISTRY } from '../shared/catalog/component-registry';
+import type { DocsRoute } from '../shared/types/design-system';
+
+export const THEME_STORAGE_KEY = 'forgekit-ui-theme-v1';
+export const THEME_BUILDER_STORAGE_KEY = 'forgekit-theme-builder-v1';
+
+export interface TopNavItem {
+  id: 'docs' | 'components' | 'blocks' | 'themes' | 'ai-mcp';
+  label: string;
+  route: DocsRoute;
+}
+
+export interface SidebarGuideItem {
+  id: string;
+  label: string;
+  route: DocsRoute;
+  badge?: string;
+}
+
+export interface DocsTocItem {
+  value: string;
+  depth: number;
+  label: string;
+}
+
+export const TOP_NAV_ITEMS: TopNavItem[] = [
+  { id: 'docs', label: 'Docs', route: { kind: 'home' } },
+  { id: 'components', label: 'Components', route: { kind: 'overview' } },
+  { id: 'blocks', label: 'Blocks', route: { kind: 'blocks' } },
+  { id: 'themes', label: 'Themes', route: { kind: 'themes' } },
+  { id: 'ai-mcp', label: 'AI & MCP', route: { kind: 'ai-mcp' } },
+];
+
+export const SIDEBAR_GUIDE_ITEMS: SidebarGuideItem[] = [
+  { id: 'home', label: 'Overview', route: { kind: 'home' } },
+  { id: 'getting-started', label: 'Getting Started', route: { kind: 'getting-started' } },
+  {
+    id: 'overview',
+    label: 'All Components',
+    route: { kind: 'overview' },
+    badge: String(COMPONENT_REGISTRY.length),
+  },
+  {
+    id: 'blocks',
+    label: 'Page Blocks',
+    route: { kind: 'blocks' },
+    badge: String(BLOCK_REGISTRY.length),
+  },
+  { id: 'tokens', label: 'Design Tokens', route: { kind: 'tokens' } },
+  { id: 'architecture', label: 'Preset & Recipes', route: { kind: 'architecture' } },
+  { id: 'themes', label: 'Theme Builder', route: { kind: 'themes' } },
+  { id: 'ai-mcp', label: 'AI, Skills & MCP', route: { kind: 'ai-mcp' } },
+];
+
+export function isTopNavActive(itemId: TopNavItem['id'], route: DocsRoute): boolean {
+  switch (itemId) {
+    case 'docs':
+      return (
+        route.kind === 'home' ||
+        route.kind === 'getting-started' ||
+        route.kind === 'tokens' ||
+        route.kind === 'architecture'
+      );
+    case 'components':
+      return route.kind === 'overview' || route.kind === 'component';
+    case 'blocks':
+      return route.kind === 'blocks';
+    case 'themes':
+      return route.kind === 'themes';
+    case 'ai-mcp':
+      return route.kind === 'ai-mcp';
+  }
+}
+
+export function isSidebarGuideActive(itemId: string, route: DocsRoute): boolean {
+  if (itemId === 'blocks') {
+    return route.kind === 'blocks' && !route.blockId;
+  }
+  return route.kind === itemId;
+}
+
+export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
+  switch (route.kind) {
+    case 'home':
+      return [
+        { value: 'overview', depth: 2, label: 'Overview' },
+        { value: 'metrics', depth: 2, label: 'Kit Metrics' },
+        { value: 'pillars', depth: 2, label: 'Platform Pillars' },
+        { value: 'categories', depth: 2, label: 'Component Categories' },
+      ];
+    case 'getting-started':
+      return [
+        { value: 'install', depth: 2, label: '01. Install Dependencies' },
+        { value: 'preset', depth: 2, label: '02. Panda Preset' },
+        { value: 'theming', depth: 2, label: '03. Dual-Theme Switching' },
+      ];
+    case 'component':
+      return [
+        { value: 'preview', depth: 2, label: 'Preview & Source' },
+        { value: 'anatomy', depth: 2, label: 'Anatomy & Parts' },
+        { value: 'accessibility', depth: 2, label: 'Accessibility & Contract' },
+      ];
+    case 'blocks':
+      return route.blockId
+        ? []
+        : BLOCK_REGISTRY.map((block) => ({
+            value: block.id,
+            depth: 2,
+            label: block.name,
+          }));
+    case 'themes':
+      return [
+        { value: 'customize', depth: 2, label: 'Live Customizer' },
+        { value: 'export', depth: 2, label: 'Export Artifacts' },
+      ];
+    case 'ai-mcp':
+      return [
+        { value: 'upstream', depth: 2, label: '01. Upstream Ecosystem' },
+        { value: 'mcp-setup', depth: 2, label: '02. IDE & CLI MCP' },
+        { value: 'mcp-tools', depth: 2, label: '03. Local MCP Tools' },
+        { value: 'artifacts', depth: 2, label: '04. SKILL.md & llms.txt' },
+      ];
+    case 'overview':
+    case 'tokens':
+    case 'architecture':
+      return [];
+  }
+}

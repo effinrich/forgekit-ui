@@ -1,0 +1,126 @@
+# ForgeKit UI
+
+> Pure Ark UI v5 + Panda CSS v2 React component kit (84 components) with dual Obsidian Dark & Alabaster High-Contrast Light semantic tokens and zero inline styles.
+
+## Documentation & Machine-Readable Endpoints
+
+- Full API & Token Reference: /llms-full.txt
+- Agent Skill Definition: /SKILL.md
+- Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
+- Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
+
+## Local & Upstream MCP Servers
+
+- ForgeKit UI MCP (local stdio): `npx tsx scripts/mcp-server.ts` (or `npm run mcp`)
+- Ark UI MCP (upstream): `npx -y @ark-ui/mcp`
+- Panda CSS MCP (upstream): `npx -y @pandacss/mcp`
+- Official Panda CSS Agent Skills: `npx skills add chakra-ui/panda`
+
+## Categories (84 Components)
+
+- Primitives (16): Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard.
+- Form Controls (26): Ark UI v5 Zag.js state machines for inputs, selects, search menus, listboxes, color pickers, ratings, angle sliders, segmented dates, signatures, and image croppers.
+- Overlays & Floating (15): Accessible dialogs, alert dialogs, animated drawers, bottom sheets, guided tours, floating panels, banners, command palettes, context menus, popovers, and toasts.
+- Navigation (12): Keyboard-navigable tabs, animated accordions, collapsibles, breadcrumbs, TOC, action bars, sidebar nav, navigation menus, pagination, steps, and tree views.
+- Data Display (15): Variant cards, semantic tables, KPI stats, empty states, carousels, JSON tree views, timers, marquees, timelines, avatars, scroll areas, skeletons, spinners, and split panes.
+
+## Component Index
+
+### Primitives (16)
+
+- Button (`button`): Primary, outline, ghost, and danger actions with focus-visible rings.
+- IconButton (`icon-button`): Square icon-only trigger requiring an accessible aria-label.
+- Badge (`badge`): Compact status indicator with neutral, emerald, amber, and crimson tones.
+- Text (`text`): Semantic body typography supporting size and tone variants.
+- Heading (`heading`): Display headings rendered in Plus Jakarta Sans with balanced wrapping.
+- Icon (`icon`): Consistent sizing and semantic color wrapper for SVG icons.
+- Link (`link`): Accessible inline navigation link with hover underline and accent tones.
+- Code (`code`): Inline monospace code token rendered in JetBrains Mono.
+- Kbd (`kbd`): Keyboard shortcut keycap with subtle border elevation.
+- Clipboard (`clipboard`): Copy-to-clipboard control with timed copied feedback indicator.
+- Separator (`separator`): Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.
+- Toggle (`toggle`): Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.
+- QrCode (`qr-code`): Theme-adaptive SVG QR code generator with built-in SVG download trigger.
+- DownloadTrigger (`download-trigger`): One-click client-side file export trigger supporting strings, Blobs, and lazy async generators.
+- Swap (`swap`): Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.
+- Status (`status`): Live presence and system health indicator dot with optional pulsing ring and semantic tones.
+
+### Form Controls (26)
+
+- Input (`input`): Single-line text input with size variants and semantic invalid state.
+- Textarea (`textarea`): Multi-line text area with focus-visible and resize constraints.
+- Field (`field`): Accessible form field linking label, helper text, and error message via ARIA.
+- Checkbox (`checkbox`): Tri-state accessible checkbox with data-state checked styling.
+- Switch (`switch`): Binary toggle switch animated strictly via compositor transform.
+- RadioGroup (`radio-group`): Arrow-key navigable radio group with roving focus.
+- Select (`select`): Type-safe generic listbox select powered by createListCollection.
+- Combobox (`combobox`): Searchable autocomplete combobox with live collection filtering.
+- Slider (`slider`): Keyboard-accessible range slider with live value readout.
+- NumberInput (`number-input`): Precision numeric stepper with min/max clamping and spin buttons.
+- PinInput (`pin-input`): Segmented OTP / verification code input with auto-advance and paste support.
+- DatePicker (`date-picker`): Calendar date picker with keyboard grid navigation and month/year views.
+- SearchSelect (`search-select`): Button-triggered popover menu with internal search box, match highlighting, and clear action.
+- TagsInput (`tags-input`): Multi-tag chip input with keyboard creation, backspace removal, and inline edit.
+- PasswordInput (`password-input`): Accessible password field with show/hide visibility toggle.
+- FileUpload (`file-upload`): Drag-and-drop file upload zone with accepted file list and delete actions.
+- ToggleGroup (`toggle-group`): Single or multi-select toolbar toggle buttons with pressed state styling.
+- Fieldset (`fieldset`): Semantic HTML fieldset and legend wrapper with shared helper and error messaging.
+- Editable (`editable`): Inline click-to-edit text field with Save and Cancel triggers.
+- Listbox (`listbox`): Standalone accessible scrollable option list with grouped items and multi-select support.
+- ColorPicker (`color-picker`): Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.
+- RatingGroup (`rating-group`): Keyboard-navigable star rating input with accessible radio semantics and highlight state.
+- AngleSlider (`angle-slider`): Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.
+- DateInput (`date-input`): Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.
+- SignaturePad (`signature-pad`): Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.
+- ImageCropper (`image-cropper`): Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.
+
+### Overlays & Floating (15)
+
+- Dialog (`dialog`): Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.
+- Drawer (`drawer`): Edge-docked slide-over sheet supporting left and right placements.
+- Popover (`popover`): Anchored floating panel with collision detection and outside-click dismissal.
+- Tooltip (`tooltip`): Hover and focus micro-hint with configurable open delay.
+- HoverCard (`hover-card`): Rich preview surface revealed on pointer hover or keyboard focus.
+- Menu (`menu`): Dropdown action menu with typeahead search and arrow-key navigation.
+- Toast (`toast`): Imperative toast queue with accessible live regions and auto-dismiss.
+- Alert (`alert`): Inline contextual callout supporting info, success, warning, and danger tones.
+- AlertDialog (`alert-dialog`): Destructive confirmation dialog enforcing role="alertdialog" and explicit user confirmation.
+- CommandPalette (`command-palette`): Searchable ⌘K command launcher with Highlight match indicators and keyboard navigation.
+- ContextMenu (`context-menu`): Right-click context menu supporting checkable and radio menu items.
+- FloatingPanel (`floating-panel`): Draggable, resizable floating inspector window with minimize, maximize, and close stages.
+- Banner (`banner`): Full-width system announcement strip with five semantic tones and dismissible action slot.
+- Tour (`tour`): Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.
+- Sheet (`sheet`): Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.
+
+### Navigation (12)
+
+- Tabs (`tabs`): Accessible tabbed panel switching with active indicator border.
+- Accordion (`accordion`): Collapsible disclosure stack supporting single or multiple open panels.
+- Pagination (`pagination`): Page sequence navigation with automatic ellipsis truncation.
+- SegmentGroup (`segment-group`): Compact segmented mode selector styled via data-state="checked".
+- Steps (`steps`): Multi-step guided workflow indicator with completion states.
+- TreeView (`tree-view`): Hierarchical keyboard-navigable tree view backed by createTreeCollection.
+- Collapsible (`collapsible`): Animated single-panel disclosure with smooth height transition and rotating chevron.
+- NavigationMenu (`navigation-menu`): Accessible top-bar dropdown navigation menu with keyboard arrow traversal.
+- Breadcrumb (`breadcrumb`): Semantic navigation trail with aria-current page indicator and chevron separators.
+- Toc (`toc`): Active-heading Table of Contents navigator with depth indentation and focus indicator.
+- ActionBar (`action-bar`): Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.
+- SidebarNav (`sidebar-nav`): Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.
+
+### Data Display (15)
+
+- Card (`card`): Structured single-elevation panel with semantic header, body, and footer slots.
+- Table (`table`): High-density data table with tabular numerals and subtle row hover state.
+- Avatar (`avatar`): User avatar with graceful initials fallback across sm, md, and lg sizes.
+- Progress (`progress`): Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.
+- Skeleton (`skeleton`): Loading shimmer placeholder with composable height and width variants.
+- Spinner (`spinner`): Accessible status spinner using Panda keyframe rotation.
+- Splitter (`splitter`): Pointer and keyboard resizable split-pane layout container.
+- ScrollArea (`scroll-area`): Cross-browser custom styled scroll container backed by Ark UI ScrollArea.
+- Stat (`stat`): KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.
+- EmptyState (`empty-state`): Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.
+- Carousel (`carousel`): Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.
+- JsonTreeView (`json-tree-view`): Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.
+- Timer (`timer`): Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.
+- Marquee (`marquee`): Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.
+- Timeline (`timeline`): Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.

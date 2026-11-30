@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{f as t,p as n}from"./runtime-BTq4a67J.js";function r(e){return i.has(e)||i.set(e,t(e).getComputedStyle(e)),i.get(e)}var i;function a(){return(a=e((()=>{n(),i=new WeakMap})))()}export{a as n,r as t};

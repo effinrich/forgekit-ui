@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{m as n}from"./iframe-uPToTgfX.js";var r,i,a,o;function s(){return(s=t((()=>{r=e(n(),1),i=e=>Reflect.get(e,`Activity`),a=i(r),o=a!==void 0})))()}export{s as n,o as r,a as t};

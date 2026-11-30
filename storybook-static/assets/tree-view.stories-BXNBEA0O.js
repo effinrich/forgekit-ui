@@ -1,0 +1,19 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./runtime-BBgY7aNO.js";import{n as r,t as i}from"./chevron-right-534i4gp0.js";import{i as a,n as o,r as s,t as c}from"./folder-CQghdgWi.js";import{c as l,l as u,t as d}from"./jsx-dev-runtime-D4rDAZZq.js";import{j as f}from"./tree-view-tree-DcnMpcVf.js";import{n as p,t as m}from"./tree-view-CZaH__MX.js";function h({node:e,indexPath:t}){return(0,g.jsxDEV)(m.NodeProvider,{node:e,indexPath:t,children:e.children?(0,g.jsxDEV)(m.Branch,{children:[(0,g.jsxDEV)(m.BranchControl,{children:[(0,g.jsxDEV)(m.BranchIndicator,{children:(0,g.jsxDEV)(i,{className:l({h:`3.5`,w:`3.5`}),"aria-hidden":`true`},void 0,!1,{fileName:b,lineNumber:40,columnNumber:15},this)},void 0,!1,{fileName:b,lineNumber:39,columnNumber:13},this),(0,g.jsxDEV)(c,{className:l({h:`3.5`,w:`3.5`,color:`accent.default`}),"aria-hidden":`true`},void 0,!1,{fileName:b,lineNumber:42,columnNumber:13},this),(0,g.jsxDEV)(m.BranchText,{children:e.name},void 0,!1,{fileName:b,lineNumber:46,columnNumber:13},this)]},void 0,!0,{fileName:b,lineNumber:38,columnNumber:11},this),(0,g.jsxDEV)(m.BranchContent,{children:e.children.map((e,n)=>(0,g.jsxDEV)(h,{node:e,indexPath:[...t,n]},e.id,!1,{fileName:b,lineNumber:50,columnNumber:15},this))},void 0,!1,{fileName:b,lineNumber:48,columnNumber:11},this)]},void 0,!0,{fileName:b,lineNumber:37,columnNumber:9},this):(0,g.jsxDEV)(m.Item,{children:[(0,g.jsxDEV)(s,{className:l({h:`3.5`,w:`3.5`,color:`fg.muted`}),"aria-hidden":`true`},void 0,!1,{fileName:b,lineNumber:56,columnNumber:11},this),(0,g.jsxDEV)(m.ItemText,{children:e.name},void 0,!1,{fileName:b,lineNumber:60,columnNumber:11},this)]},void 0,!0,{fileName:b,lineNumber:55,columnNumber:9},this)},void 0,!1,{fileName:b,lineNumber:35,columnNumber:5},this)}var g,_,v,y,b,x,S,C,w;function T(){return(T=e((()=>{n(),u(),r(),a(),o(),p(),g=d(),t(),{expect:_,userEvent:v,within:y}=__STORYBOOK_MODULE_TEST__,b=`/app/applet/src/shared/ui/tree-view/tree-view.stories.tsx`,x=f({nodeToValue:e=>e.id,nodeToString:e=>e.name,rootNode:{id:`ROOT`,name:``,children:[{id:`shared-ui`,name:`src/shared/ui`,children:[{id:`button`,name:`button/button.tsx`},{id:`dialog`,name:`dialog/dialog.tsx`}]},{id:`panda-config`,name:`panda.config.ts`}]}}),S={title:`DesignSystem/Navigation/TreeView`,tags:[`autodocs`]},C={render:()=>(0,g.jsxDEV)(`div`,{className:l({maxW:`xs`}),children:(0,g.jsxDEV)(m.Root,{collection:x,children:[(0,g.jsxDEV)(m.Label,{children:`Design System Files`},void 0,!1,{fileName:b,lineNumber:79,columnNumber:9},void 0),(0,g.jsxDEV)(m.Tree,{children:x.rootNode.children?.map((e,t)=>(0,g.jsxDEV)(h,{node:e,indexPath:[t]},e.id,!1,{fileName:b,lineNumber:82,columnNumber:13},void 0))},void 0,!1,{fileName:b,lineNumber:80,columnNumber:9},void 0)]},void 0,!0,{fileName:b,lineNumber:78,columnNumber:7},void 0)},void 0,!1,{fileName:b,lineNumber:77,columnNumber:5},void 0),play:async({canvasElement:e})=>{let t=y(e);await v.click(t.getByText(`src/shared/ui`)),await _(await t.findByText(`button/button.tsx`)).toBeVisible()}},w=[`ExpandDirectoryBranch`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <div className={css({ maxW: 'xs' })}>
+      <TreeView.Root collection={fileCollection}>
+        <TreeView.Label>Design System Files</TreeView.Label>
+        <TreeView.Tree>
+          {fileCollection.rootNode.children?.map((node, index) => (
+            <FileTreeNode key={node.id} node={node} indexPath={[index]} />
+          ))}
+        </TreeView.Tree>
+      </TreeView.Root>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByText('src/shared/ui'));
+    await expect(await canvas.findByText('button/button.tsx')).toBeVisible();
+  },
+}`,...C.parameters?.docs?.source}}}})))()}T();export{C as ExpandDirectoryBranch,w as __namedExportsOrder,S as default};

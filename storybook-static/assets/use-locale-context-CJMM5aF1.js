@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./create-context-Drqi0eYX.js";var r,i;function a(){return(a=e((()=>{t(),[r,i]=n({name:`LocaleContext`,hookName:`useLocaleContext`,providerName:`<LocaleProvider />`,strict:!1,defaultValue:{dir:`ltr`,locale:`en-US`}})})))()}export{i as n,a as t};

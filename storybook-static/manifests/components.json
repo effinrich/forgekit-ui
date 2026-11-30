@@ -1,0 +1,1675 @@
+{
+  "v": 0,
+  "components": {
+    "app-designsystemstudio": {
+      "id": "app-designsystemstudio",
+      "name": "App",
+      "path": "./src/app/app.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "app-designsystemstudio--end-to-end-studio-navigation",
+          "name": "End To End Studio Navigation",
+          "snippet": "const EndToEndStudioNavigation = () => <App />;"
+        },
+        {
+          "id": "app-designsystemstudio--global-theme-toggle-adapts-components",
+          "name": "Global Theme Toggle Adapts Components",
+          "snippet": "const GlobalThemeToggleAdaptsComponents = () => <App />;"
+        }
+      ],
+      "import": "import App from './app';"
+    },
+    "features-aimcpview": {
+      "id": "features-aimcpview",
+      "name": "AiMcpView",
+      "path": "./src/features/ai-mcp/ai-mcp-view/ai-mcp-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "features-aimcpview--upstream-mcp-and-generated-artifacts",
+          "name": "Upstream Mcp And Generated Artifacts",
+          "snippet": "const UpstreamMcpAndGeneratedArtifacts = () => <AiMcpView />;"
+        }
+      ],
+      "import": "import { AiMcpView } from './ai-mcp-view';"
+    },
+    "studio-architectureview": {
+      "id": "studio-architectureview",
+      "name": "ArchitectureView",
+      "path": "./src/features/architecture/architecture-view/architecture-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "studio-architectureview--inspect-recipe-and-copy-snippet",
+          "name": "Inspect Recipe And Copy Snippet",
+          "snippet": "const InspectRecipeAndCopySnippet = () => <ArchitectureView />;"
+        }
+      ],
+      "import": "import { ArchitectureView } from './architecture-view';"
+    },
+    "studio-catalogview": {
+      "id": "studio-catalogview",
+      "name": "CatalogView",
+      "path": "./src/features/catalog/catalog-view/catalog-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "studio-catalogview--browse-and-filter-categories",
+          "name": "Browse And Filter Categories",
+          "snippet": "const BrowseAndFilterCategories = () => <CatalogView />;"
+        }
+      ],
+      "import": "import { CatalogView } from './catalog-view';"
+    },
+    "features-componentdocview": {
+      "id": "features-componentdocview",
+      "name": "ComponentDocView",
+      "path": "./src/features/component-doc/component-doc-view/component-doc-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "features-componentdocview--preview-usage-recipe-and-anatomy",
+          "name": "Preview Usage Recipe And Anatomy",
+          "snippet": "const PreviewUsageRecipeAndAnatomy = () => <ComponentDocView componentId=\"accordion\" onNavigate={fn()} />;"
+        }
+      ],
+      "import": "import { ComponentDocView } from './component-doc-view';\nimport { fn } from 'storybook/test';"
+    },
+    "features-docshomeview": {
+      "id": "features-docshomeview",
+      "name": "DocsHomeView",
+      "path": "./src/features/docs-home/docs-home-view/docs-home-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "features-docshomeview--overview-and-navigation",
+          "name": "Overview And Navigation",
+          "snippet": "const OverviewAndNavigation = () => <DocsHomeView onNavigate={fn()} />;"
+        }
+      ],
+      "import": "import { DocsHomeView } from './docs-home-view';\nimport { fn } from 'storybook/test';"
+    },
+    "features-themebuilderview": {
+      "id": "features-themebuilderview",
+      "name": "InteractiveThemeBuilder",
+      "path": "./src/features/theme-builder/theme-builder-view/theme-builder-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "features-themebuilderview--customize-and-export-theme",
+          "name": "Customize And Export Theme",
+          "snippet": "const CustomizeAndExportTheme = () => <ThemeBuilderView />;"
+        }
+      ],
+      "import": "import { ThemeBuilderView } from './theme-builder-view';"
+    },
+    "studio-tokensview": {
+      "id": "studio-tokensview",
+      "name": "TokensView",
+      "path": "./src/features/tokens/tokens-view/tokens-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "studio-tokensview--inspect-semantic-and-scale-tokens",
+          "name": "Inspect Semantic And Scale Tokens",
+          "snippet": "const InspectSemanticAndScaleTokens = () => <TokensView />;"
+        }
+      ],
+      "import": "import { TokensView } from './tokens-view';"
+    },
+    "designsystem-navigation-accordion": {
+      "id": "designsystem-navigation-accordion",
+      "name": "Accordion",
+      "path": "./src/shared/ui/accordion/accordion.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-accordion--variants-and-animated-disclosure",
+          "name": "Variants And Animated Disclosure",
+          "snippet": "const VariantsAndAnimatedDisclosure = () => (\n  <div className={css({ display: 'flex', flexDirection: 'column', gap: '5', maxW: 'md' })}>\n    <Accordion.Root variant=\"outline\" collapsible defaultValue={['tokens']}>\n      <Accordion.Item value=\"tokens\">\n        <Accordion.ItemTrigger>\n          <span>Dual-Theme Semantic Tokens</span>\n          <Accordion.ItemIndicator>\n            <ChevronDown className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </Accordion.ItemIndicator>\n        </Accordion.ItemTrigger>\n        <Accordion.ItemContent>\n          Obsidian dark and Alabaster high-contrast light values resolve via CSS variables.\n        </Accordion.ItemContent>\n      </Accordion.Item>\n      <Accordion.Item value=\"styles\">\n        <Accordion.ItemTrigger>\n          <span>Zero Inline Styles</span>\n          <Accordion.ItemIndicator>\n            <ChevronDown className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </Accordion.ItemIndicator>\n        </Accordion.ItemTrigger>\n        <Accordion.ItemContent>\n          Blocked at both compile time and Oxlint lint time.\n        </Accordion.ItemContent>\n      </Accordion.Item>\n    </Accordion.Root>\n\n    <Accordion.Root variant=\"subtle\" size=\"sm\" collapsible>\n      <Accordion.Item value=\"subtle-1\">\n        <Accordion.ItemTrigger>\n          <span>Subtle Card-Separated Variant</span>\n          <Accordion.ItemIndicator>\n            <ChevronDown className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </Accordion.ItemIndicator>\n        </Accordion.ItemTrigger>\n        <Accordion.ItemContent>\n          Each item renders with its own rounded subtle surface.\n        </Accordion.ItemContent>\n      </Accordion.Item>\n    </Accordion.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Accordion } from './accordion';\nimport { ChevronDown } from 'lucide-react';"
+    },
+    "designsystem-navigation-actionbar": {
+      "id": "designsystem-navigation-actionbar",
+      "name": "ActionBar",
+      "path": "./src/shared/ui/action-bar/action-bar.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-actionbar--contextual-bulk-actions",
+          "name": "Contextual Bulk Actions",
+          "snippet": "const ContextualBulkActions = () => <BulkSelectionBarDemo />;"
+        }
+      ],
+      "import": "import { ActionBar } from './action-bar';\nimport { Button } from '../button/button';\nimport { Copy, Trash2, X } from 'lucide-react';"
+    },
+    "designsystem-overlay-alertdialog": {
+      "id": "designsystem-overlay-alertdialog",
+      "name": "AlertDialog",
+      "path": "./src/shared/ui/alert-dialog/alert-dialog.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-alertdialog--confirm-destructive-action",
+          "name": "Confirm Destructive Action",
+          "snippet": "const ConfirmDestructiveAction = () => <DestructiveConfirmDemo />;"
+        }
+      ],
+      "import": "import { AlertDialog } from './alert-dialog';"
+    },
+    "designsystem-overlay-alert": {
+      "id": "designsystem-overlay-alert",
+      "name": "Alert",
+      "path": "./src/shared/ui/alert/alert.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-alert--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n  <div className={css({ display: 'flex', flexDirection: 'column', gap: '3', maxW: 'md' })}>\n    <Alert.Root tone=\"success\" role=\"alert\">\n      <Alert.Icon>\n        <CheckCircle2 className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n      </Alert.Icon>\n      <Alert.Content>\n        <Alert.Title>Zero inline styles</Alert.Title>\n        <Alert.Description>\n          All 42 primitives enforce Omit&lt;P, &apos;style&apos;&gt;.\n        </Alert.Description>\n      </Alert.Content>\n    </Alert.Root>\n    <Alert.Root tone=\"warning\">\n      <Alert.Icon>\n        <TriangleAlert className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n      </Alert.Icon>\n      <Alert.Content>\n        <Alert.Title>Preflight disabled</Alert.Title>\n        <Alert.Description>\n          Panda runs with preflight: false alongside Tailwind v4.\n        </Alert.Description>\n      </Alert.Content>\n    </Alert.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Alert } from './alert';\nimport { CheckCircle2, TriangleAlert } from 'lucide-react';"
+    },
+    "designsystem-form-angleslider": {
+      "id": "designsystem-form-angleslider",
+      "name": "AngleSlider",
+      "path": "./src/shared/ui/angle-slider/angle-slider.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-angleslider--gradient-angle-dial",
+          "name": "Gradient Angle Dial",
+          "snippet": "const GradientAngleDial = () => (\n  <AngleSlider.Root defaultValue={45} step={15}>\n    <AngleSlider.Label>Gradient Angle</AngleSlider.Label>\n    <AngleSlider.Control>\n      <AngleSlider.Thumb />\n      <AngleSlider.MarkerGroup>\n        {MARKERS.map((deg) => (\n          <AngleSlider.Marker key={deg} value={deg} />\n        ))}\n      </AngleSlider.MarkerGroup>\n    </AngleSlider.Control>\n    <AngleSlider.ValueText />\n    <AngleSlider.HiddenInput />\n  </AngleSlider.Root>\n);"
+        }
+      ],
+      "import": "import { AngleSlider } from './angle-slider';"
+    },
+    "designsystem-datadisplay-avatar": {
+      "id": "designsystem-datadisplay-avatar",
+      "name": "Avatar",
+      "path": "./src/shared/ui/avatar/avatar.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-avatar--fallback-initials",
+          "name": "Fallback Initials",
+          "snippet": "const FallbackInitials = () => (\n  <div className={css({ display: 'flex', alignItems: 'center', gap: '3' })}>\n    <Avatar.Root size=\"sm\">\n      <Avatar.Fallback>RT</Avatar.Fallback>\n    </Avatar.Root>\n    <Avatar.Root size=\"md\">\n      <Avatar.Fallback>DS</Avatar.Fallback>\n    </Avatar.Root>\n    <Avatar.Root size=\"lg\">\n      <Avatar.Fallback>PV</Avatar.Fallback>\n    </Avatar.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Avatar } from './avatar';"
+    },
+    "designsystem-primitives-badge": {
+      "id": "designsystem-primitives-badge",
+      "name": "Badge",
+      "path": "./src/shared/ui/badge/badge.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-badge--emerald-tone",
+          "name": "Emerald Tone",
+          "snippet": "const EmeraldTone = () => <Badge tone=\"emerald\">Panda v2.6</Badge>;"
+        }
+      ],
+      "import": "import { Badge } from './badge';"
+    },
+    "designsystem-overlay-banner": {
+      "id": "designsystem-overlay-banner",
+      "name": "Banner",
+      "path": "./src/shared/ui/banner/banner.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-banner--dismissible-system-banner",
+          "name": "Dismissible System Banner",
+          "snippet": "const DismissibleSystemBanner = () => <DismissibleBannerDemo />;"
+        }
+      ],
+      "import": "import { Banner } from './banner';\nimport { Sparkles, X } from 'lucide-react';"
+    },
+    "designsystem-navigation-breadcrumb": {
+      "id": "designsystem-navigation-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/shared/ui/breadcrumb/breadcrumb.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-breadcrumb--hierarchical-trail",
+          "name": "Hierarchical Trail",
+          "snippet": "const HierarchicalTrail = () => (\n  <Breadcrumb.Root aria-label=\"Breadcrumb\">\n    <Breadcrumb.List>\n      <Breadcrumb.Item>\n        <Breadcrumb.Link href=\"#studio\">Studio</Breadcrumb.Link>\n        <Breadcrumb.Separator aria-hidden=\"true\">\n          <ChevronRight className={css({ h: '3.5', w: '3.5' })} />\n        </Breadcrumb.Separator>\n      </Breadcrumb.Item>\n      <Breadcrumb.Item>\n        <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n        <Breadcrumb.Separator aria-hidden=\"true\">\n          <ChevronRight className={css({ h: '3.5', w: '3.5' })} />\n        </Breadcrumb.Separator>\n      </Breadcrumb.Item>\n      <Breadcrumb.Item>\n        <Breadcrumb.CurrentPage aria-current=\"page\">Breadcrumb</Breadcrumb.CurrentPage>\n      </Breadcrumb.Item>\n    </Breadcrumb.List>\n  </Breadcrumb.Root>\n);"
+        }
+      ],
+      "import": "import { Breadcrumb } from './breadcrumb';\nimport { ChevronRight } from 'lucide-react';"
+    },
+    "designsystem-primitives-button": {
+      "id": "designsystem-primitives-button",
+      "name": "Button",
+      "path": "./src/shared/ui/button/button.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-button--solid-click-interaction",
+          "name": "Solid Click Interaction",
+          "snippet": "const SolidClickInteraction = () => <Button variant=\"solid\" size=\"md\" onClick={fn()}>Run Codemod</Button>;"
+        },
+        {
+          "id": "designsystem-primitives-button--loading-state",
+          "name": "Loading State",
+          "snippet": "const LoadingState = () => <Button variant=\"solid\" size=\"md\" onClick={fn()} loading>Extracting CSS</Button>;"
+        }
+      ],
+      "import": "import { Button } from './button';\nimport { fn } from 'storybook/test';"
+    },
+    "designsystem-datadisplay-card": {
+      "id": "designsystem-datadisplay-card",
+      "name": "Card",
+      "path": "./src/shared/ui/card/card.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-card--variants-and-sizes",
+          "name": "Variants And Sizes",
+          "snippet": "const VariantsAndSizes = () => (\n  <div className={gridCss}>\n    <Card.Root variant=\"outline\" size=\"md\">\n      <Card.Header>\n        <Card.Title>Outline Card</Card.Title>\n        <Card.Description>Default 1px structural hairline.</Card.Description>\n      </Card.Header>\n      <Card.Body>Single-elevation panel adapting to Obsidian and Light themes.</Card.Body>\n      <Card.Footer>\n        <Button variant=\"outline\" size=\"sm\">\n          Inspect\n        </Button>\n      </Card.Footer>\n    </Card.Root>\n\n    <Card.Root variant=\"subtle\" size=\"sm\">\n      <Card.Header>\n        <Card.Title>Subtle Card</Card.Title>\n        <Card.Description>Quiet surface tint without outer hairline.</Card.Description>\n      </Card.Header>\n      <Card.Body>Ideal for secondary callouts and compact metadata blocks.</Card.Body>\n    </Card.Root>\n\n    <Card.Root variant=\"elevated\" size=\"md\">\n      <Card.Header>\n        <Card.Title>Elevated Card</Card.Title>\n        <Card.Description>Dual-theme semantic drop shadow.</Card.Description>\n      </Card.Header>\n      <Card.Body>Uses semantic shadows.elevated token.</Card.Body>\n    </Card.Root>\n\n    <Card.Root variant=\"interactive\" size=\"md\">\n      <Card.Header>\n        <Card.Title>Interactive Card</Card.Title>\n        <Card.Description>Accent hover border and focus-within outline.</Card.Description>\n      </Card.Header>\n      <Card.Body>Built for selectable presets and catalog tiles.</Card.Body>\n    </Card.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Card } from './card';"
+    },
+    "designsystem-datadisplay-carousel": {
+      "id": "designsystem-datadisplay-carousel",
+      "name": "Carousel",
+      "path": "./src/shared/ui/carousel/carousel.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-carousel--slide-deck-navigation",
+          "name": "Slide Deck Navigation",
+          "snippet": "const SlideDeckNavigation = () => (\n  <div className={css({ maxW: 'md' })}>\n    <Carousel.Root slideCount={SLIDES.length} defaultPage={0}>\n      <Carousel.ItemGroup>\n        {SLIDES.map((slide, index) => (\n          <Carousel.Item key={slide.title} index={index}>\n            <p className={css({ fontFamily: 'mono', fontSize: '2xs', color: 'accent.hover' })}>\n              SLIDE 0{index + 1}\n            </p>\n            <h3\n              className={css({ fontSize: 'md', fontWeight: '600', color: 'fg.strong', mt: '1' })}\n            >\n              {slide.title}\n            </h3>\n            <p className={css({ fontSize: 'xs', color: 'fg.muted', mt: '1.5' })}>\n              {slide.detail}\n            </p>\n          </Carousel.Item>\n        ))}\n      </Carousel.ItemGroup>\n      <Carousel.Control>\n        <Carousel.PrevTrigger aria-label=\"Previous slide\">\n          <ChevronLeft className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n          <span>Prev</span>\n        </Carousel.PrevTrigger>\n        <Carousel.IndicatorGroup>\n          {SLIDES.map((slide, index) => (\n            <Carousel.Indicator\n              key={slide.title}\n              index={index}\n              aria-label={`Go to slide ${index + 1}`}\n            />\n          ))}\n        </Carousel.IndicatorGroup>\n        <Carousel.NextTrigger aria-label=\"Next slide\">\n          <span>Next</span>\n          <ChevronRight className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        </Carousel.NextTrigger>\n      </Carousel.Control>\n    </Carousel.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Carousel } from './carousel';\nimport { ChevronLeft, ChevronRight } from 'lucide-react';"
+    },
+    "designsystem-form-checkbox": {
+      "id": "designsystem-form-checkbox",
+      "name": "Checkbox",
+      "path": "./src/shared/ui/checkbox/checkbox.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-checkbox--toggle-checkbox",
+          "name": "Toggle Checkbox",
+          "snippet": "const ToggleCheckbox = () => (\n  <Checkbox.Root>\n    <Checkbox.Control>\n      <Checkbox.Indicator>\n        <Check className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n      </Checkbox.Indicator>\n    </Checkbox.Control>\n    <Checkbox.Label>Enforce Omit&lt;..., &apos;style&apos;&gt;</Checkbox.Label>\n    <Checkbox.HiddenInput />\n  </Checkbox.Root>\n);"
+        }
+      ],
+      "import": "import { Check } from 'lucide-react';\nimport { Checkbox } from './checkbox';"
+    },
+    "designsystem-primitives-clipboard": {
+      "id": "designsystem-primitives-clipboard",
+      "name": "Clipboard",
+      "path": "./src/shared/ui/clipboard/clipboard.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-clipboard--copy-command-to-clipboard",
+          "name": "Copy Command To Clipboard",
+          "snippet": "const CopyCommandToClipboard = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <Clipboard.Root value=\"npm install @ark-ui/react @pandacss/dev\">\n      <Clipboard.Label>Install Dependencies</Clipboard.Label>\n      <Clipboard.Control>\n        <Clipboard.Input readOnly />\n        <Clipboard.Trigger aria-label=\"Copy install command\">\n          <Clipboard.Indicator\n            copied={\n              <>\n                <Check\n                  className={css({ h: '3.5', w: '3.5', color: 'accent.hover' })}\n                  aria-hidden=\"true\"\n                />\n                <span>Copied</span>\n              </>\n            }\n          >\n            <Copy className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n            <span>Copy</span>\n          </Clipboard.Indicator>\n        </Clipboard.Trigger>\n      </Clipboard.Control>\n    </Clipboard.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Check, Copy } from 'lucide-react';\nimport { Clipboard } from './clipboard';"
+    },
+    "designsystem-primitives-code": {
+      "id": "designsystem-primitives-code",
+      "name": "Code",
+      "path": "./src/shared/ui/code/code.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-code--inline-command",
+          "name": "Inline Command",
+          "snippet": "const InlineCommand = () => <Code variant=\"outline\">panda codegen --clean</Code>;"
+        }
+      ],
+      "import": "import { Code } from './code';"
+    },
+    "designsystem-navigation-collapsible": {
+      "id": "designsystem-navigation-collapsible",
+      "name": "Collapsible",
+      "path": "./src/shared/ui/collapsible/collapsible.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-collapsible--toggle-disclosure-panel",
+          "name": "Toggle Disclosure Panel",
+          "snippet": "const ToggleDisclosurePanel = () => (\n  <div className={css({ maxW: 'md' })}>\n    <Collapsible.Root>\n      <Collapsible.Trigger>\n        <span>Static CSS Extraction Details</span>\n        <Collapsible.Indicator>\n          <ChevronDown className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n        </Collapsible.Indicator>\n      </Collapsible.Trigger>\n      <Collapsible.Content>\n        Panda CSS v2 scans recipes at build time and emits atomic CSS layers with zero runtime\n        injection.\n      </Collapsible.Content>\n    </Collapsible.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ChevronDown } from 'lucide-react';\nimport { Collapsible } from './collapsible';"
+    },
+    "designsystem-form-colorpicker": {
+      "id": "designsystem-form-colorpicker",
+      "name": "ColorPicker",
+      "path": "./src/shared/ui/color-picker/color-picker.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-colorpicker--accent-token-color-picker",
+          "name": "Accent Token Color Picker",
+          "snippet": "const AccentTokenColorPicker = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <ColorPicker.Root defaultValue={parseColor('#10B981')}>\n      <ColorPicker.Label>Accent Semantic Token</ColorPicker.Label>\n      <ColorPicker.Control>\n        <ColorPicker.Trigger aria-label=\"Pick accent color\">\n          <ColorPicker.ValueSwatch />\n          <ColorPicker.ValueText />\n        </ColorPicker.Trigger>\n        <ColorPicker.ChannelInput channel=\"hex\" aria-label=\"Hex color value\" />\n      </ColorPicker.Control>\n      <ColorPicker.Positioner>\n        <ColorPicker.Content>\n          <ColorPicker.Area>\n            <ColorPicker.AreaBackground />\n            <ColorPicker.AreaThumb />\n          </ColorPicker.Area>\n          <ColorPicker.ChannelSlider channel=\"hue\">\n            <ColorPicker.ChannelSliderTrack />\n            <ColorPicker.ChannelSliderThumb />\n          </ColorPicker.ChannelSlider>\n          <ColorPicker.SwatchGroup>\n            {PRESET_SWATCHES.map((hex) => (\n              <ColorPicker.SwatchTrigger key={hex} value={hex} aria-label={`Select ${hex}`}>\n                <ColorPicker.Swatch value={hex} />\n              </ColorPicker.SwatchTrigger>\n            ))}\n          </ColorPicker.SwatchGroup>\n        </ColorPicker.Content>\n      </ColorPicker.Positioner>\n      <ColorPicker.HiddenInput />\n    </ColorPicker.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ColorPicker } from './color-picker';"
+    },
+    "designsystem-form-combobox": {
+      "id": "designsystem-form-combobox",
+      "name": "Combobox",
+      "path": "./src/shared/ui/combobox/combobox.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-combobox--autocomplete-with-highlighting",
+          "name": "Autocomplete With Highlighting",
+          "snippet": "const AutocompleteWithHighlighting = () => <AutocompleteDemo />;"
+        }
+      ],
+      "import": "import { Check, ChevronDown } from 'lucide-react';\nimport { Combobox, Highlight } from './combobox';"
+    },
+    "designsystem-overlay-commandpalette": {
+      "id": "designsystem-overlay-commandpalette",
+      "name": "CommandPalette",
+      "path": "./src/shared/ui/command-palette/command-palette.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-commandpalette--search-and-execute-command",
+          "name": "Search And Execute Command",
+          "snippet": "const SearchAndExecuteCommand = () => <CommandPaletteDemo />;"
+        }
+      ],
+      "import": "import { CommandPalette } from './command-palette';"
+    },
+    "designsystem-overlay-contextmenu": {
+      "id": "designsystem-overlay-contextmenu",
+      "name": "ContextMenu",
+      "path": "./src/shared/ui/context-menu/context-menu.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-contextmenu--right-click-and-select-item",
+          "name": "Right Click And Select Item",
+          "snippet": "const RightClickAndSelectItem = () => <ContextMenuDemo />;"
+        }
+      ],
+      "import": "import { Check } from 'lucide-react';\nimport { ContextMenu } from './context-menu';"
+    },
+    "designsystem-form-dateinput": {
+      "id": "designsystem-form-dateinput",
+      "name": "DateInput",
+      "path": "./src/shared/ui/date-input/date-input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-dateinput--segmented-keyboard-date-input",
+          "name": "Segmented Keyboard Date Input",
+          "snippet": "const SegmentedKeyboardDateInput = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <DateInput.Root locale=\"en-US\">\n      <DateInput.Label>Release Freeze Date</DateInput.Label>\n      <DateInput.Control>\n        <DateInput.SegmentGroup>\n          <DateInput.Context>\n            {(api) =>\n              api\n                .getSegments()\n                .map((segment, index) => <DateInput.Segment key={index} segment={segment} />)\n            }\n          </DateInput.Context>\n        </DateInput.SegmentGroup>\n      </DateInput.Control>\n      <DateInput.HiddenInput />\n    </DateInput.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { DateInput } from './date-input';"
+    },
+    "designsystem-form-datepicker": {
+      "id": "designsystem-form-datepicker",
+      "name": "DatePicker",
+      "path": "./src/shared/ui/date-picker/date-picker.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-datepicker--open-calendar-and-select-day",
+          "name": "Open Calendar And Select Day",
+          "snippet": "const OpenCalendarAndSelectDay = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <DatePicker.Root>\n      <DatePicker.Label>Target Cutover Date</DatePicker.Label>\n      <DatePicker.Control>\n        <DatePicker.Input />\n        <DatePicker.Trigger aria-label=\"Open calendar\">\n          <Calendar className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n        </DatePicker.Trigger>\n      </DatePicker.Control>\n      <DatePicker.Positioner>\n        <DatePicker.Content>\n          <DatePicker.View view=\"day\">\n            <DatePicker.Context>\n              {(datePicker) => (\n                <>\n                  <DatePicker.ViewControl>\n                    <DatePicker.PrevTrigger aria-label=\"Previous month\">\n                      <ChevronLeft className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n                    </DatePicker.PrevTrigger>\n                    <DatePicker.ViewTrigger>\n                      <DatePicker.RangeText />\n                    </DatePicker.ViewTrigger>\n                    <DatePicker.NextTrigger aria-label=\"Next month\">\n                      <ChevronRight className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n                    </DatePicker.NextTrigger>\n                  </DatePicker.ViewControl>\n                  <DatePicker.Table>\n                    <DatePicker.TableHead>\n                      <DatePicker.TableRow>\n                        {datePicker.weekDays.map((weekDay, id) => (\n                          <DatePicker.TableHeader key={id}>\n                            {weekDay.short}\n                          </DatePicker.TableHeader>\n                        ))}\n                      </DatePicker.TableRow>\n                    </DatePicker.TableHead>\n                    <DatePicker.TableBody>\n                      {datePicker.weeks.map((week, id) => (\n                        <DatePicker.TableRow key={id}>\n                          {week.map((day, dayIndex) => (\n                            <DatePicker.TableCell key={dayIndex} value={day}>\n                              <DatePicker.TableCellTrigger>{day.day}</DatePicker.TableCellTrigger>\n                            </DatePicker.TableCell>\n                          ))}\n                        </DatePicker.TableRow>\n                      ))}\n                    </DatePicker.TableBody>\n                  </DatePicker.Table>\n                </>\n              )}\n            </DatePicker.Context>\n          </DatePicker.View>\n        </DatePicker.Content>\n      </DatePicker.Positioner>\n    </DatePicker.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';\nimport { DatePicker } from './date-picker';"
+    },
+    "designsystem-overlay-dialog": {
+      "id": "designsystem-overlay-dialog",
+      "name": "Dialog",
+      "path": "./src/shared/ui/dialog/dialog.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-dialog--open-and-close-dialog",
+          "name": "Open And Close Dialog",
+          "snippet": "const OpenAndCloseDialog = () => (\n  <Dialog.Root>\n    <Dialog.Trigger>Inspect Cutover Gate</Dialog.Trigger>\n    <Dialog.Backdrop />\n    <Dialog.Positioner>\n      <Dialog.Content>\n        <Dialog.Title>Panda CSS v2 Cutover Gate</Dialog.Title>\n        <Dialog.Description>\n          Confirm zero inline styles and passing Storybook interaction suites before publishing.\n        </Dialog.Description>\n        <Dialog.CloseTrigger aria-label=\"Close dialog\">\n          <X className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n        </Dialog.CloseTrigger>\n      </Dialog.Content>\n    </Dialog.Positioner>\n  </Dialog.Root>\n);"
+        }
+      ],
+      "import": "import { Dialog } from './dialog';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-primitives-downloadtrigger": {
+      "id": "designsystem-primitives-downloadtrigger",
+      "name": "DownloadTrigger",
+      "path": "./src/shared/ui/download-trigger/download-trigger.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-downloadtrigger--export-preset-json",
+          "name": "Export Preset Json",
+          "snippet": "const ExportPresetJson = () => (\n  <div className={css({ display: 'flex', alignItems: 'center', gap: '3' })}>\n    <DownloadTrigger\n      variant=\"solid\"\n      size=\"sm\"\n      data={SAMPLE_JSON}\n      fileName=\"obsidian-preset.json\"\n      mimeType=\"application/json\"\n    >\n      <Download className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n      <span>Export JSON</span>\n    </DownloadTrigger>\n    <DownloadTrigger\n      variant=\"outline\"\n      size=\"sm\"\n      data=\"/* Obsidian Tokens */\"\n      fileName=\"tokens.css\"\n      mimeType=\"text/css\"\n    >\n      <Download className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n      <span>Export CSS</span>\n    </DownloadTrigger>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Download } from 'lucide-react';\nimport { DownloadTrigger } from './download-trigger';"
+    },
+    "designsystem-overlay-drawer": {
+      "id": "designsystem-overlay-drawer",
+      "name": "Drawer",
+      "path": "./src/shared/ui/drawer/drawer.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-drawer--animated-right-drawer",
+          "name": "Animated Right Drawer",
+          "snippet": "const AnimatedRightDrawer = () => (\n  <Drawer.Root placement=\"right\" size=\"md\">\n    <Drawer.Trigger>Open Animated Drawer</Drawer.Trigger>\n    <Drawer.Backdrop />\n    <Drawer.Positioner>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>Animated Slide-Over</Drawer.Title>\n          <Drawer.Description>\n            Slides smoothly via GPU-composited transform keyframes.\n          </Drawer.Description>\n        </Drawer.Header>\n        <Drawer.Body>\n          Supports right, left, top, and bottom placements plus sm, md, and lg sizes.\n        </Drawer.Body>\n        <Drawer.Footer>\n          <Drawer.CloseTrigger aria-label=\"Close drawer\">\n            <X className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </Drawer.CloseTrigger>\n          <Button variant=\"solid\" size=\"sm\">\n            Apply\n          </Button>\n        </Drawer.Footer>\n      </Drawer.Content>\n    </Drawer.Positioner>\n  </Drawer.Root>\n);"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Drawer } from './drawer';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-form-editable": {
+      "id": "designsystem-form-editable",
+      "name": "Editable",
+      "path": "./src/shared/ui/editable/editable.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-editable--inline-edit-and-save",
+          "name": "Inline Edit And Save",
+          "snippet": "const InlineEditAndSave = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <Editable.Root defaultValue=\"Obsidian UI Kit\">\n      <Editable.Label>Design System Title</Editable.Label>\n      <Editable.Area>\n        <Editable.Input />\n        <Editable.Preview />\n      </Editable.Area>\n      <Editable.Context>\n        {(api) => (\n          <Editable.Control>\n            {api.editing ? (\n              <>\n                <Editable.SubmitTrigger>Save</Editable.SubmitTrigger>\n                <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>\n              </>\n            ) : (\n              <Editable.EditTrigger>Edit</Editable.EditTrigger>\n            )}\n          </Editable.Control>\n        )}\n      </Editable.Context>\n    </Editable.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Editable } from './editable';"
+    },
+    "designsystem-datadisplay-emptystate": {
+      "id": "designsystem-datadisplay-emptystate",
+      "name": "EmptyState",
+      "path": "./src/shared/ui/empty-state/empty-state.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-emptystate--default-empty-surface",
+          "name": "Default Empty Surface",
+          "snippet": "const DefaultEmptySurface = () => (\n  <div className={css({ maxW: 'md' })}>\n    <EmptyState.Root size=\"md\">\n      <EmptyState.Icon>\n        <Inbox className={css({ h: '5', w: '5' })} aria-hidden=\"true\" />\n      </EmptyState.Icon>\n      <EmptyState.Title>No custom themes saved</EmptyState.Title>\n      <EmptyState.Description>\n        Fork the Obsidian preset to define brand-specific accent and surface tokens.\n      </EmptyState.Description>\n      <EmptyState.Actions>\n        <Button variant=\"solid\" size=\"sm\">\n          Create Preset\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          Import JSON\n        </Button>\n      </EmptyState.Actions>\n    </EmptyState.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { EmptyState } from './empty-state';\nimport { Inbox } from 'lucide-react';"
+    },
+    "designsystem-form-field": {
+      "id": "designsystem-form-field",
+      "name": "Field",
+      "path": "./src/shared/ui/field/field.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-field--invalid-field-validation",
+          "name": "Invalid Field Validation",
+          "snippet": "const InvalidFieldValidation = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <Field.Root invalid>\n      <Field.Label>Package Scope</Field.Label>\n      <Field.Input placeholder=\"@acme/ui\" />\n      <Field.HelperText>Must be valid ESM package scope.</Field.HelperText>\n      <Field.ErrorText>Inline style attributes are forbidden.</Field.ErrorText>\n    </Field.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Field } from './field';"
+    },
+    "designsystem-form-fieldset": {
+      "id": "designsystem-form-fieldset",
+      "name": "Fieldset",
+      "path": "./src/shared/ui/fieldset/fieldset.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-fieldset--grouped-form-fields",
+          "name": "Grouped Form Fields",
+          "snippet": "const GroupedFormFields = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <Fieldset.Root>\n      <Fieldset.Legend>Preset Metadata</Fieldset.Legend>\n      <Fieldset.HelperText>\n        Defines exported package name and semantic token prefix.\n      </Fieldset.HelperText>\n      <Field.Root>\n        <Field.Label>Preset Name</Field.Label>\n        <Field.Input defaultValue=\"obsidian-ark-panda-v2\" />\n      </Field.Root>\n    </Fieldset.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Field } from '../field/field';\nimport { Fieldset } from './fieldset';"
+    },
+    "designsystem-form-fileupload": {
+      "id": "designsystem-form-fileupload",
+      "name": "FileUpload",
+      "path": "./src/shared/ui/file-upload/file-upload.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-fileupload--upload-and-remove-file",
+          "name": "Upload And Remove File",
+          "snippet": "const UploadAndRemoveFile = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <FileUpload.Root maxFiles={3}>\n      <FileUpload.Label>Token Preset JSON</FileUpload.Label>\n      <FileUpload.Dropzone>\n        <Upload className={css({ h: '4', w: '4', color: 'accent.hover' })} aria-hidden=\"true\" />\n        <span>Drop design token files here</span>\n        <FileUpload.Trigger>Browse Files</FileUpload.Trigger>\n      </FileUpload.Dropzone>\n      <FileUpload.ItemGroup>\n        <FileUpload.Context>\n          {({ acceptedFiles }) =>\n            acceptedFiles.map((file) => (\n              <FileUpload.Item key={file.name} file={file}>\n                <div>\n                  <FileUpload.ItemName />\n                  <FileUpload.ItemSizeText />\n                </div>\n                <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>\n                  <Trash2 className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n                </FileUpload.ItemDeleteTrigger>\n              </FileUpload.Item>\n            ))\n          }\n        </FileUpload.Context>\n      </FileUpload.ItemGroup>\n      <FileUpload.HiddenInput />\n    </FileUpload.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { FileUpload } from './file-upload';\nimport { Trash2, Upload } from 'lucide-react';"
+    },
+    "designsystem-overlay-floatingpanel": {
+      "id": "designsystem-overlay-floatingpanel",
+      "name": "FloatingPanel",
+      "path": "./src/shared/ui/floating-panel/floating-panel.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-floatingpanel--draggable-inspector-panel",
+          "name": "Draggable Inspector Panel",
+          "snippet": "const DraggableInspectorPanel = () => (\n  <FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}>\n    <FloatingPanel.Trigger>Open Token Inspector</FloatingPanel.Trigger>\n    <FloatingPanel.Positioner>\n      <FloatingPanel.Content>\n        <FloatingPanel.Header>\n          <FloatingPanel.DragTrigger>\n            <GripHorizontal className={css({ h: '3.5', w: '3.5', color: 'fg.subtle' })} />\n            <FloatingPanel.Title>Token Inspector</FloatingPanel.Title>\n          </FloatingPanel.DragTrigger>\n          <FloatingPanel.Control>\n            <FloatingPanel.StageTrigger stage=\"minimized\" aria-label=\"Minimize panel\">\n              <Minimize2 className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n            </FloatingPanel.StageTrigger>\n            <FloatingPanel.StageTrigger stage=\"maximized\" aria-label=\"Maximize panel\">\n              <Maximize2 className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n            </FloatingPanel.StageTrigger>\n            <FloatingPanel.CloseTrigger aria-label=\"Close panel\">\n              <X className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n            </FloatingPanel.CloseTrigger>\n          </FloatingPanel.Control>\n        </FloatingPanel.Header>\n        <FloatingPanel.Body>\n          Inspect live CSS custom properties and drag this panel anywhere across the canvas.\n        </FloatingPanel.Body>\n        <FloatingPanel.ResizeTrigger axis=\"se\" />\n        <FloatingPanel.ResizeTrigger axis=\"e\" />\n        <FloatingPanel.ResizeTrigger axis=\"s\" />\n      </FloatingPanel.Content>\n    </FloatingPanel.Positioner>\n  </FloatingPanel.Root>\n);"
+        }
+      ],
+      "import": "import { FloatingPanel } from './floating-panel';\nimport { GripHorizontal, Maximize2, Minimize2, X } from 'lucide-react';"
+    },
+    "designsystem-primitives-heading": {
+      "id": "designsystem-primitives-heading",
+      "name": "Heading",
+      "path": "./src/shared/ui/heading/heading.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-heading--large-heading",
+          "name": "Large Heading",
+          "snippet": "const LargeHeading = () => <Heading size=\"lg\">Panda CSS v2 Token Scale</Heading>;"
+        }
+      ],
+      "import": "import { Heading } from './heading';"
+    },
+    "designsystem-overlay-hovercard": {
+      "id": "designsystem-overlay-hovercard",
+      "name": "HoverCard",
+      "path": "./src/shared/ui/hover-card/hover-card.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-hovercard--preview-on-hover",
+          "name": "Preview On Hover",
+          "snippet": "const PreviewOnHover = () => (\n  <HoverCard.Root openDelay={0} closeDelay={0}>\n    <HoverCard.Trigger asChild>\n      <a href=\"#ark-ui\">@ark-ui/react</a>\n    </HoverCard.Trigger>\n    <HoverCard.Positioner>\n      <HoverCard.Content>\n        <p className={css({ fontSize: 'xs', fontWeight: '600', color: 'fg.strong' })}>\n          Ark UI v5\n        </p>\n        <p className={css({ mt: '1', fontSize: 'xs', color: 'fg.muted' })}>\n          Headless state-machine primitives backed by Zag.js.\n        </p>\n      </HoverCard.Content>\n    </HoverCard.Positioner>\n  </HoverCard.Root>\n);"
+        }
+      ],
+      "import": "import { HoverCard } from './hover-card';"
+    },
+    "designsystem-primitives-iconbutton": {
+      "id": "designsystem-primitives-iconbutton",
+      "name": "IconButton",
+      "path": "./src/shared/ui/icon-button/icon-button.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-iconbutton--click-accessible-icon-button",
+          "name": "Click Accessible Icon Button",
+          "snippet": "const ClickAccessibleIconButton = () => <IconButton aria-label=\"Add component recipe\" onClick={fn()}><Plus className={css({ h: '4', w: '4' })} aria-hidden=\"true\" /></IconButton>;"
+        }
+      ],
+      "import": "import { IconButton } from './icon-button';\nimport { Plus } from 'lucide-react';\nimport { fn } from 'storybook/test';\nimport { css } from 'styled-system/css';"
+    },
+    "designsystem-primitives-icon": {
+      "id": "designsystem-primitives-icon",
+      "name": "Icon",
+      "path": "./src/shared/ui/icon/icon.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-icon--accent-icon",
+          "name": "Accent Icon",
+          "snippet": "const AccentIcon = () => <Icon size=\"md\" tone=\"accent\"><Terminal /></Icon>;"
+        }
+      ],
+      "import": "import { Icon } from './icon';\nimport { Terminal } from 'lucide-react';"
+    },
+    "designsystem-form-imagecropper": {
+      "id": "designsystem-form-imagecropper",
+      "name": "ImageCropper",
+      "path": "./src/shared/ui/image-cropper/image-cropper.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-imagecropper--interactive-crop-frame",
+          "name": "Interactive Crop Frame",
+          "snippet": "const InteractiveCropFrame = () => (\n  <div className={css({ maxW: 'md' })}>\n    <ImageCropper.Root defaultZoom={1}>\n      <ImageCropper.Viewport>\n        <ImageCropper.Image src={SAMPLE_PREVIEW_SVG} alt=\"Obsidian gradient asset\" />\n        <ImageCropper.Selection>\n          <ImageCropper.Grid axis=\"horizontal\" />\n          <ImageCropper.Grid axis=\"vertical\" />\n          {ImageCropper.handles.map((position) => (\n            <ImageCropper.Handle key={position} position={position} />\n          ))}\n        </ImageCropper.Selection>\n      </ImageCropper.Viewport>\n    </ImageCropper.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ImageCropper } from './image-cropper';"
+    },
+    "designsystem-form-input": {
+      "id": "designsystem-form-input",
+      "name": "Input",
+      "path": "./src/shared/ui/input/input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-input--type-into-input",
+          "name": "Type Into Input",
+          "snippet": "const TypeIntoInput = () => <Input placeholder=\"Search design tokens...\" aria-label=\"Token search\" />;"
+        }
+      ],
+      "import": "import { Input } from './input';"
+    },
+    "designsystem-datadisplay-jsontreeview": {
+      "id": "designsystem-datadisplay-jsontreeview",
+      "name": "JsonTreeView",
+      "path": "./src/shared/ui/json-tree-view/json-tree-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-jsontreeview--inspect-token-tree",
+          "name": "Inspect Token Tree",
+          "snippet": "const InspectTokenTree = () => (\n  <div className={css({ maxW: 'md' })}>\n    <JsonTreeView.Root data={SAMPLE_TOKENS} defaultExpandedDepth={2}>\n      <JsonTreeView.Tree\n        arrow={<ChevronRight className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />}\n      />\n    </JsonTreeView.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ChevronRight } from 'lucide-react';\nimport { JsonTreeView } from './json-tree-view';"
+    },
+    "designsystem-primitives-kbd": {
+      "id": "designsystem-primitives-kbd",
+      "name": "Kbd",
+      "path": "./src/shared/ui/kbd/kbd.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-kbd--shortcut-key",
+          "name": "Shortcut Key",
+          "snippet": "const ShortcutKey = () => <Kbd size=\"md\">Cmd + K</Kbd>;"
+        }
+      ],
+      "import": "import { Kbd } from './kbd';"
+    },
+    "designsystem-primitives-link": {
+      "id": "designsystem-primitives-link",
+      "name": "Link",
+      "path": "./src/shared/ui/link/link.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-link--current-link",
+          "name": "Current Link",
+          "snippet": "const CurrentLink = () => <Link href=\"#migration-guide\" current>Read Panda v2 Migration Guide</Link>;"
+        }
+      ],
+      "import": "import { Link } from './link';"
+    },
+    "designsystem-form-listbox": {
+      "id": "designsystem-form-listbox",
+      "name": "Listbox",
+      "path": "./src/shared/ui/listbox/listbox.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-listbox--multi-select-grouped-listbox",
+          "name": "Multi Select Grouped Listbox",
+          "snippet": "const MultiSelectGroupedListbox = () => <MultiSelectListboxDemo />;"
+        }
+      ],
+      "import": "import { Check } from 'lucide-react';\nimport { Listbox } from './listbox';"
+    },
+    "designsystem-datadisplay-marquee": {
+      "id": "designsystem-datadisplay-marquee",
+      "name": "Marquee",
+      "path": "./src/shared/ui/marquee/marquee.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-marquee--semantic-token-ticker",
+          "name": "Semantic Token Ticker",
+          "snippet": "const SemanticTokenTicker = () => (\n  <div className={css({ maxW: 'lg' })}>\n    <Marquee.Root pauseOnInteraction>\n      <Marquee.Edge side=\"start\" />\n      <Marquee.Viewport>\n        <Marquee.Content>\n          {TOKENS.map((token) => (\n            <Marquee.Item key={token}>{token}</Marquee.Item>\n          ))}\n        </Marquee.Content>\n      </Marquee.Viewport>\n      <Marquee.Edge side=\"end\" />\n    </Marquee.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Marquee } from './marquee';"
+    },
+    "designsystem-overlay-menu": {
+      "id": "designsystem-overlay-menu",
+      "name": "Menu",
+      "path": "./src/shared/ui/menu/menu.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-menu--select-menu-item",
+          "name": "Select Menu Item",
+          "snippet": "const SelectMenuItem = () => <ActionMenu />;"
+        }
+      ],
+      "import": "import { Menu } from './menu';"
+    },
+    "designsystem-navigation-navigationmenu": {
+      "id": "designsystem-navigation-navigationmenu",
+      "name": "NavigationMenu",
+      "path": "./src/shared/ui/navigation-menu/navigation-menu.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-navigationmenu--open-dropdown-nav-section",
+          "name": "Open Dropdown Nav Section",
+          "snippet": "const OpenDropdownNavSection = () => (\n  <NavigationMenu.Root>\n    <NavigationMenu.List>\n      <NavigationMenu.Item value=\"components\">\n        <NavigationMenu.Trigger>\n          <span>Components</span>\n          <ChevronDown className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        </NavigationMenu.Trigger>\n        <NavigationMenu.Content>\n          <NavigationMenu.Link href=\"#forms\">Form Controls</NavigationMenu.Link>\n          <NavigationMenu.Link href=\"#overlays\">Overlays &amp; Dialogs</NavigationMenu.Link>\n        </NavigationMenu.Content>\n      </NavigationMenu.Item>\n      <NavigationMenu.Item value=\"tokens\">\n        <NavigationMenu.Link href=\"#tokens\">Tokens</NavigationMenu.Link>\n      </NavigationMenu.Item>\n    </NavigationMenu.List>\n  </NavigationMenu.Root>\n);"
+        }
+      ],
+      "import": "import { ChevronDown } from 'lucide-react';\nimport { NavigationMenu } from './navigation-menu';"
+    },
+    "designsystem-form-numberinput": {
+      "id": "designsystem-form-numberinput",
+      "name": "NumberInput",
+      "path": "./src/shared/ui/number-input/number-input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-numberinput--increment-and-decrement",
+          "name": "Increment And Decrement",
+          "snippet": "const IncrementAndDecrement = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <NumberInput.Root defaultValue=\"42\" min={1} max={100}>\n      <NumberInput.Label>Library Components</NumberInput.Label>\n      <NumberInput.Control>\n        <NumberInput.Input />\n        <div className={css({ display: 'grid', gridTemplateRows: 'repeat(2, minmax(0, 1fr))' })}>\n          <NumberInput.IncrementTrigger aria-label=\"Increment\">\n            <ChevronUp className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          </NumberInput.IncrementTrigger>\n          <NumberInput.DecrementTrigger aria-label=\"Decrement\">\n            <ChevronDown className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          </NumberInput.DecrementTrigger>\n        </div>\n      </NumberInput.Control>\n    </NumberInput.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ChevronDown, ChevronUp } from 'lucide-react';\nimport { NumberInput } from './number-input';"
+    },
+    "designsystem-navigation-pagination": {
+      "id": "designsystem-navigation-pagination",
+      "name": "Pagination",
+      "path": "./src/shared/ui/pagination/pagination.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-pagination--navigate-pages",
+          "name": "Navigate Pages",
+          "snippet": "const NavigatePages = () => (\n  <Pagination.Root count={50} pageSize={10} siblingCount={1} defaultPage={1}>\n    <Pagination.PrevTrigger>Prev</Pagination.PrevTrigger>\n    <Pagination.Context>\n      {(pagination) =>\n        pagination.pages.map((page, index) =>\n          page.type === 'page' ? (\n            <Pagination.Item key={index} {...page}>\n              {page.value}\n            </Pagination.Item>\n          ) : (\n            <Pagination.Ellipsis key={index} index={index}>\n              &#8230;\n            </Pagination.Ellipsis>\n          )\n        )\n      }\n    </Pagination.Context>\n    <Pagination.NextTrigger>Next</Pagination.NextTrigger>\n  </Pagination.Root>\n);"
+        }
+      ],
+      "import": "import { Pagination } from './pagination';"
+    },
+    "designsystem-form-passwordinput": {
+      "id": "designsystem-form-passwordinput",
+      "name": "PasswordInput",
+      "path": "./src/shared/ui/password-input/password-input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-passwordinput--toggle-password-visibility",
+          "name": "Toggle Password Visibility",
+          "snippet": "const TogglePasswordVisibility = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <PasswordInput.Root>\n      <PasswordInput.Label>Publish Token</PasswordInput.Label>\n      <PasswordInput.Control>\n        <PasswordInput.Input defaultValue=\"npm_obsidian_v2\" />\n        <PasswordInput.VisibilityTrigger aria-label=\"Toggle password visibility\">\n          <PasswordInput.Indicator\n            fallback={<EyeOff className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />}\n          >\n            <Eye className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </PasswordInput.Indicator>\n        </PasswordInput.VisibilityTrigger>\n      </PasswordInput.Control>\n    </PasswordInput.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Eye, EyeOff } from 'lucide-react';\nimport { PasswordInput } from './password-input';"
+    },
+    "designsystem-form-pininput": {
+      "id": "designsystem-form-pininput",
+      "name": "PinInput",
+      "path": "./src/shared/ui/pin-input/pin-input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-pininput--type-pin-code",
+          "name": "Type Pin Code",
+          "snippet": "const TypePinCode = () => (\n  <PinInput.Root>\n    <PinInput.Label>Release Verification Code</PinInput.Label>\n    <PinInput.Control>\n      {[0, 1, 2, 3].map((index) => (\n        <PinInput.Input key={index} index={index} />\n      ))}\n    </PinInput.Control>\n    <PinInput.HiddenInput />\n  </PinInput.Root>\n);"
+        }
+      ],
+      "import": "import { PinInput } from './pin-input';"
+    },
+    "designsystem-overlay-popover": {
+      "id": "designsystem-overlay-popover",
+      "name": "Popover",
+      "path": "./src/shared/ui/popover/popover.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-popover--toggle-popover",
+          "name": "Toggle Popover",
+          "snippet": "const TogglePopover = () => (\n  <Popover.Root>\n    <Popover.Trigger>Token Reference</Popover.Trigger>\n    <Popover.Positioner>\n      <Popover.Content>\n        <Popover.Title>Semantic Tokens</Popover.Title>\n        <Popover.Description>\n          Obsidian canvas #090C10 paired with emerald #10B981 interactive states.\n        </Popover.Description>\n        <Popover.CloseTrigger aria-label=\"Close popover\">\n          <X className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        </Popover.CloseTrigger>\n      </Popover.Content>\n    </Popover.Positioner>\n  </Popover.Root>\n);"
+        }
+      ],
+      "import": "import { Popover } from './popover';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-datadisplay-progress": {
+      "id": "designsystem-datadisplay-progress",
+      "name": "Progress",
+      "path": "./src/shared/ui/progress/progress.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-progress--determinate-progress",
+          "name": "Determinate Progress",
+          "snippet": "const DeterminateProgress = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <Progress.Root value={84} min={0} max={100}>\n      <div\n        className={css({\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'space-between',\n        })}\n      >\n        <Progress.Label>Recipe Coverage</Progress.Label>\n        <Progress.ValueText />\n      </div>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Progress } from './progress';"
+    },
+    "designsystem-primitives-qrcode": {
+      "id": "designsystem-primitives-qrcode",
+      "name": "QrCode",
+      "path": "./src/shared/ui/qr-code/qr-code.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-qrcode--semantic-theme-qr-code",
+          "name": "Semantic Theme Qr Code",
+          "snippet": "const SemanticThemeQrCode = () => (\n  <QrCode.Root value=\"https://obsidian-ui.dev/preset\" size=\"md\">\n    <QrCode.Frame aria-label=\"Obsidian UI Preset QR Code\">\n      <QrCode.Pattern />\n    </QrCode.Frame>\n    <QrCode.DownloadTrigger fileName=\"obsidian-preset.svg\" mimeType=\"image/svg+xml\">\n      <Download className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n      <span>Export SVG</span>\n    </QrCode.DownloadTrigger>\n  </QrCode.Root>\n);"
+        }
+      ],
+      "import": "import { Download } from 'lucide-react';\nimport { QrCode } from './qr-code';"
+    },
+    "designsystem-form-radiogroup": {
+      "id": "designsystem-form-radiogroup",
+      "name": "RadioGroup",
+      "path": "./src/shared/ui/radio-group/radio-group.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-radiogroup--select-architecture-option",
+          "name": "Select Architecture Option",
+          "snippet": "const SelectArchitectureOption = () => (\n  <RadioGroup.Root defaultValue=\"park-fork\">\n    <RadioGroup.Label>Architecture Path</RadioGroup.Label>\n    {OPTIONS.map((opt) => (\n      <RadioGroup.Item key={opt.value} value={opt.value}>\n        <RadioGroup.ItemControl />\n        <RadioGroup.ItemText>{opt.label}</RadioGroup.ItemText>\n        <RadioGroup.ItemHiddenInput />\n      </RadioGroup.Item>\n    ))}\n  </RadioGroup.Root>\n);"
+        }
+      ],
+      "import": "import { RadioGroup } from './radio-group';"
+    },
+    "designsystem-form-ratinggroup": {
+      "id": "designsystem-form-ratinggroup",
+      "name": "RatingGroup",
+      "path": "./src/shared/ui/rating-group/rating-group.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-ratinggroup--interactive-star-rating",
+          "name": "Interactive Star Rating",
+          "snippet": "const InteractiveStarRating = () => (\n  <RatingGroup.Root count={5} defaultValue={3}>\n    <RatingGroup.Label>Recipe Ergonomics Rating</RatingGroup.Label>\n    <RatingGroup.Control>\n      <RatingGroup.Context>\n        {({ items }) =>\n          items.map((item) => (\n            <RatingGroup.Item key={item} index={item}>\n              <RatingGroup.ItemContext>\n                {({ highlighted }) => (\n                  <Star\n                    className={css({\n                      h: '5',\n                      w: '5',\n                      fill: highlighted ? 'currentColor' : 'none',\n                    })}\n                    aria-hidden=\"true\"\n                  />\n                )}\n              </RatingGroup.ItemContext>\n            </RatingGroup.Item>\n          ))\n        }\n      </RatingGroup.Context>\n    </RatingGroup.Control>\n    <RatingGroup.HiddenInput />\n  </RatingGroup.Root>\n);"
+        }
+      ],
+      "import": "import { RatingGroup } from './rating-group';\nimport { Star } from 'lucide-react';"
+    },
+    "designsystem-datadisplay-scrollarea": {
+      "id": "designsystem-datadisplay-scrollarea",
+      "name": "ScrollArea",
+      "path": "./src/shared/ui/scroll-area/scroll-area.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-scrollarea--scrollable-token-list",
+          "name": "Scrollable Token List",
+          "snippet": "const ScrollableTokenList = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <ScrollArea.Root>\n      <ScrollArea.Viewport>\n        <ScrollArea.Content>\n          <div className={css({ display: 'flex', flexDirection: 'column', gap: '2' })}>\n            {tokens.map((token) => (\n              <div\n                key={token}\n                className={css({\n                  fontFamily: 'mono',\n                  fontSize: 'xs',\n                  color: 'fg.default',\n                  py: '1',\n                  borderBottomWidth: '1px',\n                  borderBottomStyle: 'solid',\n                  borderBottomColor: 'border.default',\n                })}\n              >\n                {token}\n              </div>\n            ))}\n          </div>\n        </ScrollArea.Content>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar orientation=\"vertical\">\n        <ScrollArea.Thumb />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Corner />\n    </ScrollArea.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ScrollArea } from './scroll-area';"
+    },
+    "designsystem-form-searchselect": {
+      "id": "designsystem-form-searchselect",
+      "name": "SearchSelect",
+      "path": "./src/shared/ui/search-select/search-select.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-searchselect--search-inside-popover-menu",
+          "name": "Search Inside Popover Menu",
+          "snippet": "const SearchInsidePopoverMenu = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <SearchSelect\n      label=\"Stack Primitive\"\n      options={frameworkOptions}\n      placeholder=\"Choose a primitive...\"\n      searchPlaceholder=\"Search stack...\"\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { SearchSelect } from './search-select';"
+    },
+    "designsystem-navigation-segmentgroup": {
+      "id": "designsystem-navigation-segmentgroup",
+      "name": "SegmentGroup",
+      "path": "./src/shared/ui/segment-group/segment-group.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-segmentgroup--select-segment",
+          "name": "Select Segment",
+          "snippet": "const SelectSegment = () => (\n  <SegmentGroup.Root defaultValue=\"all\">\n    <SegmentGroup.Indicator />\n    {options.map((option) => (\n      <SegmentGroup.Item key={option.value} value={option.value}>\n        <SegmentGroup.ItemText>{option.label}</SegmentGroup.ItemText>\n        <SegmentGroup.ItemControl />\n        <SegmentGroup.ItemHiddenInput />\n      </SegmentGroup.Item>\n    ))}\n  </SegmentGroup.Root>\n);"
+        }
+      ],
+      "import": "import { SegmentGroup } from './segment-group';"
+    },
+    "designsystem-form-select": {
+      "id": "designsystem-form-select",
+      "name": "Select",
+      "path": "./src/shared/ui/select/select.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-select--grouped-select-menu",
+          "name": "Grouped Select Menu",
+          "snippet": "const GroupedSelectMenu = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <Select.Root collection={collection} size=\"md\">\n      <Select.Label>Preset Target</Select.Label>\n      <Select.Control>\n        <Select.Trigger>\n          <Select.ValueText placeholder=\"Select preset target...\" />\n          <Select.Indicator>\n            <ChevronDown className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n          </Select.Indicator>\n        </Select.Trigger>\n        <Select.ClearTrigger>Clear</Select.ClearTrigger>\n      </Select.Control>\n      <Select.Positioner>\n        <Select.Content>\n          {['Themes', 'Engine'].map((groupName) => (\n            <Select.ItemGroup key={groupName}>\n              <Select.ItemGroupLabel>{groupName}</Select.ItemGroupLabel>\n              {groupedItems\n                .filter((item) => item.group === groupName)\n                .map((item) => (\n                  <Select.Item key={item.value} item={item}>\n                    <Select.ItemText>{item.label}</Select.ItemText>\n                    <Select.ItemIndicator>\n                      <Check className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n                    </Select.ItemIndicator>\n                  </Select.Item>\n                ))}\n            </Select.ItemGroup>\n          ))}\n        </Select.Content>\n      </Select.Positioner>\n      <Select.HiddenSelect />\n    </Select.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Check, ChevronDown } from 'lucide-react';\nimport { Select } from './select';"
+    },
+    "designsystem-primitives-separator": {
+      "id": "designsystem-primitives-separator",
+      "name": "Separator",
+      "path": "./src/shared/ui/separator/separator.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-separator--orientations-and-label",
+          "name": "Orientations And Label",
+          "snippet": "const OrientationsAndLabel = () => (\n  <div className={css({ display: 'flex', flexDirection: 'column', gap: '4', maxW: 'md' })}>\n    <Separator.Root tone=\"default\">\n      <Separator.Line />\n    </Separator.Root>\n    <Separator.Root tone=\"strong\">\n      <Separator.Line />\n      <Separator.Label>Semantic Boundary</Separator.Label>\n      <Separator.Line />\n    </Separator.Root>\n    <div className={css({ display: 'flex', alignItems: 'center', gap: '3', h: '6' })}>\n      <span className={css({ fontSize: 'xs', color: 'fg.muted' })}>Tokens</span>\n      <Separator.Root orientation=\"vertical\" tone=\"default\">\n        <Separator.Line />\n      </Separator.Root>\n      <span className={css({ fontSize: 'xs', color: 'fg.muted' })}>Recipes</span>\n    </div>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Separator } from './separator';"
+    },
+    "designsystem-overlay-sheet": {
+      "id": "designsystem-overlay-sheet",
+      "name": "Sheet",
+      "path": "./src/shared/ui/sheet/sheet.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-sheet--bottom-action-sheet",
+          "name": "Bottom Action Sheet",
+          "snippet": "const BottomActionSheet = () => (\n  <Sheet.Root>\n    <Sheet.Trigger>Open Action Sheet</Sheet.Trigger>\n    <Sheet.Backdrop />\n    <Sheet.Positioner>\n      <Sheet.Content>\n        <Sheet.Handle aria-hidden=\"true\" />\n        <Sheet.Header>\n          <Sheet.Title>Export Theme Bundle</Sheet.Title>\n          <Sheet.Description>Select formats to include in your preset release.</Sheet.Description>\n        </Sheet.Header>\n        <Sheet.Body>\n          Includes static CSS layers, TypeScript semantic token declarations, and Storybook docs.\n        </Sheet.Body>\n        <Sheet.Footer>\n          <Sheet.CloseTrigger asChild>\n            <Button variant=\"outline\" size=\"sm\">\n              Cancel\n            </Button>\n          </Sheet.CloseTrigger>\n          <Button variant=\"solid\" size=\"sm\">\n            Download Bundle\n          </Button>\n        </Sheet.Footer>\n        <Sheet.CloseTrigger aria-label=\"Close sheet\">\n          <X className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n        </Sheet.CloseTrigger>\n      </Sheet.Content>\n    </Sheet.Positioner>\n  </Sheet.Root>\n);"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Sheet } from './sheet';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-navigation-sidebarnav": {
+      "id": "designsystem-navigation-sidebarnav",
+      "name": "SidebarNav",
+      "path": "./src/shared/ui/sidebar-nav/sidebar-nav.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-sidebarnav--grouped-section-navigation",
+          "name": "Grouped Section Navigation",
+          "snippet": "const GroupedSectionNavigation = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <SidebarNav.Root aria-label=\"Documentation sections\">\n      <SidebarNav.Group>\n        <SidebarNav.GroupLabel>Foundations</SidebarNav.GroupLabel>\n        <SidebarNav.List>\n          <SidebarNav.Item>\n            <SidebarNav.Link href=\"#tokens\" aria-current=\"page\">\n              <span>Design Tokens</span>\n              <SidebarNav.Badge>36</SidebarNav.Badge>\n            </SidebarNav.Link>\n          </SidebarNav.Item>\n          <SidebarNav.Item>\n            <SidebarNav.Link href=\"#typography\">\n              <span>Typography</span>\n              <SidebarNav.Badge>8</SidebarNav.Badge>\n            </SidebarNav.Link>\n          </SidebarNav.Item>\n        </SidebarNav.List>\n      </SidebarNav.Group>\n      <SidebarNav.Group>\n        <SidebarNav.GroupLabel>Library</SidebarNav.GroupLabel>\n        <SidebarNav.List>\n          <SidebarNav.Item>\n            <SidebarNav.Link href=\"#components\">\n              <span>Components</span>\n              <SidebarNav.Badge>84</SidebarNav.Badge>\n            </SidebarNav.Link>\n          </SidebarNav.Item>\n        </SidebarNav.List>\n      </SidebarNav.Group>\n    </SidebarNav.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { SidebarNav } from './sidebar-nav';"
+    },
+    "designsystem-form-signaturepad": {
+      "id": "designsystem-form-signaturepad",
+      "name": "SignaturePad",
+      "path": "./src/shared/ui/signature-pad/signature-pad.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-signaturepad--vector-approval-signature",
+          "name": "Vector Approval Signature",
+          "snippet": "const VectorApprovalSignature = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <SignaturePad.Root>\n      <SignaturePad.Label>Design Sign-Off</SignaturePad.Label>\n      <SignaturePad.Control>\n        <SignaturePad.Segment />\n        <SignaturePad.ClearTrigger aria-label=\"Clear signature\">\n          <RotateCcw className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          <span>Clear</span>\n        </SignaturePad.ClearTrigger>\n        <SignaturePad.Guide />\n      </SignaturePad.Control>\n    </SignaturePad.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { RotateCcw } from 'lucide-react';\nimport { SignaturePad } from './signature-pad';"
+    },
+    "designsystem-datadisplay-skeleton": {
+      "id": "designsystem-datadisplay-skeleton",
+      "name": "Skeleton",
+      "path": "./src/shared/ui/skeleton/skeleton.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-skeleton--placeholder-stack",
+          "name": "Placeholder Stack",
+          "snippet": "const PlaceholderStack = () => (\n  <div className={css({ display: 'flex', flexDirection: 'column', gap: '2', maxW: 'xs' })}>\n    <Skeleton height=\"md\" width=\"half\" />\n    <Skeleton height=\"sm\" width=\"full\" />\n    <Skeleton height=\"sm\" width=\"quarter\" />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Skeleton } from './skeleton';"
+    },
+    "designsystem-form-slider": {
+      "id": "designsystem-form-slider",
+      "name": "Slider",
+      "path": "./src/shared/ui/slider/slider.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-slider--keyboard-adjust",
+          "name": "Keyboard Adjust",
+          "snippet": "const KeyboardAdjust = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <Slider.Root defaultValue={[40]} min={0} max={100} step={10}>\n      <div\n        className={css({\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'space-between',\n        })}\n      >\n        <Slider.Label>Component Count</Slider.Label>\n        <Slider.ValueText />\n      </div>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Range />\n        </Slider.Track>\n        <Slider.Thumb index={0}>\n          <Slider.HiddenInput />\n        </Slider.Thumb>\n      </Slider.Control>\n    </Slider.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Slider } from './slider';"
+    },
+    "designsystem-datadisplay-spinner": {
+      "id": "designsystem-datadisplay-spinner",
+      "name": "Spinner",
+      "path": "./src/shared/ui/spinner/spinner.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className={css({ display: 'flex', alignItems: 'center', gap: '4' })}>\n    <Spinner size=\"sm\" label=\"Loading recipes\" />\n    <Spinner size=\"md\" label=\"Extracting CSS\" />\n    <Spinner size=\"lg\" label=\"Building Storybook\" />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Spinner } from './spinner';"
+    },
+    "designsystem-datadisplay-splitter": {
+      "id": "designsystem-datadisplay-splitter",
+      "name": "Splitter",
+      "path": "./src/shared/ui/splitter/splitter.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-splitter--horizontal-split",
+          "name": "Horizontal Split",
+          "snippet": "const HorizontalSplit = () => (\n  <Splitter.Root panels={[{ id: 'tokens' }, { id: 'recipes' }]} defaultSize={[50, 50]}>\n    <Splitter.Panel id=\"tokens\">Semantic Token Config</Splitter.Panel>\n    <Splitter.ResizeTrigger id=\"tokens:recipes\" aria-label=\"Resize panels\" />\n    <Splitter.Panel id=\"recipes\">Extracted Recipe Output</Splitter.Panel>\n  </Splitter.Root>\n);"
+        }
+      ],
+      "import": "import { Splitter } from './splitter';"
+    },
+    "designsystem-datadisplay-stat": {
+      "id": "designsystem-datadisplay-stat",
+      "name": "Stat",
+      "path": "./src/shared/ui/stat/stat.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-stat--metric-grid-with-trends",
+          "name": "Metric Grid With Trends",
+          "snippet": "const MetricGridWithTrends = () => (\n  <div\n    className={css({\n      display: 'grid',\n      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',\n      gap: '3',\n      maxW: 'md',\n    })}\n  >\n    <Stat.Root>\n      <Stat.Label>Components</Stat.Label>\n      <Stat.ValueRow>\n        <Stat.ValueText>70</Stat.ValueText>\n        <Stat.Trend data-trend=\"up\">\n          <TrendingUp className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          +14\n        </Stat.Trend>\n      </Stat.ValueRow>\n      <Stat.HelpText>Pure Ark UI v5 + Panda v2</Stat.HelpText>\n    </Stat.Root>\n    <Stat.Root variant=\"subtle\">\n      <Stat.Label>CSS Diagnostics</Stat.Label>\n      <Stat.ValueRow>\n        <Stat.ValueText>0</Stat.ValueText>\n        <Stat.Unit>warnings</Stat.Unit>\n      </Stat.ValueRow>\n      <Stat.HelpText>Static cssgen extraction</Stat.HelpText>\n    </Stat.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Stat } from './stat';\nimport { TrendingUp } from 'lucide-react';"
+    },
+    "designsystem-primitives-status": {
+      "id": "designsystem-primitives-status",
+      "name": "Status",
+      "path": "./src/shared/ui/status/status.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-status--live-system-statuses",
+          "name": "Live System Statuses",
+          "snippet": "const LiveSystemStatuses = () => (\n  <div className={css({ display: 'flex', flexWrap: 'wrap', gap: '4' })}>\n    <Status.Root tone=\"emerald\">\n      <Status.Dot>\n        <Status.Pulse />\n      </Status.Dot>\n      <Status.Label>CSSgen Operational</Status.Label>\n    </Status.Root>\n    <Status.Root tone=\"amber\">\n      <Status.Dot />\n      <Status.Label>Pending Review</Status.Label>\n    </Status.Root>\n    <Status.Root tone=\"crimson\">\n      <Status.Dot />\n      <Status.Label>Lint Violation</Status.Label>\n    </Status.Root>\n    <Status.Root tone=\"neutral\" size=\"sm\">\n      <Status.Dot />\n      <Status.Label>Idle</Status.Label>\n    </Status.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Status } from './status';"
+    },
+    "designsystem-navigation-steps": {
+      "id": "designsystem-navigation-steps",
+      "name": "Steps",
+      "path": "./src/shared/ui/steps/steps.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-steps--advance-steps",
+          "name": "Advance Steps",
+          "snippet": "const AdvanceSteps = () => (\n  <div className={css({ maxW: 'lg' })}>\n    <Steps.Root count={phases.length}>\n      <Steps.List>\n        {phases.map((phase, index) => (\n          <Steps.Item key={phase.title} index={index}>\n            <Steps.Trigger>\n              <Steps.Indicator>{index + 1}</Steps.Indicator>\n              <span>{phase.title}</span>\n            </Steps.Trigger>\n            {index < phases.length - 1 ? <Steps.Separator /> : null}\n          </Steps.Item>\n        ))}\n      </Steps.List>\n      {phases.map((phase, index) => (\n        <Steps.Content key={phase.title} index={index}>\n          {phase.description}\n        </Steps.Content>\n      ))}\n      <Steps.CompletedContent>Migration verification complete.</Steps.CompletedContent>\n      <div className={css({ display: 'flex', alignItems: 'center', gap: '2' })}>\n        <Steps.PrevTrigger>Back</Steps.PrevTrigger>\n        <Steps.NextTrigger>Next</Steps.NextTrigger>\n      </div>\n    </Steps.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Steps } from './steps';"
+    },
+    "designsystem-primitives-swap": {
+      "id": "designsystem-primitives-swap",
+      "name": "Swap",
+      "path": "./src/shared/ui/swap/swap.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-swap--animated-icon-swap",
+          "name": "Animated Icon Swap",
+          "snippet": "const AnimatedIconSwap = () => <ThemeIconSwapDemo />;"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Moon, Sun } from 'lucide-react';\nimport { Swap } from './swap';"
+    },
+    "designsystem-form-switch": {
+      "id": "designsystem-form-switch",
+      "name": "Switch",
+      "path": "./src/shared/ui/switch/switch.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-switch--toggle-switch",
+          "name": "Toggle Switch",
+          "snippet": "const ToggleSwitch = () => (\n  <Switch.Root>\n    <Switch.Control>\n      <Switch.Thumb />\n    </Switch.Control>\n    <Switch.Label>Use Rust/Oxc compiler</Switch.Label>\n    <Switch.HiddenInput />\n  </Switch.Root>\n);"
+        }
+      ],
+      "import": "import { Switch } from './switch';"
+    },
+    "designsystem-datadisplay-table": {
+      "id": "designsystem-datadisplay-table",
+      "name": "Table",
+      "path": "./src/shared/ui/table/table.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-table--audit-table",
+          "name": "Audit Table",
+          "snippet": "const AuditTable = () => (\n  <Table.Root>\n    <Table.Caption>Sample component recipe inventory</Table.Caption>\n    <Table.Head>\n      <Table.Row>\n        <Table.Header>Component</Table.Header>\n        <Table.Header>Engine</Table.Header>\n        <Table.Header>Status</Table.Header>\n      </Table.Row>\n    </Table.Head>\n    <Table.Body>\n      {rows.map((row) => (\n        <Table.Row key={row.name}>\n          <Table.Cell>{row.name}</Table.Cell>\n          <Table.Cell>{row.engine}</Table.Cell>\n          <Table.Cell>{row.status}</Table.Cell>\n        </Table.Row>\n      ))}\n    </Table.Body>\n  </Table.Root>\n);"
+        }
+      ],
+      "import": "import { Table } from './table';"
+    },
+    "designsystem-navigation-tabs": {
+      "id": "designsystem-navigation-tabs",
+      "name": "Tabs",
+      "path": "./src/shared/ui/tabs/tabs.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-tabs--switch-tabs",
+          "name": "Switch Tabs",
+          "snippet": "const SwitchTabs = () => (\n  <Tabs.Root defaultValue=\"recipes\">\n    <Tabs.List>\n      <Tabs.Trigger value=\"recipes\">Recipes</Tabs.Trigger>\n      <Tabs.Trigger value=\"tokens\">Tokens</Tabs.Trigger>\n      <Tabs.Trigger value=\"a11y\">Accessibility</Tabs.Trigger>\n    </Tabs.List>\n    <Tabs.Content value=\"recipes\">Slot recipes extracted via Panda CSS v2.</Tabs.Content>\n    <Tabs.Content value=\"tokens\">Obsidian &amp; emerald semantic token contract.</Tabs.Content>\n    <Tabs.Content value=\"a11y\">WAI-ARIA keyboard behavior via Ark UI v5.</Tabs.Content>\n  </Tabs.Root>\n);"
+        }
+      ],
+      "import": "import { Tabs } from './tabs';"
+    },
+    "designsystem-form-tagsinput": {
+      "id": "designsystem-form-tagsinput",
+      "name": "TagsInput",
+      "path": "./src/shared/ui/tags-input/tags-input.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-tagsinput--add-and-remove-tags",
+          "name": "Add And Remove Tags",
+          "snippet": "const AddAndRemoveTags = () => (\n  <div className={css({ maxW: 'sm' })}>\n    <TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>\n      <TagsInput.Context>\n        {(api) => (\n          <>\n            <TagsInput.Label>Design System Tags</TagsInput.Label>\n            <TagsInput.Control>\n              {api.value.map((value, index) => (\n                <TagsInput.Item key={index} index={index} value={value}>\n                  <TagsInput.ItemPreview>\n                    <TagsInput.ItemText>{value}</TagsInput.ItemText>\n                    <TagsInput.ItemDeleteTrigger aria-label={`Remove ${value}`}>\n                      <X className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n                    </TagsInput.ItemDeleteTrigger>\n                  </TagsInput.ItemPreview>\n                  <TagsInput.ItemInput />\n                </TagsInput.Item>\n              ))}\n              <TagsInput.Input placeholder=\"Add tag...\" />\n            </TagsInput.Control>\n            <TagsInput.HiddenInput />\n          </>\n        )}\n      </TagsInput.Context>\n    </TagsInput.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { TagsInput } from './tags-input';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-primitives-text": {
+      "id": "designsystem-primitives-text",
+      "name": "Text",
+      "path": "./src/shared/ui/text/text.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-text--truncated-text",
+          "name": "Truncated Text",
+          "snippet": "const TruncatedText = () => <Text size=\"sm\" tone=\"muted\" truncate>Static atomic CSS extracted via Rust/Oxc with zero runtime style attributes.</Text>;"
+        }
+      ],
+      "import": "import { Text } from './text';"
+    },
+    "designsystem-form-textarea": {
+      "id": "designsystem-form-textarea",
+      "name": "Textarea",
+      "path": "./src/shared/ui/textarea/textarea.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-textarea--type-notes",
+          "name": "Type Notes",
+          "snippet": "const TypeNotes = () => <Textarea placeholder=\"Paste recipe notes...\" aria-label=\"Recipe notes\" resizeMode=\"vertical\" />;"
+        }
+      ],
+      "import": "import { Textarea } from './textarea';"
+    },
+    "designsystem-datadisplay-timeline": {
+      "id": "designsystem-datadisplay-timeline",
+      "name": "Timeline",
+      "path": "./src/shared/ui/timeline/timeline.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-timeline--release-milestone-timeline",
+          "name": "Release Milestone Timeline",
+          "snippet": "const ReleaseMilestoneTimeline = () => (\n  <div className={css({ maxW: 'md' })}>\n    <Timeline.Root>\n      <Timeline.Item>\n        <Timeline.Connector>\n          <Timeline.Indicator data-tone=\"emerald\">\n            <Check className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          </Timeline.Indicator>\n          <Timeline.Line />\n        </Timeline.Connector>\n        <Timeline.Content>\n          <Timeline.Title>Tier 1 — Core Interactive Primitives</Timeline.Title>\n          <Timeline.Description>\n            Shipped 56 Ark UI v5 + Panda CSS v2 components with animated drawers.\n          </Timeline.Description>\n          <Timeline.Meta>v1.0 · 56 components</Timeline.Meta>\n        </Timeline.Content>\n      </Timeline.Item>\n\n      <Timeline.Item>\n        <Timeline.Connector>\n          <Timeline.Indicator data-tone=\"emerald\">\n            <Layers className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          </Timeline.Indicator>\n          <Timeline.Line />\n        </Timeline.Connector>\n        <Timeline.Content>\n          <Timeline.Title>Tier 2 — Rich Inspectors &amp; Display</Timeline.Title>\n          <Timeline.Description>\n            Added ColorPicker, FloatingPanel, Carousel, Stat, and JsonTreeView.\n          </Timeline.Description>\n          <Timeline.Meta>v2.0 · 70 components</Timeline.Meta>\n        </Timeline.Content>\n      </Timeline.Item>\n\n      <Timeline.Item>\n        <Timeline.Connector>\n          <Timeline.Indicator data-tone=\"amber\">\n            <Sparkles className={css({ h: '3', w: '3' })} aria-hidden=\"true\" />\n          </Timeline.Indicator>\n          <Timeline.Line />\n        </Timeline.Connector>\n        <Timeline.Content>\n          <Timeline.Title>Tier 3 — Complete Ark UI v5 Coverage</Timeline.Title>\n          <Timeline.Description>\n            Added Tour, AngleSlider, DateInput, SignaturePad, ImageCropper, Timer, and Marquee.\n          </Timeline.Description>\n          <Timeline.Meta>v3.0 · 84 components</Timeline.Meta>\n        </Timeline.Content>\n      </Timeline.Item>\n    </Timeline.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Check, Layers, Sparkles } from 'lucide-react';\nimport { Timeline } from './timeline';"
+    },
+    "designsystem-datadisplay-timer": {
+      "id": "designsystem-datadisplay-timer",
+      "name": "Timer",
+      "path": "./src/shared/ui/timer/timer.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-datadisplay-timer--deployment-countdown-timer",
+          "name": "Deployment Countdown Timer",
+          "snippet": "const DeploymentCountdownTimer = () => (\n  <Timer.Root countdown startMs={90 * 1000}>\n    <Timer.Area>\n      <Timer.Item type=\"minutes\" />\n      <Timer.Separator>:</Timer.Separator>\n      <Timer.Item type=\"seconds\" />\n    </Timer.Area>\n    <Timer.Control>\n      <Timer.ActionTrigger action=\"start\">\n        <Play className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        <span>Start</span>\n      </Timer.ActionTrigger>\n      <Timer.ActionTrigger action=\"pause\">\n        <Pause className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        <span>Pause</span>\n      </Timer.ActionTrigger>\n      <Timer.ActionTrigger action=\"resume\">\n        <Play className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        <span>Resume</span>\n      </Timer.ActionTrigger>\n      <Timer.ActionTrigger action=\"reset\">\n        <RotateCcw className={css({ h: '3.5', w: '3.5' })} aria-hidden=\"true\" />\n        <span>Reset</span>\n      </Timer.ActionTrigger>\n    </Timer.Control>\n  </Timer.Root>\n);"
+        }
+      ],
+      "import": "import { Pause, Play, RotateCcw } from 'lucide-react';\nimport { Timer } from './timer';"
+    },
+    "designsystem-overlay-toast": {
+      "id": "designsystem-overlay-toast",
+      "name": "Toast",
+      "path": "./src/shared/ui/toast/toast.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-toast--dispatch-toast",
+          "name": "Dispatch Toast",
+          "snippet": "const DispatchToast = () => <ToastDemo />;"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Toast, Toaster } from './toast';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-navigation-toc": {
+      "id": "designsystem-navigation-toc",
+      "name": "Toc",
+      "path": "./src/shared/ui/toc/toc.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-toc--on-this-page-outline",
+          "name": "On This Page Outline",
+          "snippet": "const OnThisPageOutline = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <Toc.Root items={HEADINGS}>\n      <Toc.Nav aria-label=\"On this page\">\n        <Toc.Title>On This Page</Toc.Title>\n        <Toc.List>\n          {HEADINGS.map((item) => (\n            <Toc.Item key={item.value} item={item}>\n              <Toc.Link href={`#${item.value}`}>{item.label}</Toc.Link>\n            </Toc.Item>\n          ))}\n        </Toc.List>\n      </Toc.Nav>\n    </Toc.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Toc } from './toc';"
+    },
+    "designsystem-form-togglegroup": {
+      "id": "designsystem-form-togglegroup",
+      "name": "ToggleGroup",
+      "path": "./src/shared/ui/toggle-group/toggle-group.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-form-togglegroup--toggle-alignment-options",
+          "name": "Toggle Alignment Options",
+          "snippet": "const ToggleAlignmentOptions = () => (\n  <ToggleGroup.Root defaultValue={['left']}>\n    <ToggleGroup.Item value=\"left\" aria-label=\"Align left\">\n      <AlignLeft className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n    </ToggleGroup.Item>\n    <ToggleGroup.Item value=\"center\" aria-label=\"Align center\">\n      <AlignCenter className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n    </ToggleGroup.Item>\n    <ToggleGroup.Item value=\"right\" aria-label=\"Align right\">\n      <AlignRight className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n    </ToggleGroup.Item>\n  </ToggleGroup.Root>\n);"
+        }
+      ],
+      "import": "import { AlignCenter, AlignLeft, AlignRight } from 'lucide-react';\nimport { ToggleGroup } from './toggle-group';"
+    },
+    "designsystem-primitives-toggle": {
+      "id": "designsystem-primitives-toggle",
+      "name": "Toggle",
+      "path": "./src/shared/ui/toggle/toggle.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-primitives-toggle--stateful-toggle-button",
+          "name": "Stateful Toggle Button",
+          "snippet": "const StatefulToggleButton = () => (\n  <div className={css({ display: 'flex', alignItems: 'center', gap: '3' })}>\n    <Toggle.Root variant=\"outline\" aria-label=\"Mute notifications\">\n      <Toggle.Indicator\n        fallback={<Volume2 className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />}\n      >\n        <VolumeX className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n      </Toggle.Indicator>\n      <span>Mute</span>\n    </Toggle.Root>\n    <Toggle.Root variant=\"subtle\" defaultPressed aria-label=\"Bookmark preset\">\n      <Bookmark className={css({ h: '4', w: '4' })} aria-hidden=\"true\" />\n      <span>Pinned</span>\n    </Toggle.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Bookmark, Volume2, VolumeX } from 'lucide-react';\nimport { Toggle } from './toggle';"
+    },
+    "designsystem-overlay-tooltip": {
+      "id": "designsystem-overlay-tooltip",
+      "name": "Tooltip",
+      "path": "./src/shared/ui/tooltip/tooltip.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-tooltip--hover-to-reveal",
+          "name": "Hover To Reveal",
+          "snippet": "const HoverToReveal = () => (\n  <Tooltip.Root openDelay={0} closeDelay={0}>\n    <Tooltip.Trigger>Static Extraction</Tooltip.Trigger>\n    <Tooltip.Positioner>\n      <Tooltip.Content>Zero runtime style injection via Panda CSS v2</Tooltip.Content>\n    </Tooltip.Positioner>\n  </Tooltip.Root>\n);"
+        }
+      ],
+      "import": "import { Tooltip } from './tooltip';"
+    },
+    "designsystem-overlay-tour": {
+      "id": "designsystem-overlay-tour",
+      "name": "Tour",
+      "path": "./src/shared/ui/tour/tour.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-overlay-tour--guided-walkthrough-tour",
+          "name": "Guided Walkthrough Tour",
+          "snippet": "const GuidedWalkthroughTour = () => <GuidedTourDemo />;"
+        }
+      ],
+      "import": "import { Button } from '../button/button';\nimport { Tour } from './tour';\nimport { X } from 'lucide-react';"
+    },
+    "designsystem-navigation-treeview": {
+      "id": "designsystem-navigation-treeview",
+      "name": "TreeView",
+      "path": "./src/shared/ui/tree-view/tree-view.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "designsystem-navigation-treeview--expand-directory-branch",
+          "name": "Expand Directory Branch",
+          "snippet": "const ExpandDirectoryBranch = () => (\n  <div className={css({ maxW: 'xs' })}>\n    <TreeView.Root collection={fileCollection}>\n      <TreeView.Label>Design System Files</TreeView.Label>\n      <TreeView.Tree>\n        {fileCollection.rootNode.children?.map((node, index) => (\n          <FileTreeNode key={node.id} node={node} indexPath={[index]} />\n        ))}\n      </TreeView.Tree>\n    </TreeView.Root>\n  </div>\n);"
+        }
+      ],
+      "import": "import { ChevronRight, FileCode2, Folder } from 'lucide-react';\nimport { TreeView } from './tree-view';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 597
+  }
+}

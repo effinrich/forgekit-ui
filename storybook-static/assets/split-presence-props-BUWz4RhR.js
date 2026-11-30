@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./create-split-props-D5Y8Npm1.js";var r;function i(){return(i=e((()=>{t(),r=e=>n()(e,[`hideMode`,`immediate`,`lazyMount`,`onEnterComplete`,`onExitComplete`,`present`,`skipAnimationOnMount`,`unmountOnExit`])})))()}export{r as n,i as t};

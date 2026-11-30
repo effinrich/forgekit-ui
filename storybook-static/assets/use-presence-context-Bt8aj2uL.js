@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./create-context-Drqi0eYX.js";var r,i;function a(){return(a=e((()=>{t(),[r,i]=n({name:`PresenceContext`,hookName:`usePresenceContext`,providerName:`<PresenceProvider />`})})))()}export{a as n,i as r,r as t};

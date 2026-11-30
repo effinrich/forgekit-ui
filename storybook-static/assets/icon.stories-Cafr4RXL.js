@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./runtime-BBgY7aNO.js";import{n as r,t as i}from"./createLucideIcon-ClTqbu1a.js";import{t as a}from"./jsx-dev-runtime-D4rDAZZq.js";import{n as o,t as s}from"./icon-tY1i1ach.js";var c,l;function u(){return(u=e((()=>{r(),c=[[`path`,{d:`M12 19h8`,key:`baeox8`}],[`path`,{d:`m4 17 6-6-6-6`,key:`1yngyt`}]],l=i(`terminal`,c)})))()}var d,f,p,m,h,g;function _(){return(_=e((()=>{n(),u(),o(),d=a(),t(),{expect:f}=__STORYBOOK_MODULE_TEST__,p=`/app/applet/src/shared/ui/icon/icon.stories.tsx`,m={title:`DesignSystem/Primitives/Icon`,component:s,tags:[`autodocs`],args:{size:`md`,tone:`accent`,children:(0,d.jsxDEV)(l,{},void 0,!1,{fileName:p,lineNumber:13,columnNumber:15},void 0)}},h={play:async({canvasElement:e})=>{let t=e.querySelector(`svg`);await f(t).not.toBeNull()}},g=[`AccentIcon`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement }) => {
+    const svg = canvasElement.querySelector('svg');
+    await expect(svg).not.toBeNull();
+  },
+}`,...h.parameters?.docs?.source}}}})))()}_();export{h as AccentIcon,g as __namedExportsOrder,m as default};

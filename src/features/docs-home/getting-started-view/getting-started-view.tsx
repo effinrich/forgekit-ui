@@ -1,0 +1,148 @@
+import { ArrowRight, Check, Copy } from 'lucide-react';
+import { css } from 'styled-system/css';
+import type { DocsRoute } from '../../../shared/types/design-system';
+import { Button, Clipboard, Code } from '../../../shared/ui';
+
+interface GettingStartedViewProps {
+  onNavigate: (route: DocsRoute) => void;
+}
+
+const stack = css({ display: 'flex', flexDirection: 'column', gap: '8' });
+const headerBlock = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '2',
+  pb: '6',
+  borderBottomWidth: '1px',
+  borderBottomStyle: 'solid',
+  borderBottomColor: 'border.default',
+});
+const titleStyle = css({
+  fontFamily: 'display',
+  fontSize: '2xl',
+  fontWeight: '700',
+  letterSpacing: '-0.02em',
+  color: 'fg.strong',
+});
+const leadStyle = css({ fontSize: 'sm', color: 'fg.muted', lineHeight: '1.6', maxW: '2xl' });
+const stepSection = css({ display: 'flex', flexDirection: 'column', gap: '3' });
+const stepTitle = css({
+  fontFamily: 'display',
+  fontSize: 'md',
+  fontWeight: '600',
+  color: 'fg.strong',
+});
+const prose = css({ fontSize: 'sm', color: 'fg.default', lineHeight: '1.6' });
+const codeBlock = css({
+  p: '4',
+  borderRadius: 'md',
+  borderWidth: '1px',
+  borderStyle: 'solid',
+  borderColor: 'border.default',
+  bg: 'bg.panel',
+  fontFamily: 'mono',
+  fontSize: 'xs',
+  color: 'fg.default',
+  overflowX: 'auto',
+  lineHeight: '1.65',
+});
+const footerRow = css({ display: 'flex', flexWrap: 'wrap', gap: '3', pt: '2' });
+const iconSm = css({ h: '3.5', w: '3.5' });
+const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
+
+const PANDA_CONFIG_SNIPPET = `import { defineConfig } from '@pandacss/dev';
+import { obsidianPreset } from './src/preset';
+
+export default defineConfig({
+  preflight: true,
+  presets: ['@pandacss/preset-base', obsidianPreset],
+  include: ['./src/**/*.{ts,tsx}'],
+  jsxFramework: 'react',
+  outdir: 'styled-system',
+});`;
+
+const THEME_INIT_SNIPPET = `// Toggle between Obsidian Dark and Alabaster High-Contrast Light
+const root = document.documentElement;
+root.dataset.theme = mode; // 'obsidian' | 'light'
+root.classList.toggle('dark', mode === 'obsidian');
+root.classList.toggle('light', mode === 'light');`;
+
+export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
+  return (
+    <div className={stack}>
+      <header className={headerBlock}>
+        <h1 className={titleStyle}>Getting Started</h1>
+        <p className={leadStyle}>
+          Install Ark UI v5 and Panda CSS v2, register the ForgeKit preset, extract static CSS
+          layers, and import any of the 84 zero-inline-style components.
+        </p>
+      </header>
+
+      <section id="install" className={stepSection}>
+        <h2 className={stepTitle}>01. Install Dependencies</h2>
+        <p className={prose}>
+          ForgeKit UI requires only <Code>@ark-ui/react</Code>, <Code>@pandacss/dev</Code>, and{' '}
+          <Code>lucide-react</Code> for icons. No Tailwind CSS or CSS-in-JS runtime is loaded.
+        </p>
+        <Clipboard.Root value="npm install @ark-ui/react @pandacss/dev lucide-react">
+          <Clipboard.Control>
+            <Clipboard.Input readOnly />
+            <Clipboard.Trigger aria-label="Copy npm install command">
+              <Clipboard.Indicator
+                copied={
+                  <>
+                    <Check className={iconAccent} aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                }
+              >
+                <Copy className={iconSm} aria-hidden="true" />
+                <span>Copy</span>
+              </Clipboard.Indicator>
+            </Clipboard.Trigger>
+          </Clipboard.Control>
+        </Clipboard.Root>
+      </section>
+
+      <section id="preset" className={stepSection}>
+        <h2 className={stepTitle}>02. Wire the ForgeKit Panda Preset</h2>
+        <p className={prose}>
+          Register the preset in <Code>panda.config.ts</Code>, then run{' '}
+          <Code>npm run panda:codegen &amp;&amp; npm run panda:css</Code>. You can also export a
+          customized preset directly from the Theme Builder.
+        </p>
+        <pre className={codeBlock}>
+          <code>{PANDA_CONFIG_SNIPPET}</code>
+        </pre>
+      </section>
+
+      <section id="theming" className={stepSection}>
+        <h2 className={stepTitle}>03. Enable Dual-Theme Switching</h2>
+        <p className={prose}>
+          Semantic tokens resolve automatically through CSS custom properties when toggling{' '}
+          <Code>data-theme</Code> on the document root.
+        </p>
+        <pre className={codeBlock}>
+          <code>{THEME_INIT_SNIPPET}</code>
+        </pre>
+      </section>
+
+      <div className={footerRow}>
+        <Button
+          variant="solid"
+          size="sm"
+          onClick={() => onNavigate({ kind: 'component', componentId: 'button' })}
+        >
+          <span>Explore Button Component</span>
+          <ArrowRight className={iconSm} aria-hidden="true" />
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: 'themes' })}>
+          Customize in Theme Builder
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: 'ai-mcp' })}>
+          Set up AI Skills &amp; MCP
+        </Button>
+      </div>
+    </div>
+  );
+}
