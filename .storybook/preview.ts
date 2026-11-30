@@ -1,12 +1,48 @@
 import type { Preview } from '@storybook/react-vite';
 import '../src/index.css';
 
-if (typeof document !== 'undefined' && !document.documentElement.dataset.theme) {
-  document.documentElement.dataset.theme = 'obsidian';
-  document.documentElement.classList.add('dark');
+type ForgeKitTheme = 'obsidian' | 'light';
+
+function applyStorybookTheme(theme: ForgeKitTheme) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.classList.toggle('dark', theme === 'obsidian');
+  root.classList.toggle('light', theme === 'light');
 }
 
+if (typeof document !== 'undefined' && !document.documentElement.dataset.theme) {
+  applyStorybookTheme('obsidian');
+}
+
+let lastAppliedGlobalTheme: ForgeKitTheme | undefined;
+
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      description: 'ForgeKit UI semantic theme mode (Obsidian Dark / Alabaster Light)',
+      defaultValue: 'obsidian',
+      toolbar: {
+        icon: 'mirror',
+        items: [
+          { value: 'obsidian', title: 'Obsidian Dark' },
+          { value: 'light', title: 'Alabaster Light' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  decorators: [
+    (Story, context) => {
+      const requested = context.globals.theme === 'light' ? 'light' : 'obsidian';
+      if (requested !== lastAppliedGlobalTheme) {
+        applyStorybookTheme(requested);
+        lastAppliedGlobalTheme = requested;
+      }
+      return Story();
+    },
+  ],
   parameters: {
     controls: {
       matchers: {

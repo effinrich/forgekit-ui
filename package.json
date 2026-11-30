@@ -2,6 +2,10 @@
   "name": "forgekit-ui",
   "version": "0.1.0",
   "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
+  "homepage": "https://github.com/effinrich/forgekit-ui#readme",
+  "bugs": {
+    "url": "https://github.com/effinrich/forgekit-ui/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/effinrich/forgekit-ui.git"
@@ -64,7 +68,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:vercel": "npm run panda:css && npm run build && storybook build -o dist/storybook",
     "build:lib": "npm run panda:css && vite build --config vite.lib.config.ts && node scripts/build-lib-types.mjs",
+    "prepublishOnly": "npm run build:lib",
     "pack:check": "npm run build:lib && npm pack --dry-run",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-lib server.js storybook-static",
@@ -73,6 +79,8 @@
     "format:check": "oxfmt --check src .storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "stories:sync": "tsx scripts/sync-stories.ts",
+    "stories:watch": "tsx scripts/sync-stories.ts --watch",
     "test:browser": "vitest run --project=storybook",
     "panda:codegen": "panda codegen --clean",
     "panda:css": "panda cssgen --outfile src/styles/panda.css",

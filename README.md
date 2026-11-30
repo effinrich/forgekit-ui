@@ -1,69 +1,78 @@
 <p align="center">
-  <img src="./public/forgekit-logo.jpg" alt="ForgeKit UI logo" width="96" />
+  <img src="https://raw.githubusercontent.com/effinrich/forgekit-ui/main/public/forgekit-logo.jpg" alt="ForgeKit UI logo" width="96" />
 </p>
 
-# ForgeKit UI
+<h1 align="center">ForgeKit UI</h1>
 
-**ForgeKit UI** (`forgekit-ui`, `effinrich/forgekit-ui`) is a pure **Ark UI v5 + Panda CSS v2** React component kit and open-code Page Blocks library with dual **Obsidian Dark** & **Alabaster High-Contrast Light** semantic tokens, a live Theme Builder & Exporter, and built-in AI/MCP tooling.
+<p align="center">
+  Pure <strong>Ark UI v5 + Panda CSS v2</strong> React 19 component kit (84 components + 10 open-code Page Blocks) with dual <strong>Obsidian Dark</strong> &amp; <strong>Alabaster High-Contrast Light</strong> semantic tokens, zero inline styles, CLI scaffolding, and native AI/MCP tooling.
+</p>
 
-## Highlights
+<p align="center">
+  <a href="https://www.npmjs.com/package/forgekit-ui"><img src="https://img.shields.io/npm/v/forgekit-ui.svg?style=flat-square" alt="npm version" /></a>
+  <a href="https://github.com/effinrich/forgekit-ui/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-10B981.svg?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/React-19-11161D?style=flat-square" alt="React 19" />
+  <img src="https://img.shields.io/badge/Ark%20UI-v5-11161D?style=flat-square" alt="Ark UI v5" />
+  <img src="https://img.shields.io/badge/Panda%20CSS-v2-11161D?style=flat-square" alt="Panda CSS v2" />
+</p>
 
-- **84 Components** — Headless `@ark-ui/react` state machines paired with statically extracted Panda CSS v2 `cva` / `sva` recipes (`src/shared/ui/`).
-- **10 Open-Code Page Blocks** — Full-section React layouts (`DashboardShell`, `MasterDetailWorkspace`, `AuthSignIn`, `TwoFactorVerify`, `OnboardingWizard`, `SettingsPageSection`, `PricingSection`, `DataTableInspector`, `AiChatWorkspace`, `AiAgentRunInspector`) with interactive Desktop/Tablet/Mobile viewport previews and raw `.tsx` source export (`src/shared/blocks/`).
-- **Zero Inline Styles Enforced** — Type-level `NoInlineStyle<P>` plus Oxlint `react/forbid-dom-props` (`style` forbidden across the entire codebase).
-- **Dual-Theme Semantic Tokens** — Switch instantaneously between Obsidian Dark (`data-theme="obsidian"`) and Alabaster High-Contrast Light (`data-theme="light"`) via `forgekitPreset` (`src/preset/index.ts`).
-- **Live Theme Builder & Exporter** — Customize brand accent, typography, radius, and surface contrast in real time and export CSS custom properties, Panda preset overrides, or JSON tokens (`#/themes`).
-- **AI, Agent Skills, CLI & MCP Native** — Ships machine-readable `public/registry.json` (extracted recipe variant unions & anatomy), root `SKILL.md` (`npx skills add effinrich/forgekit-ui`), `public/llms.txt`, `public/llms-full.txt`, a publishable scaffolding CLI (`bin/forgekit.mjs`), and a local stdio MCP server (`scripts/mcp-server.ts`) with 7 tools (`list_components`, `get_component`, `search_components`, `get_tokens`, `list_blocks`, `get_block`, `validate_snippet`) and 4 resources (`forgekit://registry`, `forgekit://skill`, `forgekit://llms`, `forgekit://tokens`).
-- **Real Chromium Browser Verification** — Every Storybook 11 story and `play` interaction test runs in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
+## Install
+
+```bash
+npm install forgekit-ui @ark-ui/react lucide-react
+```
+
+> Peer dependencies: `react >= 19`, `react-dom >= 19`, `@ark-ui/react >= 5.40.0`, `lucide-react >= 0.546.0` (optional: `@pandacss/dev >= 2.0.0` if extending the Panda preset).
 
 ## Quick Start
 
-```bash
-npm install
-npm run panda:css
-npm run dev
-```
-
-Open `http://localhost:3000` to browse the ForgeKit UI docs, interactive component playground, Page Blocks gallery, Theme Builder, and AI & MCP Hub.
-
-## Scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Vite dev server on port 3000 |
-| `npm run build` | Production docs build (`vite build` -> `dist/`) |
-| `npm run build:lib` | Build publishable `forgekit-ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
-| `npm run pack:check` | Run `build:lib` and preview exact npm tarball contents (`npm pack --dry-run`) |
-| `npm run panda:codegen` | Regenerate Panda CSS `styled-system/` helpers |
-| `npm run panda:css` | Extract atomic CSS into `src/styles/panda.css` |
-| `npm run lint` | Run `oxlint --deny-warnings` and `tsc --noEmit` |
-| `npm run format` | Format `src/` and `.storybook/` with `oxfmt` |
-| `npm run format:check` | Verify formatting without mutating files |
-| `npm run validate:arch` | Enforce feature-module architecture boundaries |
-| `npm run storybook` | Launch Storybook 11 on port 6006 |
-| `npm run build-storybook` | Build static Storybook bundle |
-| `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |
-| `npm run generate:ai` | Regenerate `public/registry.json`, `public/block-sources.json`, `public/llms.txt`, `public/llms-full.txt`, root `SKILL.md`, and TS bindings |
-| `npm run mcp` | Start the local ForgeKit UI stdio MCP server (7 tools + 4 resources) |
-
-## Package Exports & CLI (`forgekit-ui`)
+Import the prebuilt stylesheet once in your app entry, set `data-theme="obsidian"` (or `"light"`) on `<html>`, and compose components or full Page Blocks:
 
 ```tsx
 import 'forgekit-ui/styles.css';
-import { Button, Dialog, SearchSelect } from 'forgekit-ui';
-import { AiChatWorkspace, AiAgentRunInspector, DashboardShell } from 'forgekit-ui/blocks';
+import { Button, Card, Separator, Status } from 'forgekit-ui';
+import { AiChatWorkspace } from 'forgekit-ui/blocks';
+
+export function App() {
+  return (
+    <Card.Root variant="outline">
+      <Card.Header>
+        <Card.Title>ForgeKit UI</Card.Title>
+        <Card.Description>Zero-runtime Panda CSS v2 + Ark UI v5</Card.Description>
+      </Card.Header>
+      <Card.Body>
+        <Status.Root tone="emerald">
+          <Status.Dot>
+            <Status.Pulse />
+          </Status.Dot>
+          <Status.Label>Operational</Status.Label>
+        </Status.Root>
+        <Separator.Root>
+          <Separator.Line />
+        </Separator.Root>
+        <AiChatWorkspace />
+      </Card.Body>
+      <Card.Footer>
+        <Button variant="solid" size="sm">
+          Deploy
+        </Button>
+      </Card.Footer>
+    </Card.Root>
+  );
+}
 ```
 
-Scaffold open-code blocks or install the agent skill directly:
+### Dual Theme Switching
 
-```bash
-npx skills add effinrich/forgekit-ui
-npx forgekit-ui list
-npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
-npx forgekit-ui init-skill
+Toggle between **Obsidian Dark** and **Alabaster High-Contrast Light** with zero CSS reloads:
+
+```ts
+document.documentElement.dataset.theme = 'obsidian'; // or 'light'
 ```
 
-Optional Panda CSS v2 preset integration (`panda.config.ts`):
+### Optional Panda CSS v2 Preset
+
+If your app also uses Panda CSS v2, extend `forgekitPreset` in `panda.config.ts` to share all semantic tokens (`bg.canvas`, `bg.panel`, `fg.strong`, `border.default`, `accent.default`, etc.):
 
 ```ts
 import { defineConfig } from '@pandacss/dev';
@@ -75,33 +84,52 @@ export default defineConfig({
 });
 ```
 
-Machine-readable AI exports are also bundled in the package: `forgekit-ui/registry.json`, `forgekit-ui/SKILL.md`, `forgekit-ui/llms.txt`, and `forgekit-ui/llms-full.txt`.
+## CLI & Open-Code Page Blocks
 
-## Project Structure
+Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
 
-```text
-src/
-├── app/               # 3-column docs shell, hash routing, global theme & builder state
-├── features/          # Feature modules (docs, catalog, blocks, tokens, architecture, themes, ai-mcp)
-├── preset/            # Panda CSS v2 preset (forgekitPreset / obsidianPreset) & token metadata
-├── shared/
-│   ├── ai/            # Generated registry.json, SKILL.md & llms.txt bindings
-│   ├── blocks/        # 10 composable Page Blocks (incl. AI Interfaces) + block registry
-│   ├── catalog/       # 84-component registry & metadata
-│   ├── types/         # Shared TypeScript contracts (NoInlineStyle, DocsRoute, theme types)
-│   └── ui/            # 84 Ark UI v5 + Panda CSS v2 components + colocated Chromium stories
-└── styles/            # Global stylesheet & Panda CSS v2 extraction output
-bin/
-└── forgekit.mjs               # Publishable CLI (list, add, init-skill, mcp)
-scripts/
-├── generate-ai-artifacts.ts   # Generates registry.json, block-sources.json, SKILL.md, llms.txt
-├── mcp-server.ts              # Local stdio MCP server (7 tools + 4 resources)
-└── validate-architecture.mjs  # Feature-boundary architecture checker
+```bash
+# List all 10 Page Blocks (add --components to list all 84 components)
+npx forgekit-ui list
+
+# Copy an open-code Page Block into your project
+npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
+npx forgekit-ui add ai-agent-run-inspector --dir src/components/blocks
+
+# Install ForgeKit Agent Skill for Claude Code, Cursor, Windsurf, Codex
+npx skills add effinrich/forgekit-ui
+# or via CLI:
+npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
 
-## MCP Configuration
+### Included Page Blocks (10)
 
-Pair the local ForgeKit UI MCP server with upstream Ark UI and Panda CSS MCP servers:
+| Category | Blocks |
+| --- | --- |
+| **App Shells** | `DashboardShell` (`dashboard-shell`), `MasterDetailWorkspace` (`master-detail-workspace`) |
+| **Authentication** | `AuthSignIn` (`auth-sign-in`), `TwoFactorVerify` (`two-factor-verify`) |
+| **Flows & Settings** | `OnboardingWizard` (`onboarding-wizard`), `SettingsPageSection` (`settings-page-section`) |
+| **SaaS & Data** | `PricingSection` (`pricing-section`), `DataTableInspector` (`data-table-inspector`) |
+| **AI Interfaces** | `AiChatWorkspace` (`ai-chat-workspace`), `AiAgentRunInspector` (`ai-agent-run-inspector`) |
+
+## AI, Agent Skills & MCP Native
+
+ForgeKit UI ships machine-readable schemas and agent tooling right inside the npm package:
+
+| Export | Description |
+| --- | --- |
+| `forgekit-ui` | 84 Ark UI v5 + Panda CSS v2 components (`NoInlineStyle<P>` enforced) |
+| `forgekit-ui/blocks` | 10 container-query-responsive open-code Page Blocks + `BLOCK_REGISTRY` |
+| `forgekit-ui/preset` | `forgekitPreset` (`obsidianPreset`) Panda CSS v2 preset & token metadata |
+| `forgekit-ui/styles.css` | Standalone statically extracted CSS bundle (Obsidian Dark + Alabaster Light) |
+| `forgekit-ui/registry.json` | Machine-readable JSON manifest with extracted recipe variant unions, slots & rules |
+| `forgekit-ui/SKILL.md` | Agent Skill instructions (also at repo root for `npx skills add effinrich/forgekit-ui`) |
+| `forgekit-ui/llms.txt` | Concise LLM documentation index |
+| `forgekit-ui/llms-full.txt` | Full 84-component API, variants & semantic token reference |
+
+### Local MCP Server (7 Tools + 4 Resources)
+
+Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `search_components`, `get_tokens`, `list_blocks`, `get_block`, `validate_snippet` + `forgekit://registry`, `forgekit://skill`, `forgekit://llms`, `forgekit://tokens`) with upstream Ark UI and Panda CSS MCP servers:
 
 ```json
 {
@@ -121,3 +149,44 @@ Pair the local ForgeKit UI MCP server with upstream Ark UI and Panda CSS MCP ser
   }
 }
 ```
+
+## Architecture Highlights
+
+- **84 Components** — 16 Primitives, 26 Form Controls, 15 Overlays & Floating, 12 Navigation, 15 Data Display.
+- **Zero Inline Styles Enforced** — Type-level `NoInlineStyle<P>` + Oxlint `react/forbid-dom-props` forbid `style={...}` across the entire codebase.
+- **Real Chromium Browser Verification** — Every Storybook 11 story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
+
+## Local Development (Contributors)
+
+```bash
+git clone https://github.com/effinrich/forgekit-ui.git
+cd forgekit-ui
+npm install
+npm run panda:css
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite docs & playground server on port 3000 |
+| `npm run build` | Production docs build (`dist/`) |
+| `npm run build:vercel` | Build docs (`dist/`) + static Storybook 11 (`dist/storybook/`) for Vercel & `story.to.design` |
+| `npm run build:lib` | Build publishable `forgekit-ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
+| `npm run pack:check` | Run `build:lib` and preview exact npm tarball contents (`npm pack --dry-run`) |
+| `npm run panda:css` | Extract atomic CSS into `src/styles/panda.css` |
+| `npm run lint` | Run `oxlint --deny-warnings` and `tsc --noEmit` |
+| `npm run format:check` | Verify `oxfmt` formatting |
+| `npm run validate:arch` | Enforce feature-module architecture boundaries |
+| `npm run stories:sync` | Scaffold missing starter `.stories.tsx` files & sync auto-generated variant companions |
+| `npm run stories:watch` | Watch `src/shared/ui/` for new components and recipe variant changes |
+| `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |
+| `npm run generate:ai` | Regenerate `public/registry.json`, `public/block-sources.json`, `public/llms*.txt`, and `SKILL.md` |
+| `npm run mcp` | Start the local stdio MCP server |
+
+### Figma Sync (`story.to.design`)
+
+Vercel deploys static Storybook automatically to `<your-vercel-url>/storybook/` (with Obsidian Dark & Alabaster Light toolbar themes in `.storybook/preview.ts`). Point the `story.to.design` Figma plugin at that URL to generate Auto Layout ComponentSets and pull 1-click updates on every push.
+
+## License
+
+MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
