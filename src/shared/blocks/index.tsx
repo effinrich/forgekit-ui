@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { AiAgentRunInspector } from './ai-agent-run-inspector/ai-agent-run-inspector';
+import { AiChatWorkspace } from './ai-chat-workspace/ai-chat-workspace';
 import { AuthSignIn } from './auth-sign-in/auth-sign-in';
 import { DashboardShell } from './dashboard-shell/dashboard-shell';
 import { DataTableInspector } from './data-table-inspector/data-table-inspector';
@@ -9,6 +11,8 @@ import { SettingsPageSection } from './settings-page-section/settings-page-secti
 import { TwoFactorVerify } from './two-factor-verify/two-factor-verify';
 
 export {
+  AiAgentRunInspector,
+  AiChatWorkspace,
   AuthSignIn,
   DashboardShell,
   DataTableInspector,
@@ -37,6 +41,10 @@ export function renderBlockPreview(blockId: string): ReactNode {
       return <PricingSection />;
     case 'data-table-inspector':
       return <DataTableInspector />;
+    case 'ai-chat-workspace':
+      return <AiChatWorkspace />;
+    case 'ai-agent-run-inspector':
+      return <AiAgentRunInspector />;
     default:
       return <DashboardShell />;
   }

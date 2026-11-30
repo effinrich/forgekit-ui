@@ -3,6 +3,7 @@ import { css } from 'styled-system/css';
 import {
   FORGEKIT_LLMS_FULL_TXT,
   FORGEKIT_LLMS_TXT,
+  FORGEKIT_REGISTRY_JSON,
   FORGEKIT_SKILL_MD,
 } from '../../../shared/ai/generated-artifacts';
 import { Card, Clipboard, Code, DownloadTrigger, Table, Tabs } from '../../../shared/ui';
@@ -69,6 +70,14 @@ const iconAccent = css({ h: '3.5', w: '3.5', color: 'accent.hover' });
 
 const GENERATED_ARTIFACTS = [
   {
+    id: 'registry',
+    label: 'registry.json',
+    fileName: 'registry.json',
+    pathHint: '/registry.json · forgekit://registry · Machine-readable schemas & variants',
+    mimeType: 'application/json',
+    content: FORGEKIT_REGISTRY_JSON,
+  },
+  {
     id: 'skill',
     label: 'SKILL.md',
     fileName: 'SKILL.md',
@@ -100,17 +109,18 @@ export function AiMcpView() {
       <header className={headerBlock}>
         <h1 className={titleStyle}>AI, Skills &amp; MCP Hub</h1>
         <p className={leadStyle}>
-          Pair official upstream Ark UI &amp; Panda CSS MCP servers and agent skills with
-          ForgeKit&apos;s own <Code>SKILL.md</Code>, <Code>llms.txt</Code>, and local stdio MCP
-          server so coding agents always emit valid, zero-inline-style recipes.
+          Pair official upstream Ark UI &amp; Panda CSS MCP servers with ForgeKit&apos;s{' '}
+          <Code>registry.json</Code>, <Code>SKILL.md</Code>, <Code>llms.txt</Code>, CLI scaffolder,
+          and 7-tool stdio MCP server (including <Code>validate_snippet</Code>) so coding agents
+          always emit valid, zero-inline-style recipes.
         </p>
       </header>
 
       <section id="upstream" className={sectionBlock}>
-        <h2 className={sectionTitle}>01. Upstream Ark UI &amp; Panda CSS Ecosystem</h2>
+        <h2 className={sectionTitle}>01. Skills, CLI &amp; Upstream Ecosystem</h2>
         <p className={prose}>
-          Do not duplicate upstream documentation—connect the official Ark UI and Panda CSS tooling
-          first, then layer ForgeKit&apos;s local MCP and skill on top.
+          Install ForgeKit&apos;s root <Code>SKILL.md</Code> and block CLI alongside upstream Ark UI
+          and Panda CSS tooling so agents resolve exact slot anatomy and token semantics.
         </p>
         <div className={upstreamGrid}>
           {UPSTREAM_LINKS.map((item) => (
@@ -175,7 +185,8 @@ export function AiMcpView() {
         <h2 className={sectionTitle}>03. ForgeKit Local MCP Server Tools</h2>
         <p className={prose}>
           Run locally with <Code>npm run mcp</Code> (powered by{' '}
-          <Code>@modelcontextprotocol/sdk</Code> over stdio). Exposes 6 live query tools plus{' '}
+          <Code>@modelcontextprotocol/sdk</Code> over stdio). Exposes 7 live tools including{' '}
+          <Code>validate_snippet</Code>, plus <Code>forgekit://registry</Code>,{' '}
           <Code>forgekit://skill</Code>, <Code>forgekit://llms</Code>, and{' '}
           <Code>forgekit://tokens</Code> resources.
         </p>
@@ -204,13 +215,13 @@ export function AiMcpView() {
       </section>
 
       <section id="artifacts" className={sectionBlock}>
-        <h2 className={sectionTitle}>04. Downloadable ForgeKit SKILL.md &amp; llms.txt</h2>
+        <h2 className={sectionTitle}>04. Downloadable registry.json, SKILL.md &amp; llms.txt</h2>
         <p className={prose}>
-          Generated directly from the 84-component registry via <Code>npm run generate:ai</Code> and
-          served statically from <Code>/SKILL.md</Code>, <Code>/llms.txt</Code>, and{' '}
-          <Code>/llms-full.txt</Code>.
+          Generated directly from the 84-component and 10-block registry via{' '}
+          <Code>npm run generate:ai</Code> and served statically from <Code>/registry.json</Code>,{' '}
+          <Code>/SKILL.md</Code>, <Code>/llms.txt</Code>, and <Code>/llms-full.txt</Code>.
         </p>
-        <Tabs.Root defaultValue="skill">
+        <Tabs.Root defaultValue="registry">
           <Tabs.List>
             {GENERATED_ARTIFACTS.map((artifact) => (
               <Tabs.Trigger key={artifact.id} value={artifact.id}>

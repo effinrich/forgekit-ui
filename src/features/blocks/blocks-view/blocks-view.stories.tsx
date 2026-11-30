@@ -91,5 +91,55 @@ export const FilterInteractAndInspectSource: Story = {
 
     await userEvent.click(within(wizardCard).getByRole('button', { name: 'Continue' }));
     await expect(within(wizardCard).getByPlaceholderText('teammate@company.com')).toBeVisible();
+
+    await userEvent.click(within(categoryTabs).getByRole('tab', { name: /AI Interfaces/i }));
+    await expect(canvas.getByRole('heading', { name: 'AiChatWorkspace' })).toBeInTheDocument();
+    await expect(canvas.getByRole('heading', { name: 'AiAgentRunInspector' })).toBeInTheDocument();
+
+    const chatCard = canvas.getByRole('heading', { name: 'AiChatWorkspace' }).closest('article');
+    expect(chatCard).not.toBeNull();
+    if (!chatCard) return;
+
+    const chatPreview = chatCard.querySelector<HTMLElement>('[data-viewport]');
+    expect(chatPreview).not.toBeNull();
+    if (!chatPreview) return;
+
+    await userEvent.click(within(chatPreview).getByRole('button', { name: /Reasoning trace/i }));
+    await waitFor(() => {
+      expect(within(chatPreview).getByText(/Queried forgekit:\/\/registry/i)).toBeVisible();
+    });
+
+    await userEvent.click(
+      within(chatPreview).getByRole('button', {
+        name: /Map semantic tokens for an Alabaster Light alert card/i,
+      })
+    );
+    await waitFor(() => {
+      expect(within(chatPreview).getByText(/4 turns/i)).toBeInTheDocument();
+      expect(within(chatPreview).getByText(/Bind alert surfaces to bg\.panel/i)).toBeVisible();
+    });
+
+    await userEvent.click(within(chatCard).getByRole('button', { name: 'Mobile' }));
+    await expect(chatCard.querySelector('[data-viewport="mobile"]')).not.toBeNull();
+
+    const inspectorCard = canvas
+      .getByRole('heading', { name: 'AiAgentRunInspector' })
+      .closest('article');
+    expect(inspectorCard).not.toBeNull();
+    if (!inspectorCard) return;
+
+    const inspectorPreview = inspectorCard.querySelector<HTMLElement>('[data-viewport]');
+    expect(inspectorPreview).not.toBeNull();
+    if (!inspectorPreview) return;
+
+    await userEvent.click(within(inspectorPreview).getByRole('tab', { name: /Flagged \(1\)/i }));
+    await expect(
+      within(inspectorPreview).getByText(/Caught bare <Separator \/> anatomy/i)
+    ).toBeVisible();
+
+    await userEvent.click(
+      within(inspectorPreview).getByRole('button', { name: /Replay Verified Run/i })
+    );
+    await expect(within(inspectorPreview).getByText(/All checks clean/i)).toBeInTheDocument();
   },
 };

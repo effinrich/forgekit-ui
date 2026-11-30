@@ -1,0 +1,2542 @@
+{
+  "$schema": "https://forgekit-ui.dev/schemas/registry.v1.json",
+  "name": "@forgekit/ui",
+  "repository": "https://github.com/effinrich/forgekit-ui",
+  "version": "0.1.0",
+  "engine": {
+    "primitives": "@ark-ui/react@5.40.1",
+    "styling": "@pandacss/dev@2.6.0",
+    "react": "19"
+  },
+  "stats": {
+    "components": 84,
+    "blocks": 10,
+    "semanticColorTokens": 13,
+    "typographyTokens": 3
+  },
+  "compositionRules": [
+    "Zero inline styles: never emit style={...} on any DOM element or ForgeKit component.",
+    "Semantic tokens only: use bg.canvas, bg.panel, bg.subtle, bg.muted, fg.strong, fg.default, fg.muted, fg.subtle, border.subtle, border.default, border.strong, accent.*, and status.* instead of raw hex values.",
+    "Compound anatomy required: sva components must compose their named parts (e.g. <Separator.Root><Separator.Line /></Separator.Root>, <Card.Root><Card.Header>...</Card.Header></Card.Root>).",
+    "Container-responsive sections: wrap standalone Page Blocks in containerType: \"inline-size\" and use @container queries for narrow layouts.",
+    "Validate generated TSX with the validate_snippet MCP tool before finishing."
+  ],
+  "antiPatterns": [
+    {
+      "avoid": "<Separator />",
+      "useInstead": "<Separator.Root><Separator.Line /></Separator.Root>",
+      "reason": "Separator is a Panda sva compound component."
+    },
+    {
+      "avoid": "<div style={{ gap: 12 }}>",
+      "useInstead": "<div className={css({ display: \"flex\", gap: \"3\" })}>",
+      "reason": "NoInlineStyle<P> and Oxlint react/forbid-dom-props reject inline styles."
+    },
+    {
+      "avoid": "color: \"#10B981\"",
+      "useInstead": "color: \"accent.default\"",
+      "reason": "Hardcoded hex colors break Alabaster High-Contrast Light and Theme Builder overrides."
+    }
+  ],
+  "categories": {
+    "components": [
+      {
+        "id": "primitives",
+        "label": "Primitives",
+        "count": 16,
+        "summary": "Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard."
+      },
+      {
+        "id": "forms",
+        "label": "Form Controls",
+        "count": 26,
+        "summary": "Ark UI v5 Zag.js state machines for inputs, selects, search menus, listboxes, color pickers, ratings, angle sliders, segmented dates, signatures, and image croppers."
+      },
+      {
+        "id": "overlays",
+        "label": "Overlays & Floating",
+        "count": 15,
+        "summary": "Accessible dialogs, alert dialogs, animated drawers, bottom sheets, guided tours, floating panels, banners, command palettes, context menus, popovers, and toasts."
+      },
+      {
+        "id": "navigation",
+        "label": "Navigation",
+        "count": 12,
+        "summary": "Keyboard-navigable tabs, animated accordions, collapsibles, breadcrumbs, TOC, action bars, sidebar nav, navigation menus, pagination, steps, and tree views."
+      },
+      {
+        "id": "data-display",
+        "label": "Data Display",
+        "count": 15,
+        "summary": "Variant cards, semantic tables, KPI stats, empty states, carousels, JSON tree views, timers, marquees, timelines, avatars, scroll areas, skeletons, spinners, and split panes."
+      }
+    ],
+    "blocks": [
+      {
+        "id": "shells",
+        "label": "App Shells",
+        "count": 2,
+        "summary": "Production workspace frames with sidebar navigation, account menus, KPI rows, and resizable master-detail panes."
+      },
+      {
+        "id": "auth",
+        "label": "Authentication",
+        "count": 2,
+        "summary": "Accessible sign-in/sign-up forms, password visibility toggles, and 6-digit MFA verification flows with resend timers."
+      },
+      {
+        "id": "forms",
+        "label": "Flows & Settings",
+        "count": 2,
+        "summary": "Multi-step onboarding wizards and structured account settings pages with file uploads and destructive confirmation dialogs."
+      },
+      {
+        "id": "saas",
+        "label": "SaaS & Data",
+        "count": 2,
+        "summary": "Billing tier selectors with period switching and filterable data tables paired with slide-over detail drawers."
+      },
+      {
+        "id": "ai",
+        "label": "AI Interfaces",
+        "count": 2,
+        "summary": "Conversational AI workspaces with reasoning traces and citations, plus multi-step MCP agent run and tool-call inspectors."
+      }
+    ]
+  },
+  "tokens": {
+    "themes": [
+      "obsidian",
+      "light"
+    ],
+    "semanticColors": [
+      {
+        "token": "bg.canvas",
+        "cssVar": "--colors-bg-canvas",
+        "obsidianValue": "obsidian.950 (#090C10)",
+        "lightValue": "alabaster.50 (#F8FAFC)",
+        "usage": "Primary viewport & shell background",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "bg.panel",
+        "cssVar": "--colors-bg-panel",
+        "obsidianValue": "obsidian.900 (#11161D)",
+        "lightValue": "alabaster.0 (#FFFFFF)",
+        "usage": "Cards, tables, inputs, popovers, dialogs",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "bg.subtle",
+        "cssVar": "--colors-bg-subtle",
+        "obsidianValue": "obsidian.850 (#161D26)",
+        "lightValue": "alabaster.100 (#F1F5F9)",
+        "usage": "Hover surfaces, secondary controls, tracks",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "bg.muted",
+        "cssVar": "--colors-bg-muted",
+        "obsidianValue": "obsidian.800 (#1C2430)",
+        "lightValue": "alabaster.200 (#E2E8F0)",
+        "usage": "Skeleton placeholders & pressed states",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "fg.strong",
+        "cssVar": "--colors-fg-strong",
+        "obsidianValue": "obsidian.50 (#F0F6FC)",
+        "lightValue": "alabaster.950 (#090C10)",
+        "usage": "Headings, card titles, primary metrics",
+        "swatchKind": "fg"
+      },
+      {
+        "token": "fg.default",
+        "cssVar": "--colors-fg-default",
+        "obsidianValue": "obsidian.100 (#E6EDF3)",
+        "lightValue": "alabaster.900 (#0F172A)",
+        "usage": "Body copy, table cells, control labels",
+        "swatchKind": "fg"
+      },
+      {
+        "token": "fg.muted",
+        "cssVar": "--colors-fg-muted",
+        "obsidianValue": "obsidian.400 (#8B949E)",
+        "lightValue": "alabaster.700 (#334155)",
+        "usage": "Descriptions, table headers, secondary metadata",
+        "swatchKind": "fg"
+      },
+      {
+        "token": "border.default",
+        "cssVar": "--colors-border-default",
+        "obsidianValue": "obsidian.700 (#222B36)",
+        "lightValue": "alabaster.300 (#CBD5E1)",
+        "usage": "1px structural hairlines on panels and rows",
+        "swatchKind": "border"
+      },
+      {
+        "token": "border.strong",
+        "cssVar": "--colors-border-strong",
+        "obsidianValue": "obsidian.600 (#303C4B)",
+        "lightValue": "alabaster.400 (#94A3B8)",
+        "usage": "Interactive borders on hover and handles",
+        "swatchKind": "border"
+      },
+      {
+        "token": "accent.default",
+        "cssVar": "--colors-accent-default",
+        "obsidianValue": "emerald.500 (#10B981)",
+        "lightValue": "emerald.700 (#047857)",
+        "usage": "Primary CTA fill, focus ring, checked indicators",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "accent.subtle",
+        "cssVar": "--colors-accent-subtle",
+        "obsidianValue": "rgba(16, 185, 129, 0.14)",
+        "lightValue": "rgba(4, 120, 87, 0.10)",
+        "usage": "Success alert background & active highlights",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "status.warning",
+        "cssVar": "--colors-status-warning",
+        "obsidianValue": "amber.500 (#D97706)",
+        "lightValue": "amber.700 (#B45309)",
+        "usage": "Warning borders, badges, and alert icons",
+        "swatchKind": "bg"
+      },
+      {
+        "token": "status.danger",
+        "cssVar": "--colors-status-danger",
+        "obsidianValue": "crimson.500 (#DC2626)",
+        "lightValue": "crimson.700 (#B91C1C)",
+        "usage": "Destructive actions and validation errors",
+        "swatchKind": "bg"
+      }
+    ],
+    "typography": [
+      {
+        "token": "display",
+        "family": "Plus Jakarta Sans",
+        "role": "Headings & Section Titles",
+        "size": "1.5rem / 700"
+      },
+      {
+        "token": "sans",
+        "family": "Public Sans",
+        "role": "UI Copy & Control Labels",
+        "size": "0.875rem / 400"
+      },
+      {
+        "token": "mono",
+        "family": "JetBrains Mono",
+        "role": "Tokens, Code & Tabular Metrics",
+        "size": "0.75rem / 500"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Button } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/button/button.tsx",
+      "parts": [
+        "Button"
+      ],
+      "variants": {
+        "variant": [
+          "solid",
+          "outline",
+          "ghost",
+          "danger"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "solid",
+        "size": "md"
+      },
+      "summary": "Primary, outline, ghost, and danger actions with focus-visible rings.",
+      "usage": "<Button variant=\"solid\" size=\"md\">Save Changes</Button>"
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { IconButton } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/icon-button/icon-button.tsx",
+      "parts": [
+        "IconButton"
+      ],
+      "variants": {
+        "variant": [
+          "outline",
+          "solid",
+          "ghost"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "md"
+      },
+      "summary": "Square icon-only trigger requiring an accessible aria-label.",
+      "usage": "<IconButton variant=\"outline\" aria-label=\"Add item\"><Plus /></IconButton>"
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Badge } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/badge/badge.tsx",
+      "parts": [
+        "Badge"
+      ],
+      "variants": {
+        "tone": [
+          "neutral",
+          "emerald",
+          "amber",
+          "crimson"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "neutral"
+      },
+      "summary": "Compact status indicator with neutral, emerald, amber, and crimson tones.",
+      "usage": "<Badge tone=\"emerald\">Verified</Badge>"
+    },
+    {
+      "id": "text",
+      "name": "Text",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Text } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/text/text.tsx",
+      "parts": [
+        "Text"
+      ],
+      "variants": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "tone": [
+          "default",
+          "muted",
+          "subtle",
+          "accent"
+        ]
+      },
+      "defaultVariants": {
+        "size": "sm",
+        "tone": "default"
+      },
+      "summary": "Semantic body typography supporting size and tone variants.",
+      "usage": "<Text size=\"sm\" tone=\"muted\">Statically extracted via Panda CSS v2.</Text>"
+    },
+    {
+      "id": "heading",
+      "name": "Heading",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Heading } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/heading/heading.tsx",
+      "parts": [
+        "Heading"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Display headings rendered in Plus Jakarta Sans with balanced wrapping.",
+      "usage": "<Heading size=\"lg\">Semantic Design Tokens</Heading>"
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Icon } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/icon/icon.tsx",
+      "parts": [
+        "Icon"
+      ],
+      "variants": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "tone": [
+          "inherit",
+          "accent",
+          "muted",
+          "danger"
+        ]
+      },
+      "defaultVariants": {
+        "size": "sm",
+        "tone": "inherit"
+      },
+      "summary": "Consistent sizing and semantic color wrapper for SVG icons.",
+      "usage": "<Icon size=\"md\" tone=\"accent\"><Sparkles /></Icon>"
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Link } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/link/link.tsx",
+      "parts": [
+        "Link"
+      ],
+      "variants": {
+        "tone": [
+          "accent",
+          "default",
+          "muted"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "accent"
+      },
+      "summary": "Accessible inline navigation link with hover underline and accent tones.",
+      "usage": "<Link href=\"#tokens\" tone=\"accent\">Inspect tokens</Link>"
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Code } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/code/code.tsx",
+      "parts": [
+        "Code"
+      ],
+      "variants": {
+        "variant": [
+          "subtle",
+          "outline"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "subtle"
+      },
+      "summary": "Inline monospace code token rendered in JetBrains Mono.",
+      "usage": "<Code>definePreset(obsidianPreset)</Code>"
+    },
+    {
+      "id": "kbd",
+      "name": "Kbd",
+      "category": "primitives",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Kbd } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/kbd/kbd.tsx",
+      "parts": [
+        "Kbd"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md"
+        ]
+      },
+      "defaultVariants": {
+        "size": "sm"
+      },
+      "summary": "Keyboard shortcut keycap with subtle border elevation.",
+      "usage": "<Kbd>⌘K</Kbd>"
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "category": "forms",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Input } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/input/input.tsx",
+      "parts": [
+        "Input"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Single-line text input with size variants and semantic invalid state.",
+      "usage": "<Input size=\"md\" placeholder=\"Search components...\" />"
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "category": "forms",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Textarea } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/textarea/textarea.tsx",
+      "parts": [
+        "Textarea"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Multi-line text area with focus-visible and resize constraints.",
+      "usage": "<Textarea rows={3} placeholder=\"Document token rationale...\" />"
+    },
+    {
+      "id": "field",
+      "name": "Field",
+      "category": "forms",
+      "engine": "Ark UI Field",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Field } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/field/field.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Input",
+        "Textarea",
+        "HelperText",
+        "ErrorText"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible form field linking label, helper text, and error message via ARIA.",
+      "usage": "<Field.Root>\n  <Field.Label>Package Name</Field.Label>\n  <Field.Input defaultValue=\"@acme/ui\" />\n  <Field.HelperText>Published ESM + Panda preset.</Field.HelperText>\n</Field.Root>"
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "category": "forms",
+      "engine": "Ark UI Checkbox",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Checkbox } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/checkbox/checkbox.tsx",
+      "parts": [
+        "Root",
+        "Control",
+        "Indicator",
+        "Label",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Tri-state accessible checkbox with data-state checked styling.",
+      "usage": "<Checkbox.Root defaultChecked>\n  <Checkbox.Control><Checkbox.Indicator><Check /></Checkbox.Indicator></Checkbox.Control>\n  <Checkbox.Label>Enforce zero inline styles</Checkbox.Label>\n  <Checkbox.HiddenInput />\n</Checkbox.Root>"
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "category": "forms",
+      "engine": "Ark UI Switch",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Switch } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/switch/switch.tsx",
+      "parts": [
+        "Root",
+        "Control",
+        "Thumb",
+        "Label",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Binary toggle switch animated strictly via compositor transform.",
+      "usage": "<Switch.Root>\n  <Switch.Control><Switch.Thumb /></Switch.Control>\n  <Switch.Label>Strict mode</Switch.Label>\n  <Switch.HiddenInput />\n</Switch.Root>"
+    },
+    {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "category": "forms",
+      "engine": "Ark UI RadioGroup",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { RadioGroup } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/radio-group/radio-group.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Item",
+        "ItemControl",
+        "ItemText",
+        "ItemHiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Arrow-key navigable radio group with roving focus.",
+      "usage": "<RadioGroup.Root defaultValue=\"obsidian\">\n  <RadioGroup.Item value=\"obsidian\">\n    <RadioGroup.ItemControl />\n    <RadioGroup.ItemText>Obsidian</RadioGroup.ItemText>\n    <RadioGroup.ItemHiddenInput />\n  </RadioGroup.Item>\n</RadioGroup.Root>"
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "category": "forms",
+      "engine": "Ark UI Select",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Select } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/select/select.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Trigger",
+        "ValueText",
+        "Positioner",
+        "Content",
+        "Item"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Type-safe generic listbox select powered by createListCollection.",
+      "usage": "<Select.Root collection={collection}>\n  <Select.Control><Select.Trigger><Select.ValueText /></Select.Trigger></Select.Control>\n  <Select.Positioner><Select.Content>...</Select.Content></Select.Positioner>\n</Select.Root>"
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "category": "forms",
+      "engine": "Ark UI Combobox",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Combobox } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/combobox/combobox.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Item"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Searchable autocomplete combobox with live collection filtering.",
+      "usage": "<Combobox.Root collection={collection} onInputValueChange={onFilter}>\n  <Combobox.Control><Combobox.Input /><Combobox.Trigger /></Combobox.Control>\n  <Combobox.Positioner><Combobox.Content>...</Combobox.Content></Combobox.Positioner>\n</Combobox.Root>"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "category": "forms",
+      "engine": "Ark UI Slider",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Slider } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/slider/slider.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "ValueText",
+        "Control",
+        "Track",
+        "Range",
+        "Thumb"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Keyboard-accessible range slider with live value readout.",
+      "usage": "<Slider.Root defaultValue={[65]}>\n  <Slider.Control><Slider.Track><Slider.Range /></Slider.Track><Slider.Thumb index={0} /></Slider.Control>\n</Slider.Root>"
+    },
+    {
+      "id": "number-input",
+      "name": "NumberInput",
+      "category": "forms",
+      "engine": "Ark UI NumberInput",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { NumberInput } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/number-input/number-input.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "IncrementTrigger",
+        "DecrementTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Precision numeric stepper with min/max clamping and spin buttons.",
+      "usage": "<NumberInput.Root defaultValue=\"42\" min={1} max={100}>\n  <NumberInput.Control><NumberInput.Input /></NumberInput.Control>\n</NumberInput.Root>"
+    },
+    {
+      "id": "pin-input",
+      "name": "PinInput",
+      "category": "forms",
+      "engine": "Ark UI PinInput",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { PinInput } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/pin-input/pin-input.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Segmented OTP / verification code input with auto-advance and paste support.",
+      "usage": "<PinInput.Root count={4}>\n  <PinInput.Control>{[0, 1, 2, 3].map((i) => <PinInput.Input key={i} index={i} />)}</PinInput.Control>\n</PinInput.Root>"
+    },
+    {
+      "id": "date-picker",
+      "name": "DatePicker",
+      "category": "forms",
+      "engine": "Ark UI DatePicker",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { DatePicker } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/date-picker/date-picker.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Table"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Calendar date picker with keyboard grid navigation and month/year views.",
+      "usage": "<DatePicker.Root>\n  <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger /></DatePicker.Control>\n  <DatePicker.Positioner><DatePicker.Content>...</DatePicker.Content></DatePicker.Positioner>\n</DatePicker.Root>"
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "category": "overlays",
+      "engine": "Ark UI Dialog",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Dialog } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/dialog/dialog.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Backdrop",
+        "Positioner",
+        "Content",
+        "Title",
+        "Description",
+        "CloseTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.",
+      "usage": "<Dialog.Root>\n  <Dialog.Trigger>Open Dialog</Dialog.Trigger>\n  <Dialog.Backdrop />\n  <Dialog.Positioner><Dialog.Content><Dialog.Title>Title</Dialog.Title></Dialog.Content></Dialog.Positioner>\n</Dialog.Root>"
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "category": "overlays",
+      "engine": "Ark UI Dialog",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Drawer } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/drawer/drawer.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Backdrop",
+        "Positioner",
+        "Content",
+        "Header",
+        "Body",
+        "CloseTrigger"
+      ],
+      "variants": {
+        "placement": [
+          "right",
+          "left",
+          "top",
+          "bottom"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "placement": "right",
+        "size": "md"
+      },
+      "summary": "Edge-docked slide-over sheet supporting left and right placements.",
+      "usage": "<Drawer.Root placement=\"right\">\n  <Drawer.Trigger>Inspect</Drawer.Trigger>\n  <Drawer.Backdrop />\n  <Drawer.Positioner><Drawer.Content>...</Drawer.Content></Drawer.Positioner>\n</Drawer.Root>"
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "category": "overlays",
+      "engine": "Ark UI Popover",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Popover } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/popover/popover.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Title",
+        "Description",
+        "CloseTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Anchored floating panel with collision detection and outside-click dismissal.",
+      "usage": "<Popover.Root>\n  <Popover.Trigger>Details</Popover.Trigger>\n  <Popover.Positioner><Popover.Content><Popover.Title>Token</Popover.Title></Popover.Content></Popover.Positioner>\n</Popover.Root>"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "category": "overlays",
+      "engine": "Ark UI Tooltip",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Tooltip } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/tooltip/tooltip.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Positioner",
+        "Content"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Hover and focus micro-hint with configurable open delay.",
+      "usage": "<Tooltip.Root>\n  <Tooltip.Trigger>Hover</Tooltip.Trigger>\n  <Tooltip.Positioner><Tooltip.Content>Static Panda CSS</Tooltip.Content></Tooltip.Positioner>\n</Tooltip.Root>"
+    },
+    {
+      "id": "hover-card",
+      "name": "HoverCard",
+      "category": "overlays",
+      "engine": "Ark UI HoverCard",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { HoverCard } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/hover-card/hover-card.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Positioner",
+        "Content"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Rich preview surface revealed on pointer hover or keyboard focus.",
+      "usage": "<HoverCard.Root>\n  <HoverCard.Trigger asChild><a href=\"#ark\">@ark-ui/react</a></HoverCard.Trigger>\n  <HoverCard.Positioner><HoverCard.Content>...</HoverCard.Content></HoverCard.Positioner>\n</HoverCard.Root>"
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "category": "overlays",
+      "engine": "Ark UI Menu",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Menu } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/menu/menu.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Item",
+        "Separator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Dropdown action menu with typeahead search and arrow-key navigation.",
+      "usage": "<Menu.Root onSelect={handleSelect}>\n  <Menu.Trigger>Actions</Menu.Trigger>\n  <Menu.Positioner><Menu.Content><Menu.Item value=\"copy\">Copy</Menu.Item></Menu.Content></Menu.Positioner>\n</Menu.Root>"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "category": "overlays",
+      "engine": "Ark UI Toast",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Toast } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/toast/toast.tsx",
+      "parts": [
+        "Toaster",
+        "Root",
+        "Title",
+        "Description",
+        "CloseTrigger",
+        "createToaster"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Imperative toast queue with accessible live regions and auto-dismiss.",
+      "usage": "const toaster = createToaster({ placement: 'bottom-end' });\ntoaster.create({ title: 'Copied', type: 'success' });"
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "category": "overlays",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Alert } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/alert/alert.tsx",
+      "parts": [
+        "Root",
+        "Icon",
+        "Content",
+        "Title",
+        "Description"
+      ],
+      "variants": {
+        "tone": [
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "info"
+      },
+      "summary": "Inline contextual callout supporting info, success, warning, and danger tones.",
+      "usage": "<Alert.Root tone=\"success\" role=\"alert\">\n  <Alert.Content><Alert.Title>Ready</Alert.Title><Alert.Description>Dual-theme verified.</Alert.Description></Alert.Content>\n</Alert.Root>"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "category": "navigation",
+      "engine": "Ark UI Tabs",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Tabs } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/tabs/tabs.tsx",
+      "parts": [
+        "Root",
+        "List",
+        "Trigger",
+        "Content"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible tabbed panel switching with active indicator border.",
+      "usage": "<Tabs.Root defaultValue=\"tokens\">\n  <Tabs.List><Tabs.Trigger value=\"tokens\">Tokens</Tabs.Trigger></Tabs.List>\n  <Tabs.Content value=\"tokens\">...</Tabs.Content>\n</Tabs.Root>"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "category": "navigation",
+      "engine": "Ark UI Accordion",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Accordion } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/accordion/accordion.tsx",
+      "parts": [
+        "Root",
+        "Item",
+        "ItemTrigger",
+        "ItemIndicator",
+        "ItemContent"
+      ],
+      "variants": {
+        "variant": [
+          "outline",
+          "subtle",
+          "flush"
+        ],
+        "size": [
+          "sm",
+          "md"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "md"
+      },
+      "summary": "Collapsible disclosure stack supporting single or multiple open panels.",
+      "usage": "<Accordion.Root collapsible>\n  <Accordion.Item value=\"preset\">\n    <Accordion.ItemTrigger>Preset Architecture</Accordion.ItemTrigger>\n    <Accordion.ItemContent>...</Accordion.ItemContent>\n  </Accordion.Item>\n</Accordion.Root>"
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "category": "navigation",
+      "engine": "Ark UI Pagination",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Pagination } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/pagination/pagination.tsx",
+      "parts": [
+        "Root",
+        "PrevTrigger",
+        "Item",
+        "Ellipsis",
+        "NextTrigger",
+        "Context"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Page sequence navigation with automatic ellipsis truncation.",
+      "usage": "<Pagination.Root count={120} pageSize={10} siblingCount={1}>...</Pagination.Root>"
+    },
+    {
+      "id": "segment-group",
+      "name": "SegmentGroup",
+      "category": "navigation",
+      "engine": "Ark UI SegmentGroup",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { SegmentGroup } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/segment-group/segment-group.tsx",
+      "parts": [
+        "Root",
+        "Item",
+        "ItemText",
+        "ItemControl",
+        "ItemHiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Compact segmented mode selector styled via data-state=\"checked\".",
+      "usage": "<SegmentGroup.Root defaultValue=\"all\">\n  <SegmentGroup.Item value=\"all\"><SegmentGroup.ItemText>All</SegmentGroup.ItemText><SegmentGroup.ItemHiddenInput /></SegmentGroup.Item>\n</SegmentGroup.Root>"
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "category": "navigation",
+      "engine": "Ark UI Steps",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Steps } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/steps/steps.tsx",
+      "parts": [
+        "Root",
+        "List",
+        "Item",
+        "Trigger",
+        "Indicator",
+        "Separator",
+        "Content",
+        "PrevTrigger",
+        "NextTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Multi-step guided workflow indicator with completion states.",
+      "usage": "<Steps.Root count={3} defaultStep={0}>...</Steps.Root>"
+    },
+    {
+      "id": "tree-view",
+      "name": "TreeView",
+      "category": "navigation",
+      "engine": "Ark UI TreeView",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { TreeView } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/tree-view/tree-view.tsx",
+      "parts": [
+        "Root",
+        "Tree",
+        "Branch",
+        "BranchControl",
+        "BranchTrigger",
+        "BranchContent",
+        "Item"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Hierarchical keyboard-navigable tree view backed by createTreeCollection.",
+      "usage": "<TreeView.Root collection={treeCollection}><TreeView.Tree>...</TreeView.Tree></TreeView.Root>"
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "category": "data-display",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Card } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/card/card.tsx",
+      "parts": [
+        "Root",
+        "Header",
+        "Title",
+        "Description",
+        "Body",
+        "Footer"
+      ],
+      "variants": {
+        "variant": [
+          "outline",
+          "subtle",
+          "elevated",
+          "interactive"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "md"
+      },
+      "summary": "Structured single-elevation panel with semantic header, body, and footer slots.",
+      "usage": "<Card.Root>\n  <Card.Header><Card.Title>Preset</Card.Title></Card.Header>\n  <Card.Body>Adapts automatically to light and obsidian themes.</Card.Body>\n</Card.Root>"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "category": "data-display",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Table } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/table/table.tsx",
+      "parts": [
+        "Root",
+        "Caption",
+        "Head",
+        "Body",
+        "Row",
+        "Header",
+        "Cell"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "High-density data table with tabular numerals and subtle row hover state.",
+      "usage": "<Table.Root>\n  <Table.Head><Table.Row><Table.Header>Token</Table.Header></Table.Row></Table.Head>\n  <Table.Body><Table.Row><Table.Cell>bg.panel</Table.Cell></Table.Row></Table.Body>\n</Table.Root>"
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "category": "data-display",
+      "engine": "Ark UI Avatar",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Avatar } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/avatar/avatar.tsx",
+      "parts": [
+        "Root",
+        "Fallback",
+        "Image"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "User avatar with graceful initials fallback across sm, md, and lg sizes.",
+      "usage": "<Avatar.Root size=\"md\"><Avatar.Fallback>DS</Avatar.Fallback></Avatar.Root>"
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "category": "data-display",
+      "engine": "Ark UI Progress",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Progress } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/progress/progress.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "ValueText",
+        "Track",
+        "Range"
+      ],
+      "variants": {
+        "tone": [
+          "accent",
+          "warning",
+          "danger"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "accent"
+      },
+      "summary": "Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.",
+      "usage": "<Progress.Root value={80} min={0} max={100}>\n  <Progress.Track><Progress.Range /></Progress.Track>\n</Progress.Root>"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "category": "data-display",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Skeleton } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/skeleton/skeleton.tsx",
+      "parts": [
+        "Skeleton"
+      ],
+      "variants": {
+        "height": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "width": [
+          "full",
+          "half",
+          "quarter"
+        ]
+      },
+      "defaultVariants": {
+        "height": "sm",
+        "width": "full"
+      },
+      "summary": "Loading shimmer placeholder with composable height and width variants.",
+      "usage": "<Skeleton height=\"sm\" width=\"half\" />"
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "category": "data-display",
+      "engine": "Panda cva",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { Spinner } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/spinner/spinner.tsx",
+      "parts": [
+        "Spinner"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Accessible status spinner using Panda keyframe rotation.",
+      "usage": "<Spinner size=\"md\" label=\"Loading tokens\" />"
+    },
+    {
+      "id": "splitter",
+      "name": "Splitter",
+      "category": "data-display",
+      "engine": "Ark UI Splitter",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Splitter } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/splitter/splitter.tsx",
+      "parts": [
+        "Root",
+        "Panel",
+        "ResizeTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Pointer and keyboard resizable split-pane layout container.",
+      "usage": "<Splitter.Root panels={[{ id: 'a' }, { id: 'b' }]} defaultSize={[50, 50]}>\n  <Splitter.Panel id=\"a\">Left</Splitter.Panel>\n  <Splitter.ResizeTrigger id=\"a:b\" />\n  <Splitter.Panel id=\"b\">Right</Splitter.Panel>\n</Splitter.Root>"
+    },
+    {
+      "id": "clipboard",
+      "name": "Clipboard",
+      "category": "primitives",
+      "engine": "Ark UI Clipboard",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Clipboard } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/clipboard/clipboard.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "Trigger",
+        "Indicator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Copy-to-clipboard control with timed copied feedback indicator.",
+      "usage": "<Clipboard.Root value=\"npm i @ark-ui/react @pandacss/dev\">\n  <Clipboard.Control><Clipboard.Input readOnly /><Clipboard.Trigger>Copy</Clipboard.Trigger></Clipboard.Control>\n</Clipboard.Root>"
+    },
+    {
+      "id": "search-select",
+      "name": "SearchSelect",
+      "category": "forms",
+      "engine": "Ark Popover + Listbox",
+      "recipeType": "sva",
+      "compound": false,
+      "importStatement": "import { SearchSelect } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/search-select/search-select.tsx",
+      "parts": [
+        "SearchSelect"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Button-triggered popover menu with internal search box, match highlighting, and clear action.",
+      "usage": "<SearchSelect label=\"Stack Primitive\" options={options} placeholder=\"Choose...\" />"
+    },
+    {
+      "id": "tags-input",
+      "name": "TagsInput",
+      "category": "forms",
+      "engine": "Ark UI TagsInput",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { TagsInput } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/tags-input/tags-input.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Item",
+        "ItemPreview",
+        "ItemText",
+        "ItemDeleteTrigger",
+        "Input"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Multi-tag chip input with keyboard creation, backspace removal, and inline edit.",
+      "usage": "<TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>...</TagsInput.Root>"
+    },
+    {
+      "id": "password-input",
+      "name": "PasswordInput",
+      "category": "forms",
+      "engine": "Ark UI PasswordInput",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { PasswordInput } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/password-input/password-input.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Input",
+        "VisibilityTrigger",
+        "Indicator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible password field with show/hide visibility toggle.",
+      "usage": "<PasswordInput.Root>\n  <PasswordInput.Label>Token</PasswordInput.Label>\n  <PasswordInput.Control><PasswordInput.Input /><PasswordInput.VisibilityTrigger /></PasswordInput.Control>\n</PasswordInput.Root>"
+    },
+    {
+      "id": "file-upload",
+      "name": "FileUpload",
+      "category": "forms",
+      "engine": "Ark UI FileUpload",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { FileUpload } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/file-upload/file-upload.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Dropzone",
+        "Trigger",
+        "ItemGroup",
+        "Item",
+        "ItemName",
+        "ItemSizeText",
+        "ItemDeleteTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Drag-and-drop file upload zone with accepted file list and delete actions.",
+      "usage": "<FileUpload.Root maxFiles={3}><FileUpload.Dropzone><FileUpload.Trigger>Browse</FileUpload.Trigger></FileUpload.Dropzone></FileUpload.Root>"
+    },
+    {
+      "id": "toggle-group",
+      "name": "ToggleGroup",
+      "category": "forms",
+      "engine": "Ark UI ToggleGroup",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ToggleGroup } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/toggle-group/toggle-group.tsx",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Single or multi-select toolbar toggle buttons with pressed state styling.",
+      "usage": "<ToggleGroup.Root defaultValue={['left']}><ToggleGroup.Item value=\"left\">Left</ToggleGroup.Item></ToggleGroup.Root>"
+    },
+    {
+      "id": "fieldset",
+      "name": "Fieldset",
+      "category": "forms",
+      "engine": "Ark UI Fieldset",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Fieldset } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/fieldset/fieldset.tsx",
+      "parts": [
+        "Root",
+        "Legend",
+        "HelperText",
+        "ErrorText"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Semantic HTML fieldset and legend wrapper with shared helper and error messaging.",
+      "usage": "<Fieldset.Root><Fieldset.Legend>Preset Metadata</Fieldset.Legend><Fieldset.HelperText>...</Fieldset.HelperText></Fieldset.Root>"
+    },
+    {
+      "id": "editable",
+      "name": "Editable",
+      "category": "forms",
+      "engine": "Ark UI Editable",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Editable } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/editable/editable.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Area",
+        "Preview",
+        "Input",
+        "Control",
+        "EditTrigger",
+        "SubmitTrigger",
+        "CancelTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Inline click-to-edit text field with Save and Cancel triggers.",
+      "usage": "<Editable.Root defaultValue=\"ForgeKit UI\"><Editable.Area><Editable.Input /><Editable.Preview /></Editable.Area></Editable.Root>"
+    },
+    {
+      "id": "alert-dialog",
+      "name": "AlertDialog",
+      "category": "overlays",
+      "engine": "Ark UI Dialog",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { AlertDialog } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/alert-dialog/alert-dialog.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Backdrop",
+        "Positioner",
+        "Content",
+        "Title",
+        "Description",
+        "Footer",
+        "CancelTrigger",
+        "ActionTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Destructive confirmation dialog enforcing role=\"alertdialog\" and explicit user confirmation.",
+      "usage": "<AlertDialog.Root><AlertDialog.Trigger>Delete</AlertDialog.Trigger>...</AlertDialog.Root>"
+    },
+    {
+      "id": "command-palette",
+      "name": "CommandPalette",
+      "category": "overlays",
+      "engine": "Ark Dialog + Listbox",
+      "recipeType": "sva",
+      "compound": false,
+      "importStatement": "import { CommandPalette } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/command-palette/command-palette.tsx",
+      "parts": [
+        "CommandPalette"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Searchable ⌘K command launcher with Highlight match indicators and keyboard navigation.",
+      "usage": "<CommandPalette actions={actions} onSelectAction={handleRun} />"
+    },
+    {
+      "id": "context-menu",
+      "name": "ContextMenu",
+      "category": "overlays",
+      "engine": "Ark UI Menu",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ContextMenu } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/context-menu/context-menu.tsx",
+      "parts": [
+        "Root",
+        "ContextTrigger",
+        "Positioner",
+        "Content",
+        "Item",
+        "CheckboxItem",
+        "RadioItemGroup",
+        "RadioItem",
+        "Separator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Right-click context menu supporting checkable and radio menu items.",
+      "usage": "<ContextMenu.Root><ContextMenu.ContextTrigger>Right-click</ContextMenu.ContextTrigger>...</ContextMenu.Root>"
+    },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "category": "navigation",
+      "engine": "Ark UI Collapsible",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Collapsible } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/collapsible/collapsible.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Indicator",
+        "Content"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Animated single-panel disclosure with smooth height transition and rotating chevron.",
+      "usage": "<Collapsible.Root><Collapsible.Trigger>Details</Collapsible.Trigger><Collapsible.Content>...</Collapsible.Content></Collapsible.Root>"
+    },
+    {
+      "id": "navigation-menu",
+      "name": "NavigationMenu",
+      "category": "navigation",
+      "engine": "Ark UI NavigationMenu",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { NavigationMenu } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/navigation-menu/navigation-menu.tsx",
+      "parts": [
+        "Root",
+        "List",
+        "Item",
+        "Trigger",
+        "Content",
+        "Link"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible top-bar dropdown navigation menu with keyboard arrow traversal.",
+      "usage": "<NavigationMenu.Root><NavigationMenu.List><NavigationMenu.Item value=\"docs\">...</NavigationMenu.Item></NavigationMenu.List></NavigationMenu.Root>"
+    },
+    {
+      "id": "scroll-area",
+      "name": "ScrollArea",
+      "category": "data-display",
+      "engine": "Ark UI ScrollArea",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ScrollArea } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/scroll-area/scroll-area.tsx",
+      "parts": [
+        "Root",
+        "Viewport",
+        "Content",
+        "Scrollbar",
+        "Thumb",
+        "Corner"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Cross-browser custom styled scroll container backed by Ark UI ScrollArea.",
+      "usage": "<ScrollArea.Root><ScrollArea.Viewport><ScrollArea.Content>...</ScrollArea.Content></ScrollArea.Viewport><ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar></ScrollArea.Root>"
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "category": "primitives",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Separator } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/separator/separator.tsx",
+      "parts": [
+        "Root",
+        "Line",
+        "Label"
+      ],
+      "variants": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ],
+        "tone": [
+          "subtle",
+          "default",
+          "strong"
+        ]
+      },
+      "defaultVariants": {
+        "orientation": "horizontal",
+        "tone": "default"
+      },
+      "summary": "Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.",
+      "usage": "<Separator.Root tone=\"strong\"><Separator.Line /><Separator.Label>Section</Separator.Label><Separator.Line /></Separator.Root>"
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "category": "primitives",
+      "engine": "Ark UI Toggle",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Toggle } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/toggle/toggle.tsx",
+      "parts": [
+        "Root",
+        "Indicator",
+        "Context"
+      ],
+      "variants": {
+        "variant": [
+          "outline",
+          "subtle",
+          "ghost"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "md"
+      },
+      "summary": "Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.",
+      "usage": "<Toggle.Root variant=\"outline\" aria-label=\"Pin\"><Toggle.Indicator>Pinned</Toggle.Indicator></Toggle.Root>"
+    },
+    {
+      "id": "qr-code",
+      "name": "QrCode",
+      "category": "primitives",
+      "engine": "Ark UI QrCode",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { QrCode } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/qr-code/qr-code.tsx",
+      "parts": [
+        "Root",
+        "Frame",
+        "Pattern",
+        "Overlay",
+        "DownloadTrigger"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Theme-adaptive SVG QR code generator with built-in SVG download trigger.",
+      "usage": "<QrCode.Root value=\"https://obsidian-ui.dev\"><QrCode.Frame><QrCode.Pattern /></QrCode.Frame></QrCode.Root>"
+    },
+    {
+      "id": "listbox",
+      "name": "Listbox",
+      "category": "forms",
+      "engine": "Ark UI Listbox",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Listbox } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/listbox/listbox.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Input",
+        "Content",
+        "ItemGroup",
+        "ItemGroupLabel",
+        "Item",
+        "ItemText",
+        "ItemIndicator",
+        "Empty"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Standalone accessible scrollable option list with grouped items and multi-select support.",
+      "usage": "<Listbox.Root collection={collection} selectionMode=\"multiple\"><Listbox.Content>...</Listbox.Content></Listbox.Root>"
+    },
+    {
+      "id": "color-picker",
+      "name": "ColorPicker",
+      "category": "forms",
+      "engine": "Ark UI ColorPicker",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ColorPicker } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/color-picker/color-picker.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Area",
+        "AreaBackground",
+        "AreaThumb",
+        "ChannelSlider",
+        "ChannelInput",
+        "SwatchGroup",
+        "SwatchTrigger",
+        "Swatch",
+        "ValueSwatch",
+        "ValueText"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.",
+      "usage": "<ColorPicker.Root defaultValue={parseColor('#10B981')}><ColorPicker.Control>...</ColorPicker.Control></ColorPicker.Root>"
+    },
+    {
+      "id": "rating-group",
+      "name": "RatingGroup",
+      "category": "forms",
+      "engine": "Ark UI RatingGroup",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { RatingGroup } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/rating-group/rating-group.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Item",
+        "Context",
+        "ItemContext",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Keyboard-navigable star rating input with accessible radio semantics and highlight state.",
+      "usage": "<RatingGroup.Root count={5} defaultValue={4}><RatingGroup.Control>...</RatingGroup.Control></RatingGroup.Root>"
+    },
+    {
+      "id": "floating-panel",
+      "name": "FloatingPanel",
+      "category": "overlays",
+      "engine": "Ark UI FloatingPanel",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { FloatingPanel } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/floating-panel/floating-panel.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Positioner",
+        "Content",
+        "Header",
+        "DragTrigger",
+        "Title",
+        "Control",
+        "StageTrigger",
+        "CloseTrigger",
+        "Body",
+        "ResizeTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Draggable, resizable floating inspector window with minimize, maximize, and close stages.",
+      "usage": "<FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}><FloatingPanel.Trigger>Inspect</FloatingPanel.Trigger>...</FloatingPanel.Root>"
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "category": "overlays",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Banner } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/banner/banner.tsx",
+      "parts": [
+        "Root",
+        "Icon",
+        "Content",
+        "Title",
+        "Description",
+        "Actions",
+        "CloseTrigger"
+      ],
+      "variants": {
+        "tone": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "info"
+      },
+      "summary": "Full-width system announcement strip with five semantic tones and dismissible action slot.",
+      "usage": "<Banner.Root tone=\"success\"><Banner.Content><Banner.Title>v2 Ready</Banner.Title></Banner.Content></Banner.Root>"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Breadcrumb } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/breadcrumb/breadcrumb.tsx",
+      "parts": [
+        "Root",
+        "List",
+        "Item",
+        "Link",
+        "Separator",
+        "CurrentPage"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Semantic navigation trail with aria-current page indicator and chevron separators.",
+      "usage": "<Breadcrumb.Root aria-label=\"Breadcrumb\"><Breadcrumb.List>...</Breadcrumb.List></Breadcrumb.Root>"
+    },
+    {
+      "id": "toc",
+      "name": "Toc",
+      "category": "navigation",
+      "engine": "Ark UI Toc",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Toc } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/toc/toc.tsx",
+      "parts": [
+        "Root",
+        "Nav",
+        "Title",
+        "List",
+        "Item",
+        "Link",
+        "Indicator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Active-heading Table of Contents navigator with depth indentation and focus indicator.",
+      "usage": "<Toc.Root items={headings}><Toc.Nav><Toc.Title>On This Page</Toc.Title><Toc.List>...</Toc.List></Toc.Nav></Toc.Root>"
+    },
+    {
+      "id": "stat",
+      "name": "Stat",
+      "category": "data-display",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Stat } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/stat/stat.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "ValueRow",
+        "ValueText",
+        "Unit",
+        "HelpText",
+        "Trend"
+      ],
+      "variants": {
+        "variant": [
+          "outline",
+          "subtle"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline"
+      },
+      "summary": "KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.",
+      "usage": "<Stat.Root><Stat.Label>Components</Stat.Label><Stat.ValueRow><Stat.ValueText>70</Stat.ValueText></Stat.ValueRow></Stat.Root>"
+    },
+    {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "category": "data-display",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { EmptyState } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/empty-state/empty-state.tsx",
+      "parts": [
+        "Root",
+        "Icon",
+        "Title",
+        "Description",
+        "Actions"
+      ],
+      "variants": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "size": "md"
+      },
+      "summary": "Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.",
+      "usage": "<EmptyState.Root size=\"md\"><EmptyState.Title>No presets yet</EmptyState.Title><EmptyState.Actions>...</EmptyState.Actions></EmptyState.Root>"
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "category": "data-display",
+      "engine": "Ark UI Carousel",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Carousel } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/carousel/carousel.tsx",
+      "parts": [
+        "Root",
+        "Control",
+        "PrevTrigger",
+        "NextTrigger",
+        "IndicatorGroup",
+        "Indicator",
+        "ItemGroup",
+        "Item",
+        "ProgressText"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.",
+      "usage": "<Carousel.Root slideCount={3}><Carousel.ItemGroup>...</Carousel.ItemGroup><Carousel.Control>...</Carousel.Control></Carousel.Root>"
+    },
+    {
+      "id": "json-tree-view",
+      "name": "JsonTreeView",
+      "category": "data-display",
+      "engine": "Ark UI JsonTreeView",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { JsonTreeView } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/json-tree-view/json-tree-view.tsx",
+      "parts": [
+        "Root",
+        "Tree"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.",
+      "usage": "<JsonTreeView.Root data={tokens} defaultExpandedDepth={2}><JsonTreeView.Tree /></JsonTreeView.Root>"
+    },
+    {
+      "id": "download-trigger",
+      "name": "DownloadTrigger",
+      "category": "primitives",
+      "engine": "Ark UI DownloadTrigger",
+      "recipeType": "cva",
+      "compound": false,
+      "importStatement": "import { DownloadTrigger } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/download-trigger/download-trigger.tsx",
+      "parts": [
+        "DownloadTrigger"
+      ],
+      "variants": {
+        "variant": [
+          "solid",
+          "outline",
+          "ghost"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "outline",
+        "size": "md"
+      },
+      "summary": "One-click client-side file export trigger supporting strings, Blobs, and lazy async generators.",
+      "usage": "<DownloadTrigger data={json} fileName=\"tokens.json\" mimeType=\"application/json\">Export JSON</DownloadTrigger>"
+    },
+    {
+      "id": "swap",
+      "name": "Swap",
+      "category": "primitives",
+      "engine": "Ark UI Swap",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Swap } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/swap/swap.tsx",
+      "parts": [
+        "Root",
+        "Indicator"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.",
+      "usage": "<Swap.Root swap={active}><Swap.Indicator type=\"on\">...</Swap.Indicator><Swap.Indicator type=\"off\">...</Swap.Indicator></Swap.Root>"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "category": "primitives",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Status } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/status/status.tsx",
+      "parts": [
+        "Root",
+        "Dot",
+        "Pulse",
+        "Label"
+      ],
+      "variants": {
+        "tone": [
+          "neutral",
+          "emerald",
+          "amber",
+          "crimson"
+        ],
+        "size": [
+          "sm",
+          "md"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "emerald",
+        "size": "md"
+      },
+      "summary": "Live presence and system health indicator dot with optional pulsing ring and semantic tones.",
+      "usage": "<Status.Root tone=\"emerald\"><Status.Dot><Status.Pulse /></Status.Dot><Status.Label>Operational</Status.Label></Status.Root>"
+    },
+    {
+      "id": "angle-slider",
+      "name": "AngleSlider",
+      "category": "forms",
+      "engine": "Ark UI AngleSlider",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { AngleSlider } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/angle-slider/angle-slider.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Thumb",
+        "MarkerGroup",
+        "Marker",
+        "ValueText",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.",
+      "usage": "<AngleSlider.Root defaultValue={45}><AngleSlider.Control><AngleSlider.Thumb /></AngleSlider.Control><AngleSlider.ValueText /></AngleSlider.Root>"
+    },
+    {
+      "id": "date-input",
+      "name": "DateInput",
+      "category": "forms",
+      "engine": "Ark UI DateInput",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { DateInput } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/date-input/date-input.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "SegmentGroup",
+        "Segment",
+        "Context",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.",
+      "usage": "<DateInput.Root><DateInput.Control><DateInput.SegmentGroup>...</DateInput.SegmentGroup></DateInput.Control></DateInput.Root>"
+    },
+    {
+      "id": "signature-pad",
+      "name": "SignaturePad",
+      "category": "forms",
+      "engine": "Ark UI SignaturePad",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { SignaturePad } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/signature-pad/signature-pad.tsx",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Segment",
+        "Guide",
+        "ClearTrigger",
+        "HiddenInput"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.",
+      "usage": "<SignaturePad.Root><SignaturePad.Control><SignaturePad.Segment /><SignaturePad.Guide /><SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger></SignaturePad.Control></SignaturePad.Root>"
+    },
+    {
+      "id": "image-cropper",
+      "name": "ImageCropper",
+      "category": "forms",
+      "engine": "Ark UI ImageCropper",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ImageCropper } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/image-cropper/image-cropper.tsx",
+      "parts": [
+        "Root",
+        "Viewport",
+        "Image",
+        "Selection",
+        "Grid",
+        "Handle",
+        "Context"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.",
+      "usage": "<ImageCropper.Root><ImageCropper.Viewport><ImageCropper.Image src=\"...\" /><ImageCropper.Selection>...</ImageCropper.Selection></ImageCropper.Viewport></ImageCropper.Root>"
+    },
+    {
+      "id": "tour",
+      "name": "Tour",
+      "category": "overlays",
+      "engine": "Ark UI Tour",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Tour } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/tour/tour.tsx",
+      "parts": [
+        "Root",
+        "Backdrop",
+        "Spotlight",
+        "Positioner",
+        "Content",
+        "Arrow",
+        "ArrowTip",
+        "Title",
+        "Description",
+        "ProgressText",
+        "Control",
+        "Actions",
+        "ActionTrigger",
+        "CloseTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.",
+      "usage": "<Tour.Root tour={tour}><Tour.Backdrop /><Tour.Spotlight /><Tour.Positioner><Tour.Content>...</Tour.Content></Tour.Positioner></Tour.Root>"
+    },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "category": "overlays",
+      "engine": "Ark UI Dialog",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Sheet } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/sheet/sheet.tsx",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Backdrop",
+        "Positioner",
+        "Content",
+        "Handle",
+        "Header",
+        "Title",
+        "Description",
+        "Body",
+        "Footer",
+        "CloseTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.",
+      "usage": "<Sheet.Root><Sheet.Trigger>Open Sheet</Sheet.Trigger><Sheet.Backdrop /><Sheet.Positioner><Sheet.Content><Sheet.Handle />...</Sheet.Content></Sheet.Positioner></Sheet.Root>"
+    },
+    {
+      "id": "action-bar",
+      "name": "ActionBar",
+      "category": "navigation",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { ActionBar } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/action-bar/action-bar.tsx",
+      "parts": [
+        "Root",
+        "SelectionBadge",
+        "Separator",
+        "Actions",
+        "CloseTrigger"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.",
+      "usage": "<ActionBar.Root role=\"toolbar\"><ActionBar.SelectionBadge>3 selected</ActionBar.SelectionBadge><ActionBar.Actions>...</ActionBar.Actions></ActionBar.Root>"
+    },
+    {
+      "id": "sidebar-nav",
+      "name": "SidebarNav",
+      "category": "navigation",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { SidebarNav } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/sidebar-nav/sidebar-nav.tsx",
+      "parts": [
+        "Root",
+        "Group",
+        "GroupLabel",
+        "List",
+        "Item",
+        "Link",
+        "Badge"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.",
+      "usage": "<SidebarNav.Root><SidebarNav.Group><SidebarNav.GroupLabel>Studio</SidebarNav.GroupLabel><SidebarNav.List>...</SidebarNav.List></SidebarNav.Group></SidebarNav.Root>"
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "category": "data-display",
+      "engine": "Ark UI Timer",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Timer } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/timer/timer.tsx",
+      "parts": [
+        "Root",
+        "Area",
+        "Item",
+        "Separator",
+        "Control",
+        "ActionTrigger",
+        "Context"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.",
+      "usage": "<Timer.Root countdown startMs={60000}><Timer.Area><Timer.Item type=\"minutes\" /><Timer.Separator>:</Timer.Separator><Timer.Item type=\"seconds\" /></Timer.Area></Timer.Root>"
+    },
+    {
+      "id": "marquee",
+      "name": "Marquee",
+      "category": "data-display",
+      "engine": "Ark UI Marquee",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Marquee } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/marquee/marquee.tsx",
+      "parts": [
+        "Root",
+        "Viewport",
+        "Content",
+        "Item",
+        "Edge",
+        "Context"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.",
+      "usage": "<Marquee.Root pauseOnInteraction><Marquee.Edge side=\"start\" /><Marquee.Viewport><Marquee.Content>...</Marquee.Content></Marquee.Viewport><Marquee.Edge side=\"end\" /></Marquee.Root>"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "category": "data-display",
+      "engine": "Panda sva",
+      "recipeType": "sva",
+      "compound": true,
+      "importStatement": "import { Timeline } from '@forgekit/ui';",
+      "sourcePath": "src/shared/ui/timeline/timeline.tsx",
+      "parts": [
+        "Root",
+        "Item",
+        "Connector",
+        "Line",
+        "Indicator",
+        "Content",
+        "Title",
+        "Description",
+        "Meta"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "summary": "Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.",
+      "usage": "<Timeline.Root><Timeline.Item><Timeline.Connector><Timeline.Indicator /><Timeline.Line /></Timeline.Connector><Timeline.Content>...</Timeline.Content></Timeline.Item></Timeline.Root>"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "dashboard-shell",
+      "name": "DashboardShell",
+      "category": "shells",
+      "importStatement": "import { DashboardShell } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add dashboard-shell",
+      "sourcePath": "src/shared/blocks/dashboard-shell/dashboard-shell.tsx",
+      "primitives": [
+        "SidebarNav",
+        "Drawer",
+        "Avatar",
+        "Menu",
+        "Stat",
+        "Table",
+        "Badge",
+        "Button"
+      ],
+      "summary": "Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table."
+    },
+    {
+      "id": "master-detail-workspace",
+      "name": "MasterDetailWorkspace",
+      "category": "shells",
+      "importStatement": "import { MasterDetailWorkspace } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add master-detail-workspace",
+      "sourcePath": "src/shared/blocks/master-detail-workspace/master-detail-workspace.tsx",
+      "primitives": [
+        "Splitter",
+        "Input",
+        "Listbox",
+        "Card",
+        "Badge",
+        "Status",
+        "ActionBar",
+        "Button"
+      ],
+      "summary": "Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar."
+    },
+    {
+      "id": "auth-sign-in",
+      "name": "AuthSignIn",
+      "category": "auth",
+      "importStatement": "import { AuthSignIn } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add auth-sign-in",
+      "sourcePath": "src/shared/blocks/auth-sign-in/auth-sign-in.tsx",
+      "primitives": [
+        "Card",
+        "Tabs",
+        "Field",
+        "PasswordInput",
+        "Checkbox",
+        "Separator",
+        "Alert",
+        "Button"
+      ],
+      "summary": "Sign-in and account registration card with Tabs, validated Field inputs, PasswordInput reveal toggle, Checkbox, and SSO Separator."
+    },
+    {
+      "id": "two-factor-verify",
+      "name": "TwoFactorVerify",
+      "category": "auth",
+      "importStatement": "import { TwoFactorVerify } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add two-factor-verify",
+      "sourcePath": "src/shared/blocks/two-factor-verify/two-factor-verify.tsx",
+      "primitives": [
+        "Card",
+        "PinInput",
+        "Timer",
+        "Alert",
+        "Button",
+        "Separator"
+      ],
+      "summary": "Six-digit MFA verification card composing PinInput, live resend countdown Timer, backup-code toggle, and status Alert."
+    },
+    {
+      "id": "onboarding-wizard",
+      "name": "OnboardingWizard",
+      "category": "forms",
+      "importStatement": "import { OnboardingWizard } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add onboarding-wizard",
+      "sourcePath": "src/shared/blocks/onboarding-wizard/onboarding-wizard.tsx",
+      "primitives": [
+        "Steps",
+        "Field",
+        "Select",
+        "TagsInput",
+        "Card",
+        "Badge",
+        "Alert",
+        "Button"
+      ],
+      "summary": "Interactive 3-step workspace onboarding flow using Steps, Field, Select, TagsInput team invites, and review confirmation."
+    },
+    {
+      "id": "settings-page-section",
+      "name": "SettingsPageSection",
+      "category": "forms",
+      "importStatement": "import { SettingsPageSection } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add settings-page-section",
+      "sourcePath": "src/shared/blocks/settings-page-section/settings-page-section.tsx",
+      "primitives": [
+        "Fieldset",
+        "Field",
+        "FileUpload",
+        "Switch",
+        "AlertDialog",
+        "Card",
+        "Alert",
+        "Button"
+      ],
+      "summary": "Account and workspace settings layout with Fieldset, Avatar FileUpload, notification Switch rows, and AlertDialog danger zone."
+    },
+    {
+      "id": "pricing-section",
+      "name": "PricingSection",
+      "category": "saas",
+      "importStatement": "import { PricingSection } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add pricing-section",
+      "sourcePath": "src/shared/blocks/pricing-section/pricing-section.tsx",
+      "primitives": [
+        "SegmentGroup",
+        "Card",
+        "Badge",
+        "Separator",
+        "Alert",
+        "Button"
+      ],
+      "summary": "Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback."
+    },
+    {
+      "id": "data-table-inspector",
+      "name": "DataTableInspector",
+      "category": "saas",
+      "importStatement": "import { DataTableInspector } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add data-table-inspector",
+      "sourcePath": "src/shared/blocks/data-table-inspector/data-table-inspector.tsx",
+      "primitives": [
+        "Input",
+        "Select",
+        "Table",
+        "Pagination",
+        "Drawer",
+        "Badge",
+        "Status",
+        "Button"
+      ],
+      "summary": "Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record."
+    },
+    {
+      "id": "ai-chat-workspace",
+      "name": "AiChatWorkspace",
+      "category": "ai",
+      "importStatement": "import { AiChatWorkspace } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add ai-chat-workspace",
+      "sourcePath": "src/shared/blocks/ai-chat-workspace/ai-chat-workspace.tsx",
+      "primitives": [
+        "Card",
+        "Avatar",
+        "Select",
+        "Collapsible",
+        "HoverCard",
+        "Clipboard",
+        "Textarea",
+        "Separator",
+        "Status",
+        "Badge",
+        "Button"
+      ],
+      "summary": "Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters."
+    },
+    {
+      "id": "ai-agent-run-inspector",
+      "name": "AiAgentRunInspector",
+      "category": "ai",
+      "importStatement": "import { AiAgentRunInspector } from '@forgekit/ui/blocks';",
+      "cliCommand": "npx @forgekit/ui add ai-agent-run-inspector",
+      "sourcePath": "src/shared/blocks/ai-agent-run-inspector/ai-agent-run-inspector.tsx",
+      "primitives": [
+        "Card",
+        "Progress",
+        "Tabs",
+        "Collapsible",
+        "JsonTreeView",
+        "Status",
+        "Clipboard",
+        "Separator",
+        "Badge",
+        "Button"
+      ],
+      "summary": "Multi-step MCP agent execution inspector with context token budget Progress bar, status filter Tabs, Collapsible tool steps, live JsonTreeView payloads, and trace export."
+    }
+  ]
+}

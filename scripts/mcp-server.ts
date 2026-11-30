@@ -13,9 +13,206 @@ function readRepoFile(relativePath: string): string {
   return readFileSync(path.resolve(rootDir, relativePath), 'utf8');
 }
 
+interface ValidationIssue {
+  rule: string;
+  severity: 'error' | 'warning';
+  line: number;
+  message: string;
+  fix: string;
+}
+
+const KNOWN_HELPER_EXPORTS = new Set([
+  'createSelectCollection',
+  'createComboboxCollection',
+  'createListboxCollection',
+  'createTreeCollection',
+  'Highlight',
+  'parseColor',
+  'useTour',
+  'Toaster',
+  'createToaster',
+  'forgekitPreset',
+  'obsidianPreset',
+  'COMPONENT_REGISTRY',
+  'CATALOG_CATEGORIES',
+  'BLOCK_REGISTRY',
+  'BLOCK_CATEGORIES',
+]);
+
+const COMPONENT_NAME_SET = new Set(COMPONENT_REGISTRY.map((item) => item.name));
+const BLOCK_NAME_SET = new Set(BLOCK_REGISTRY.map((block) => block.name));
+const COMPOUND_COMPONENTS = new Map(
+  COMPONENT_REGISTRY.filter((item) => item.recipeType === 'sva' && item.parts.length > 1).map(
+    (item) => [item.name, item.parts]
+  )
+);
+
+function getLineNumber(source: string, index: number): number {
+  return source.slice(0, index).split('\n').length;
+}
+
+function validateForgeKitSnippet(code: string): {
+  valid: boolean;
+  errorCount: number;
+  warningCount: number;
+  issues: ValidationIssue[];
+} {
+  const issues: ValidationIssue[] = [];
+
+  // 1. Zero inline styles rule
+  const stylePropRe = /\bstyle\s*=\s*\{/g;
+  let match = stylePropRe.exec(code);
+  while (match !== null) {
+    issues.push({
+      rule: 'zero-inline-styles',
+      severity: 'error',
+      line: getLineNumber(code, match.index),
+      message: 'Inline `style={...}` props are forbidden by NoInlineStyle<P> and Oxlint.',
+      fix: 'Move styles into a Panda CSS `css({ ... })` class and pass `className={...}` instead.',
+    });
+    match = stylePropRe.exec(code);
+  }
+
+  // 2. Forbid dangerouslySetInnerHTML
+  const rawHtmlRe = /\bdangerouslySetInnerHTML\b/g;
+  match = rawHtmlRe.exec(code);
+  while (match !== null) {
+    issues.push({
+      rule: 'no-raw-html',
+      severity: 'error',
+      line: getLineNumber(code, match.index),
+      message: 'Avoid dangerouslySetInnerHTML in ForgeKit UI components.',
+      fix: 'Render structured JSX elements using safe React bindings.',
+    });
+    match = rawHtmlRe.exec(code);
+  }
+
+  // 3. Validate named imports from @forgekit/ui or local shared/ui
+  const importRe = /import\s*\{([^}]+)\}\s*from\s*['"](@forgekit\/ui(?:\/blocks)?|\.{1,2}\/(?:\.\.\/)*(?:shared\/)?ui(?:'|")|['"]\.\/shared\/ui)['"]/g;
+  const normalizedImportRe =
+    /import\s*\{([^}]+)\}\s*from\s*['"](@forgekit\/ui(?:\/blocks)?|(?:\.\.?\/)+(?:shared\/)?ui)['"]/g;
+  match = normalizedImportRe.exec(code);
+  void importRe;
+  while (match !== null) {
+    const specifierList = match[1];
+    const sourceModule = match[2];
+    const line = getLineNumber(code, match.index);
+    const items = specifierList
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+
+    for (const rawItem of items) {
+      if (rawItem.startsWith('type ')) continue;
+      const importedName = rawItem.split(/\s+as\s+/)[0]?.trim() ?? '';
+      if (!importedName) continue;
+      if (importedName.endsWith('Recipe') || importedName.endsWith('Props')) continue;
+
+      const isKnown =
+        COMPONENT_NAME_SET.has(importedName) ||
+        BLOCK_NAME_SET.has(importedName) ||
+        KNOWN_HELPER_EXPORTS.has(importedName);
+
+      if (!isKnown) {
+        issues.push({
+          rule: 'valid-forgekit-imports',
+          severity: 'error',
+          line,
+          message: `"${importedName}" is not an exported component or block in "${sourceModule}".`,
+          fix: 'Call list_components or search_components to find the exact ForgeKit export name.',
+        });
+      }
+    }
+    match = normalizedImportRe.exec(code);
+  }
+
+  // 4. Compound component anatomy checks (catching bare <Separator /> or <Card> without .Root)
+  for (const [componentName, parts] of COMPOUND_COMPONENTS.entries()) {
+    const bareTagRe = new RegExp(`<${componentName}(?=[\\s/>])`, 'g');
+    let bareMatch = bareTagRe.exec(code);
+    while (bareMatch !== null) {
+      const hasLine = parts.includes('Line');
+      const hint =
+        componentName === 'Separator' && hasLine
+          ? '<Separator.Root><Separator.Line /></Separator.Root>'
+          : `<${componentName}.Root>...</${componentName}.Root>`;
+      issues.push({
+        rule: 'compound-anatomy',
+        severity: 'error',
+        line: getLineNumber(code, bareMatch.index),
+        message: `<${componentName}> is a Panda sva compound component and cannot be rendered directly without its slot parts.`,
+        fix: `Compose using ${hint} (available parts: ${parts.join(', ')}).`,
+      });
+      bareMatch = bareTagRe.exec(code);
+    }
+  }
+
+  // 5. Raw hex colors instead of semantic tokens
+  const hexColorRe = /['"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['"]/g;
+  match = hexColorRe.exec(code);
+  while (match !== null) {
+    issues.push({
+      rule: 'semantic-tokens-only',
+      severity: 'warning',
+      line: getLineNumber(code, match.index),
+      message: `Hardcoded hex color ${match[0]} breaks Obsidian Dark / Alabaster Light automatic theming.`,
+      fix: 'Replace with a semantic token such as bg.panel, fg.strong, border.default, or accent.default (call get_tokens).',
+    });
+    match = hexColorRe.exec(code);
+  }
+
+  // 6. Tailwind utility strings on className="..."
+  const tailwindRe =
+    /className\s*=\s*["'][^"']*\b(?:bg-(?:slate|gray|zinc|neutral|stone|emerald|blue|red)-\d{2,3}|text-(?:slate|gray|zinc|neutral|stone|white|black)|px-\d|py-\d|rounded-(?:md|lg|xl|full))\b[^"']*["']/g;
+  match = tailwindRe.exec(code);
+  while (match !== null) {
+    issues.push({
+      rule: 'panda-css-only',
+      severity: 'warning',
+      line: getLineNumber(code, match.index),
+      message: 'Detected literal Tailwind utility classes on className.',
+      fix: 'Use Panda CSS v2 `css({ ... })` with ForgeKit semantic tokens instead of Tailwind utility strings.',
+    });
+    match = tailwindRe.exec(code);
+  }
+
+  const errorCount = issues.filter((issue) => issue.severity === 'error').length;
+  const warningCount = issues.filter((issue) => issue.severity === 'warning').length;
+
+  return {
+    valid: errorCount === 0,
+    errorCount,
+    warningCount,
+    issues,
+  };
+}
+
+interface RegistryComponentEntry {
+  id: string;
+  variants?: Record<string, string[]>;
+  defaultVariants?: Record<string, string>;
+}
+
+function readRegistryComponentSchema(id: string): {
+  variants: Record<string, string[]>;
+  defaultVariants: Record<string, string>;
+} {
+  try {
+    const raw = readRepoFile('public/registry.json');
+    const parsed = JSON.parse(raw) as { components?: RegistryComponentEntry[] };
+    const found = parsed.components?.find((item) => item.id === id);
+    return {
+      variants: found?.variants ?? {},
+      defaultVariants: found?.defaultVariants ?? {},
+    };
+  } catch {
+    return { variants: {}, defaultVariants: {} };
+  }
+}
+
 const server = new McpServer({
   name: 'forgekit-ui',
-  version: '1.3.0',
+  version: '1.4.0',
 });
 
 server.registerTool(
@@ -63,7 +260,7 @@ server.registerTool(
   {
     title: 'Get ForgeKit Component Source & API',
     description:
-      'Return metadata, anatomy parts, usage snippet, and full TypeScript Panda CSS v2 recipe source for a ForgeKit UI component.',
+      'Return metadata, anatomy parts, extracted variant unions, usage snippet, and full TypeScript Panda CSS v2 recipe source for a ForgeKit UI component.',
     inputSchema: {
       id: z.string().describe('Component kebab-case ID (e.g. "accordion", "search-select", "sheet")'),
     },
@@ -91,6 +288,8 @@ server.registerTool(
       source = '// Source file unavailable';
     }
 
+    const schema = readRegistryComponentSchema(entry.id);
+
     return {
       content: [
         {
@@ -98,7 +297,9 @@ server.registerTool(
           text: JSON.stringify(
             {
               ...entry,
-              importStatement: `import { ${entry.name} } from './shared/ui';`,
+              importStatement: `import { ${entry.name} } from '@forgekit/ui';`,
+              variants: schema.variants,
+              defaultVariants: schema.defaultVariants,
               source,
             },
             null,
@@ -186,10 +387,10 @@ server.registerTool(
   {
     title: 'List ForgeKit Page Blocks',
     description:
-      'List all 8 free open-code ForgeKit page blocks (app shells, auth, wizards, settings, SaaS & data), optionally filtered by category.',
+      'List all 10 free open-code ForgeKit page blocks (app shells, auth, wizards, settings, SaaS & data, and AI interfaces), optionally filtered by category.',
     inputSchema: {
       category: z
-        .enum(['shells', 'auth', 'forms', 'saas'])
+        .enum(['shells', 'auth', 'forms', 'saas', 'ai'])
         .optional()
         .describe('Optional block category filter'),
     },
@@ -218,7 +419,9 @@ server.registerTool(
     inputSchema: {
       id: z
         .string()
-        .describe('Block kebab-case ID (e.g. "dashboard-shell", "auth-sign-in", "onboarding-wizard")'),
+        .describe(
+          'Block kebab-case ID (e.g. "dashboard-shell", "ai-chat-workspace", "ai-agent-run-inspector")'
+        ),
     },
   },
   async ({ id }) => {
@@ -251,7 +454,8 @@ server.registerTool(
           text: JSON.stringify(
             {
               ...entry,
-              importStatement: `import { ${entry.name} } from './shared/blocks';`,
+              importStatement: `import { ${entry.name} } from '@forgekit/ui/blocks';`,
+              cliCommand: `npx @forgekit/ui add ${entry.id}`,
               source,
             },
             null,
@@ -261,6 +465,49 @@ server.registerTool(
       ],
     };
   }
+);
+
+server.registerTool(
+  'validate_snippet',
+  {
+    title: 'Validate ForgeKit TSX Snippet',
+    description:
+      'Validate generated React/TSX code against ForgeKit UI rules: zero inline styles, valid @forgekit/ui imports, compound sva anatomy (e.g. Separator.Root/Line, Card.Root, Dialog.Root), and semantic-token-only styling.',
+    inputSchema: {
+      code: z.string().min(1).describe('TSX snippet to validate against ForgeKit UI contracts'),
+    },
+  },
+  async ({ code }) => {
+    const result = validateForgeKitSnippet(code);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(result, null, 2),
+        },
+      ],
+    };
+  }
+);
+
+server.registerResource(
+  'forgekit-registry',
+  'forgekit://registry',
+  {
+    title: 'ForgeKit UI Machine-Readable Registry (registry.json)',
+    description:
+      'Complete JSON manifest of all 84 components (with extracted variant unions and anatomy parts), 10 page blocks, composition rules, and semantic tokens.',
+    mimeType: 'application/json',
+  },
+  async (uri) => ({
+    contents: [
+      {
+        uri: uri.href,
+        mimeType: 'application/json',
+        text: readRepoFile('public/registry.json'),
+      },
+    ],
+  })
 );
 
 server.registerResource(

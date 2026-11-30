@@ -2,7 +2,7 @@
   "name": "@forgekit/ui",
   "private": true,
   "version": "0.1.0",
-  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 8 open-code Page Blocks) with dual semantic themes, zero inline styles, and native AI/MCP tooling.",
+  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
   "repository": {
     "type": "git",
     "url": "https://github.com/effinrich/forgekit-ui.git"
@@ -24,6 +24,9 @@
   "main": "./dist-lib/index.js",
   "module": "./dist-lib/index.js",
   "types": "./dist-lib/types/src/lib/index.d.ts",
+  "bin": {
+    "forgekit": "./bin/forgekit.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist-lib/types/src/lib/index.d.ts",
@@ -40,14 +43,19 @@
     "./styles.css": "./dist-lib/styles.css",
     "./llms.txt": "./public/llms.txt",
     "./llms-full.txt": "./public/llms-full.txt",
-    "./SKILL.md": "./public/SKILL.md"
+    "./SKILL.md": "./public/SKILL.md",
+    "./registry.json": "./public/registry.json"
   },
   "files": [
+    "bin",
     "dist-lib",
+    "SKILL.md",
     "public/forgekit-logo.jpg",
     "public/llms.txt",
     "public/llms-full.txt",
     "public/SKILL.md",
+    "public/registry.json",
+    "public/block-sources.json",
     "README.md"
   ],
   "publishConfig": {

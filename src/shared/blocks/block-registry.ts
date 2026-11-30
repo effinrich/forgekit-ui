@@ -36,6 +36,13 @@ export const BLOCK_CATEGORIES: BlockCategoryMeta[] = [
     summary:
       'Billing tier selectors with period switching and filterable data tables paired with slide-over detail drawers.',
   },
+  {
+    id: 'ai',
+    label: 'AI Interfaces',
+    count: 2,
+    summary:
+      'Conversational AI workspaces with reasoning traces and citations, plus multi-step MCP agent run and tool-call inspectors.',
+  },
 ];
 
 export const BLOCK_REGISTRY: BlockCatalogItem[] = [
@@ -120,5 +127,44 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     summary:
       'Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record.',
     primitives: ['Input', 'Select', 'Table', 'Pagination', 'Drawer', 'Badge', 'Status', 'Button'],
+  },
+  {
+    id: 'ai-chat-workspace',
+    name: 'AiChatWorkspace',
+    category: 'ai',
+    summary:
+      'Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters.',
+    primitives: [
+      'Card',
+      'Avatar',
+      'Select',
+      'Collapsible',
+      'HoverCard',
+      'Clipboard',
+      'Textarea',
+      'Separator',
+      'Status',
+      'Badge',
+      'Button',
+    ],
+  },
+  {
+    id: 'ai-agent-run-inspector',
+    name: 'AiAgentRunInspector',
+    category: 'ai',
+    summary:
+      'Multi-step MCP agent execution inspector with context token budget Progress bar, status filter Tabs, Collapsible tool steps, live JsonTreeView payloads, and trace export.',
+    primitives: [
+      'Card',
+      'Progress',
+      'Tabs',
+      'Collapsible',
+      'JsonTreeView',
+      'Status',
+      'Clipboard',
+      'Separator',
+      'Badge',
+      'Button',
+    ],
   },
 ];

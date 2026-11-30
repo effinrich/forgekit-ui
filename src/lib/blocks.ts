@@ -1,4 +1,6 @@
 export {
+  AiAgentRunInspector,
+  AiChatWorkspace,
   AuthSignIn,
   DashboardShell,
   DataTableInspector,

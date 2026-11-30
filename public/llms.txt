@@ -1,20 +1,27 @@
 # ForgeKit UI
 
-> Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 8 page blocks) with dual Obsidian Dark & Alabaster High-Contrast Light semantic tokens and zero inline styles.
+> Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 page blocks) with dual Obsidian Dark & Alabaster High-Contrast Light semantic tokens, machine-readable registry.json, and zero inline styles.
 
 ## Documentation & Machine-Readable Endpoints
 
-- Full API & Token Reference: /llms-full.txt
-- Agent Skill Definition: /SKILL.md
+- Structured Component & Block Registry: /registry.json (`@forgekit/ui/registry.json`)
+- Full API & Token Reference: /llms-full.txt (`@forgekit/ui/llms-full.txt`)
+- Agent Skill Definition: /SKILL.md (`@forgekit/ui/SKILL.md`)
 - Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
 - Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
 
+## CLI & Agent Skills
+
+- Install ForgeKit Agent Skill: `npx skills add effinrich/forgekit-ui`
+- List Blocks & Components: `npx @forgekit/ui list`
+- Scaffold an Open-Code Block: `npx @forgekit/ui add ai-chat-workspace`
+- Official Panda CSS Agent Skills: `npx skills add chakra-ui/panda`
+
 ## Local & Upstream MCP Servers
 
-- ForgeKit UI MCP (local stdio): `npx tsx scripts/mcp-server.ts` (or `npm run mcp`)
+- ForgeKit UI MCP (local stdio, 7 tools + 4 resources): `npx tsx scripts/mcp-server.ts` (or `npm run mcp`)
 - Ark UI MCP (upstream): `npx -y @ark-ui/mcp`
 - Panda CSS MCP (upstream): `npx -y @pandacss/mcp`
-- Official Panda CSS Agent Skills: `npx skills add chakra-ui/panda`
 
 ## Categories (84 Components)
 
@@ -24,7 +31,7 @@
 - Navigation (12): Keyboard-navigable tabs, animated accordions, collapsibles, breadcrumbs, TOC, action bars, sidebar nav, navigation menus, pagination, steps, and tree views.
 - Data Display (15): Variant cards, semantic tables, KPI stats, empty states, carousels, JSON tree views, timers, marquees, timelines, avatars, scroll areas, skeletons, spinners, and split panes.
 
-## Page Blocks (8 Free Open-Code Sections)
+## Page Blocks (10 Free Open-Code Sections)
 
 - DashboardShell (`dashboard-shell`, shells): Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table. [Uses: SidebarNav, Drawer, Avatar, Menu, Stat, Table, Badge, Button]
 - MasterDetailWorkspace (`master-detail-workspace`, shells): Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar. [Uses: Splitter, Input, Listbox, Card, Badge, Status, ActionBar, Button]
@@ -34,6 +41,8 @@
 - SettingsPageSection (`settings-page-section`, forms): Account and workspace settings layout with Fieldset, Avatar FileUpload, notification Switch rows, and AlertDialog danger zone. [Uses: Fieldset, Field, FileUpload, Switch, AlertDialog, Card, Alert, Button]
 - PricingSection (`pricing-section`, saas): Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback. [Uses: SegmentGroup, Card, Badge, Separator, Alert, Button]
 - DataTableInspector (`data-table-inspector`, saas): Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record. [Uses: Input, Select, Table, Pagination, Drawer, Badge, Status, Button]
+- AiChatWorkspace (`ai-chat-workspace`, ai): Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters. [Uses: Card, Avatar, Select, Collapsible, HoverCard, Clipboard, Textarea, Separator, Status, Badge, Button]
+- AiAgentRunInspector (`ai-agent-run-inspector`, ai): Multi-step MCP agent execution inspector with context token budget Progress bar, status filter Tabs, Collapsible tool steps, live JsonTreeView payloads, and trace export. [Uses: Card, Progress, Tabs, Collapsible, JsonTreeView, Status, Clipboard, Separator, Badge, Button]
 
 ## Component Index
 

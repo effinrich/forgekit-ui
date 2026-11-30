@@ -17,12 +17,15 @@ export const UpstreamMcpAndGeneratedArtifacts: Story = {
     await expect(
       canvas.getByRole('heading', { name: /AI, Skills & MCP Hub/i })
     ).toBeInTheDocument();
+    await expect(canvas.getByText('npx skills add effinrich/forgekit-ui')).toBeInTheDocument();
     await expect(canvas.getByText('npx -y @ark-ui/mcp')).toBeInTheDocument();
-    await expect(canvas.getByText('npx -y @pandacss/mcp')).toBeInTheDocument();
-    await expect(canvas.getByText('list_components')).toBeInTheDocument();
+    await expect(canvas.getByRole('cell', { name: 'list_components' })).toBeInTheDocument();
+    await expect(canvas.getByRole('cell', { name: 'validate_snippet' })).toBeInTheDocument();
 
     await userEvent.click(canvas.getByRole('tab', { name: 'Cursor' }));
     await expect(canvas.getByText(/\.cursor\/mcp\.json/i)).toBeInTheDocument();
+
+    await expect(canvas.getByText(/\/registry\.json · forgekit:\/\/registry/i)).toBeInTheDocument();
 
     await userEvent.click(canvas.getByRole('tab', { name: 'llms.txt' }));
     await expect(canvas.getByText(/\/llms\.txt · forgekit:\/\/llms/i)).toBeInTheDocument();
