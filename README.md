@@ -5,7 +5,7 @@
 <h1 align="center">ForgeKit UI</h1>
 
 <p align="center">
-  Pure <strong>Ark UI v5 + Panda CSS v2</strong> React 19 component kit (84 components + 8 open-code Page Blocks) with dual <strong>Obsidian Dark</strong> &amp; <strong>Alabaster High-Contrast Light</strong> semantic tokens, zero inline styles, CLI scaffolding, and native AI/MCP tooling.
+  Pure <strong>Ark UI v5 + Panda CSS v2</strong> React 19 component kit (84 components + 10 open-code Page Blocks) with dual <strong>Obsidian Dark</strong> &amp; <strong>Alabaster High-Contrast Light</strong> semantic tokens, zero inline styles, CLI scaffolding, and native AI/MCP tooling.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/Panda%20CSS-v2-11161D?style=flat-square" alt="Panda CSS v2" />
 </p>
 
-ForgeKit UI is a React 19 component kit for developers who want Ark UI v5 primitives styled with Panda CSS v2. You get 84 accessible components, 8 open-code Page Blocks, a CLI that copies those blocks into your repo, and two themes (Obsidian Dark and Alabaster High-Contrast Light). Browse the live kit at **[ui.forgekit.cloud](https://ui.forgekit.cloud/)**.
+ForgeKit UI is a React 19 component kit for developers who want Ark UI v5 primitives styled with Panda CSS v2. You get 84 accessible components, 10 open-code Page Blocks, a CLI that copies those blocks into your repo, and two themes (Obsidian Dark and Alabaster High-Contrast Light). Browse the live kit at **[ui.forgekit.cloud](https://ui.forgekit.cloud/)**.
 
 ## Why this exists
 
@@ -116,10 +116,10 @@ export default defineConfig({
 
 ## CLI & Open-Code Page Blocks
 
-Scaffold any of the **8 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
+Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
 
 ```bash
-# List all 8 Page Blocks (add --components to list all 84 components)
+# List all 10 Page Blocks (add --components to list all 84 components)
 npx forgekit-ui list
 
 # Copy an open-code Page Block into your project
@@ -132,7 +132,7 @@ npx skills add effinrich/forgekit-ui
 npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
 
-### Included Page Blocks (8)
+### Included Page Blocks (10)
 
 | Category | Blocks |
 | --- | --- |
@@ -149,7 +149,7 @@ ForgeKit UI ships machine-readable schemas and agent tooling right inside the np
 | Export | Description |
 | --- | --- |
 | `forgekit-ui` | 84 Ark UI v5 + Panda CSS v2 components (`NoInlineStyle<P>` enforced) |
-| `forgekit-ui/blocks` | 8 container-query-responsive open-code Page Blocks + `BLOCK_REGISTRY` |
+| `forgekit-ui/blocks` | 10 container-query-responsive open-code Page Blocks + `BLOCK_REGISTRY` |
 | `forgekit-ui/preset` | `forgekitPreset` (`obsidianPreset`) Panda CSS v2 preset & token metadata |
 | `forgekit-ui/styles.css` | Standalone statically extracted CSS bundle (Obsidian Dark + Alabaster Light) |
 | `forgekit-ui/registry.json` | Machine-readable JSON manifest with extracted recipe variant unions, slots & rules |
@@ -184,7 +184,7 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 
 - **84 Components** — 16 Primitives, 26 Form Controls, 15 Overlays & Floating, 12 Navigation, 15 Data Display.
 - **Zero Inline Styles Enforced** — Type-level `NoInlineStyle<P>` + Oxlint `react/forbid-dom-props` forbid `style={...}` across the entire codebase.
-- **Real Chromium Browser Verification** — Every Storybook 11 story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
+- **Real Chromium Browser Verification** — Every Storybook story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
 
 ## FAQ
 
@@ -237,3 +237,7 @@ Vercel deploys static Storybook automatically to `<your-vercel-url>/storybook/` 
 ## License
 
 MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
+
+<!-- atlas:begin -->
+**84 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 327 downloads since 30 Nov.**
+<!-- atlas:end -->
