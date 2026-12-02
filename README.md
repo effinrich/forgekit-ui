@@ -117,7 +117,7 @@ Open [http://localhost:3000](http://localhost:3000). That's the Vite docs playgr
 
 ## CLI & Open-Code Page Blocks
 
-Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
+Scaffold any of the **8 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
 
 ```bash
 # List all 10 Page Blocks (add --components to list all 85 components)
@@ -133,7 +133,7 @@ npx skills add effinrich/forgekit-ui
 npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
 
-### Included Page Blocks (10)
+### Included Page Blocks (8)
 
 | Category | Blocks |
 | --- | --- |
