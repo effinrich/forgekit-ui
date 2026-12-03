@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { CheckCircle2, Trash2, Upload, X } from "lucide-react"
 import { css } from "styled-system/css"
-import { Alert, AlertDialog, Button, Card, Field, Fieldset, FileUpload, Switch } from "../../ui"
+import { Alert, AlertDialog, Button, Card, Field, Fieldset, FileUpload, Switch } from "forgekit-ui"
 
 export interface SettingsProfileValues {
   /** Maintainer display name. */

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { CheckCircle2, ShieldCheck } from "lucide-react"
 import { css } from "styled-system/css"
-import { Alert, Button, Card, PinInput, Separator, Timer } from "../../ui"
+import { Alert, Button, Card, PinInput, Separator, Timer } from "forgekit-ui"
 
 export interface TwoFactorVerifyProps {
   /** Card header title. @default "Two-Factor Verification" */

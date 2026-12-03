@@ -24,7 +24,7 @@ import {
   Status,
   Textarea,
   createSelectCollection,
-} from "../../ui"
+} from "forgekit-ui"
 
 export interface CitationSource {
   /** Unique citation identifier. */

@@ -22,6 +22,9 @@
       ],
       "styled-system/*": [
         "./styled-system/*"
+      ],
+      "forgekit-ui": [
+        "./src/shared/ui/index.ts"
       ]
     },
     "allowImportingTsExtensions": true,

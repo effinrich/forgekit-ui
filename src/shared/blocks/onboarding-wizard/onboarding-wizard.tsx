@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { Check, CheckCircle2, ChevronsUpDown, X } from "lucide-react"
 import { createListCollection } from "@ark-ui/react/select"
 import { css } from "styled-system/css"
-import { Badge, Card, Field, Select, Steps, TagsInput } from "../../ui"
+import { Badge, Card, Field, Select, Steps, TagsInput } from "forgekit-ui"
 
 export interface OnboardingRegionOption {
   /** Human-readable region label. */

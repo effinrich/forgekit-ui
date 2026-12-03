@@ -25,10 +25,11 @@ export default defineConfig(() => {
       },
     ],
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-        'styled-system': path.resolve(__dirname, 'styled-system'),
-      },
+      alias: [
+        { find: /^forgekit-ui$/, replacement: path.resolve(__dirname, 'src/shared/ui/index.ts') },
+        { find: '@', replacement: path.resolve(__dirname, '.') },
+        { find: 'styled-system', replacement: path.resolve(__dirname, 'styled-system') },
+      ],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

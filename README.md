@@ -5,13 +5,14 @@
 <h1 align="center">ForgeKit UI</h1>
 
 <p align="center">
-  Pure <strong>Ark UI v5 + Panda CSS v2</strong> React 19 component kit (85 components + 10 open-code Page Blocks) with dual <strong>Obsidian Dark</strong> &amp; <strong>Alabaster High-Contrast Light</strong> semantic tokens, zero inline styles, CLI scaffolding, and native AI/MCP tooling.
+  Pure <strong>Ark UI v5 + Panda CSS v2</strong> React 19 component kit (85 prop-driven components + 10 Page Blocks) with dual <strong>Obsidian Dark</strong> &amp; <strong>Alabaster High-Contrast Light</strong> semantic tokens, an owned Panda preset API, zero inline styles, CLI scaffolding, and native AI/MCP tooling.
 </p>
 
 <p align="center">
   <a href="https://ui.forgekit.cloud"><strong>Live Docs &amp; Theme Builder</strong></a> ·
   <a href="https://ui.forgekit.cloud/storybook/"><strong>Storybook</strong></a> ·
   <a href="https://ui.forgekit.cloud/#/community"><strong>Suggestion Board</strong></a> ·
+  <a href="https://github.com/effinrich/forgekit-ui/blob/main/CHANGELOG.md"><strong>Changelog</strong></a> ·
   <a href="https://github.com/effinrich/forgekit-ui/issues"><strong>Issues</strong></a>
 </p>
 
@@ -23,7 +24,7 @@
   <img src="https://img.shields.io/badge/Panda%20CSS-v2-11161D?style=flat-square" alt="Panda CSS v2" />
 </p>
 
-ForgeKit UI is a React 19 component kit for developers who want Ark UI v5 primitives styled with Panda CSS v2. You get 85 accessible components, 10 open-code Page Blocks, a CLI that copies those blocks into your repo, and two themes (Obsidian Dark and Alabaster High-Contrast Light). Browse the live kit at **[ui.forgekit.cloud](https://ui.forgekit.cloud/)**.
+ForgeKit UI is a React 19 component kit built on Ark UI v5 and Panda CSS v2. Every one of the 85 components and 10 Page Blocks is directly callable with typed `*Props` interfaces (while preserving compound sub-parts like `Card.Root` and `Dialog.Content` when you need custom slot composition). You also get an owned Panda CSS v2 preset (`forgekitPreset` and `createForgekitPreset`), a CLI to scaffold Page Blocks into your repo, and two built-in themes (Obsidian Dark and Alabaster High-Contrast Light). Browse the live kit at **[ui.forgekit.cloud](https://ui.forgekit.cloud/)**.
 
 ## Why this exists
 
@@ -38,12 +39,12 @@ This is beta. It's usable now. Try it, then [open a GitHub issue](https://github
 ### In your own app
 
 ```bash
-npm install forgekit-ui
+npm install forgekit-ui @ark-ui/react lucide-react
 ```
 
-> Peer dependencies: `react >= 19`, `react-dom >= 19` (optional: `@pandacss/dev >= 2.0.0` if extending `forgekitPreset`). `@ark-ui/react` and `lucide-react` are installed automatically as direct dependencies and remain external in the ESM bundle for tree-shaking.
+> Peer dependencies: `react >= 19`, `react-dom >= 19`, `@ark-ui/react >= 5.40.0`, `lucide-react >= 0.546.0` (and optional `@pandacss/dev >= 2.0.0` only if your app extends `forgekitPreset` or `createForgekitPreset`).
 
-Import the prebuilt stylesheet once in your app entry, set `data-theme="obsidian"` (or `"light"`) on `<html>`, and compose components or full Page Blocks:
+Import the prebuilt stylesheet once in your app entry, set `data-theme="obsidian"` (or `"light"`) on `<html>`, and use prop-driven components and Page Blocks directly:
 
 ```tsx
 import 'forgekit-ui/styles.css';
@@ -52,32 +53,30 @@ import { AiChatWorkspace } from 'forgekit-ui/blocks';
 
 export function App() {
   return (
-    <Card.Root variant="outline">
-      <Card.Header>
-        <Card.Title>ForgeKit UI</Card.Title>
-        <Card.Description>Zero-runtime Panda CSS v2 + Ark UI v5</Card.Description>
-      </Card.Header>
-      <Card.Body>
-        <Status.Root tone="emerald">
-          <Status.Dot>
-            <Status.Pulse />
-          </Status.Dot>
-          <Status.Label>Operational</Status.Label>
-        </Status.Root>
-        <Separator.Root>
-          <Separator.Line />
-        </Separator.Root>
-        <AiChatWorkspace />
-      </Card.Body>
-      <Card.Footer>
+    <Card
+      variant="outline"
+      title="ForgeKit UI"
+      description="Zero-runtime Panda CSS v2 + Ark UI v5"
+      footer={
         <Button variant="solid" size="sm">
           Deploy
         </Button>
-      </Card.Footer>
-    </Card.Root>
+      }
+    >
+      <Status tone="emerald" pulse label="Operational" />
+      <Separator />
+      <AiChatWorkspace
+        title="Release Assistant"
+        onSendMessage={async (prompt, model) => {
+          // Return a ChatMessage from your backend
+        }}
+      />
+    </Card>
   );
 }
 ```
+
+Need low-level slot layout control? Every multi-part component also exposes its compound sub-parts (`Card.Root`, `Card.Header`, `Card.Body`, `Card.Footer`, `Status.Root`, `Dialog.Content`, etc.) on the same export.
 
 #### Dual Theme Switching
 
@@ -87,9 +86,9 @@ Toggle between **Obsidian Dark** and **Alabaster High-Contrast Light** with zero
 document.documentElement.dataset.theme = 'obsidian'; // or 'light'
 ```
 
-#### Optional Panda CSS v2 Preset
+#### Optional Panda CSS v2 Preset (`forgekit-ui/preset`)
 
-If your app also uses Panda CSS v2, extend `forgekitPreset` in `panda.config.ts` to share all semantic tokens (`bg.canvas`, `bg.panel`, `fg.strong`, `border.default`, `accent.default`, etc.):
+If your app also uses Panda CSS v2, import `forgekitPreset` directly in `panda.config.ts`—no raw `definePreset(...)` boilerplate to copy and maintain:
 
 ```ts
 import { defineConfig } from '@pandacss/dev';
@@ -98,6 +97,27 @@ import { forgekitPreset } from 'forgekit-ui/preset';
 
 export default defineConfig({
   presets: [presetBase, forgekitPreset],
+});
+```
+
+Or customize the neutral ramp, accent palette, radius scale, typography pairing, and light-theme output with `createForgekitPreset`:
+
+```ts
+import { defineConfig } from '@pandacss/dev';
+import presetBase from '@pandacss/preset-base';
+import { createForgekitPreset } from 'forgekit-ui/preset';
+
+export default defineConfig({
+  presets: [
+    presetBase,
+    createForgekitPreset({
+      neutral: 'stone', // 'obsidian' | 'slate' | 'zinc' | 'stone'
+      accent: 'emerald', // 'emerald' | 'cobalt' | 'amber' | 'rose' | 'violet' | 'custom'
+      radius: 'md', // 'none' | 'sm' | 'md' | 'lg'
+      typography: 'editorial', // 'obsidian' | 'editorial' | 'technical'
+      includeLightTheme: true,
+    }),
+  ],
 });
 ```
 
@@ -145,18 +165,18 @@ npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 
 ## AI, Agent Skills & MCP Native
 
-ForgeKit UI ships machine-readable schemas and agent tooling right inside the npm package:
+ForgeKit UI ships machine-readable schemas (including AST-extracted `*Props` signatures, defaults, and JSDoc) and agent tooling right inside the npm package:
 
 | Export | Description |
 | --- | --- |
-| `forgekit-ui` | 85 Ark UI v5 + Panda CSS v2 components (`NoInlineStyle<P>` enforced) |
-| `forgekit-ui/blocks` | 10 container-query-responsive open-code Page Blocks + `BLOCK_REGISTRY` |
-| `forgekit-ui/preset` | `forgekitPreset` (`obsidianPreset`) Panda CSS v2 preset & token metadata |
+| `forgekit-ui` | 85 callable Ark UI v5 + Panda CSS v2 components with exported `*Props` types and compound sub-parts (`NoInlineStyle<P>` enforced) |
+| `forgekit-ui/blocks` | 10 prop-driven, container-query-responsive Page Blocks + exported `*Props`, domain item types, and `BLOCK_REGISTRY` |
+| `forgekit-ui/preset` | `forgekitPreset`, `createForgekitPreset(options?)`, `obsidianPreset`, and semantic token metadata |
 | `forgekit-ui/styles.css` | Standalone statically extracted CSS bundle (Obsidian Dark + Alabaster Light) |
-| `forgekit-ui/registry.json` | Machine-readable JSON manifest with extracted recipe variant unions, slots & rules |
+| `forgekit-ui/registry.json` | Machine-readable JSON manifest with AST-extracted component & block props, variant unions, slots & rules |
 | `forgekit-ui/SKILL.md` | Agent Skill instructions (also at repo root for `npx skills add effinrich/forgekit-ui`) |
 | `forgekit-ui/llms.txt` | Concise LLM documentation index |
-| `forgekit-ui/llms-full.txt` | Full 85-component API, variants & semantic token reference |
+| `forgekit-ui/llms-full.txt` | Full 85-component & 10-block Props API, variants & semantic token reference |
 
 ### Local MCP Server (7 Tools + 4 Resources)
 
@@ -167,7 +187,7 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
   "mcpServers": {
     "forgekit-ui": {
       "command": "npx",
-      "args": ["tsx", "scripts/mcp-server.ts"]
+      "args": ["-y", "forgekit-ui", "mcp"]
     },
     "ark-ui": {
       "command": "npx",
@@ -183,7 +203,8 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 
 ## Architecture Highlights
 
-- **85 Components** — 17 Primitives, 26 Form Controls, 15 Overlays & Floating, 12 Navigation, 15 Data Display.
+- **85 Prop-Driven Components** — 17 Primitives, 26 Form Controls, 15 Overlays & Floating, 12 Navigation, 15 Data Display. Every component accepts typed `*Props` directly and keeps compound sub-parts attached via `Object.assign`.
+- **10 Prop-Driven Page Blocks** — Import directly from `forgekit-ui/blocks` with typed data and callback props (zero-arg preview defaults included), or copy full source via `npx forgekit-ui add <block-id>`.
 - **Zero Inline Styles Enforced** — Type-level `NoInlineStyle<P>` + Oxlint `react/forbid-dom-props` forbid `style={...}` across the entire codebase.
 - **Real Chromium Browser Verification** — Every Storybook story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
 
@@ -203,9 +224,8 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 | `npm run stories:sync` | Scaffold missing starter `.stories.tsx` files & sync auto-generated variant companions |
 | `npm run stories:watch` | Watch `src/shared/ui/` for new components and recipe variant changes |
 | `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |
-| `npm run generate:ai` | Regenerate `public/registry.json`, `public/block-sources.json`, `public/llms*.txt`, and `SKILL.md` |
-| `npm run devrel:context` | Print verified git/registry release context for DevRel drafting |
-| `npm run mcp` | Start the local stdio MCP server |
+| `npm run generate:ai` | AST-extract Props APIs and regenerate `public/registry.json`, `public/block-sources.json`, `public/llms*.txt`, and `SKILL.md` |
+| `npm run mcp` | Start the local stdio MCP server from this repo |
 
 ### Figma Sync (`story.to.design`)
 
@@ -230,12 +250,12 @@ Ark UI is a headless React library of accessible primitives (Zag.js state machin
 Set `data-theme="obsidian"` or `data-theme="light"` on `<html>`. Semantic tokens (`bg.canvas`, `bg.panel`, `fg.strong`, `border.default`, `accent.default`, and the rest) swap through CSS custom properties. No stylesheet reload.
 
 **Can I use it without Panda?**
-Yes. Import `forgekit-ui/styles.css` and the components. `@pandacss/dev` is an optional peer. Reach for `forgekitPreset` only if your app also uses Panda CSS v2.
+Yes. Import `forgekit-ui/styles.css` and the components or blocks directly. `@pandacss/dev` is an optional peer—only install it if your app also uses Panda CSS v2 and imports `forgekitPreset` or `createForgekitPreset` from `forgekit-ui/preset`.
 
 ## License
 
 MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
 
 <!-- atlas:begin -->
-**84 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 327 downloads since 30 Nov.**
+**85 components. 10 prop-driven page blocks. 7 MCP tools, 4 resources.**
 <!-- atlas:end -->

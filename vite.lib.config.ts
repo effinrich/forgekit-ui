@@ -39,10 +39,14 @@ export default defineConfig({
     },
   ],
   resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, '.'),
-      'styled-system': path.resolve(import.meta.dirname, 'styled-system'),
-    },
+    alias: [
+      {
+        find: /^forgekit-ui$/,
+        replacement: path.resolve(import.meta.dirname, 'src/shared/ui/index.ts'),
+      },
+      { find: '@', replacement: path.resolve(import.meta.dirname, '.') },
+      { find: 'styled-system', replacement: path.resolve(import.meta.dirname, 'styled-system') },
+    ],
   },
   build: {
     outDir: 'dist-lib',

@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react"
 import { Check, Search, X } from "lucide-react"
 import { createListCollection } from "@ark-ui/react/listbox"
 import { css } from "styled-system/css"
-import { ActionBar, Badge, Button, Card, Input, Listbox, Splitter, Status } from "../../ui"
+import { ActionBar, Badge, Button, Card, Input, Listbox, Splitter, Status } from "forgekit-ui"
 
 export interface MasterDetailItem {
   /** Unique item identifier. */
