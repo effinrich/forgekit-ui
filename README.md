@@ -117,7 +117,7 @@ Open [http://localhost:3000](http://localhost:3000). That's the Vite docs playgr
 
 ## CLI & Open-Code Page Blocks
 
-Scaffold any of the **8 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
+Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
 
 ```bash
 # List all 10 Page Blocks (add --components to list all 85 components)
@@ -133,7 +133,7 @@ npx skills add effinrich/forgekit-ui
 npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
 
-### Included Page Blocks (8)
+### Included Page Blocks (10)
 
 | Category | Blocks |
 | --- | --- |
@@ -185,7 +185,7 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 
 - **85 Components** — 17 Primitives, 26 Form Controls, 15 Overlays & Floating, 12 Navigation, 15 Data Display.
 - **Zero Inline Styles Enforced** — Type-level `NoInlineStyle<P>` + Oxlint `react/forbid-dom-props` forbid `style={...}` across the entire codebase.
-- **Real Chromium Browser Verification** — Every Storybook 11 story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
+- **Real Chromium Browser Verification** — Every Storybook story and `play` test executes in headless Chromium via Vitest Browser Mode (`@storybook/addon-vitest` + `@vitest/browser-playwright`).
 
 ## Scripts & Workflows
 
@@ -235,3 +235,7 @@ Yes. Import `forgekit-ui/styles.css` and the components. `@pandacss/dev` is an o
 ## License
 
 MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
+
+<!-- atlas:begin -->
+**84 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 327 downloads since 30 Nov.**
+<!-- atlas:end -->
