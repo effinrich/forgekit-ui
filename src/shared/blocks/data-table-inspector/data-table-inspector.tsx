@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { Check, ChevronsUpDown, Search, X } from "lucide-react"
 import { createListCollection } from "@ark-ui/react/select"
 import { css } from "styled-system/css"
-import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from "../../ui"
+import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from "forgekit-ui"
 
 export interface AuditRecord {
   /** Unique record identifier. */

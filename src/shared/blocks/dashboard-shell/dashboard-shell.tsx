@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { Layers, Menu as MenuIcon, TrendingUp, X } from "lucide-react"
 import { css } from "styled-system/css"
-import { Avatar, Badge, Button, Drawer, Menu, SidebarNav, Stat, Status, Table } from "../../ui"
+import { Avatar, Badge, Button, Drawer, Menu, SidebarNav, Stat, Status, Table } from "forgekit-ui"
 
 export interface DashboardNavItem {
   /** Section identifier used to filter rows and highlight active nav state. */

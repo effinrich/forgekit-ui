@@ -76,10 +76,11 @@ export default defineConfig({
     include: [...arkSubpaths, 'lucide-react'],
   },
   resolve: {
-    alias: {
-      '@': path.resolve(dirname, '.'),
-      'styled-system': path.resolve(dirname, 'styled-system'),
-    },
+    alias: [
+      { find: /^forgekit-ui$/, replacement: path.resolve(dirname, 'src/shared/ui/index.ts') },
+      { find: '@', replacement: path.resolve(dirname, '.') },
+      { find: 'styled-system', replacement: path.resolve(dirname, 'styled-system') },
+    ],
   },
   test: {
     projects: [

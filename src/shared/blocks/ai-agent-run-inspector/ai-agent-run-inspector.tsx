@@ -12,7 +12,7 @@ import {
   Separator,
   Status,
   Tabs,
-} from "../../ui"
+} from "forgekit-ui"
 
 export type AgentStepStatus = "completed" | "flagged"
 

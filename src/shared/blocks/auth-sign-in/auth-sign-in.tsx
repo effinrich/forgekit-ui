@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { Check, CheckCircle2, Eye, EyeOff, KeyRound } from "lucide-react"
 import { css } from "styled-system/css"
-import { Alert, Button, Card, Checkbox, Field, PasswordInput, Separator, Tabs } from "../../ui"
+import { Alert, Button, Card, Checkbox, Field, PasswordInput, Separator, Tabs } from "forgekit-ui"
 
 export interface AuthSignInProvider {
   /** Unique SSO provider identifier. */

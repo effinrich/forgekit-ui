@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Check, CheckCircle2 } from "lucide-react"
 import { css } from "styled-system/css"
-import { Alert, Badge, Button, Card, SegmentGroup, Separator } from "../../ui"
+import { Alert, Badge, Button, Card, SegmentGroup, Separator } from "forgekit-ui"
 
 export type BillingPeriod = "monthly" | "annual"
 
