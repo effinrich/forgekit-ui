@@ -1,12 +1,12 @@
-# ForgeKit UI — Full Reference (84 Components + 10 Page Blocks)
+# ForgeKit UI — Full Reference (85 Components + 10 Page Blocks)
 
 ## Architecture Rules
 
 1. **Zero Inline Styles**: Never pass `style={...}` props. All components enforce `NoInlineStyle<P>` and Oxlint `react/forbid-dom-props`.
-2. **Pure Panda CSS v2**: Use `css()`, `cva()`, `sva()`, and `createSlotRecipeContext` backed by `forgekitPreset` / `obsidianPreset`.
+2. **Configurable Preset**: Import `forgekitPreset` or `createForgekitPreset({ neutral, accent, radius, typography })` from `forgekit-ui/preset`.
 3. **Headless State Machines**: Interactive primitives wrap `@ark-ui/react@5.40.1` subpaths.
 4. **Dual-Theme Semantics**: Toggle `data-theme="obsidian"` + `.dark` vs `data-theme="light"` + `.light` on `document.documentElement`.
-5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool on generated TSX to verify zero inline styles, valid `forgekit-ui` imports, semantic tokens, and compound anatomy.
+5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool on generated TSX to verify zero inline styles, valid `forgekit-ui` imports, and semantic tokens.
 
 ## Semantic Color Tokens
 
@@ -36,103 +36,203 @@
 
 - **ID**: `dashboard-shell`
 - **Category**: shells
+- **Import**: `import { DashboardShell } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add dashboard-shell`
 - **Primitives Composed**: `SidebarNav`, `Drawer`, `Avatar`, `Menu`, `Stat`, `Table`, `Badge`, `Button`
-- **Source**: `src/shared/blocks/dashboard-shell/dashboard-shell.tsx`
+- **Props**:
+  - `brandName`: `string` = `"ForgeOps"` — Workspace or product name in the sidebar header.
+  - `navGroupLabel`: `string` = `"Operations"` — Heading for the primary sidebar navigation group.
+  - `navItems`: `readonly DashboardNavItem[]` — Sidebar navigation sections.
+  - `activeSection`: `string` — Controlled active section id.
+  - `defaultSection`: `string` = `"overview"` — Initial section id for uncontrolled usage.
+  - `onSectionChange`: `(sectionId: string) => void` — Callback fired when a navigation section is selected.
+  - `user`: `DashboardUser` — Signed-in user info rendered in the top bar menu.
+  - `accountActions`: `readonly DashboardAccountAction[]` — Items rendered inside the top-right account menu.
+  - `onAccountAction`: `(actionValue: string) => void` — Callback fired when an account menu item is selected.
+  - `metrics`: `readonly DashboardMetric[]` — Optional custom KPI metrics replacing the default overview stats.
+  - `rows`: `readonly DashboardDeploymentRow[]` — Deployment rows displayed in the activity table.
+  - `children`: `ReactNode` — Optional custom main workspace body overriding the default metrics and table.
 - **Summary**: Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table.
 
 ### MasterDetailWorkspace
 
 - **ID**: `master-detail-workspace`
 - **Category**: shells
+- **Import**: `import { MasterDetailWorkspace } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add master-detail-workspace`
 - **Primitives Composed**: `Splitter`, `Input`, `Listbox`, `Card`, `Badge`, `Status`, `ActionBar`, `Button`
-- **Source**: `src/shared/blocks/master-detail-workspace/master-detail-workspace.tsx`
+- **Props**:
+  - `items`: `readonly MasterDetailItem[]` — Queue items displayed in the split list/detail workspace.
+  - `queueLabel`: `string` = `"Review Queue"` — Heading label above the queue listbox.
+  - `searchPlaceholder`: `string` = `"Filter review queue..."` — Search input placeholder text.
+  - `footerNote`: `string` = `"Zero inline styles · Panda CSS v2"` — Footer metadata line rendered in the default detail card.
+  - `selectedId`: `string` — Controlled active item ID.
+  - `onSelect`: `(item: MasterDetailItem) => void` — Callback fired when a queue item is selected.
+  - `onApprove`: `(item: MasterDetailItem) => void` — Callback fired when "Approve Change" is clicked.
+  - `onRequestRevision`: `(item: MasterDetailItem) => void` — Callback fired when "Request Revision" is clicked.
+  - `renderDetail`: `(item: MasterDetailItem, approved: boolean) => ReactNode` — Optional custom renderer for the right-hand detail pane.
 - **Summary**: Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar.
 
 ### AuthSignIn
 
 - **ID**: `auth-sign-in`
 - **Category**: auth
+- **Import**: `import { AuthSignIn } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add auth-sign-in`
 - **Primitives Composed**: `Card`, `Tabs`, `Field`, `PasswordInput`, `Checkbox`, `Separator`, `Alert`, `Button`
-- **Source**: `src/shared/blocks/auth-sign-in/auth-sign-in.tsx`
+- **Props**:
+  - `title`: `string` = `"ForgeKit Workspace Access"` — Card header title.
+  - `description`: `string` = `"Sign in or create an account to sync custom presets and team tokens."` — Supporting subtitle under the header.
+  - `defaultMode`: `"signin" | "signup"` = `"signin"` — Initial authentication tab.
+  - `defaultEmail`: `string` = `"rich@forgekit.dev"` — Initial email field value.
+  - `defaultRemember`: `boolean` = `true` — Initial state for the "Remember this device" checkbox.
+  - `providers`: `readonly AuthSignInProvider[]` — Third-party or passwordless SSO provider buttons.
+  - `loading`: `boolean` = `false` — Disables submit button and shows loading state.
+  - `error`: `string | null` — External server-side validation or auth error message.
+  - `onSubmit`: `(payload: AuthSignInSubmitPayload) => void` — Callback fired on valid form submission.
+  - `onProviderClick`: `(providerId: string) => void` — Callback fired when an SSO provider button is clicked.
 - **Summary**: Sign-in and account registration card with Tabs, validated Field inputs, PasswordInput reveal toggle, Checkbox, and SSO Separator.
 
 ### TwoFactorVerify
 
 - **ID**: `two-factor-verify`
 - **Category**: auth
+- **Import**: `import { TwoFactorVerify } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add two-factor-verify`
 - **Primitives Composed**: `Card`, `PinInput`, `Timer`, `Alert`, `Button`, `Separator`
-- **Source**: `src/shared/blocks/two-factor-verify/two-factor-verify.tsx`
+- **Props**:
+  - `title`: `string` = `"Two-Factor Verification"` — Card header title.
+  - `description`: `string` = `"Enter the 6-digit code from your authenticator app to confirm this deployment."` — Explanatory copy below the title.
+  - `length`: `number` = `6` — Number of PIN/OTP digits.
+  - `resendCooldownMs`: `number` = `30000` — Rotation/resend countdown duration in milliseconds.
+  - `loading`: `boolean` = `false` — Disables verification button and shows loading state.
+  - `error`: `string | null` — Optional external verification error message.
+  - `onVerify`: `(code: string) => void` — Callback fired when the full code is verified or completed.
+  - `onResend`: `() => void` — Callback fired when the user requests a backup/resend code.
 - **Summary**: Six-digit MFA verification card composing PinInput, live resend countdown Timer, backup-code toggle, and status Alert.
 
 ### OnboardingWizard
 
 - **ID**: `onboarding-wizard`
 - **Category**: forms
+- **Import**: `import { OnboardingWizard } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add onboarding-wizard`
 - **Primitives Composed**: `Steps`, `Field`, `Select`, `TagsInput`, `Card`, `Badge`, `Alert`, `Button`
-- **Source**: `src/shared/blocks/onboarding-wizard/onboarding-wizard.tsx`
+- **Props**:
+  - `title`: `string` = `"Create Team Workspace"` — Card header title.
+  - `description`: `string` = `"Three-step onboarding wizard backed by Ark UI Steps, Select, and TagsInput."` — Supporting subtitle below the title.
+  - `defaultWorkspaceName`: `string` = `"ForgeKit Design Ops"` — Initial workspace name value.
+  - `regions`: `readonly OnboardingRegionOption[]` — Selectable deployment region options.
+  - `defaultRegion`: `string` = `"us-east-1"` — Initial selected region value.
+  - `defaultInvites`: `readonly string[]` — Initial teammate invite email chips.
+  - `initialStep`: `number` = `0` — Initial zero-based step index.
+  - `onStepChange`: `(step: number) => void` — Callback fired when the active step index changes.
+  - `onComplete`: `(result: OnboardingResult) => void` — Callback fired when the final step completes.
 - **Summary**: Interactive 3-step workspace onboarding flow using Steps, Field, Select, TagsInput team invites, and review confirmation.
 
 ### SettingsPageSection
 
 - **ID**: `settings-page-section`
 - **Category**: forms
+- **Import**: `import { SettingsPageSection } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add settings-page-section`
 - **Primitives Composed**: `Fieldset`, `Field`, `FileUpload`, `Switch`, `AlertDialog`, `Card`, `Alert`, `Button`
-- **Source**: `src/shared/blocks/settings-page-section/settings-page-section.tsx`
+- **Props**:
+  - `title`: `string` = `"Profile & Workspace Settings"` — Card header title.
+  - `description`: `string` = `"Manage maintainer profile, workspace brand mark, and notification preferences."` — Supporting subtitle.
+  - `defaultDisplayName`: `string` = `"Rich Tillman"` — Initial display name value.
+  - `defaultHandle`: `string` = `"@richtillman"` — Initial registry handle value.
+  - `defaultReleaseAlerts`: `boolean` = `true` — Initial state of the contrast alerts switch.
+  - `defaultWeeklyDigest`: `boolean` = `false` — Initial state of the weekly digest switch.
+  - `saving`: `boolean` = `false` — Shows loading indicator on the Save button.
+  - `showDangerZone`: `boolean` = `true` — Toggle visibility of the archive danger-zone card.
+  - `onSave`: `(values: SettingsProfileValues) => void` — Callback fired when "Save Changes" is clicked.
+  - `onArchive`: `() => void` — Callback fired when the user confirms archiving the workspace.
 - **Summary**: Account and workspace settings layout with Fieldset, Avatar FileUpload, notification Switch rows, and AlertDialog danger zone.
 
 ### PricingSection
 
 - **ID**: `pricing-section`
 - **Category**: saas
+- **Import**: `import { PricingSection } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add pricing-section`
 - **Primitives Composed**: `SegmentGroup`, `Card`, `Badge`, `Separator`, `Alert`, `Button`
-- **Source**: `src/shared/blocks/pricing-section/pricing-section.tsx`
+- **Props**:
+  - `title`: `string` = `"Predictable Design System Plans"` — Section heading.
+  - `description`: `string` = `"Switch billing cadence to compare annual savings."` — Supporting subtitle under the heading.
+  - `tiers`: `readonly PricingTier[]` — Plan tier definitions displayed in the pricing grid.
+  - `defaultBilling`: `BillingPeriod` = `"annual"` — Initial billing cadence selection.
+  - `currencySymbol`: `string` = `"$"` — Currency symbol prefix rendered before prices.
+  - `unitLabel`: `string` = `"/ seat / mo"` — Price suffix unit label.
+  - `onSelectPlan`: `(tier: PricingTier, period: BillingPeriod, price: number) => void` — Callback fired when a plan CTA button is clicked.
 - **Summary**: Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback.
 
 ### DataTableInspector
 
 - **ID**: `data-table-inspector`
 - **Category**: saas
+- **Import**: `import { DataTableInspector } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add data-table-inspector`
 - **Primitives Composed**: `Input`, `Select`, `Table`, `Pagination`, `Drawer`, `Badge`, `Status`, `Button`
-- **Source**: `src/shared/blocks/data-table-inspector/data-table-inspector.tsx`
+- **Props**:
+  - `records`: `readonly AuditRecord[]` — Audit log records displayed in the table.
+  - `pageSize`: `number` = `3` — Number of rows shown per page.
+  - `searchPlaceholder`: `string` = `"Search events or actors..."` — Search input placeholder text.
+  - `onInspect`: `(record: AuditRecord) => void` — Callback fired when a row's Inspect button is clicked.
 - **Summary**: Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record.
 
 ### AiChatWorkspace
 
 - **ID**: `ai-chat-workspace`
 - **Category**: ai
+- **Import**: `import { AiChatWorkspace } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add ai-chat-workspace`
 - **Primitives Composed**: `Card`, `Avatar`, `Select`, `Collapsible`, `HoverCard`, `Clipboard`, `Textarea`, `Separator`, `Status`, `Badge`, `Button`
-- **Source**: `src/shared/blocks/ai-chat-workspace/ai-chat-workspace.tsx`
+- **Props**:
+  - `title`: `string` = `"AI Design System Copilot"` — Top bar heading.
+  - `models`: `readonly AiModelOption[]` — Selectable model options rendered in the header dropdown.
+  - `defaultModel`: `string` = `"gemini-2.5-pro"` — Initial selected model value.
+  - `initialMessages`: `readonly ChatMessage[]` — Initial conversation turns.
+  - `starterPrompts`: `readonly string[]` — Quick-insert starter prompt chips above the composer.
+  - `placeholder`: `string` — Composer textarea placeholder text.
+  - `userAuthor`: `string` = `"Rich"` — Author name assigned to submitted user turns.
+  - `userInitials`: `string` = `"RT"` — Avatar initials assigned to submitted user turns.
+  - `onSendMessage`: `( prompt: string, model: string, ) => Promise<ChatMessage | void> | ChatMessage | void` — Optional async/sync handler returning an assistant ChatMessage for submitted prompts.
+  - `onFeedback`: `(messageId: string, feedback: "up" | "down" | null) => void` — Callback fired when thumbs-up or thumbs-down feedback toggles on a message.
+  - `onReset`: `() => void` — Callback fired when the Reset button is clicked.
 - **Summary**: Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters.
 
 ### AiAgentRunInspector
 
 - **ID**: `ai-agent-run-inspector`
 - **Category**: ai
+- **Import**: `import { AiAgentRunInspector } from 'forgekit-ui/blocks';`
 - **CLI Scaffold**: `npx forgekit-ui add ai-agent-run-inspector`
 - **Primitives Composed**: `Card`, `Progress`, `Tabs`, `Collapsible`, `JsonTreeView`, `Status`, `Clipboard`, `Separator`, `Badge`, `Button`
-- **Source**: `src/shared/blocks/ai-agent-run-inspector/ai-agent-run-inspector.tsx`
+- **Props**:
+  - `title`: `string` = `"Agent Run Inspector"` — Inspector header heading.
+  - `runId`: `string` = `"run_9f4c2a"` — Base run identifier prefix.
+  - `model`: `string` = `"claude-sonnet-4"` — Model identifier shown in run metadata.
+  - `contextBudgetLimit`: `number` = `32000` — Context window token budget limit used for the progress meter.
+  - `initialSteps`: `readonly AgentTraceStep[]` — Ordered agent execution steps to inspect.
+  - `onReplay`: `(revision: number) => void` — Callback fired when the Replay button is clicked.
 - **Summary**: Multi-step MCP agent execution inspector with context token budget Progress bar, status filter Tabs, Collapsible tool steps, live JsonTreeView payloads, and trace export.
 
 
-## All 84 Components
+## All 85 Components
 
 ### Button
 
 - **ID**: `button`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Button`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Button`
 - **Variants**: `variant`: `"solid"` | `"outline"` | `"ghost"` | `"danger"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `loading`: `boolean`
+  - `variant`: `"solid" | "outline" | "ghost" | "danger"` = `"solid"` — Visual style variant
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Visual style variant
 - **Summary**: Primary, outline, ghost, and danger actions with focus-visible rings.
 
 ```tsx
@@ -146,9 +246,13 @@ import { Button } from 'forgekit-ui';
 - **ID**: `icon-button`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `IconButton`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `IconButton`
 - **Variants**: `variant`: `"outline"` | `"solid"` | `"ghost"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `aria-label`: `string` (required)
+  - `variant`: `"outline" | "solid" | "ghost"` = `"outline"` — Visual style variant
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Visual style variant
 - **Summary**: Square icon-only trigger requiring an accessible aria-label.
 
 ```tsx
@@ -162,9 +266,11 @@ import { IconButton } from 'forgekit-ui';
 - **ID**: `badge`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Badge`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Badge`
 - **Variants**: `tone`: `"neutral"` | `"emerald"` | `"amber"` | `"crimson"`
+- **Props**:
+  - `tone`: `"neutral" | "emerald" | "amber" | "crimson"` = `"neutral"` — Visual style variant
 - **Summary**: Compact status indicator with neutral, emerald, amber, and crimson tones.
 
 ```tsx
@@ -178,9 +284,13 @@ import { Badge } from 'forgekit-ui';
 - **ID**: `text`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Text`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Text`
 - **Variants**: `size`: `"xs"` | `"sm"` | `"md"` | `"lg"`; `tone`: `"default"` | `"muted"` | `"subtle"` | `"accent"`
+- **Props**:
+  - `truncate`: `boolean`
+  - `size`: `"xs" | "sm" | "md" | "lg"` = `"sm"` — Visual style variant
+  - `tone`: `"default" | "muted" | "subtle" | "accent"` = `"default"` — Visual style variant
 - **Summary**: Semantic body typography supporting size and tone variants.
 
 ```tsx
@@ -194,9 +304,11 @@ import { Text } from 'forgekit-ui';
 - **ID**: `heading`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Heading`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Heading`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"` | `"xl"`
+- **Props**:
+  - `size`: `"sm" | "md" | "lg" | "xl"` = `"md"` — Visual style variant
 - **Summary**: Display headings rendered in Plus Jakarta Sans with balanced wrapping.
 
 ```tsx
@@ -210,9 +322,12 @@ import { Heading } from 'forgekit-ui';
 - **ID**: `icon`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Icon`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Icon`
 - **Variants**: `size`: `"xs"` | `"sm"` | `"md"` | `"lg"`; `tone`: `"inherit"` | `"accent"` | `"muted"` | `"danger"`
+- **Props**:
+  - `size`: `"xs" | "sm" | "md" | "lg"` = `"sm"` — Visual style variant
+  - `tone`: `"inherit" | "accent" | "muted" | "danger"` = `"inherit"` — Visual style variant
 - **Summary**: Consistent sizing and semantic color wrapper for SVG icons.
 
 ```tsx
@@ -226,9 +341,12 @@ import { Icon } from 'forgekit-ui';
 - **ID**: `link`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Link`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Link`
 - **Variants**: `tone`: `"accent"` | `"default"` | `"muted"`
+- **Props**:
+  - `current`: `boolean`
+  - `tone`: `"accent" | "default" | "muted"` = `"accent"` — Visual style variant
 - **Summary**: Accessible inline navigation link with hover underline and accent tones.
 
 ```tsx
@@ -242,15 +360,17 @@ import { Link } from 'forgekit-ui';
 - **ID**: `code`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Code`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Code`
 - **Variants**: `variant`: `"subtle"` | `"outline"`
+- **Props**:
+  - `variant`: `"subtle" | "outline"` = `"subtle"` — Visual style variant
 - **Summary**: Inline monospace code token rendered in JetBrains Mono.
 
 ```tsx
 import { Code } from 'forgekit-ui';
 
-<Code>definePreset(obsidianPreset)</Code>
+<Code>createForgekitPreset({ accent: "emerald" })</Code>
 ```
 
 ### Kbd
@@ -258,9 +378,11 @@ import { Code } from 'forgekit-ui';
 - **ID**: `kbd`
 - **Category**: primitives
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Kbd`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Kbd`
 - **Variants**: `size`: `"sm"` | `"md"`
+- **Props**:
+  - `size`: `"sm" | "md"` = `"sm"` — Visual style variant
 - **Summary**: Keyboard shortcut keycap with subtle border elevation.
 
 ```tsx
@@ -269,14 +391,37 @@ import { Kbd } from 'forgekit-ui';
 <Kbd>⌘K</Kbd>
 ```
 
+### Container
+
+- **ID**: `container`
+- **Category**: primitives
+- **Engine**: Panda cva
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Container`
+- **Variants**: `size`: `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"full"`; `padding`: `"none"` | `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `centerContent`: `boolean`
+  - `size`: `"sm" | "md" | "lg" | "xl" | "2xl" | "full"` = `"xl"` — Visual style variant
+  - `padding`: `"none" | "sm" | "md" | "lg"` = `"md"` — Visual style variant
+- **Summary**: Centered page layout container defaulting to 1200px (75rem) max-width with standard responsive top, bottom, left, and right padding and Ark asChild support.
+
+```tsx
+import { Container } from 'forgekit-ui';
+
+<Container size="xl" padding="md">Page content</Container>
+```
+
 ### Input
 
 - **ID**: `input`
 - **Category**: forms
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Input`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Input`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `invalid`: `boolean`
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Visual style variant
 - **Summary**: Single-line text input with size variants and semantic invalid state.
 
 ```tsx
@@ -290,9 +435,13 @@ import { Input } from 'forgekit-ui';
 - **ID**: `textarea`
 - **Category**: forms
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Textarea`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Textarea`
 - **Variants**: `size`: `"sm"` | `"md"`
+- **Props**:
+  - `invalid`: `boolean`
+  - `resizeMode`: `"none" | "vertical"`
+  - `size`: `"sm" | "md"` = `"md"` — Visual style variant
 - **Summary**: Multi-line text area with focus-visible and resize constraints.
 
 ```tsx
@@ -306,18 +455,35 @@ import { Textarea } from 'forgekit-ui';
 - **ID**: `field`
 - **Category**: forms
 - **Engine**: Ark UI Field
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Input`, `Textarea`, `HelperText`, `ErrorText`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Input`, `Textarea`, `HelperText`, `ErrorText`
+- **Props**:
+  - `label`: `ReactNode` — Field label rendered above the control.
+  - `helperText`: `ReactNode` — Supporting hint shown below the control.
+  - `errorText`: `ReactNode` — Validation error message; automatically marks the field invalid when set.
+  - `invalid`: `boolean` — Marks the field invalid even without `errorText`.
+  - `required`: `boolean` — Marks the field required.
+  - `disabled`: `boolean` — Disables the field and its nested input.
+  - `readOnly`: `boolean` — Makes the field read-only.
+  - `placeholder`: `string` — Input placeholder when using the built-in input slot.
+  - `value`: `string` — Controlled input value when using the built-in input slot.
+  - `defaultValue`: `string` — Uncontrolled default value when using the built-in input slot.
+  - `onChange`: `ChangeEventHandler<HTMLInputElement>` — Change handler for the built-in input slot.
+  - `type`: `string` = `"text"` — Native input type (`text`, `email`, `password`, etc.).
+  - `name`: `string` — Form field name.
+  - `id`: `string` — Custom DOM id linking label and input.
+  - `children`: `ReactNode` — Custom form control rendered in place of the default `<Field.Input />`.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Accessible form field linking label, helper text, and error message via ARIA.
 
 ```tsx
 import { Field } from 'forgekit-ui';
 
-<Field.Root>
-  <Field.Label>Package Name</Field.Label>
-  <Field.Input defaultValue="@acme/ui" />
-  <Field.HelperText>Published ESM + Panda preset.</Field.HelperText>
-</Field.Root>
+<Field
+  label="Package Name"
+  defaultValue="forgekit-ui"
+  helperText="Published ESM + Panda preset."
+/>
 ```
 
 ### Checkbox
@@ -325,18 +491,29 @@ import { Field } from 'forgekit-ui';
 - **ID**: `checkbox`
 - **Category**: forms
 - **Engine**: Ark UI Checkbox
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Control`, `Indicator`, `Label`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Control`, `Indicator`, `Label`, `HiddenInput`
+- **Props**:
+  - `label`: `ReactNode` — Visible text or element rendered beside the checkbox control.
+  - `children`: `ReactNode` — Alias for `label` when passing JSX children.
+  - `checked`: `CheckboxCheckedState` — Controlled checked state.
+  - `defaultChecked`: `CheckboxCheckedState` — Initial checked state when uncontrolled.
+  - `onCheckedChange`: `(checked: CheckboxCheckedState) => void` — Called when the checked state changes.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the checkbox invalid.
+  - `readOnly`: `boolean` — Prevents toggling while remaining focusable.
+  - `required`: `boolean` — Marks the checkbox required for form validation.
+  - `name`: `string` — Form field name submitted via the hidden input.
+  - `value`: `string` — Form field value submitted when checked.
+  - `id`: `string` — Custom DOM id for the checkbox root.
+  - `className`: `string` — Additional Panda CSS class name.
+  - `aria-label`: `string` — Accessible label when no visible label is rendered.
 - **Summary**: Tri-state accessible checkbox with data-state checked styling.
 
 ```tsx
 import { Checkbox } from 'forgekit-ui';
 
-<Checkbox.Root defaultChecked>
-  <Checkbox.Control><Checkbox.Indicator><Check /></Checkbox.Indicator></Checkbox.Control>
-  <Checkbox.Label>Enforce zero inline styles</Checkbox.Label>
-  <Checkbox.HiddenInput />
-</Checkbox.Root>
+<Checkbox label="Enforce zero inline styles" defaultChecked />
 ```
 
 ### Switch
@@ -344,18 +521,29 @@ import { Checkbox } from 'forgekit-ui';
 - **ID**: `switch`
 - **Category**: forms
 - **Engine**: Ark UI Switch
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Control`, `Thumb`, `Label`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Control`, `Thumb`, `Label`, `HiddenInput`
+- **Props**:
+  - `label`: `ReactNode` — Visible label displayed beside the switch track.
+  - `children`: `ReactNode` — Alias for `label` when passing JSX children.
+  - `checked`: `boolean` — Controlled checked state.
+  - `defaultChecked`: `boolean` — Initial checked state when uncontrolled.
+  - `onCheckedChange`: `(checked: boolean) => void` — Called with the new boolean checked state.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the switch invalid.
+  - `readOnly`: `boolean` — Prevents toggling while remaining focusable.
+  - `required`: `boolean` — Marks the switch required for form submission.
+  - `name`: `string` — Form field name submitted via the hidden input.
+  - `value`: `string` — Form field value submitted when enabled.
+  - `id`: `string` — Custom DOM id.
+  - `className`: `string` — Additional Panda CSS class name.
+  - `aria-label`: `string` — Accessible label when no visible label is rendered.
 - **Summary**: Binary toggle switch animated strictly via compositor transform.
 
 ```tsx
 import { Switch } from 'forgekit-ui';
 
-<Switch.Root>
-  <Switch.Control><Switch.Thumb /></Switch.Control>
-  <Switch.Label>Strict mode</Switch.Label>
-  <Switch.HiddenInput />
-</Switch.Root>
+<Switch label="Strict token mode" defaultChecked />
 ```
 
 ### RadioGroup
@@ -363,20 +551,32 @@ import { Switch } from 'forgekit-ui';
 - **ID**: `radio-group`
 - **Category**: forms
 - **Engine**: Ark UI RadioGroup
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Item`, `ItemControl`, `ItemText`, `ItemHiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Item`, `ItemControl`, `ItemText`, `ItemHiddenInput`
+- **Props**:
+  - `options`: `RadioGroupOption[]` (required) — Radio choices rendered in order.
+  - `label`: `ReactNode` — Group label rendered above the radio items.
+  - `value`: `string` — Controlled selected value.
+  - `defaultValue`: `string` — Uncontrolled initial selected value.
+  - `onValueChange`: `(value: string) => void` — Called when the selected radio value changes.
+  - `orientation`: `"horizontal" | "vertical"` = `"vertical"` — Layout direction of the radio items.
+  - `disabled`: `boolean` — Disables all items in the group.
+  - `readOnly`: `boolean` — Prevents changes while remaining focusable.
+  - `name`: `string` — Form field name shared across hidden inputs.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Arrow-key navigable radio group with roving focus.
 
 ```tsx
 import { RadioGroup } from 'forgekit-ui';
 
-<RadioGroup.Root defaultValue="obsidian">
-  <RadioGroup.Item value="obsidian">
-    <RadioGroup.ItemControl />
-    <RadioGroup.ItemText>Obsidian</RadioGroup.ItemText>
-    <RadioGroup.ItemHiddenInput />
-  </RadioGroup.Item>
-</RadioGroup.Root>
+<RadioGroup
+  label="Theme"
+  defaultValue="obsidian"
+  options={[
+    { label: "Obsidian Dark", value: "obsidian" },
+    { label: "Alabaster Light", value: "light" },
+  ]}
+/>
 ```
 
 ### Select
@@ -384,18 +584,36 @@ import { RadioGroup } from 'forgekit-ui';
 - **ID**: `select`
 - **Category**: forms
 - **Engine**: Ark UI Select
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Trigger`, `ValueText`, `Positioner`, `Content`, `Item`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Trigger`, `ValueText`, `Positioner`, `Content`, `Item`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `options`: `SelectOption[]` (required) — Selectable option list.
+  - `label`: `ReactNode` — Visible label rendered above the trigger.
+  - `placeholder`: `string` = `"Select an option..."` — Placeholder text when no value is selected.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Trigger height and padding scale.
+  - `value`: `string` — Controlled selected value (single-select mode).
+  - `defaultValue`: `string` — Uncontrolled initial selected value.
+  - `onValueChange`: `(value: string) => void` — Called with the newly selected value string.
+  - `clearable`: `boolean` — Shows a clear button beside the trigger.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the select invalid.
+  - `required`: `boolean` — Marks the select required for form validation.
+  - `name`: `string` — Form field name for the hidden native select.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Type-safe generic listbox select powered by createListCollection.
 
 ```tsx
 import { Select } from 'forgekit-ui';
 
-<Select.Root collection={collection}>
-  <Select.Control><Select.Trigger><Select.ValueText /></Select.Trigger></Select.Control>
-  <Select.Positioner><Select.Content>...</Select.Content></Select.Positioner>
-</Select.Root>
+<Select
+  label="Region"
+  placeholder="Select region"
+  options={[
+    { label: "US East", value: "us-east" },
+    { label: "EU West", value: "eu-west" },
+  ]}
+/>
 ```
 
 ### Combobox
@@ -403,17 +621,34 @@ import { Select } from 'forgekit-ui';
 - **ID**: `combobox`
 - **Category**: forms
 - **Engine**: Ark UI Combobox
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Item`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Item`
+- **Props**:
+  - `options`: `ComboboxOption[]` (required) — Filterable option list.
+  - `label`: `ReactNode` — Visible label rendered above the input.
+  - `placeholder`: `string` = `"Search options..."` — Input placeholder text.
+  - `emptyText`: `string` = `"No matching options."` — Empty state message when no items match the query.
+  - `value`: `string` — Controlled selected value.
+  - `defaultValue`: `string` — Uncontrolled initial selected value.
+  - `onValueChange`: `(value: string) => void` — Called with the selected option value.
+  - `clearable`: `boolean` = `true` — Shows a clear trigger button.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the combobox invalid.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Searchable autocomplete combobox with live collection filtering.
 
 ```tsx
 import { Combobox } from 'forgekit-ui';
 
-<Combobox.Root collection={collection} onInputValueChange={onFilter}>
-  <Combobox.Control><Combobox.Input /><Combobox.Trigger /></Combobox.Control>
-  <Combobox.Positioner><Combobox.Content>...</Combobox.Content></Combobox.Positioner>
-</Combobox.Root>
+<Combobox
+  label="Framework"
+  placeholder="Search frameworks..."
+  options={[
+    { label: "React 19", value: "react" },
+    { label: "Panda CSS v2", value: "panda" },
+  ]}
+/>
 ```
 
 ### Slider
@@ -421,16 +656,28 @@ import { Combobox } from 'forgekit-ui';
 - **ID**: `slider`
 - **Category**: forms
 - **Engine**: Ark UI Slider
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `ValueText`, `Control`, `Track`, `Range`, `Thumb`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `ValueText`, `Control`, `Track`, `Range`, `Thumb`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the slider track.
+  - `showValue`: `boolean` = `true` — Shows the live formatted numeric value beside the label.
+  - `value`: `number[]` — Controlled slider thumb values (pass 2 values for a range slider).
+  - `defaultValue`: `number[]` = `[50]` — Uncontrolled initial thumb values.
+  - `onValueChange`: `(value: number[]) => void` — Called continuously as slider thumb(s) move.
+  - `onValueChangeEnd`: `(value: number[]) => void` — Called when the user finishes dragging.
+  - `min`: `number` = `0` — Minimum numeric value.
+  - `max`: `number` = `100` — Maximum numeric value.
+  - `step`: `number` = `1` — Step increment.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `readOnly`: `boolean` — Prevents changes while remaining focusable.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Keyboard-accessible range slider with live value readout.
 
 ```tsx
 import { Slider } from 'forgekit-ui';
 
-<Slider.Root defaultValue={[65]}>
-  <Slider.Control><Slider.Track><Slider.Range /></Slider.Track><Slider.Thumb index={0} /></Slider.Control>
-</Slider.Root>
+<Slider label="Opacity" defaultValue={[65]} min={0} max={100} />
 ```
 
 ### NumberInput
@@ -438,16 +685,28 @@ import { Slider } from 'forgekit-ui';
 - **ID**: `number-input`
 - **Category**: forms
 - **Engine**: Ark UI NumberInput
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `IncrementTrigger`, `DecrementTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `IncrementTrigger`, `DecrementTrigger`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the numeric control.
+  - `value`: `string` — Controlled string representation of the numeric value.
+  - `defaultValue`: `string` — Uncontrolled initial numeric string value.
+  - `onValueChange`: `(value: string, valueAsNumber: number) => void` — Called with formatted string and numeric value.
+  - `min`: `number` — Minimum allowed value.
+  - `max`: `number` — Maximum allowed value.
+  - `step`: `number` = `1` — Increment/decrement step size.
+  - `placeholder`: `string` — Input placeholder text.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the control invalid.
+  - `readOnly`: `boolean` — Prevents editing while remaining focusable.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Precision numeric stepper with min/max clamping and spin buttons.
 
 ```tsx
 import { NumberInput } from 'forgekit-ui';
 
-<NumberInput.Root defaultValue="42" min={1} max={100}>
-  <NumberInput.Control><NumberInput.Input /></NumberInput.Control>
-</NumberInput.Root>
+<NumberInput label="Concurrency" defaultValue="42" min={1} max={100} />
 ```
 
 ### PinInput
@@ -455,16 +714,28 @@ import { NumberInput } from 'forgekit-ui';
 - **ID**: `pin-input`
 - **Category**: forms
 - **Engine**: Ark UI PinInput
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `HiddenInput`
+- **Props**:
+  - `length`: `number` = `6` — Number of PIN/OTP character slots to render.
+  - `label`: `ReactNode` — Visible label rendered above the PIN slots.
+  - `value`: `string[]` — Controlled array of digit strings.
+  - `defaultValue`: `string[]` — Uncontrolled initial array of digit strings.
+  - `onValueChange`: `(value: string[], valueAsString: string) => void` — Called on every slot change with the character array and joined string.
+  - `onValueComplete`: `(valueAsString: string) => void` — Called once all slots are filled.
+  - `mask`: `boolean` — Masks entered characters like a password field.
+  - `otp`: `boolean` = `true` — Enables SMS/OTP autocomplete hints.
+  - `placeholder`: `string` = `"•"` — Placeholder character inside empty slots.
+  - `disabled`: `boolean` — Disables user input.
+  - `invalid`: `boolean` — Marks the PIN input invalid.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Segmented OTP / verification code input with auto-advance and paste support.
 
 ```tsx
 import { PinInput } from 'forgekit-ui';
 
-<PinInput.Root count={4}>
-  <PinInput.Control>{[0, 1, 2, 3].map((i) => <PinInput.Input key={i} index={i} />)}</PinInput.Control>
-</PinInput.Root>
+<PinInput label="Verification Code" length={6} otp onValueComplete={handleVerify} />
 ```
 
 ### DatePicker
@@ -472,17 +743,25 @@ import { PinInput } from 'forgekit-ui';
 - **ID**: `date-picker`
 - **Category**: forms
 - **Engine**: Ark UI DatePicker
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Table`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Positioner`, `Content`, `Table`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the date input.
+  - `placeholder`: `string` = `"YYYY-MM-DD"` — Placeholder shown inside the date text input.
+  - `value`: `ArkDatePicker.RootProps["value"]` — Controlled Ark date values.
+  - `defaultValue`: `ArkDatePicker.RootProps["defaultValue"]` — Uncontrolled initial Ark date values.
+  - `onValueChange`: `(valueAsString: string[]) => void` — Called with formatted ISO date strings when selection changes.
+  - `selectionMode`: `"single" | "multiple" | "range"` = `"single"` — Selection mode (`single`, `multiple`, or `range`).
+  - `disabled`: `boolean` — Disables user input and calendar popup.
+  - `readOnly`: `boolean` — Prevents editing while remaining focusable.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Calendar date picker with keyboard grid navigation and month/year views.
 
 ```tsx
 import { DatePicker } from 'forgekit-ui';
 
-<DatePicker.Root>
-  <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger /></DatePicker.Control>
-  <DatePicker.Positioner><DatePicker.Content>...</DatePicker.Content></DatePicker.Positioner>
-</DatePicker.Root>
+<DatePicker label="Release Date" placeholder="Pick a date" />
 ```
 
 ### Dialog
@@ -490,18 +769,31 @@ import { DatePicker } from 'forgekit-ui';
 - **ID**: `dialog`
 - **Category**: overlays
 - **Engine**: Ark UI Dialog
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Props**:
+  - `trigger`: `ReactNode` — Optional trigger content rendered inside `<Dialog.Trigger>`.
+  - `title`: `ReactNode` — Modal heading text.
+  - `description`: `ReactNode` — Supporting subtitle rendered under the heading.
+  - `children`: `ReactNode` — Modal body content.
+  - `footer`: `ReactNode` — Optional footer actions rendered at the bottom of the dialog.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state toggles.
+  - `showCloseButton`: `boolean` = `true` — Renders the top-right close button.
+  - `closeOnInteractOutside`: `boolean` = `true` — Allows closing when clicking the backdrop.
 - **Summary**: Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.
 
 ```tsx
 import { Dialog } from 'forgekit-ui';
 
-<Dialog.Root>
-  <Dialog.Trigger>Open Dialog</Dialog.Trigger>
-  <Dialog.Backdrop />
-  <Dialog.Positioner><Dialog.Content><Dialog.Title>Title</Dialog.Title></Dialog.Content></Dialog.Positioner>
-</Dialog.Root>
+<Dialog
+  trigger="Open Dialog"
+  title="Publish Preset"
+  description="Ship your semantic tokens to npm."
+>
+  <p>Confirm package version and changelog.</p>
+</Dialog>
 ```
 
 ### Drawer
@@ -509,19 +801,29 @@ import { Dialog } from 'forgekit-ui';
 - **ID**: `drawer`
 - **Category**: overlays
 - **Engine**: Ark UI Dialog
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Header`, `Body`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Header`, `Body`, `CloseTrigger`
 - **Variants**: `placement`: `"right"` | `"left"` | `"top"` | `"bottom"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `trigger`: `ReactNode` — Optional trigger content rendered inside `<Drawer.Trigger>`.
+  - `title`: `ReactNode` — Drawer header title.
+  - `description`: `ReactNode` — Drawer header subtitle.
+  - `children`: `ReactNode` — Scrollable drawer body content.
+  - `footer`: `ReactNode` — Optional footer actions pinned to the bottom.
+  - `placement`: `"right" | "left" | "top" | "bottom"` = `"right"` — Viewport edge the drawer slides in from.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Panel width preset for left/right drawers.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
+  - `showCloseButton`: `boolean` = `true` — Renders the top-right close button.
 - **Summary**: Edge-docked slide-over sheet supporting left and right placements.
 
 ```tsx
 import { Drawer } from 'forgekit-ui';
 
-<Drawer.Root placement="right">
-  <Drawer.Trigger>Inspect</Drawer.Trigger>
-  <Drawer.Backdrop />
-  <Drawer.Positioner><Drawer.Content>...</Drawer.Content></Drawer.Positioner>
-</Drawer.Root>
+<Drawer trigger="Inspect Tokens" title="Token Inspector" placement="right">
+  <p>Review active semantic variables.</p>
+</Drawer>
 ```
 
 ### Popover
@@ -529,17 +831,25 @@ import { Drawer } from 'forgekit-ui';
 - **ID**: `popover`
 - **Category**: overlays
 - **Engine**: Ark UI Popover
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Title`, `Description`, `CloseTrigger`
+- **Props**:
+  - `trigger`: `ReactNode` (required) — Trigger element or label rendered inside `<Popover.Trigger>`.
+  - `title`: `ReactNode` — Optional popover title.
+  - `description`: `ReactNode` — Optional popover description.
+  - `children`: `ReactNode` — Popover body content.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
+  - `showCloseButton`: `boolean` = `true` — Renders the top-right close button.
 - **Summary**: Anchored floating panel with collision detection and outside-click dismissal.
 
 ```tsx
 import { Popover } from 'forgekit-ui';
 
-<Popover.Root>
-  <Popover.Trigger>Details</Popover.Trigger>
-  <Popover.Positioner><Popover.Content><Popover.Title>Token</Popover.Title></Popover.Content></Popover.Positioner>
-</Popover.Root>
+<Popover trigger="Token Info" title="accent.default" description="Primary interactive accent">
+  <p>Adapts between Obsidian and Alabaster themes.</p>
+</Popover>
 ```
 
 ### Tooltip
@@ -547,17 +857,25 @@ import { Popover } from 'forgekit-ui';
 - **ID**: `tooltip`
 - **Category**: overlays
 - **Engine**: Ark UI Tooltip
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Props**:
+  - `content`: `ReactNode` (required) — Tooltip text or node shown on hover/focus.
+  - `children`: `ReactNode` (required) — Trigger element or label that activates the tooltip.
+  - `openDelay`: `number` = `200` — Delay in milliseconds before opening.
+  - `closeDelay`: `number` = `100` — Delay in milliseconds before closing.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
+  - `disabled`: `boolean` — Disables the tooltip without unmounting children.
 - **Summary**: Hover and focus micro-hint with configurable open delay.
 
 ```tsx
 import { Tooltip } from 'forgekit-ui';
 
-<Tooltip.Root>
-  <Tooltip.Trigger>Hover</Tooltip.Trigger>
-  <Tooltip.Positioner><Tooltip.Content>Static Panda CSS</Tooltip.Content></Tooltip.Positioner>
-</Tooltip.Root>
+<Tooltip content="Statically extracted by Panda CSS v2">
+  <Button variant="outline">Hover me</Button>
+</Tooltip>
 ```
 
 ### HoverCard
@@ -565,17 +883,24 @@ import { Tooltip } from 'forgekit-ui';
 - **ID**: `hover-card`
 - **Category**: overlays
 - **Engine**: Ark UI HoverCard
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Positioner`, `Content`
+- **Props**:
+  - `trigger`: `ReactNode` (required) — Anchor element or label hovered to preview the card.
+  - `children`: `ReactNode` (required) — Rich preview card body.
+  - `openDelay`: `number` = `250` — Delay in milliseconds before opening.
+  - `closeDelay`: `number` = `150` — Delay in milliseconds before closing.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
 - **Summary**: Rich preview surface revealed on pointer hover or keyboard focus.
 
 ```tsx
 import { HoverCard } from 'forgekit-ui';
 
-<HoverCard.Root>
-  <HoverCard.Trigger asChild><a href="#ark">@ark-ui/react</a></HoverCard.Trigger>
-  <HoverCard.Positioner><HoverCard.Content>...</HoverCard.Content></HoverCard.Positioner>
-</HoverCard.Root>
+<HoverCard trigger={<Link href="#ark">@ark-ui/react</Link>}>
+  <p>Headless state machines powered by Zag.js.</p>
+</HoverCard>
 ```
 
 ### Menu
@@ -583,17 +908,28 @@ import { HoverCard } from 'forgekit-ui';
 - **ID**: `menu`
 - **Category**: overlays
 - **Engine**: Ark UI Menu
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Item`, `Separator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Item`, `Separator`
+- **Props**:
+  - `trigger`: `ReactNode` (required) — Trigger button label or node.
+  - `items`: `MenuItemOption[]` (required) — Menu items rendered inside the dropdown content.
+  - `onSelect`: `(value: string) => void` — Called with the selected item's `value`.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
 - **Summary**: Dropdown action menu with typeahead search and arrow-key navigation.
 
 ```tsx
 import { Menu } from 'forgekit-ui';
 
-<Menu.Root onSelect={handleSelect}>
-  <Menu.Trigger>Actions</Menu.Trigger>
-  <Menu.Positioner><Menu.Content><Menu.Item value="copy">Copy</Menu.Item></Menu.Content></Menu.Positioner>
-</Menu.Root>
+<Menu
+  trigger="Actions"
+  items={[
+    { value: "copy", label: "Copy token" },
+    { value: "export", label: "Export preset" },
+  ]}
+  onSelect={handleSelect}
+/>
 ```
 
 ### Toast
@@ -601,15 +937,20 @@ import { Menu } from 'forgekit-ui';
 - **ID**: `toast`
 - **Category**: overlays
 - **Engine**: Ark UI Toast
-- **Recipe Type**: `sva`
-- **Parts**: `Toaster`, `Root`, `Title`, `Description`, `CloseTrigger`, `createToaster`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Toaster`, `Root`, `Title`, `Description`, `CloseTrigger`, `createToaster`
+- **Props**:
+  - `toaster`: `CreateToasterReturn` (required) — Toaster controller created via `createToaster(...)`.
 - **Summary**: Imperative toast queue with accessible live regions and auto-dismiss.
 
 ```tsx
 import { Toast } from 'forgekit-ui';
 
-const toaster = createToaster({ placement: 'bottom-end' });
-toaster.create({ title: 'Copied', type: 'success' });
+const toaster = createToaster({ placement: "bottom-end" })
+// Render once at app root:
+<Toast toaster={toaster} />
+// Trigger anywhere:
+toaster.create({ title: "Copied", type: "success" })
 ```
 
 ### Alert
@@ -617,17 +958,22 @@ toaster.create({ title: 'Copied', type: 'success' });
 - **ID**: `alert`
 - **Category**: overlays
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`
 - **Variants**: `tone`: `"info"` | `"success"` | `"warning"` | `"danger"`
+- **Props**:
+  - `title`: `ReactNode` — Alert headline.
+  - `description`: `ReactNode` — Detailed alert message body.
+  - `tone`: `AlertTone` = `"info"` — Semantic severity tone.
+  - `icon`: `ReactNode | null` — Custom leading icon; defaults to a tone-appropriate Lucide icon. Pass `null` to hide.
+  - `children`: `ReactNode` — Optional extra content rendered inside the alert body.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Inline contextual callout supporting info, success, warning, and danger tones.
 
 ```tsx
 import { Alert } from 'forgekit-ui';
 
-<Alert.Root tone="success" role="alert">
-  <Alert.Content><Alert.Title>Ready</Alert.Title><Alert.Description>Dual-theme verified.</Alert.Description></Alert.Content>
-</Alert.Root>
+<Alert tone="success" title="Ready" description="Dual-theme contrast verified." />
 ```
 
 ### Tabs
@@ -635,17 +981,27 @@ import { Alert } from 'forgekit-ui';
 - **ID**: `tabs`
 - **Category**: navigation
 - **Engine**: Ark UI Tabs
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `List`, `Trigger`, `Content`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `List`, `Trigger`, `Content`
+- **Props**:
+  - `items`: `TabItemOption[]` (required) — Tab definitions containing trigger labels and panel contents.
+  - `value`: `string` — Controlled active tab value.
+  - `defaultValue`: `string` — Uncontrolled initial active tab value; defaults to the first item.
+  - `onValueChange`: `(value: string) => void` — Called when the active tab changes.
+  - `orientation`: `"horizontal" | "vertical"` = `"horizontal"` — Tab list orientation.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Accessible tabbed panel switching with active indicator border.
 
 ```tsx
 import { Tabs } from 'forgekit-ui';
 
-<Tabs.Root defaultValue="tokens">
-  <Tabs.List><Tabs.Trigger value="tokens">Tokens</Tabs.Trigger></Tabs.List>
-  <Tabs.Content value="tokens">...</Tabs.Content>
-</Tabs.Root>
+<Tabs
+  defaultValue="tokens"
+  items={[
+    { value: "tokens", label: "Tokens", content: <p>Semantic palette</p> },
+    { value: "recipes", label: "Recipes", content: <p>Typed Panda recipes</p> },
+  ]}
+/>
 ```
 
 ### Accordion
@@ -653,20 +1009,30 @@ import { Tabs } from 'forgekit-ui';
 - **ID**: `accordion`
 - **Category**: navigation
 - **Engine**: Ark UI Accordion
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Item`, `ItemTrigger`, `ItemIndicator`, `ItemContent`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Item`, `ItemTrigger`, `ItemIndicator`, `ItemContent`
 - **Variants**: `variant`: `"outline"` | `"subtle"` | `"flush"`; `size`: `"sm"` | `"md"`
+- **Props**:
+  - `items`: `AccordionItemOption[]` (required) — Accordion sections with triggers and collapsible body content.
+  - `value`: `string[]` — Controlled array of expanded item values.
+  - `defaultValue`: `string[]` — Uncontrolled initial expanded item values.
+  - `onValueChange`: `(value: string[]) => void` — Called whenever expanded sections change.
+  - `multiple`: `boolean` = `false` — Allows multiple sections to remain expanded simultaneously.
+  - `collapsible`: `boolean` = `true` — Allows collapsing the currently open section.
+  - `variant`: `"outline" | "subtle" | "flush"` = `"outline"` — Visual container style.
+  - `size`: `"sm" | "md"` = `"md"` — Trigger and content padding density.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Collapsible disclosure stack supporting single or multiple open panels.
 
 ```tsx
 import { Accordion } from 'forgekit-ui';
 
-<Accordion.Root collapsible>
-  <Accordion.Item value="preset">
-    <Accordion.ItemTrigger>Preset Architecture</Accordion.ItemTrigger>
-    <Accordion.ItemContent>...</Accordion.ItemContent>
-  </Accordion.Item>
-</Accordion.Root>
+<Accordion
+  collapsible
+  items={[
+    { value: "preset", title: "Preset Architecture", content: "Exported from forgekit-ui/preset." },
+  ]}
+/>
 ```
 
 ### Pagination
@@ -674,14 +1040,24 @@ import { Accordion } from 'forgekit-ui';
 - **ID**: `pagination`
 - **Category**: navigation
 - **Engine**: Ark UI Pagination
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `PrevTrigger`, `Item`, `Ellipsis`, `NextTrigger`, `Context`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `PrevTrigger`, `Item`, `Ellipsis`, `NextTrigger`, `Context`
+- **Props**:
+  - `count`: `number` (required) — Total number of records across all pages.
+  - `pageSize`: `number` = `10` — Records per page.
+  - `page`: `number` — Controlled 1-indexed active page.
+  - `defaultPage`: `number` = `1` — Uncontrolled initial 1-indexed page.
+  - `siblingCount`: `number` = `1` — Number of sibling pages displayed adjacent to the active page.
+  - `onPageChange`: `(page: number) => void` — Called with the newly selected 1-indexed page number.
+  - `prevLabel`: `string` = `"Prev"` — Previous button label.
+  - `nextLabel`: `string` = `"Next"` — Next button label.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Page sequence navigation with automatic ellipsis truncation.
 
 ```tsx
 import { Pagination } from 'forgekit-ui';
 
-<Pagination.Root count={120} pageSize={10} siblingCount={1}>...</Pagination.Root>
+<Pagination count={120} pageSize={10} siblingCount={1} onPageChange={setPage} />
 ```
 
 ### SegmentGroup
@@ -689,16 +1065,29 @@ import { Pagination } from 'forgekit-ui';
 - **ID**: `segment-group`
 - **Category**: navigation
 - **Engine**: Ark UI SegmentGroup
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Item`, `ItemText`, `ItemControl`, `ItemHiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Item`, `ItemText`, `ItemControl`, `ItemHiddenInput`
+- **Props**:
+  - `options`: `SegmentGroupOption[]` (required) — Segmented control options.
+  - `label`: `ReactNode` — Optional group label displayed before the segments.
+  - `value`: `string` — Controlled active segment value.
+  - `defaultValue`: `string` — Uncontrolled initial active segment value.
+  - `onValueChange`: `(value: string) => void` — Called with the newly selected segment value.
+  - `disabled`: `boolean` — Disables all segments.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Compact segmented mode selector styled via data-state="checked".
 
 ```tsx
 import { SegmentGroup } from 'forgekit-ui';
 
-<SegmentGroup.Root defaultValue="all">
-  <SegmentGroup.Item value="all"><SegmentGroup.ItemText>All</SegmentGroup.ItemText><SegmentGroup.ItemHiddenInput /></SegmentGroup.Item>
-</SegmentGroup.Root>
+<SegmentGroup
+  defaultValue="all"
+  options={[
+    { value: "all", label: "All" },
+    { value: "active", label: "Active" },
+  ]}
+/>
 ```
 
 ### Steps
@@ -706,14 +1095,31 @@ import { SegmentGroup } from 'forgekit-ui';
 - **ID**: `steps`
 - **Category**: navigation
 - **Engine**: Ark UI Steps
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `List`, `Item`, `Trigger`, `Indicator`, `Separator`, `Content`, `PrevTrigger`, `NextTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `List`, `Item`, `Trigger`, `Indicator`, `Separator`, `Content`, `PrevTrigger`, `NextTrigger`
+- **Props**:
+  - `steps`: `StepItemOption[]` (required) — Ordered sequence of workflow steps.
+  - `step`: `number` — Controlled 0-indexed active step.
+  - `defaultStep`: `number` = `0` — Uncontrolled initial 0-indexed step.
+  - `onStepChange`: `(step: number) => void` — Called when the active step index changes.
+  - `completedContent`: `ReactNode` — Content shown once the final step is completed.
+  - `showControls`: `boolean` = `true` — Displays Back / Next navigation buttons below step content.
+  - `prevLabel`: `string` = `"Back"` — Previous step button label.
+  - `nextLabel`: `string` = `"Next"` — Next step button label.
+  - `linear`: `boolean` = `false` — Restricts jumping ahead to unvisited steps.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Multi-step guided workflow indicator with completion states.
 
 ```tsx
 import { Steps } from 'forgekit-ui';
 
-<Steps.Root count={3} defaultStep={0}>...</Steps.Root>
+<Steps
+  steps={[
+    { title: "Install", content: "Add forgekit-ui" },
+    { title: "Configure", content: "Import forgekitPreset" },
+    { title: "Ship", content: "Build with typed tokens" },
+  ]}
+/>
 ```
 
 ### TreeView
@@ -721,14 +1127,29 @@ import { Steps } from 'forgekit-ui';
 - **ID**: `tree-view`
 - **Category**: navigation
 - **Engine**: Ark UI TreeView
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Tree`, `Branch`, `BranchControl`, `BranchTrigger`, `BranchContent`, `Item`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Tree`, `Branch`, `BranchControl`, `BranchTrigger`, `BranchContent`, `Item`
+- **Props**:
+  - `nodes`: `TreeViewNode[]` (required) — Hierarchical tree nodes rendered inside the file/outline view.
+  - `label`: `ReactNode` — Optional heading rendered above the tree.
+  - `expandedValue`: `string[]` — Controlled array of expanded branch node IDs.
+  - `defaultExpandedValue`: `string[]` — Uncontrolled initial expanded branch node IDs.
+  - `selectedValue`: `string[]` — Controlled array of selected leaf/branch IDs.
+  - `defaultSelectedValue`: `string[]` — Uncontrolled initial selected node IDs.
+  - `onExpandedChange`: `(expandedValue: string[]) => void` — Called whenever expanded branches change.
+  - `onSelectionChange`: `(selectedValue: string[]) => void` — Called whenever selection changes.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Hierarchical keyboard-navigable tree view backed by createTreeCollection.
 
 ```tsx
 import { TreeView } from 'forgekit-ui';
 
-<TreeView.Root collection={treeCollection}><TreeView.Tree>...</TreeView.Tree></TreeView.Root>
+<TreeView
+  label="Design System"
+  nodes={[
+    { id: "src", name: "src", children: [{ id: "preset", name: "preset.ts" }] },
+  ]}
+/>
 ```
 
 ### Card
@@ -736,18 +1157,26 @@ import { TreeView } from 'forgekit-ui';
 - **ID**: `card`
 - **Category**: data-display
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Header`, `Title`, `Description`, `Body`, `Footer`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Header`, `Title`, `Description`, `Body`, `Footer`
 - **Variants**: `variant`: `"outline"` | `"subtle"` | `"elevated"` | `"interactive"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `title`: `ReactNode` — Heading rendered inside the card header.
+  - `description`: `ReactNode` — Supporting subtitle rendered below the card title.
+  - `media`: `ReactNode` — Optional top media banner slot.
+  - `children`: `ReactNode` — Main card body content.
+  - `footer`: `ReactNode` — Optional footer slot for actions or metadata.
+  - `variant`: `"outline" | "subtle" | "elevated" | "interactive"` = `"outline"` — Surface emphasis style.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Internal spacing scale.
+  - `onClick`: `() => void` — Optional click handler for interactive cards.
 - **Summary**: Structured single-elevation panel with semantic header, body, and footer slots.
 
 ```tsx
 import { Card } from 'forgekit-ui';
 
-<Card.Root>
-  <Card.Header><Card.Title>Preset</Card.Title></Card.Header>
-  <Card.Body>Adapts automatically to light and obsidian themes.</Card.Body>
-</Card.Root>
+<Card title="ForgeKit Preset" description="Dual-theme semantic tokens">
+  Adapts automatically to light and obsidian themes.
+</Card>
 ```
 
 ### Table
@@ -755,17 +1184,27 @@ import { Card } from 'forgekit-ui';
 - **ID**: `table`
 - **Category**: data-display
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Caption`, `Head`, `Body`, `Row`, `Header`, `Cell`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Caption`, `Head`, `Body`, `Row`, `Header`, `Cell`
+- **Props**:
+  - `columns`: `readonly TableColumn<T>[]` (required) — Column definitions describing headers and cell rendering.
+  - `rows`: `readonly T[]` (required) — Row data rendered into the table body.
+  - `getRowKey`: `(row: T, index: number) => string` — Optional key extractor for each row.
+  - `caption`: `ReactNode` — Optional table caption rendered below the grid.
+  - `emptyText`: `ReactNode` = `"No rows to display."` — Content displayed when `rows` is empty.
+  - `onRowClick`: `(row: T, index: number) => void` — Callback fired when a body row is clicked.
 - **Summary**: High-density data table with tabular numerals and subtle row hover state.
 
 ```tsx
 import { Table } from 'forgekit-ui';
 
-<Table.Root>
-  <Table.Head><Table.Row><Table.Header>Token</Table.Header></Table.Row></Table.Head>
-  <Table.Body><Table.Row><Table.Cell>bg.panel</Table.Cell></Table.Row></Table.Body>
-</Table.Root>
+<Table
+  columns={[
+    { key: "token", header: "Token" },
+    { key: "value", header: "Value" },
+  ]}
+  rows={[{ token: "bg.panel", value: "#11161D" }]}
+/>
 ```
 
 ### Avatar
@@ -773,15 +1212,22 @@ import { Table } from 'forgekit-ui';
 - **ID**: `avatar`
 - **Category**: data-display
 - **Engine**: Ark UI Avatar
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Fallback`, `Image`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Fallback`, `Image`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `src`: `string` — Image source URL.
+  - `alt`: `string` — Accessible alt text for the avatar image.
+  - `name`: `string` — Person or workspace name used to auto-generate fallback initials.
+  - `fallback`: `ReactNode` — Explicit fallback node or initials displayed when image is unavailable.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Avatar dimensions scale.
+  - `onStatusChange`: `(status: "loaded" | "error") => void` — Callback fired when image load status changes.
 - **Summary**: User avatar with graceful initials fallback across sm, md, and lg sizes.
 
 ```tsx
 import { Avatar } from 'forgekit-ui';
 
-<Avatar.Root size="md"><Avatar.Fallback>DS</Avatar.Fallback></Avatar.Root>
+<Avatar name="Design System" size="md" />
 ```
 
 ### Progress
@@ -789,17 +1235,23 @@ import { Avatar } from 'forgekit-ui';
 - **ID**: `progress`
 - **Category**: data-display
 - **Engine**: Ark UI Progress
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `ValueText`, `Track`, `Range`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `ValueText`, `Track`, `Range`
 - **Variants**: `tone`: `"accent"` | `"warning"` | `"danger"`
+- **Props**:
+  - `value`: `number | null` — Controlled progress value (pass `null` for indeterminate state).
+  - `defaultValue`: `number | null` — Initial progress value for uncontrolled usage.
+  - `min`: `number` = `0` — Minimum value of the range.
+  - `max`: `number` = `100` — Maximum value of the range.
+  - `label`: `ReactNode` — Optional label displayed above the progress bar.
+  - `showValueText`: `boolean` = `true` — Whether to display the formatted percentage beside the label.
+  - `tone`: `"accent" | "warning" | "danger"` = `"accent"` — Fill tone for the progress indicator.
 - **Summary**: Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.
 
 ```tsx
 import { Progress } from 'forgekit-ui';
 
-<Progress.Root value={80} min={0} max={100}>
-  <Progress.Track><Progress.Range /></Progress.Track>
-</Progress.Root>
+<Progress label="Token Coverage" value={80} max={100} />
 ```
 
 ### Skeleton
@@ -807,9 +1259,12 @@ import { Progress } from 'forgekit-ui';
 - **ID**: `skeleton`
 - **Category**: data-display
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Skeleton`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Skeleton`
 - **Variants**: `height`: `"xs"` | `"sm"` | `"md"` | `"lg"`; `width`: `"full"` | `"half"` | `"quarter"`
+- **Props**:
+  - `height`: `"xs" | "sm" | "md" | "lg"` = `"sm"` — Visual style variant
+  - `width`: `"full" | "half" | "quarter"` = `"full"` — Visual style variant
 - **Summary**: Loading shimmer placeholder with composable height and width variants.
 
 ```tsx
@@ -823,9 +1278,12 @@ import { Skeleton } from 'forgekit-ui';
 - **ID**: `spinner`
 - **Category**: data-display
 - **Engine**: Panda cva
-- **Recipe Type**: `cva`
-- **Parts**: `Spinner`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Spinner`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `label`: `string`
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Visual style variant
 - **Summary**: Accessible status spinner using Panda keyframe rotation.
 
 ```tsx
@@ -839,18 +1297,26 @@ import { Spinner } from 'forgekit-ui';
 - **ID**: `splitter`
 - **Category**: data-display
 - **Engine**: Ark UI Splitter
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Panel`, `ResizeTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Panel`, `ResizeTrigger`
+- **Props**:
+  - `panels`: `readonly SplitterPanelItem[]` (required) — Ordered panels separated by draggable resize handles.
+  - `size`: `number[]` — Controlled panel percentage sizes.
+  - `defaultSize`: `number[]` — Initial panel percentage sizes.
+  - `onSizeChange`: `(size: number[]) => void` — Callback fired as panels resize.
+  - `orientation`: `"horizontal" | "vertical"` = `"horizontal"` — Split axis direction.
 - **Summary**: Pointer and keyboard resizable split-pane layout container.
 
 ```tsx
 import { Splitter } from 'forgekit-ui';
 
-<Splitter.Root panels={[{ id: 'a' }, { id: 'b' }]} defaultSize={[50, 50]}>
-  <Splitter.Panel id="a">Left</Splitter.Panel>
-  <Splitter.ResizeTrigger id="a:b" />
-  <Splitter.Panel id="b">Right</Splitter.Panel>
-</Splitter.Root>
+<Splitter
+  defaultSize={[50, 50]}
+  panels={[
+    { id: "tokens", content: "Semantic Token Config" },
+    { id: "output", content: "Compiled CSS Output" },
+  ]}
+/>
 ```
 
 ### Clipboard
@@ -858,16 +1324,23 @@ import { Splitter } from 'forgekit-ui';
 - **ID**: `clipboard`
 - **Category**: primitives
 - **Engine**: Ark UI Clipboard
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Indicator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `Trigger`, `Indicator`
+- **Props**:
+  - `value`: `string` — Controlled text value to copy to the clipboard.
+  - `defaultValue`: `string` — Uncontrolled initial value to copy.
+  - `label`: `ReactNode` — Optional label rendered above the control.
+  - `copyLabel`: `ReactNode` = `"Copy"` — Button label before copying.
+  - `copiedLabel`: `ReactNode` = `"Copied"` — Button label shown while copied state is active.
+  - `timeout`: `number` = `3000` — Duration in milliseconds before the copied state resets.
+  - `showInput`: `boolean` = `true` — Whether to show the read-only input field alongside the trigger button.
+  - `onStatusChange`: `(copied: boolean) => void` — Callback fired when copy status changes.
 - **Summary**: Copy-to-clipboard control with timed copied feedback indicator.
 
 ```tsx
 import { Clipboard } from 'forgekit-ui';
 
-<Clipboard.Root value="npm i @ark-ui/react @pandacss/dev">
-  <Clipboard.Control><Clipboard.Input readOnly /><Clipboard.Trigger>Copy</Clipboard.Trigger></Clipboard.Control>
-</Clipboard.Root>
+<Clipboard label="Install" value="npm i forgekit-ui @ark-ui/react" />
 ```
 
 ### SearchSelect
@@ -875,8 +1348,17 @@ import { Clipboard } from 'forgekit-ui';
 - **ID**: `search-select`
 - **Category**: forms
 - **Engine**: Ark Popover + Listbox
-- **Recipe Type**: `sva`
-- **Parts**: `SearchSelect`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `SearchSelect`
+- **Props**:
+  - `label`: `string` (required)
+  - `options`: `SearchSelectOption[]` (required)
+  - `value`: `string`
+  - `defaultValue`: `string`
+  - `onValueChange`: `(value: string | undefined) => void`
+  - `placeholder`: `string`
+  - `searchPlaceholder`: `string`
+  - `emptyText`: `string`
 - **Summary**: Button-triggered popover menu with internal search box, match highlighting, and clear action.
 
 ```tsx
@@ -890,14 +1372,27 @@ import { SearchSelect } from 'forgekit-ui';
 - **ID**: `tags-input`
 - **Category**: forms
 - **Engine**: Ark UI TagsInput
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Item`, `ItemPreview`, `ItemText`, `ItemDeleteTrigger`, `Input`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Item`, `ItemPreview`, `ItemText`, `ItemDeleteTrigger`, `Input`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the tag list.
+  - `value`: `string[]` — Controlled array of tag values.
+  - `defaultValue`: `string[]` — Uncontrolled initial tag values.
+  - `onValueChange`: `(value: string[]) => void` — Called whenever tags are added, edited, or removed.
+  - `placeholder`: `string` = `"Add tag..."` — Input placeholder text.
+  - `max`: `number` — Maximum number of tags allowed.
+  - `editable`: `boolean` = `true` — Allows inline editing of existing tags on double-click.
+  - `clearable`: `boolean` — Shows a Clear All trigger below the control.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `invalid`: `boolean` — Marks the control invalid.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Multi-tag chip input with keyboard creation, backspace removal, and inline edit.
 
 ```tsx
 import { TagsInput } from 'forgekit-ui';
 
-<TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>...</TagsInput.Root>
+<TagsInput label="Keywords" defaultValue={["ark-ui", "panda-v2"]} placeholder="Add tag..." />
 ```
 
 ### PasswordInput
@@ -905,17 +1400,27 @@ import { TagsInput } from 'forgekit-ui';
 - **ID**: `password-input`
 - **Category**: forms
 - **Engine**: Ark UI PasswordInput
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Input`, `VisibilityTrigger`, `Indicator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Input`, `VisibilityTrigger`, `Indicator`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the password field.
+  - `placeholder`: `string` = `"Enter password"` — Input placeholder text.
+  - `value`: `string` — Controlled input value.
+  - `defaultValue`: `string` — Uncontrolled default value.
+  - `onChange`: `ChangeEventHandler<HTMLInputElement>` — Input change handler.
+  - `autoComplete`: `"current-password" | "new-password"` — Native autocomplete hint (`current-password` | `new-password`).
+  - `disabled`: `boolean` — Disables user input.
+  - `invalid`: `boolean` — Marks the field invalid.
+  - `required`: `boolean` — Marks the field required.
+  - `name`: `string` — Form field name.
+  - `id`: `string` — Custom DOM id.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Accessible password field with show/hide visibility toggle.
 
 ```tsx
 import { PasswordInput } from 'forgekit-ui';
 
-<PasswordInput.Root>
-  <PasswordInput.Label>Token</PasswordInput.Label>
-  <PasswordInput.Control><PasswordInput.Input /><PasswordInput.VisibilityTrigger /></PasswordInput.Control>
-</PasswordInput.Root>
+<PasswordInput label="API Token" placeholder="Enter secret token" />
 ```
 
 ### FileUpload
@@ -923,14 +1428,25 @@ import { PasswordInput } from 'forgekit-ui';
 - **ID**: `file-upload`
 - **Category**: forms
 - **Engine**: Ark UI FileUpload
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Dropzone`, `Trigger`, `ItemGroup`, `Item`, `ItemName`, `ItemSizeText`, `ItemDeleteTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Dropzone`, `Trigger`, `ItemGroup`, `Item`, `ItemName`, `ItemSizeText`, `ItemDeleteTrigger`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the dropzone.
+  - `description`: `ReactNode` = `"Drag files here or click to browse"` — Helper copy displayed inside the dropzone.
+  - `triggerLabel`: `string` = `"Browse files"` — Label for the file picker button.
+  - `accept`: `string | Record<string, string[]>` — Accepted MIME types or extensions (e.g. `"image/*,.pdf"`).
+  - `maxFiles`: `number` = `5` — Maximum number of files accepted.
+  - `maxFileSize`: `number` — Maximum file size in bytes.
+  - `onFilesChange`: `(acceptedFiles: File[]) => void` — Called with accepted files whenever selection changes.
+  - `disabled`: `boolean` — Disables dropping and file selection.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Drag-and-drop file upload zone with accepted file list and delete actions.
 
 ```tsx
 import { FileUpload } from 'forgekit-ui';
 
-<FileUpload.Root maxFiles={3}><FileUpload.Dropzone><FileUpload.Trigger>Browse</FileUpload.Trigger></FileUpload.Dropzone></FileUpload.Root>
+<FileUpload label="Upload Theme JSON" maxFiles={3} accept={{ "application/json": [".json"] }} />
 ```
 
 ### ToggleGroup
@@ -938,14 +1454,31 @@ import { FileUpload } from 'forgekit-ui';
 - **ID**: `toggle-group`
 - **Category**: forms
 - **Engine**: Ark UI ToggleGroup
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Item`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Item`
+- **Props**:
+  - `items`: `ToggleGroupItemOption[]` (required) — Toggle items rendered inside the group.
+  - `value`: `string[]` — Controlled array of active toggle values.
+  - `defaultValue`: `string[]` — Uncontrolled initial active toggle values.
+  - `onValueChange`: `(value: string[]) => void` — Called with the updated array of pressed values.
+  - `multiple`: `boolean` = `false` — Allows pressing more than one item simultaneously.
+  - `deselectable`: `boolean` = `true` — Allows unpressing the last active item.
+  - `disabled`: `boolean` — Disables all items in the group.
+  - `className`: `string` — Additional Panda CSS class name.
+  - `aria-label`: `string` — Accessible group label.
 - **Summary**: Single or multi-select toolbar toggle buttons with pressed state styling.
 
 ```tsx
 import { ToggleGroup } from 'forgekit-ui';
 
-<ToggleGroup.Root defaultValue={['left']}><ToggleGroup.Item value="left">Left</ToggleGroup.Item></ToggleGroup.Root>
+<ToggleGroup
+  defaultValue={["left"]}
+  items={[
+    { value: "left", label: "Left" },
+    { value: "center", label: "Center" },
+    { value: "right", label: "Right" },
+  ]}
+/>
 ```
 
 ### Fieldset
@@ -953,14 +1486,24 @@ import { ToggleGroup } from 'forgekit-ui';
 - **ID**: `fieldset`
 - **Category**: forms
 - **Engine**: Ark UI Fieldset
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Legend`, `HelperText`, `ErrorText`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Legend`, `HelperText`, `ErrorText`
+- **Props**:
+  - `legend`: `ReactNode` — Group legend heading rendered inside the fieldset border.
+  - `helperText`: `ReactNode` — Supporting description shown below the legend.
+  - `errorText`: `ReactNode` — Validation error displayed when the fieldset is invalid.
+  - `invalid`: `boolean` — Marks all grouped controls invalid.
+  - `disabled`: `boolean` — Disables all grouped controls.
+  - `children`: `ReactNode` — Nested form fields and controls.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Semantic HTML fieldset and legend wrapper with shared helper and error messaging.
 
 ```tsx
 import { Fieldset } from 'forgekit-ui';
 
-<Fieldset.Root><Fieldset.Legend>Preset Metadata</Fieldset.Legend><Fieldset.HelperText>...</Fieldset.HelperText></Fieldset.Root>
+<Fieldset legend="Preset Metadata" helperText="Published with your npm package.">
+  <Field label="Package Name" defaultValue="forgekit-ui" />
+</Fieldset>
 ```
 
 ### Editable
@@ -968,14 +1511,26 @@ import { Fieldset } from 'forgekit-ui';
 - **ID**: `editable`
 - **Category**: forms
 - **Engine**: Ark UI Editable
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Area`, `Preview`, `Input`, `Control`, `EditTrigger`, `SubmitTrigger`, `CancelTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Area`, `Preview`, `Input`, `Control`, `EditTrigger`, `SubmitTrigger`, `CancelTrigger`
+- **Props**:
+  - `value`: `string` — Controlled text value.
+  - `defaultValue`: `string` — Initial text value for uncontrolled usage.
+  - `onValueChange`: `(value: string) => void` — Callback fired as the user types.
+  - `onValueCommit`: `(value: string) => void` — Callback fired when edits are submitted.
+  - `label`: `ReactNode` — Optional label above the inline-editable field.
+  - `placeholder`: `string` — Placeholder text when value is empty.
+  - `editLabel`: `ReactNode` = `"Edit"` — Edit button label.
+  - `submitLabel`: `ReactNode` = `"Save"` — Save button label.
+  - `cancelLabel`: `ReactNode` = `"Cancel"` — Cancel button label.
+  - `disabled`: `boolean` = `false` — Disables editing when true.
+  - `readOnly`: `boolean` = `false` — Prevents changes when true.
 - **Summary**: Inline click-to-edit text field with Save and Cancel triggers.
 
 ```tsx
 import { Editable } from 'forgekit-ui';
 
-<Editable.Root defaultValue="ForgeKit UI"><Editable.Area><Editable.Input /><Editable.Preview /></Editable.Area></Editable.Root>
+<Editable label="Project Title" defaultValue="ForgeKit UI" onValueCommit={handleSave} />
 ```
 
 ### AlertDialog
@@ -983,14 +1538,32 @@ import { Editable } from 'forgekit-ui';
 - **ID**: `alert-dialog`
 - **Category**: overlays
 - **Engine**: Ark UI Dialog
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `Footer`, `CancelTrigger`, `ActionTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Title`, `Description`, `Footer`, `CancelTrigger`, `ActionTrigger`
+- **Props**:
+  - `trigger`: `ReactNode` — Optional trigger label rendered inside `<AlertDialog.Trigger>`.
+  - `title`: `ReactNode` (required) — Alert confirmation heading.
+  - `description`: `ReactNode` — Explanation of the irreversible or destructive action.
+  - `children`: `ReactNode` — Optional additional body content.
+  - `cancelLabel`: `string` = `"Cancel"` — Cancel button label.
+  - `confirmLabel`: `string` = `"Confirm"` — Destructive confirm button label.
+  - `onConfirm`: `() => void` — Called when the user clicks the confirm action.
+  - `onCancel`: `() => void` — Called when the user clicks cancel.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
 - **Summary**: Destructive confirmation dialog enforcing role="alertdialog" and explicit user confirmation.
 
 ```tsx
 import { AlertDialog } from 'forgekit-ui';
 
-<AlertDialog.Root><AlertDialog.Trigger>Delete</AlertDialog.Trigger>...</AlertDialog.Root>
+<AlertDialog
+  trigger="Delete Project"
+  title="Delete workspace?"
+  description="This action cannot be undone."
+  actionLabel="Delete"
+  onConfirm={handleDelete}
+/>
 ```
 
 ### CommandPalette
@@ -998,8 +1571,14 @@ import { AlertDialog } from 'forgekit-ui';
 - **ID**: `command-palette`
 - **Category**: overlays
 - **Engine**: Ark Dialog + Listbox
-- **Recipe Type**: `sva`
-- **Parts**: `CommandPalette`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `CommandPalette`
+- **Props**:
+  - `actions`: `CommandPaletteAction[]` (required)
+  - `onSelectAction`: `(action: CommandPaletteAction) => void` (required)
+  - `triggerLabel`: `string`
+  - `open`: `boolean`
+  - `onOpenChange`: `(open: boolean) => void`
 - **Summary**: Searchable ⌘K command launcher with Highlight match indicators and keyboard navigation.
 
 ```tsx
@@ -1013,14 +1592,26 @@ import { CommandPalette } from 'forgekit-ui';
 - **ID**: `context-menu`
 - **Category**: overlays
 - **Engine**: Ark UI Menu
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `ContextTrigger`, `Positioner`, `Content`, `Item`, `CheckboxItem`, `RadioItemGroup`, `RadioItem`, `Separator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `ContextTrigger`, `Positioner`, `Content`, `Item`, `CheckboxItem`, `RadioItemGroup`, `RadioItem`, `Separator`
+- **Props**:
+  - `children`: `ReactNode` (required) — Right-click target surface content.
+  - `items`: `ContextMenuItemOption[]` (required) — Menu items displayed at the pointer coordinates on right-click.
+  - `onSelect`: `(value: string) => void` — Called with the selected item's `value`.
 - **Summary**: Right-click context menu supporting checkable and radio menu items.
 
 ```tsx
 import { ContextMenu } from 'forgekit-ui';
 
-<ContextMenu.Root><ContextMenu.ContextTrigger>Right-click</ContextMenu.ContextTrigger>...</ContextMenu.Root>
+<ContextMenu
+  items={[
+    { value: "inspect", label: "Inspect token" },
+    { value: "copy", label: "Copy value" },
+  ]}
+  onSelect={handleSelect}
+>
+  <div>Right-click this panel</div>
+</ContextMenu>
 ```
 
 ### Collapsible
@@ -1028,14 +1619,24 @@ import { ContextMenu } from 'forgekit-ui';
 - **ID**: `collapsible`
 - **Category**: navigation
 - **Engine**: Ark UI Collapsible
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Indicator`, `Content`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Indicator`, `Content`
+- **Props**:
+  - `trigger`: `ReactNode` (required) — Header button label or node that toggles the collapsible panel.
+  - `children`: `ReactNode` (required) — Collapsible panel body content.
+  - `open`: `boolean` — Controlled expanded state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial expanded state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever expanded state toggles.
+  - `disabled`: `boolean` — Disables expanding/collapsing.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Animated single-panel disclosure with smooth height transition and rotating chevron.
 
 ```tsx
 import { Collapsible } from 'forgekit-ui';
 
-<Collapsible.Root><Collapsible.Trigger>Details</Collapsible.Trigger><Collapsible.Content>...</Collapsible.Content></Collapsible.Root>
+<Collapsible trigger="Show Advanced Options">
+  <p>Zero-runtime Panda CSS extraction enabled.</p>
+</Collapsible>
 ```
 
 ### NavigationMenu
@@ -1043,14 +1644,24 @@ import { Collapsible } from 'forgekit-ui';
 - **ID**: `navigation-menu`
 - **Category**: navigation
 - **Engine**: Ark UI NavigationMenu
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `List`, `Item`, `Trigger`, `Content`, `Link`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `List`, `Item`, `Trigger`, `Content`, `Link`
+- **Props**:
+  - `items`: `NavigationMenuItemOption[]` (required) — Top-level navigation items (direct links or dropdown link panels).
+  - `value`: `string` — Controlled active menu item value.
+  - `onValueChange`: `(value: string) => void` — Called when active dropdown item changes.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Accessible top-bar dropdown navigation menu with keyboard arrow traversal.
 
 ```tsx
 import { NavigationMenu } from 'forgekit-ui';
 
-<NavigationMenu.Root><NavigationMenu.List><NavigationMenu.Item value="docs">...</NavigationMenu.Item></NavigationMenu.List></NavigationMenu.Root>
+<NavigationMenu
+  items={[
+    { value: "docs", label: "Docs", href: "#docs" },
+    { value: "blocks", label: "Blocks", href: "#blocks" },
+  ]}
+/>
 ```
 
 ### ScrollArea
@@ -1058,14 +1669,19 @@ import { NavigationMenu } from 'forgekit-ui';
 - **ID**: `scroll-area`
 - **Category**: data-display
 - **Engine**: Ark UI ScrollArea
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Viewport`, `Content`, `Scrollbar`, `Thumb`, `Corner`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Viewport`, `Content`, `Scrollbar`, `Thumb`, `Corner`
+- **Props**:
+  - `children`: `ReactNode` (required) — Scrollable body content.
+  - `orientation`: `"vertical" | "horizontal" | "both"` = `"vertical"` — Which scrollbars to render.
 - **Summary**: Cross-browser custom styled scroll container backed by Ark UI ScrollArea.
 
 ```tsx
 import { ScrollArea } from 'forgekit-ui';
 
-<ScrollArea.Root><ScrollArea.Viewport><ScrollArea.Content>...</ScrollArea.Content></ScrollArea.Viewport><ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar></ScrollArea.Root>
+<ScrollArea orientation="vertical">
+  <p>Scrollable token manifest...</p>
+</ScrollArea>
 ```
 
 ### Separator
@@ -1073,15 +1689,20 @@ import { ScrollArea } from 'forgekit-ui';
 - **ID**: `separator`
 - **Category**: primitives
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Line`, `Label`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Line`, `Label`
 - **Variants**: `orientation`: `"horizontal"` | `"vertical"`; `tone`: `"subtle"` | `"default"` | `"strong"`
+- **Props**:
+  - `orientation`: `"horizontal" | "vertical"` = `"horizontal"` — Axis orientation of the divider line.
+  - `tone`: `"subtle" | "default" | "strong"` = `"default"` — Border emphasis tone.
+  - `label`: `ReactNode` — Optional centered label rendered between two divider lines.
+  - `children`: `ReactNode` — Alternative centered label content.
 - **Summary**: Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.
 
 ```tsx
 import { Separator } from 'forgekit-ui';
 
-<Separator.Root tone="strong"><Separator.Line /><Separator.Label>Section</Separator.Label><Separator.Line /></Separator.Root>
+<Separator tone="strong" label="Section" />
 ```
 
 ### Toggle
@@ -1089,15 +1710,26 @@ import { Separator } from 'forgekit-ui';
 - **ID**: `toggle`
 - **Category**: primitives
 - **Engine**: Ark UI Toggle
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Indicator`, `Context`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Indicator`, `Context`
 - **Variants**: `variant`: `"outline"` | `"subtle"` | `"ghost"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `pressed`: `boolean` — Controlled pressed state.
+  - `defaultPressed`: `boolean` = `false` — Initial pressed state for uncontrolled usage.
+  - `onPressedChange`: `(pressed: boolean) => void` — Callback fired when the pressed state changes.
+  - `disabled`: `boolean` = `false` — Disables interaction when true.
+  - `variant`: `"outline" | "subtle" | "ghost"` = `"outline"` — Visual style variant.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Toggle height and padding scale.
+  - `pressedIndicator`: `ReactNode` — Optional indicator content rendered when pressed.
+  - `fallbackIndicator`: `ReactNode` — Optional indicator content rendered when unpressed.
+  - `ariaLabel`: `string` — Accessible label for icon-only toggles.
+  - `children`: `ReactNode` — Button content.
 - **Summary**: Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.
 
 ```tsx
 import { Toggle } from 'forgekit-ui';
 
-<Toggle.Root variant="outline" aria-label="Pin"><Toggle.Indicator>Pinned</Toggle.Indicator></Toggle.Root>
+<Toggle variant="outline" defaultPressed>Pinned</Toggle>
 ```
 
 ### QrCode
@@ -1105,15 +1737,22 @@ import { Toggle } from 'forgekit-ui';
 - **ID**: `qr-code`
 - **Category**: primitives
 - **Engine**: Ark UI QrCode
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Frame`, `Pattern`, `Overlay`, `DownloadTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Frame`, `Pattern`, `Overlay`, `DownloadTrigger`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `value`: `string` (required) — String or URL encoded into the QR code matrix.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Rendered QR frame dimensions.
+  - `encoding`: `ArkQrCode.RootProps["encoding"]` — Optional QR error-correction encoding options.
+  - `overlay`: `ReactNode` — Optional centered overlay badge or brand mark.
+  - `downloadFileName`: `string` — When set, renders a download trigger saving the QR code as a PNG with this filename.
+  - `downloadLabel`: `ReactNode` = `"Download PNG"` — Label for the optional download button.
 - **Summary**: Theme-adaptive SVG QR code generator with built-in SVG download trigger.
 
 ```tsx
 import { QrCode } from 'forgekit-ui';
 
-<QrCode.Root value="https://obsidian-ui.dev"><QrCode.Frame><QrCode.Pattern /></QrCode.Frame></QrCode.Root>
+<QrCode value="https://ui.forgekit.cloud" size="md" downloadFileName="forgekit-qr.png" />
 ```
 
 ### Listbox
@@ -1121,14 +1760,31 @@ import { QrCode } from 'forgekit-ui';
 - **ID**: `listbox`
 - **Category**: forms
 - **Engine**: Ark UI Listbox
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Input`, `Content`, `ItemGroup`, `ItemGroupLabel`, `Item`, `ItemText`, `ItemIndicator`, `Empty`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Input`, `Content`, `ItemGroup`, `ItemGroupLabel`, `Item`, `ItemText`, `ItemIndicator`, `Empty`
+- **Props**:
+  - `options`: `ListboxOption[]` (required) — Selectable listbox options.
+  - `label`: `ReactNode` — Visible label rendered above the listbox panel.
+  - `value`: `string[]` — Controlled selected option values.
+  - `defaultValue`: `string[]` — Uncontrolled initial selected option values.
+  - `onValueChange`: `(value: string[]) => void` — Called with the updated selected values array.
+  - `selectionMode`: `"single" | "multiple"` = `"single"` — Selection mode (`single` or `multiple`).
+  - `emptyText`: `string` = `"No items available."` — Message displayed when `options` is empty.
+  - `disabled`: `boolean` — Disables user selection.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Standalone accessible scrollable option list with grouped items and multi-select support.
 
 ```tsx
 import { Listbox } from 'forgekit-ui';
 
-<Listbox.Root collection={collection} selectionMode="multiple"><Listbox.Content>...</Listbox.Content></Listbox.Root>
+<Listbox
+  label="Environments"
+  selectionMode="multiple"
+  options={[
+    { label: "Production", value: "prod" },
+    { label: "Staging", value: "staging" },
+  ]}
+/>
 ```
 
 ### ColorPicker
@@ -1136,14 +1792,23 @@ import { Listbox } from 'forgekit-ui';
 - **ID**: `color-picker`
 - **Category**: forms
 - **Engine**: Ark UI ColorPicker
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Trigger`, `Positioner`, `Content`, `Area`, `AreaBackground`, `AreaThumb`, `ChannelSlider`, `ChannelInput`, `SwatchGroup`, `SwatchTrigger`, `Swatch`, `ValueSwatch`, `ValueText`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Trigger`, `Positioner`, `Content`, `Area`, `AreaBackground`, `AreaThumb`, `ChannelSlider`, `ChannelInput`, `SwatchGroup`, `SwatchTrigger`, `Swatch`, `ValueSwatch`, `ValueText`
+- **Props**:
+  - `value`: `string` — Controlled CSS/hex color string.
+  - `defaultValue`: `string` = `"#10B981"` — Initial CSS/hex color string for uncontrolled usage.
+  - `onValueChange`: `(hex: string) => void` — Callback fired when the selected color changes.
+  - `label`: `ReactNode` — Optional label displayed above the control.
+  - `swatches`: `readonly string[]` — Preset swatch hex colors displayed in the picker popover.
+  - `showInput`: `boolean` = `true` — Render the editable hex input alongside the swatch trigger.
+  - `disabled`: `boolean` = `false` — Disables interaction when true.
+  - `name`: `string` — Form field name for the hidden input.
 - **Summary**: Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.
 
 ```tsx
 import { ColorPicker } from 'forgekit-ui';
 
-<ColorPicker.Root defaultValue={parseColor('#10B981')}><ColorPicker.Control>...</ColorPicker.Control></ColorPicker.Root>
+<ColorPicker label="Accent Color" defaultValue="#10B981" onValueChange={setAccent} />
 ```
 
 ### RatingGroup
@@ -1151,14 +1816,25 @@ import { ColorPicker } from 'forgekit-ui';
 - **ID**: `rating-group`
 - **Category**: forms
 - **Engine**: Ark UI RatingGroup
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Item`, `Context`, `ItemContext`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Item`, `Context`, `ItemContext`, `HiddenInput`
+- **Props**:
+  - `label`: `ReactNode` — Label rendered above the star rating row.
+  - `count`: `number` = `5` — Total number of rating stars.
+  - `value`: `number` — Controlled numeric rating value.
+  - `defaultValue`: `number` = `0` — Uncontrolled initial rating value.
+  - `onValueChange`: `(value: number) => void` — Called when the rating value changes.
+  - `allowHalf`: `boolean` — Enables half-star increments.
+  - `disabled`: `boolean` — Disables user interaction.
+  - `readOnly`: `boolean` — Displays the rating without allowing edits.
+  - `name`: `string` — Form field name.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Keyboard-navigable star rating input with accessible radio semantics and highlight state.
 
 ```tsx
 import { RatingGroup } from 'forgekit-ui';
 
-<RatingGroup.Root count={5} defaultValue={4}><RatingGroup.Control>...</RatingGroup.Control></RatingGroup.Root>
+<RatingGroup label="Component Quality" count={5} defaultValue={4} />
 ```
 
 ### FloatingPanel
@@ -1166,14 +1842,25 @@ import { RatingGroup } from 'forgekit-ui';
 - **ID**: `floating-panel`
 - **Category**: overlays
 - **Engine**: Ark UI FloatingPanel
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Header`, `DragTrigger`, `Title`, `Control`, `StageTrigger`, `CloseTrigger`, `Body`, `ResizeTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Positioner`, `Content`, `Header`, `DragTrigger`, `Title`, `Control`, `StageTrigger`, `CloseTrigger`, `Body`, `ResizeTrigger`
+- **Props**:
+  - `trigger`: `ReactNode` — Trigger label or element to open the floating panel.
+  - `title`: `ReactNode` (required) — Panel title rendered in the draggable header bar.
+  - `children`: `ReactNode` — Panel body content.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state changes.
+  - `draggable`: `boolean` = `true` — Enables dragging via the header handle.
+  - `resizable`: `boolean` = `true` — Enables corner and edge resize handles.
 - **Summary**: Draggable, resizable floating inspector window with minimize, maximize, and close stages.
 
 ```tsx
 import { FloatingPanel } from 'forgekit-ui';
 
-<FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}><FloatingPanel.Trigger>Inspect</FloatingPanel.Trigger>...</FloatingPanel.Root>
+<FloatingPanel trigger="Open Inspector" title="Token Inspector">
+  <p>Drag or resize this floating panel.</p>
+</FloatingPanel>
 ```
 
 ### Banner
@@ -1181,15 +1868,23 @@ import { FloatingPanel } from 'forgekit-ui';
 - **ID**: `banner`
 - **Category**: overlays
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`, `Actions`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Icon`, `Content`, `Title`, `Description`, `Actions`, `CloseTrigger`
 - **Variants**: `tone`: `"neutral"` | `"info"` | `"success"` | `"warning"` | `"danger"`
+- **Props**:
+  - `title`: `ReactNode` — Short banner headline.
+  - `description`: `ReactNode` — Supporting inline description.
+  - `tone`: `BannerTone` = `"info"` — Visual severity tone.
+  - `icon`: `ReactNode | null` — Custom leading icon; pass `null` to omit.
+  - `actions`: `ReactNode` — Action buttons or links pinned to the trailing edge.
+  - `onDismiss`: `() => void` — When provided, renders a dismiss button that invokes this callback.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Full-width system announcement strip with five semantic tones and dismissible action slot.
 
 ```tsx
 import { Banner } from 'forgekit-ui';
 
-<Banner.Root tone="success"><Banner.Content><Banner.Title>v2 Ready</Banner.Title></Banner.Content></Banner.Root>
+<Banner tone="success" title="ForgeKit v1 Ready" description="Typed presets and prop-driven blocks." dismissible />
 ```
 
 ### Breadcrumb
@@ -1197,14 +1892,25 @@ import { Banner } from 'forgekit-ui';
 - **ID**: `breadcrumb`
 - **Category**: navigation
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `List`, `Item`, `Link`, `Separator`, `CurrentPage`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `List`, `Item`, `Link`, `Separator`, `CurrentPage`
+- **Props**:
+  - `items`: `BreadcrumbItemOption[]` (required) — Ordered breadcrumb trail; the last item renders as `aria-current="page"`.
+  - `separator`: `ReactNode` — Custom separator node between items; defaults to a chevron icon.
+  - `aria-label`: `string` = `"Breadcrumb"` — Accessible landmark label.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Semantic navigation trail with aria-current page indicator and chevron separators.
 
 ```tsx
 import { Breadcrumb } from 'forgekit-ui';
 
-<Breadcrumb.Root aria-label="Breadcrumb"><Breadcrumb.List>...</Breadcrumb.List></Breadcrumb.Root>
+<Breadcrumb
+  items={[
+    { label: "Docs", href: "#docs" },
+    { label: "Components", href: "#components" },
+    { label: "Breadcrumb" },
+  ]}
+/>
 ```
 
 ### Toc
@@ -1212,14 +1918,24 @@ import { Breadcrumb } from 'forgekit-ui';
 - **ID**: `toc`
 - **Category**: navigation
 - **Engine**: Ark UI Toc
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Nav`, `Title`, `List`, `Item`, `Link`, `Indicator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Nav`, `Title`, `List`, `Item`, `Link`, `Indicator`
+- **Props**:
+  - `items`: `TocItemOption[]` (required) — Heading anchors tracked by scrollspy.
+  - `title`: `ReactNode` = `"On this page"` — Section heading rendered above the outline.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Active-heading Table of Contents navigator with depth indentation and focus indicator.
 
 ```tsx
 import { Toc } from 'forgekit-ui';
 
-<Toc.Root items={headings}><Toc.Nav><Toc.Title>On This Page</Toc.Title><Toc.List>...</Toc.List></Toc.Nav></Toc.Root>
+<Toc
+  title="On This Page"
+  items={[
+    { value: "overview", label: "Overview", depth: 2 },
+    { value: "props", label: "Props API", depth: 2 },
+  ]}
+/>
 ```
 
 ### Stat
@@ -1227,15 +1943,23 @@ import { Toc } from 'forgekit-ui';
 - **ID**: `stat`
 - **Category**: data-display
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `ValueRow`, `ValueText`, `Unit`, `HelpText`, `Trend`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `ValueRow`, `ValueText`, `Unit`, `HelpText`, `Trend`
 - **Variants**: `variant`: `"outline"` | `"subtle"`
+- **Props**:
+  - `label`: `ReactNode` (required) — Metric label shown above the value.
+  - `value`: `ReactNode` (required) — Primary metric value.
+  - `unit`: `ReactNode` — Optional unit suffix beside the value (e.g. "ms", "%").
+  - `trend`: `ReactNode` — Optional trend badge text (e.g. "+12.4%").
+  - `trendDirection`: `"up" | "down" | "neutral"` = `"neutral"` — Semantic direction styling for the trend badge.
+  - `helpText`: `ReactNode` — Optional supporting footnote below the value.
+  - `variant`: `"outline" | "subtle"` = `"outline"` — Surface style variant.
 - **Summary**: KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.
 
 ```tsx
 import { Stat } from 'forgekit-ui';
 
-<Stat.Root><Stat.Label>Components</Stat.Label><Stat.ValueRow><Stat.ValueText>70</Stat.ValueText></Stat.ValueRow></Stat.Root>
+<Stat label="Components" value="85" trend="+12%" trendDirection="up" helpText="Ark UI v5 + Panda v2" />
 ```
 
 ### EmptyState
@@ -1243,15 +1967,26 @@ import { Stat } from 'forgekit-ui';
 - **ID**: `empty-state`
 - **Category**: data-display
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Icon`, `Title`, `Description`, `Actions`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Icon`, `Title`, `Description`, `Actions`
 - **Variants**: `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `title`: `ReactNode` (required) — Primary empty-state heading.
+  - `description`: `ReactNode` — Optional supporting explanation text.
+  - `icon`: `ReactNode` — Optional leading icon rendered inside the bordered badge.
+  - `actions`: `ReactNode` — Optional action buttons rendered below the description.
+  - `children`: `ReactNode` — Alternative action children when `actions` is omitted.
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Padding and heading size scale.
 - **Summary**: Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.
 
 ```tsx
 import { EmptyState } from 'forgekit-ui';
 
-<EmptyState.Root size="md"><EmptyState.Title>No presets yet</EmptyState.Title><EmptyState.Actions>...</EmptyState.Actions></EmptyState.Root>
+<EmptyState
+  title="No presets yet"
+  description="Create a semantic token preset to get started."
+  actions={<Button size="sm">Create Preset</Button>}
+/>
 ```
 
 ### Carousel
@@ -1259,14 +1994,29 @@ import { EmptyState } from 'forgekit-ui';
 - **ID**: `carousel`
 - **Category**: data-display
 - **Engine**: Ark UI Carousel
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Control`, `PrevTrigger`, `NextTrigger`, `IndicatorGroup`, `Indicator`, `ItemGroup`, `Item`, `ProgressText`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Control`, `PrevTrigger`, `NextTrigger`, `IndicatorGroup`, `Indicator`, `ItemGroup`, `Item`, `ProgressText`
+- **Props**:
+  - `slides`: `readonly CarouselSlide[]` (required) — Slides rendered inside the carousel track.
+  - `page`: `number` — Controlled active slide index.
+  - `defaultPage`: `number` = `0` — Initial active slide index.
+  - `onPageChange`: `(page: number) => void` — Callback fired when the active slide changes.
+  - `loop`: `boolean` = `false` — Loop continuously past first and last slides.
+  - `showIndicators`: `boolean` = `true` — Render dot indicators between controls.
+  - `showControls`: `boolean` = `true` — Render previous/next navigation controls.
+  - `prevLabel`: `ReactNode` = `"Prev"` — Previous button label.
+  - `nextLabel`: `ReactNode` = `"Next"` — Next button label.
 - **Summary**: Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.
 
 ```tsx
 import { Carousel } from 'forgekit-ui';
 
-<Carousel.Root slideCount={3}><Carousel.ItemGroup>...</Carousel.ItemGroup><Carousel.Control>...</Carousel.Control></Carousel.Root>
+<Carousel
+  slides={[
+    { id: "1", content: <div>Zero-Runtime Extraction</div> },
+    { id: "2", content: <div>Zag.js State Machines</div> },
+  ]}
+/>
 ```
 
 ### JsonTreeView
@@ -1274,14 +2024,17 @@ import { Carousel } from 'forgekit-ui';
 - **ID**: `json-tree-view`
 - **Category**: data-display
 - **Engine**: Ark UI JsonTreeView
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Tree`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Tree`
+- **Props**:
+  - `data`: `unknown` (required) — JSON-serializable object, array, or primitive to inspect.
+  - `defaultExpandedDepth`: `number` = `2` — Initial branch expansion depth.
 - **Summary**: Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.
 
 ```tsx
 import { JsonTreeView } from 'forgekit-ui';
 
-<JsonTreeView.Root data={tokens} defaultExpandedDepth={2}><JsonTreeView.Tree /></JsonTreeView.Root>
+<JsonTreeView data={{ preset: "forgekit", strict: true }} defaultExpandedDepth={2} />
 ```
 
 ### DownloadTrigger
@@ -1289,9 +2042,12 @@ import { JsonTreeView } from 'forgekit-ui';
 - **ID**: `download-trigger`
 - **Category**: primitives
 - **Engine**: Ark UI DownloadTrigger
-- **Recipe Type**: `cva`
-- **Parts**: `DownloadTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `DownloadTrigger`
 - **Variants**: `variant`: `"solid"` | `"outline"` | `"ghost"`; `size`: `"sm"` | `"md"` | `"lg"`
+- **Props**:
+  - `variant`: `"solid" | "outline" | "ghost"` = `"outline"` — Visual style variant
+  - `size`: `"sm" | "md" | "lg"` = `"md"` — Visual style variant
 - **Summary**: One-click client-side file export trigger supporting strings, Blobs, and lazy async generators.
 
 ```tsx
@@ -1305,14 +2061,20 @@ import { DownloadTrigger } from 'forgekit-ui';
 - **ID**: `swap`
 - **Category**: primitives
 - **Engine**: Ark UI Swap
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Indicator`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Indicator`
+- **Props**:
+  - `swap`: `boolean` (required) — Controls whether `onContent` (true) or `offContent` (false) is active.
+  - `onContent`: `ReactNode` (required) — Content displayed when `swap` is true.
+  - `offContent`: `ReactNode` (required) — Content displayed when `swap` is false.
+  - `lazyMount`: `boolean` = `false` — Defer mounting inactive content until first shown.
+  - `unmountOnExit`: `boolean` = `false` — Unmount inactive content after transition completes.
 - **Summary**: Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.
 
 ```tsx
 import { Swap } from 'forgekit-ui';
 
-<Swap.Root swap={active}><Swap.Indicator type="on">...</Swap.Indicator><Swap.Indicator type="off">...</Swap.Indicator></Swap.Root>
+<Swap swap={isDark} onContent={<Moon size={16} />} offContent={<Sun size={16} />} />
 ```
 
 ### Status
@@ -1320,15 +2082,21 @@ import { Swap } from 'forgekit-ui';
 - **ID**: `status`
 - **Category**: primitives
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Dot`, `Pulse`, `Label`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Dot`, `Pulse`, `Label`
 - **Variants**: `tone`: `"neutral"` | `"emerald"` | `"amber"` | `"crimson"`; `size`: `"sm"` | `"md"`
+- **Props**:
+  - `label`: `ReactNode` — Status text displayed beside the indicator dot.
+  - `children`: `ReactNode` — Alternative label children.
+  - `tone`: `"neutral" | "emerald" | "amber" | "crimson"` = `"emerald"` — Semantic status color tone.
+  - `size`: `"sm" | "md"` = `"md"` — Indicator dot and label size scale.
+  - `pulse`: `boolean` = `false` — Enables a pulsing outer ring on the status dot.
 - **Summary**: Live presence and system health indicator dot with optional pulsing ring and semantic tones.
 
 ```tsx
 import { Status } from 'forgekit-ui';
 
-<Status.Root tone="emerald"><Status.Dot><Status.Pulse /></Status.Dot><Status.Label>Operational</Status.Label></Status.Root>
+<Status tone="emerald" pulse label="All Systems Operational" />
 ```
 
 ### AngleSlider
@@ -1336,14 +2104,24 @@ import { Status } from 'forgekit-ui';
 - **ID**: `angle-slider`
 - **Category**: forms
 - **Engine**: Ark UI AngleSlider
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Thumb`, `MarkerGroup`, `Marker`, `ValueText`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Thumb`, `MarkerGroup`, `Marker`, `ValueText`, `HiddenInput`
+- **Props**:
+  - `value`: `number` — Controlled angle value in degrees (0-360).
+  - `defaultValue`: `number` = `0` — Initial angle in degrees for uncontrolled usage.
+  - `onValueChange`: `(value: number) => void` — Callback fired when the angle changes.
+  - `step`: `number` = `1` — Increment step in degrees.
+  - `label`: `ReactNode` — Optional label displayed above the dial.
+  - `markers`: `readonly number[]` = `[0, 45, 90, 135, 180, 225, 270, 315]` — Tick marker degree positions rendered around the dial.
+  - `showValueText`: `boolean` = `true` — Render the degree value text below the dial.
+  - `disabled`: `boolean` = `false` — Disables interaction when true.
+  - `name`: `string` — Form field name for the hidden input.
 - **Summary**: Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.
 
 ```tsx
 import { AngleSlider } from 'forgekit-ui';
 
-<AngleSlider.Root defaultValue={45}><AngleSlider.Control><AngleSlider.Thumb /></AngleSlider.Control><AngleSlider.ValueText /></AngleSlider.Root>
+<AngleSlider label="Gradient Angle" defaultValue={45} onValueChange={setAngle} />
 ```
 
 ### DateInput
@@ -1351,14 +2129,23 @@ import { AngleSlider } from 'forgekit-ui';
 - **ID**: `date-input`
 - **Category**: forms
 - **Engine**: Ark UI DateInput
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `SegmentGroup`, `Segment`, `Context`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `SegmentGroup`, `Segment`, `Context`, `HiddenInput`
+- **Props**:
+  - `value`: `ArkDateInput.RootProps["value"]` — Controlled date value array (Ark UI DateValue[]).
+  - `defaultValue`: `ArkDateInput.RootProps["defaultValue"]` — Initial date value array for uncontrolled usage.
+  - `onValueChange`: `(value: ArkDateInput.RootProps["value"]) => void` — Callback fired when the segmented date value changes.
+  - `locale`: `string` = `"en-US"` — BCP 47 locale controlling segment ordering and formatting.
+  - `label`: `ReactNode` — Optional label displayed above the segmented date input.
+  - `disabled`: `boolean` = `false` — Disables editing when true.
+  - `readOnly`: `boolean` = `false` — Marks the date input read-only when true.
+  - `name`: `string` — Form field name for the hidden input.
 - **Summary**: Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.
 
 ```tsx
 import { DateInput } from 'forgekit-ui';
 
-<DateInput.Root><DateInput.Control><DateInput.SegmentGroup>...</DateInput.SegmentGroup></DateInput.Control></DateInput.Root>
+<DateInput label="Release Freeze Date" locale="en-US" />
 ```
 
 ### SignaturePad
@@ -1366,14 +2153,22 @@ import { DateInput } from 'forgekit-ui';
 - **ID**: `signature-pad`
 - **Category**: forms
 - **Engine**: Ark UI SignaturePad
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Label`, `Control`, `Segment`, `Guide`, `ClearTrigger`, `HiddenInput`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Label`, `Control`, `Segment`, `Guide`, `ClearTrigger`, `HiddenInput`
+- **Props**:
+  - `label`: `ReactNode` — Optional label above the drawing pad.
+  - `clearLabel`: `string` = `"Clear"` — Label for the clear button.
+  - `showGuide`: `boolean` = `true` — Show the horizontal dashed signature guide line.
+  - `disabled`: `boolean` = `false` — Disables drawing when true.
+  - `readOnly`: `boolean` = `false` — Prevents drawing edits when true.
+  - `name`: `string` — Form field name for the hidden input.
+  - `onDrawEnd`: `(paths: string[]) => void` — Callback fired after a stroke completes with SVG path data.
 - **Summary**: Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.
 
 ```tsx
 import { SignaturePad } from 'forgekit-ui';
 
-<SignaturePad.Root><SignaturePad.Control><SignaturePad.Segment /><SignaturePad.Guide /><SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger></SignaturePad.Control></SignaturePad.Root>
+<SignaturePad label="Design Sign-Off" onDrawEnd={setPaths} />
 ```
 
 ### ImageCropper
@@ -1381,14 +2176,23 @@ import { SignaturePad } from 'forgekit-ui';
 - **ID**: `image-cropper`
 - **Category**: forms
 - **Engine**: Ark UI ImageCropper
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Viewport`, `Image`, `Selection`, `Grid`, `Handle`, `Context`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Viewport`, `Image`, `Selection`, `Grid`, `Handle`, `Context`
+- **Props**:
+  - `src`: `string` (required) — Image source URL to crop.
+  - `alt`: `string` = `""` — Accessible alt description for the image.
+  - `aspectRatio`: `number` — Optional locked aspect ratio (width / height).
+  - `zoom`: `number` — Controlled zoom multiplier.
+  - `defaultZoom`: `number` = `1` — Initial zoom multiplier.
+  - `onZoomChange`: `(zoom: number) => void` — Callback fired when zoom level changes.
+  - `cropShape`: `"rectangle" | "circle"` = `"rectangle"` — Shape of the crop selection window.
+  - `showGrid`: `boolean` = `true` — Render rule-of-thirds overlay grid lines.
 - **Summary**: Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.
 
 ```tsx
 import { ImageCropper } from 'forgekit-ui';
 
-<ImageCropper.Root><ImageCropper.Viewport><ImageCropper.Image src="..." /><ImageCropper.Selection>...</ImageCropper.Selection></ImageCropper.Viewport></ImageCropper.Root>
+<ImageCropper src="/cover.png" alt="Cover asset" aspectRatio={16 / 9} />
 ```
 
 ### Tour
@@ -1396,14 +2200,17 @@ import { ImageCropper } from 'forgekit-ui';
 - **ID**: `tour`
 - **Category**: overlays
 - **Engine**: Ark UI Tour
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Backdrop`, `Spotlight`, `Positioner`, `Content`, `Arrow`, `ArrowTip`, `Title`, `Description`, `ProgressText`, `Control`, `Actions`, `ActionTrigger`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Backdrop`, `Spotlight`, `Positioner`, `Content`, `Arrow`, `ArrowTip`, `Title`, `Description`, `ProgressText`, `Control`, `Actions`, `ActionTrigger`, `CloseTrigger`
+- **Props**:
+  - `tour`: `UseTourReturn` (required) — Tour controller returned by `useTour({ steps })`.
 - **Summary**: Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.
 
 ```tsx
 import { Tour } from 'forgekit-ui';
 
-<Tour.Root tour={tour}><Tour.Backdrop /><Tour.Spotlight /><Tour.Positioner><Tour.Content>...</Tour.Content></Tour.Positioner></Tour.Root>
+const tour = useTour({ steps })
+<Tour tour={tour} />
 ```
 
 ### Sheet
@@ -1411,14 +2218,27 @@ import { Tour } from 'forgekit-ui';
 - **ID**: `sheet`
 - **Category**: overlays
 - **Engine**: Ark UI Dialog
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Trigger`, `Backdrop`, `Positioner`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `CloseTrigger`
+- **Props**:
+  - `trigger`: `ReactNode` — Optional trigger content rendered inside `<Sheet.Trigger>`.
+  - `title`: `ReactNode` — Bottom sheet heading.
+  - `description`: `ReactNode` — Bottom sheet subtitle.
+  - `children`: `ReactNode` — Sheet body content.
+  - `footer`: `ReactNode` — Optional footer bar actions.
+  - `showHandle`: `boolean` = `true` — Renders the top grabber pill handle.
+  - `showCloseButton`: `boolean` = `true` — Renders the close button in the top-right corner.
+  - `open`: `boolean` — Controlled open state.
+  - `defaultOpen`: `boolean` — Uncontrolled initial open state.
+  - `onOpenChange`: `(open: boolean) => void` — Called whenever open state toggles.
 - **Summary**: Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.
 
 ```tsx
 import { Sheet } from 'forgekit-ui';
 
-<Sheet.Root><Sheet.Trigger>Open Sheet</Sheet.Trigger><Sheet.Backdrop /><Sheet.Positioner><Sheet.Content><Sheet.Handle />...</Sheet.Content></Sheet.Positioner></Sheet.Root>
+<Sheet trigger="Open Sheet" title="Quick Filters">
+  <p>Filter components by category or engine.</p>
+</Sheet>
 ```
 
 ### ActionBar
@@ -1426,14 +2246,24 @@ import { Sheet } from 'forgekit-ui';
 - **ID**: `action-bar`
 - **Category**: navigation
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `SelectionBadge`, `Separator`, `Actions`, `CloseTrigger`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `SelectionBadge`, `Separator`, `Actions`, `CloseTrigger`
+- **Props**:
+  - `selectionLabel`: `ReactNode` (required) — Number of selected records (or custom selection label).
+  - `children`: `ReactNode` (required) — Bulk action buttons rendered inside the action bar.
+  - `open`: `boolean` = `true` — Controls visibility; returns `null` when `false`.
+  - `onClose`: `() => void` — Callback invoked when the clear-selection close button is clicked.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.
 
 ```tsx
 import { ActionBar } from 'forgekit-ui';
 
-<ActionBar.Root role="toolbar"><ActionBar.SelectionBadge>3 selected</ActionBar.SelectionBadge><ActionBar.Actions>...</ActionBar.Actions></ActionBar.Root>
+<ActionBar
+  selectionText="3 selected"
+  actions={<Button size="sm" variant="danger">Delete</Button>}
+  onClose={clearSelection}
+/>
 ```
 
 ### SidebarNav
@@ -1441,14 +2271,31 @@ import { ActionBar } from 'forgekit-ui';
 - **ID**: `sidebar-nav`
 - **Category**: navigation
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Group`, `GroupLabel`, `List`, `Item`, `Link`, `Badge`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Group`, `GroupLabel`, `List`, `Item`, `Link`, `Badge`
+- **Props**:
+  - `groups`: `SidebarNavGroupOption[]` (required) — Grouped sidebar navigation sections.
+  - `activeId`: `string` — Active item id; sets `aria-current="page"` on the matching link.
+  - `onSelect`: `(id: string, event: MouseEvent<HTMLAnchorElement>) => void` — Called with the item id when any link is clicked.
+  - `aria-label`: `string` = `"Sidebar navigation"` — Accessible navigation label.
+  - `className`: `string` — Additional Panda CSS class name.
 - **Summary**: Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.
 
 ```tsx
 import { SidebarNav } from 'forgekit-ui';
 
-<SidebarNav.Root><SidebarNav.Group><SidebarNav.GroupLabel>Studio</SidebarNav.GroupLabel><SidebarNav.List>...</SidebarNav.List></SidebarNav.Group></SidebarNav.Root>
+<SidebarNav
+  activeValue="overview"
+  groups={[
+    {
+      label: "Workspace",
+      items: [
+        { value: "overview", label: "Overview" },
+        { value: "tokens", label: "Tokens", badge: "48" },
+      ],
+    },
+  ]}
+/>
 ```
 
 ### Timer
@@ -1456,14 +2303,22 @@ import { SidebarNav } from 'forgekit-ui';
 - **ID**: `timer`
 - **Category**: data-display
 - **Engine**: Ark UI Timer
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Area`, `Item`, `Separator`, `Control`, `ActionTrigger`, `Context`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Area`, `Item`, `Separator`, `Control`, `ActionTrigger`, `Context`
+- **Props**:
+  - `countdown`: `boolean` = `false` — Count down instead of up.
+  - `startMs`: `number` = `0` — Starting time in milliseconds.
+  - `targetMs`: `number` — Optional target completion time in milliseconds.
+  - `autoStart`: `boolean` = `false` — Start ticking immediately on mount.
+  - `showHours`: `boolean` = `false` — Include hours segment before minutes and seconds.
+  - `showControls`: `boolean` = `true` — Render Start/Pause/Resume/Reset action controls.
+  - `onComplete`: `() => void` — Callback fired when timer reaches its target.
 - **Summary**: Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.
 
 ```tsx
 import { Timer } from 'forgekit-ui';
 
-<Timer.Root countdown startMs={60000}><Timer.Area><Timer.Item type="minutes" /><Timer.Separator>:</Timer.Separator><Timer.Item type="seconds" /></Timer.Area></Timer.Root>
+<Timer countdown startMs={90_000} showControls />
 ```
 
 ### Marquee
@@ -1471,14 +2326,19 @@ import { Timer } from 'forgekit-ui';
 - **ID**: `marquee`
 - **Category**: data-display
 - **Engine**: Ark UI Marquee
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Viewport`, `Content`, `Item`, `Edge`, `Context`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Viewport`, `Content`, `Item`, `Edge`, `Context`
+- **Props**:
+  - `items`: `readonly ReactNode[]` (required) — Items scrolled continuously across the marquee viewport.
+  - `pauseOnInteraction`: `boolean` = `true` — Pause scrolling while hovered or focused.
+  - `reverse`: `boolean` = `false` — Reverse scroll direction.
+  - `showEdges`: `boolean` = `true` — Render gradient fade edges on both ends.
 - **Summary**: Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.
 
 ```tsx
 import { Marquee } from 'forgekit-ui';
 
-<Marquee.Root pauseOnInteraction><Marquee.Edge side="start" /><Marquee.Viewport><Marquee.Content>...</Marquee.Content></Marquee.Viewport><Marquee.Edge side="end" /></Marquee.Root>
+<Marquee items={["bg.canvas", "bg.panel", "fg.strong", "accent.default"]} pauseOnInteraction />
 ```
 
 ### Timeline
@@ -1486,13 +2346,19 @@ import { Marquee } from 'forgekit-ui';
 - **ID**: `timeline`
 - **Category**: data-display
 - **Engine**: Panda sva
-- **Recipe Type**: `sva`
-- **Parts**: `Root`, `Item`, `Connector`, `Line`, `Indicator`, `Content`, `Title`, `Description`, `Meta`
+- **Callable Prop API**: `true`
+- **Compound Parts**: `Root`, `Item`, `Connector`, `Line`, `Indicator`, `Content`, `Title`, `Description`, `Meta`
+- **Props**:
+  - `items`: `readonly TimelineItemData[]` (required) — Chronological timeline entries.
 - **Summary**: Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.
 
 ```tsx
 import { Timeline } from 'forgekit-ui';
 
-<Timeline.Root><Timeline.Item><Timeline.Connector><Timeline.Indicator /><Timeline.Line /></Timeline.Connector><Timeline.Content>...</Timeline.Content></Timeline.Item></Timeline.Root>
+<Timeline
+  items={[
+    { title: "Published forgekit-ui", description: "Typed Panda v2 preset", meta: "2m ago", tone: "emerald" },
+  ]}
+/>
 ```
 

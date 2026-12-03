@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
-import type { CollectionItem } from "@ark-ui/react/collection";
-import { Select as ArkSelect, createListCollection } from "@ark-ui/react/select";
-import { cx, sva } from "styled-system/css";
-import { createSlotRecipeContext } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { useMemo, type ReactNode } from "react"
+import type { CollectionItem } from "@ark-ui/react/collection"
+import { Select as ArkSelect, createListCollection } from "@ark-ui/react/select"
+import { Check, ChevronDown, X } from "lucide-react"
+import { css, cx, sva } from "styled-system/css"
+import { createSlotRecipeContext } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const selectRecipe = sva({
   slots: [
@@ -118,48 +119,155 @@ export const selectRecipe = sva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(selectRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
+
+const { withRootProvider, withContext } = createSlotRecipeContext(selectRecipe)
 
 function SlotScope({ children }: { children?: ReactNode }) {
-  return <>{children}</>;
+  return <>{children}</>
 }
 
-const StyleProvider = withRootProvider(SlotScope);
+const StyleProvider = withRootProvider(SlotScope)
 
 export type SelectRootProps<T extends CollectionItem = CollectionItem> = NoInlineStyle<
   ArkSelect.RootProps<T>
 > & {
-  size?: "sm" | "md" | "lg";
-};
+  size?: "sm" | "md" | "lg"
+}
 
 function Root<T extends CollectionItem>({ className, size, ...props }: SelectRootProps<T>) {
-  const classes = selectRecipe({ size });
+  const classes = selectRecipe({ size })
   return (
     <StyleProvider size={size}>
       <ArkSelect.Root<T> className={cx(classes.root, className)} {...props} />
     </StyleProvider>
-  );
+  )
 }
 
-const Label = withContext(ArkSelect.Label, "label");
-const Control = withContext(ArkSelect.Control, "control");
-const Trigger = withContext(ArkSelect.Trigger, "trigger");
-const ValueText = withContext(ArkSelect.ValueText, "valueText");
-const ClearTrigger = withContext(ArkSelect.ClearTrigger, "clearTrigger");
-const Indicator = withContext(ArkSelect.Indicator, "indicator");
-const Positioner = withContext(ArkSelect.Positioner, "positioner");
-const Content = withContext(ArkSelect.Content, "content");
-const ItemGroup = withContext(ArkSelect.ItemGroup, "itemGroup");
-const ItemGroupLabel = withContext(ArkSelect.ItemGroupLabel, "itemGroupLabel");
-const Item = withContext(ArkSelect.Item, "item");
-const ItemText = withContext(ArkSelect.ItemText, "itemText");
-const ItemIndicator = withContext(ArkSelect.ItemIndicator, "itemIndicator");
+const Label = withContext(ArkSelect.Label, "label")
+const Control = withContext(ArkSelect.Control, "control")
+const Trigger = withContext(ArkSelect.Trigger, "trigger")
+const ValueText = withContext(ArkSelect.ValueText, "valueText")
+const ClearTrigger = withContext(ArkSelect.ClearTrigger, "clearTrigger")
+const Indicator = withContext(ArkSelect.Indicator, "indicator")
+const Positioner = withContext(ArkSelect.Positioner, "positioner")
+const Content = withContext(ArkSelect.Content, "content")
+const ItemGroup = withContext(ArkSelect.ItemGroup, "itemGroup")
+const ItemGroupLabel = withContext(ArkSelect.ItemGroupLabel, "itemGroupLabel")
+const Item = withContext(ArkSelect.Item, "item")
+const ItemText = withContext(ArkSelect.ItemText, "itemText")
+const ItemIndicator = withContext(ArkSelect.ItemIndicator, "itemIndicator")
 
-export { createListCollection };
+export interface SelectOption {
+  value: string
+  label: string
+  disabled?: boolean
+}
 
-export const Select = {
+export interface SelectProps {
+  /** Selectable option list. */
+  options: SelectOption[]
+  /** Visible label rendered above the trigger. */
+  label?: ReactNode
+  /** Placeholder text when no value is selected. @default "Select an option..." */
+  placeholder?: string
+  /** Trigger height and padding scale. @default "md" */
+  size?: "sm" | "md" | "lg"
+  /** Controlled selected value (single-select mode). */
+  value?: string
+  /** Uncontrolled initial selected value. */
+  defaultValue?: string
+  /** Called with the newly selected value string. */
+  onValueChange?: (value: string) => void
+  /** Shows a clear button beside the trigger. */
+  clearable?: boolean
+  /** Disables user interaction. */
+  disabled?: boolean
+  /** Marks the select invalid. */
+  invalid?: boolean
+  /** Marks the select required for form validation. */
+  required?: boolean
+  /** Form field name for the hidden native select. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function SelectBase({
+  options,
+  label,
+  placeholder = "Select an option...",
+  size = "md",
+  value,
+  defaultValue,
+  onValueChange,
+  clearable = false,
+  disabled,
+  invalid,
+  required,
+  name,
+  className,
+}: SelectProps) {
+  const collection = useMemo(
+    () =>
+      createListCollection({
+        items: options,
+        itemToString: (item) => item.label,
+        itemToValue: (item) => item.value,
+        isItemDisabled: (item) => Boolean(item.disabled),
+      }),
+    [options],
+  )
+
+  return (
+    <Root
+      collection={collection}
+      size={size}
+      value={value !== undefined ? (value ? [value] : []) : undefined}
+      defaultValue={defaultValue ? [defaultValue] : undefined}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value[0] ?? "") : undefined}
+      disabled={disabled}
+      invalid={invalid}
+      required={required}
+      name={name}
+      className={className}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Trigger>
+          <ValueText placeholder={placeholder} />
+          <Indicator>
+            <ChevronDown className={iconSm} aria-hidden="true" />
+          </Indicator>
+        </Trigger>
+        {clearable ? (
+          <ClearTrigger aria-label="Clear selection">
+            <X className={iconSm} aria-hidden="true" />
+          </ClearTrigger>
+        ) : null}
+      </Control>
+      <Positioner>
+        <Content>
+          {collection.items.map((item) => (
+            <Item key={item.value} item={item}>
+              <ItemText>{item.label}</ItemText>
+              <ItemIndicator>
+                <Check className={iconSm} aria-hidden="true" />
+              </ItemIndicator>
+            </Item>
+          ))}
+        </Content>
+      </Positioner>
+      <ArkSelect.HiddenSelect />
+    </Root>
+  )
+}
+
+export { createListCollection }
+
+export const Select = Object.assign(SelectBase, {
   Root,
   Label,
   Control,
@@ -175,4 +283,4 @@ export const Select = {
   ItemText,
   ItemIndicator,
   HiddenSelect: ArkSelect.HiddenSelect,
-};
+})

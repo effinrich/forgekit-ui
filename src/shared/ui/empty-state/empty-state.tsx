@@ -1,7 +1,8 @@
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const emptyStateRecipe = sva({
   slots: ["root", "icon", "title", "description", "actions"],
@@ -74,22 +75,56 @@ export const emptyStateRecipe = sva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(emptyStateRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(emptyStateRecipe)
 
-const Root = withProvider(ark.section, "root");
-const Icon = withContext(ark.div, "icon");
-const Title = withContext(ark.h3, "title");
-const Description = withContext(ark.p, "description");
-const Actions = withContext(ark.div, "actions");
+const Root = withProvider(ark.section, "root")
+const Icon = withContext(ark.div, "icon")
+const Title = withContext(ark.h3, "title")
+const Description = withContext(ark.p, "description")
+const Actions = withContext(ark.div, "actions")
 
-export type EmptyStateRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type EmptyStateRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const EmptyState = {
+export interface EmptyStateProps {
+  /** Primary empty-state heading. */
+  title: ReactNode
+  /** Optional supporting explanation text. */
+  description?: ReactNode
+  /** Optional leading icon rendered inside the bordered badge. */
+  icon?: ReactNode
+  /** Optional action buttons rendered below the description. */
+  actions?: ReactNode
+  /** Alternative action children when `actions` is omitted. */
+  children?: ReactNode
+  /** Padding and heading size scale. @default "md" */
+  size?: "sm" | "md" | "lg"
+}
+
+function EmptyStateBase({
+  title,
+  description,
+  icon,
+  actions,
+  children,
+  size = "md",
+}: EmptyStateProps) {
+  const actionContent = actions ?? children
+  return (
+    <Root size={size}>
+      {icon ? <Icon aria-hidden="true">{icon}</Icon> : null}
+      <Title>{title}</Title>
+      {description ? <Description>{description}</Description> : null}
+      {actionContent ? <Actions>{actionContent}</Actions> : null}
+    </Root>
+  )
+}
+
+export const EmptyState = Object.assign(EmptyStateBase, {
   Root,
   Icon,
   Title,
   Description,
   Actions,
-};
+})

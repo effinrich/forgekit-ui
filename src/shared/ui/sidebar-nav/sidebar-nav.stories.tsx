@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { SidebarNav } from "./sidebar-nav";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { SidebarNav } from "./sidebar-nav"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/SidebarNav",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const GroupedSectionNavigation: Story = {
   render: () => (
@@ -47,13 +47,13 @@ export const GroupedSectionNavigation: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+    const canvas = within(canvasElement)
     await expect(
       canvas.getByRole("navigation", { name: "Documentation sections" }),
-    ).toBeInTheDocument();
+    ).toBeInTheDocument()
     await expect(canvas.getByRole("link", { name: /Design Tokens/i })).toHaveAttribute(
       "aria-current",
       "page",
-    );
+    )
   },
-};
+}

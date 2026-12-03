@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { Progress } from "./progress";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { Progress } from "./progress"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Progress",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const DeterminateProgress: Story = {
   render: () => (
@@ -32,8 +32,8 @@ export const DeterminateProgress: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const bar = canvas.getByRole("progressbar");
-    await expect(bar).toHaveAttribute("aria-valuenow", "84");
+    const canvas = within(canvasElement)
+    const bar = canvas.getByRole("progressbar")
+    await expect(bar).toHaveAttribute("aria-valuenow", "84")
   },
-};
+}

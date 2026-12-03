@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { Tour, useTour, type TourStepDetails } from "./tour";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { Tour, useTour, type TourStepDetails } from "./tour"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Tour",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const STEPS: TourStepDetails[] = [
   {
@@ -31,10 +31,10 @@ const STEPS: TourStepDetails[] = [
       { label: "Done", action: "dismiss" },
     ],
   },
-];
+]
 
 function GuidedTourDemo() {
-  const tour = useTour({ steps: STEPS });
+  const tour = useTour({ steps: STEPS })
 
   return (
     <div>
@@ -67,24 +67,24 @@ function GuidedTourDemo() {
         </Tour.Positioner>
       </Tour.Root>
     </div>
-  );
+  )
 }
 
 export const GuidedWalkthroughTour: Story = {
   render: () => <GuidedTourDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Start Studio Tour" }));
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Start Studio Tour" }))
     await waitFor(() => {
-      expect(canvas.getByText("Welcome to ForgeKit UI")).toBeVisible();
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Next" }));
+      expect(canvas.getByText("Welcome to ForgeKit UI")).toBeVisible()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Next" }))
     await waitFor(() => {
-      expect(canvas.getByText("Ready to Ship")).toBeVisible();
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Done" }));
+      expect(canvas.getByText("Ready to Ship")).toBeVisible()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Done" }))
     await waitFor(() => {
-      expect(canvas.queryByText("Ready to Ship")).not.toBeVisible();
-    });
+      expect(canvas.queryByText("Ready to Ship")).not.toBeVisible()
+    })
   },
-};
+}

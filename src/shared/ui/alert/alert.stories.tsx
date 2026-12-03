@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CheckCircle2, TriangleAlert } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { Alert } from "./alert";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { CheckCircle2, TriangleAlert } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { Alert } from "./alert"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Alert",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const Tones: Story = {
   render: () => (
@@ -40,8 +40,8 @@ export const Tones: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByRole("alert")).toHaveTextContent("Zero inline styles");
-    await expect(canvas.getByText("Preflight disabled")).toBeVisible();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole("alert")).toHaveTextContent("Zero inline styles")
+    await expect(canvas.getByText("Preflight disabled")).toBeVisible()
   },
-};
+}

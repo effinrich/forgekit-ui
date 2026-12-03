@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { AngleSlider } from "./angle-slider";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { AngleSlider } from "./angle-slider"
 
 const meta: Meta = {
   title: "DesignSystem/Form/AngleSlider",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
-const MARKERS = [0, 45, 90, 135, 180, 225, 270, 315];
+const MARKERS = [0, 45, 90, 135, 180, 225, 270, 315]
 
 export const GradientAngleDial: Story = {
   render: () => (
@@ -29,13 +29,13 @@ export const GradientAngleDial: Story = {
     </AngleSlider.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const slider = canvas.getByRole("slider", { name: "Gradient Angle" });
-    await expect(slider).toHaveAttribute("aria-valuenow", "45");
-    slider.focus();
-    await userEvent.keyboard("{ArrowRight}");
+    const canvas = within(canvasElement)
+    const slider = canvas.getByRole("slider", { name: "Gradient Angle" })
+    await expect(slider).toHaveAttribute("aria-valuenow", "45")
+    slider.focus()
+    await userEvent.keyboard("{ArrowRight}")
     await waitFor(() => {
-      expect(slider).toHaveAttribute("aria-valuenow", "60");
-    });
+      expect(slider).toHaveAttribute("aria-valuenow", "60")
+    })
   },
-};
+}

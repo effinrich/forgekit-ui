@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const textareaRecipe = cva({
   base: {
@@ -34,14 +34,14 @@ export const textareaRecipe = cva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const StyledTextarea = styled(ark.textarea, textareaRecipe);
+const StyledTextarea = styled(ark.textarea, textareaRecipe)
 
 export type TextareaProps = NoInlineStyle<ComponentProps<typeof StyledTextarea>> & {
-  invalid?: boolean;
-  resizeMode?: "none" | "vertical";
-};
+  invalid?: boolean
+  resizeMode?: "none" | "vertical"
+}
 
 export function Textarea({ invalid, resizeMode = "vertical", ...props }: TextareaProps) {
   return (
@@ -51,5 +51,5 @@ export function Textarea({ invalid, resizeMode = "vertical", ...props }: Textare
       aria-invalid={invalid}
       {...props}
     />
-  );
+  )
 }

@@ -1,7 +1,8 @@
-import { ColorPicker as ArkColorPicker, parseColor } from "@ark-ui/react/color-picker";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ColorPicker as ArkColorPicker, parseColor } from "@ark-ui/react/color-picker"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const colorPickerRecipe = sva({
   slots: [
@@ -193,34 +194,107 @@ export const colorPickerRecipe = sva({
       gap: "2",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(colorPickerRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(colorPickerRecipe)
 
-const Root = withProvider(ArkColorPicker.Root, "root");
-const Label = withContext(ArkColorPicker.Label, "label");
-const Control = withContext(ArkColorPicker.Control, "control");
-const Trigger = withContext(ArkColorPicker.Trigger, "trigger");
-const Positioner = withContext(ArkColorPicker.Positioner, "positioner");
-const Content = withContext(ArkColorPicker.Content, "content");
-const Area = withContext(ArkColorPicker.Area, "area");
-const AreaBackground = withContext(ArkColorPicker.AreaBackground, "areaBackground");
-const AreaThumb = withContext(ArkColorPicker.AreaThumb, "areaThumb");
-const ChannelSlider = withContext(ArkColorPicker.ChannelSlider, "channelSlider");
-const ChannelSliderTrack = withContext(ArkColorPicker.ChannelSliderTrack, "channelSliderTrack");
-const ChannelSliderThumb = withContext(ArkColorPicker.ChannelSliderThumb, "channelSliderThumb");
-const ChannelInput = withContext(ArkColorPicker.ChannelInput, "channelInput");
-const TransparencyGrid = withContext(ArkColorPicker.TransparencyGrid, "transparencyGrid");
-const SwatchGroup = withContext(ArkColorPicker.SwatchGroup, "swatchGroup");
-const SwatchTrigger = withContext(ArkColorPicker.SwatchTrigger, "swatchTrigger");
-const Swatch = withContext(ArkColorPicker.Swatch, "swatch");
-const ValueSwatch = withContext(ArkColorPicker.ValueSwatch, "valueSwatch");
-const ValueText = withContext(ArkColorPicker.ValueText, "valueText");
-const View = withContext(ArkColorPicker.View, "view");
+const Root = withProvider(ArkColorPicker.Root, "root")
+const Label = withContext(ArkColorPicker.Label, "label")
+const Control = withContext(ArkColorPicker.Control, "control")
+const Trigger = withContext(ArkColorPicker.Trigger, "trigger")
+const Positioner = withContext(ArkColorPicker.Positioner, "positioner")
+const Content = withContext(ArkColorPicker.Content, "content")
+const Area = withContext(ArkColorPicker.Area, "area")
+const AreaBackground = withContext(ArkColorPicker.AreaBackground, "areaBackground")
+const AreaThumb = withContext(ArkColorPicker.AreaThumb, "areaThumb")
+const ChannelSlider = withContext(ArkColorPicker.ChannelSlider, "channelSlider")
+const ChannelSliderTrack = withContext(ArkColorPicker.ChannelSliderTrack, "channelSliderTrack")
+const ChannelSliderThumb = withContext(ArkColorPicker.ChannelSliderThumb, "channelSliderThumb")
+const ChannelInput = withContext(ArkColorPicker.ChannelInput, "channelInput")
+const TransparencyGrid = withContext(ArkColorPicker.TransparencyGrid, "transparencyGrid")
+const SwatchGroup = withContext(ArkColorPicker.SwatchGroup, "swatchGroup")
+const SwatchTrigger = withContext(ArkColorPicker.SwatchTrigger, "swatchTrigger")
+const Swatch = withContext(ArkColorPicker.Swatch, "swatch")
+const ValueSwatch = withContext(ArkColorPicker.ValueSwatch, "valueSwatch")
+const ValueText = withContext(ArkColorPicker.ValueText, "valueText")
+const View = withContext(ArkColorPicker.View, "view")
 
-export type ColorPickerRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type ColorPickerRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const ColorPicker = {
+const DEFAULT_SWATCHES = ["#10B981", "#047857", "#F59E0B", "#EF4444", "#38BDF8"] as const
+
+export interface ColorPickerProps {
+  /** Controlled CSS/hex color string. */
+  value?: string
+  /** Initial CSS/hex color string for uncontrolled usage. @default "#10B981" */
+  defaultValue?: string
+  /** Callback fired when the selected color changes. */
+  onValueChange?: (hex: string) => void
+  /** Optional label displayed above the control. */
+  label?: ReactNode
+  /** Preset swatch hex colors displayed in the picker popover. */
+  swatches?: readonly string[]
+  /** Render the editable hex input alongside the swatch trigger. @default true */
+  showInput?: boolean
+  /** Disables interaction when true. @default false */
+  disabled?: boolean
+  /** Form field name for the hidden input. */
+  name?: string
+}
+
+function ColorPickerBase({
+  value,
+  defaultValue = "#10B981",
+  onValueChange,
+  label,
+  swatches = DEFAULT_SWATCHES,
+  showInput = true,
+  disabled,
+  name,
+}: ColorPickerProps) {
+  return (
+    <Root
+      value={value ? parseColor(value) : undefined}
+      defaultValue={parseColor(defaultValue)}
+      disabled={disabled}
+      name={name}
+      onValueChange={onValueChange ? (details) => onValueChange(details.valueAsString) : undefined}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Trigger aria-label="Pick color">
+          <ValueSwatch />
+          <ValueText />
+        </Trigger>
+        {showInput ? <ChannelInput channel="hex" aria-label="Hex color value" /> : null}
+      </Control>
+      <Positioner>
+        <Content>
+          <Area>
+            <AreaBackground />
+            <AreaThumb />
+          </Area>
+          <ChannelSlider channel="hue">
+            <ChannelSliderTrack />
+            <ChannelSliderThumb />
+          </ChannelSlider>
+          {swatches.length > 0 ? (
+            <SwatchGroup>
+              {swatches.map((hex) => (
+                <SwatchTrigger key={hex} value={hex} aria-label={`Select ${hex}`}>
+                  <Swatch value={hex} />
+                </SwatchTrigger>
+              ))}
+            </SwatchGroup>
+          ) : null}
+        </Content>
+      </Positioner>
+      <ArkColorPicker.HiddenInput />
+    </Root>
+  )
+}
+
+export const ColorPicker = Object.assign(ColorPickerBase, {
   Root,
   Label,
   Control,
@@ -243,6 +317,6 @@ export const ColorPicker = {
   View,
   HiddenInput: ArkColorPicker.HiddenInput,
   Context: ArkColorPicker.Context,
-};
+})
 
-export { parseColor };
+export { parseColor }

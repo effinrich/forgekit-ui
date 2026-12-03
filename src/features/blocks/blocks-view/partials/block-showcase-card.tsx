@@ -1,15 +1,24 @@
-import { useState } from "react";
-import { Check, Copy, Download, Monitor, Smartphone, Tablet } from "lucide-react";
-import { css, cva } from "styled-system/css";
-import { renderBlockPreview } from "../../../../shared/blocks";
-import type { BlockCatalogItem } from "../../../../shared/types/design-system";
-import { Badge, Clipboard, Code, DownloadTrigger, Skeleton, Tabs } from "../../../../shared/ui";
-import { useBlockSource } from "../../hooks";
+import { useState } from "react"
+import { Check, Copy, Download, Monitor, Smartphone, Tablet } from "lucide-react"
+import { css, cva } from "styled-system/css"
+import { BLOCK_PROPS_MAP } from "../../../../shared/ai/generated-artifacts"
+import { renderBlockPreview } from "../../../../shared/blocks"
+import type { BlockCatalogItem } from "../../../../shared/types/design-system"
+import {
+  Badge,
+  Clipboard,
+  Code,
+  DownloadTrigger,
+  Skeleton,
+  Table,
+  Tabs,
+} from "../../../../shared/ui"
+import { useBlockSource } from "../../hooks"
 
-type ViewportSize = "desktop" | "tablet" | "mobile";
+type ViewportSize = "desktop" | "tablet" | "mobile"
 
 interface BlockShowcaseCardProps {
-  block: BlockCatalogItem;
+  block: BlockCatalogItem
 }
 
 const cardShell = css({
@@ -22,7 +31,7 @@ const cardShell = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-});
+})
 
 const headerRow = css({
   display: "flex",
@@ -30,16 +39,16 @@ const headerRow = css({
   alignItems: "flex-start",
   justifyContent: "space-between",
   gap: "3",
-});
+})
 
-const titleRow = css({ display: "flex", alignItems: "center", gap: "2", flexWrap: "wrap" });
+const titleRow = css({ display: "flex", alignItems: "center", gap: "2", flexWrap: "wrap" })
 const blockTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "700",
   color: "fg.strong",
   margin: "0",
-});
+})
 const blockSummary = css({
   mt: "1",
   fontSize: "xs",
@@ -47,21 +56,21 @@ const blockSummary = css({
   lineHeight: "1.55",
   maxW: "2xl",
   margin: "0",
-});
+})
 const primitivesRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: "1.5",
   mt: "2",
-});
+})
 const toolbarRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2.5",
-});
+})
 const viewportGroup = css({
   display: "inline-flex",
   alignItems: "center",
@@ -72,7 +81,7 @@ const viewportGroup = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.canvas",
-});
+})
 const vpBtnBase = css({
   display: "inline-flex",
   alignItems: "center",
@@ -84,11 +93,11 @@ const vpBtnBase = css({
   fontWeight: "600",
   border: "none",
   cursor: "pointer",
-});
-const vpBtnActive = css({ bg: "bg.subtle", color: "accent.hover" });
-const vpBtnIdle = css({ bg: "transparent", color: "fg.muted", _hover: { color: "fg.strong" } });
+})
+const vpBtnActive = css({ bg: "bg.subtle", color: "accent.hover" })
+const vpBtnIdle = css({ bg: "transparent", color: "fg.muted", _hover: { color: "fg.strong" } })
 
-const actionsRow = css({ display: "flex", alignItems: "center", gap: "2" });
+const actionsRow = css({ display: "flex", alignItems: "center", gap: "2" })
 
 const previewBackdrop = css({
   p: { base: "3", md: "5" },
@@ -98,7 +107,7 @@ const previewBackdrop = css({
   borderColor: "border.default",
   bg: "bg.canvas",
   overflowX: "auto",
-});
+})
 
 const viewportFrame = cva({
   base: {
@@ -133,7 +142,7 @@ const viewportFrame = cva({
   defaultVariants: {
     viewport: "desktop",
   },
-});
+})
 
 const preBlock = css({
   p: "4",
@@ -150,20 +159,26 @@ const preBlock = css({
   overflowY: "auto",
   lineHeight: "1.6",
   margin: "0",
-});
-const skeletonStack = css({ display: "flex", flexDirection: "column", gap: "2", p: "4" });
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
+})
+const propsStack = css({ display: "flex", flexDirection: "column", gap: "3" })
+const tableWrap = css({ overflowX: "auto", borderRadius: "md" })
+const monoType = css({ fontFamily: "mono", fontSize: "2xs", color: "accent.hover" })
+const descCell = css({ fontSize: "xs", color: "fg.muted" })
+const skeletonStack = css({ display: "flex", flexDirection: "column", gap: "2", p: "4" })
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
 
 const VIEWPORT_OPTIONS: Array<{ id: ViewportSize; label: string; icon: typeof Monitor }> = [
   { id: "desktop", label: "Desktop", icon: Monitor },
   { id: "tablet", label: "Tablet", icon: Tablet },
   { id: "mobile", label: "Mobile", icon: Smartphone },
-];
+]
 
 export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
-  const [viewport, setViewport] = useState<ViewportSize>("desktop");
-  const { source, loading } = useBlockSource(block.id);
+  const [viewport, setViewport] = useState<ViewportSize>("desktop")
+  const { source, loading } = useBlockSource(block.id)
+  const blockProps = BLOCK_PROPS_MAP[block.id] ?? []
+  const importSnippet = `import { ${block.name} } from "forgekit-ui/blocks"\n\nexport function Page() {\n  return <${block.name} />\n}`
 
   return (
     <article id={block.id} className={cardShell}>
@@ -186,14 +201,15 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
         <div className={toolbarRow}>
           <Tabs.List>
             <Tabs.Trigger value="preview">Live Preview</Tabs.Trigger>
+            <Tabs.Trigger value="props">Props API ({blockProps.length})</Tabs.Trigger>
             <Tabs.Trigger value="source">Source Code</Tabs.Trigger>
           </Tabs.List>
 
           <div className={actionsRow}>
             <fieldset aria-label={`Preview width for ${block.name}`} className={viewportGroup}>
               {VIEWPORT_OPTIONS.map((opt) => {
-                const IconComp = opt.icon;
-                const active = viewport === opt.id;
+                const IconComp = opt.icon
+                const active = viewport === opt.id
                 return (
                   <button
                     key={opt.id}
@@ -205,7 +221,7 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
                     <IconComp className={iconSm} aria-hidden="true" />
                     <span>{opt.label}</span>
                   </button>
-                );
+                )
               })}
             </fieldset>
 
@@ -246,6 +262,47 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
           </div>
         </Tabs.Content>
 
+        <Tabs.Content value="props">
+          <div className={propsStack}>
+            <pre className={preBlock}>
+              <code>{importSnippet}</code>
+            </pre>
+
+            {blockProps.length > 0 ? (
+              <div className={tableWrap}>
+                <Table.Root>
+                  <Table.Head>
+                    <Table.Row>
+                      <Table.Header>Prop</Table.Header>
+                      <Table.Header>Type</Table.Header>
+                      <Table.Header>Default</Table.Header>
+                      <Table.Header>Description</Table.Header>
+                    </Table.Row>
+                  </Table.Head>
+                  <Table.Body>
+                    {blockProps.map((prop) => (
+                      <Table.Row key={prop.name}>
+                        <Table.Cell>
+                          <Code>{prop.name}</Code>
+                        </Table.Cell>
+                        <Table.Cell>
+                          <span className={monoType}>{prop.type}</span>
+                        </Table.Cell>
+                        <Table.Cell>
+                          {prop.defaultValue ? <Code>{prop.defaultValue}</Code> : "—"}
+                        </Table.Cell>
+                        <Table.Cell>
+                          <span className={descCell}>{prop.description || "—"}</span>
+                        </Table.Cell>
+                      </Table.Row>
+                    ))}
+                  </Table.Body>
+                </Table.Root>
+              </div>
+            ) : null}
+          </div>
+        </Tabs.Content>
+
         <Tabs.Content value="source">
           {loading ? (
             <div className={skeletonStack}>
@@ -261,5 +318,5 @@ export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {
         </Tabs.Content>
       </Tabs.Root>
     </article>
-  );
+  )
 }

@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Download } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { QrCode } from "./qr-code";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Download } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { QrCode } from "./qr-code"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/QrCode",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const SemanticThemeQrCode: Story = {
   render: () => (
@@ -25,10 +25,10 @@ export const SemanticThemeQrCode: Story = {
     </QrCode.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const frame = canvas.getByLabelText("Obsidian UI Preset QR Code");
-    await expect(frame).toBeInTheDocument();
-    await expect(frame.querySelector("path")).not.toBeNull();
-    await expect(canvas.getByRole("button", { name: "Export SVG" })).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    const frame = canvas.getByLabelText("Obsidian UI Preset QR Code")
+    await expect(frame).toBeInTheDocument()
+    await expect(frame.querySelector("path")).not.toBeNull()
+    await expect(canvas.getByRole("button", { name: "Export SVG" })).toBeInTheDocument()
   },
-};
+}

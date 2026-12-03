@@ -1,7 +1,8 @@
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const timelineRecipe = sva({
   slots: [
@@ -104,23 +105,65 @@ export const timelineRecipe = sva({
       fontVariantNumeric: "tabular-nums",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(timelineRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(timelineRecipe)
 
-const Root = withProvider(ark.ol, "root");
-const Item = withContext(ark.li, "item");
-const Connector = withContext(ark.div, "connector");
-const Line = withContext(ark.span, "line");
-const Indicator = withContext(ark.span, "indicator");
-const Content = withContext(ark.div, "content");
-const Title = withContext(ark.p, "title");
-const Description = withContext(ark.p, "description");
-const Meta = withContext(ark.time, "meta");
+const Root = withProvider(ark.ol, "root")
+const Item = withContext(ark.li, "item")
+const Connector = withContext(ark.div, "connector")
+const Line = withContext(ark.span, "line")
+const Indicator = withContext(ark.span, "indicator")
+const Content = withContext(ark.div, "content")
+const Title = withContext(ark.p, "title")
+const Description = withContext(ark.p, "description")
+const Meta = withContext(ark.time, "meta")
 
-export type TimelineRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type TimelineRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Timeline = {
+export interface TimelineItemData {
+  /** Optional stable identifier. */
+  id?: string
+  /** Event headline. */
+  title: ReactNode
+  /** Optional supporting event description. */
+  description?: ReactNode
+  /** Optional timestamp or version label. */
+  meta?: ReactNode
+  /** Optional icon inside the circular indicator. */
+  icon?: ReactNode
+  /** Semantic tone for the timeline node indicator. @default "neutral" */
+  tone?: "neutral" | "emerald" | "amber" | "crimson"
+}
+
+export interface TimelineProps {
+  /** Chronological timeline entries. */
+  items: readonly TimelineItemData[]
+}
+
+function TimelineBase({ items }: TimelineProps) {
+  return (
+    <Root>
+      {items.map((item, index) => (
+        <Item key={item.id ?? String(index)}>
+          <Connector>
+            <Indicator data-tone={item.tone === "neutral" ? undefined : item.tone}>
+              {item.icon}
+            </Indicator>
+            <Line data-slot="line" />
+          </Connector>
+          <Content>
+            <Title>{item.title}</Title>
+            {item.description ? <Description>{item.description}</Description> : null}
+            {item.meta ? <Meta>{item.meta}</Meta> : null}
+          </Content>
+        </Item>
+      ))}
+    </Root>
+  )
+}
+
+export const Timeline = Object.assign(TimelineBase, {
   Root,
   Item,
   Connector,
@@ -130,4 +173,4 @@ export const Timeline = {
   Title,
   Description,
   Meta,
-};
+})

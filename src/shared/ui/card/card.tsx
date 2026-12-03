@@ -1,6 +1,7 @@
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const cardRecipe = sva({
   slots: ["root", "media", "header", "title", "description", "body", "footer"],
@@ -119,21 +120,65 @@ export const cardRecipe = sva({
     variant: "outline",
     size: "md",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(cardRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(cardRecipe)
 
-const Root = withProvider("article", "root");
-const Media = withContext("div", "media");
-const Header = withContext("header", "header");
-const Title = withContext("h3", "title");
-const Description = withContext("p", "description");
-const Body = withContext("div", "body");
-const Footer = withContext("footer", "footer");
+const Root = withProvider("article", "root")
+const Media = withContext("div", "media")
+const Header = withContext("header", "header")
+const Title = withContext("h3", "title")
+const Description = withContext("p", "description")
+const Body = withContext("div", "body")
+const Footer = withContext("footer", "footer")
 
-export type CardRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type CardRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Card = {
+export interface CardProps {
+  /** Heading rendered inside the card header. */
+  title?: ReactNode
+  /** Supporting subtitle rendered below the card title. */
+  description?: ReactNode
+  /** Optional top media banner slot. */
+  media?: ReactNode
+  /** Main card body content. */
+  children?: ReactNode
+  /** Optional footer slot for actions or metadata. */
+  footer?: ReactNode
+  /** Surface emphasis style. @default "outline" */
+  variant?: "outline" | "subtle" | "elevated" | "interactive"
+  /** Internal spacing scale. @default "md" */
+  size?: "sm" | "md" | "lg"
+  /** Optional click handler for interactive cards. */
+  onClick?: () => void
+}
+
+function CardBase({
+  title,
+  description,
+  media,
+  children,
+  footer,
+  variant = "outline",
+  size = "md",
+  onClick,
+}: CardProps) {
+  return (
+    <Root variant={variant} size={size} onClick={onClick}>
+      {media ? <Media>{media}</Media> : null}
+      {title || description ? (
+        <Header>
+          {title ? <Title>{title}</Title> : null}
+          {description ? <Description>{description}</Description> : null}
+        </Header>
+      ) : null}
+      {children !== undefined && children !== null ? <Body>{children}</Body> : null}
+      {footer ? <Footer>{footer}</Footer> : null}
+    </Root>
+  )
+}
+
+export const Card = Object.assign(CardBase, {
   Root,
   Media,
   Header,
@@ -141,4 +186,4 @@ export const Card = {
   Description,
   Body,
   Footer,
-};
+})

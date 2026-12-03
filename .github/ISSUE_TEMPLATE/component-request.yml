@@ -1,0 +1,36 @@
+name: Component Request
+description: Propose a new Ark UI v5 + Panda CSS v2 component or variant for ForgeKit UI
+title: "[Component]: "
+labels: ["enhancement", "component-request"]
+body:
+  - type: input
+    id: component-name
+    attributes:
+      label: Component Name
+      description: Proposed PascalCase component name (e.g., DataGrid, DateRangePicker, Stack)
+      placeholder: Stack
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Primitives
+        - Form Controls
+        - Overlays & Floating
+        - Navigation
+        - Data Display
+    validations:
+      required: true
+  - type: textarea
+    id: api-and-variants
+    attributes:
+      label: Expected API, Variants & Use Case
+      description: Describe the variants, Ark UI primitive (if applicable), and problem it solves.
+      placeholder: |
+        - Default max-width / variants
+        - Ark UI machine or Panda cva/sva recipe
+        - Example JSX usage
+    validations:
+      required: true

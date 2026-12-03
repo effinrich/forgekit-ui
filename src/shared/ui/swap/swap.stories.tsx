@@ -1,21 +1,21 @@
-import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Moon, Sun } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { Swap } from "./swap";
+import { useState } from "react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Moon, Sun } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { Swap } from "./swap"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Swap",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 function ThemeIconSwapDemo() {
-  const [swapped, setSwapped] = useState(false);
+  const [swapped, setSwapped] = useState(false)
 
   return (
     <Button
@@ -34,20 +34,20 @@ function ThemeIconSwapDemo() {
       </Swap.Root>
       <span>{swapped ? "Alabaster Light" : "Obsidian Dark"}</span>
     </Button>
-  );
+  )
 }
 
 export const AnimatedIconSwap: Story = {
   render: () => <ThemeIconSwapDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const btn = canvas.getByRole("button", { name: "Obsidian Dark" });
-    await userEvent.click(btn);
+    const canvas = within(canvasElement)
+    const btn = canvas.getByRole("button", { name: "Obsidian Dark" })
+    await userEvent.click(btn)
     await waitFor(() => {
       expect(canvas.getByRole("button", { name: "Alabaster Light" })).toHaveAttribute(
         "aria-pressed",
         "true",
-      );
-    });
+      )
+    })
   },
-};
+}

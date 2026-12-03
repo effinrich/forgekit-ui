@@ -1,6 +1,8 @@
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const alertRecipe = sva({
   slots: ["root", "content", "title", "description", "icon"],
@@ -59,22 +61,66 @@ export const alertRecipe = sva({
   defaultVariants: {
     tone: "info",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(alertRecipe);
+const iconSm = css({ w: "4", h: "4" })
 
-const Root = withProvider("section", "root");
-const Content = withContext("div", "content");
-const Title = withContext("h3", "title");
-const Description = withContext("p", "description");
-const Icon = withContext("span", "icon");
+const { withProvider, withContext } = createSlotRecipeContext(alertRecipe)
 
-export type AlertRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider("section", "root")
+const Content = withContext("div", "content")
+const Title = withContext("h3", "title")
+const Description = withContext("p", "description")
+const Icon = withContext("span", "icon")
 
-export const Alert = {
+export type AlertRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+export type AlertTone = "info" | "success" | "warning" | "danger"
+
+export interface AlertProps {
+  /** Alert headline. */
+  title?: ReactNode
+  /** Detailed alert message body. */
+  description?: ReactNode
+  /** Semantic severity tone. @default "info" */
+  tone?: AlertTone
+  /** Custom leading icon; defaults to a tone-appropriate Lucide icon. Pass `null` to hide. */
+  icon?: ReactNode | null
+  /** Optional extra content rendered inside the alert body. */
+  children?: ReactNode
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function renderAlertIcon(tone: AlertTone): ReactNode {
+  switch (tone) {
+    case "success":
+      return <CheckCircle2 className={iconSm} aria-hidden="true" />
+    case "warning":
+      return <AlertTriangle className={iconSm} aria-hidden="true" />
+    case "danger":
+      return <AlertCircle className={iconSm} aria-hidden="true" />
+    default:
+      return <Info className={iconSm} aria-hidden="true" />
+  }
+}
+
+function AlertBase({ title, description, tone = "info", icon, children, className }: AlertProps) {
+  return (
+    <Root tone={tone} role="alert" className={className}>
+      {icon !== null ? <Icon>{icon ?? renderAlertIcon(tone)}</Icon> : null}
+      <Content>
+        {title ? <Title>{title}</Title> : null}
+        {description ? <Description>{description}</Description> : null}
+        {children}
+      </Content>
+    </Root>
+  )
+}
+
+export const Alert = Object.assign(AlertBase, {
   Root,
   Content,
   Title,
   Description,
   Icon,
-};
+})

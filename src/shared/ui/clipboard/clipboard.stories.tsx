@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check, Copy } from "lucide-react";
-import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Clipboard } from "./clipboard";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check, Copy } from "lucide-react"
+import { expect, spyOn, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Clipboard } from "./clipboard"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Clipboard",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const CopyCommandToClipboard: Story = {
   render: () => (
@@ -40,20 +40,20 @@ export const CopyCommandToClipboard: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const writeTextSpy = spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    const canvas = within(canvasElement)
+    const writeTextSpy = spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined)
     try {
-      const trigger = canvas.getByRole("button", { name: "Copy install command" });
+      const trigger = canvas.getByRole("button", { name: "Copy install command" })
       await expect(canvas.getByLabelText("Install Dependencies")).toHaveValue(
         "npm install @ark-ui/react @pandacss/dev",
-      );
-      await userEvent.click(trigger);
+      )
+      await userEvent.click(trigger)
       await waitFor(() => {
-        expect(writeTextSpy).toHaveBeenCalledWith("npm install @ark-ui/react @pandacss/dev");
-        expect(canvas.getByText("Copied")).toBeVisible();
-      });
+        expect(writeTextSpy).toHaveBeenCalledWith("npm install @ark-ui/react @pandacss/dev")
+        expect(canvas.getByText("Copied")).toBeVisible()
+      })
     } finally {
-      writeTextSpy.mockRestore();
+      writeTextSpy.mockRestore()
     }
   },
-};
+}

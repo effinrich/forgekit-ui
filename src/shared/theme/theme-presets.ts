@@ -4,61 +4,61 @@ import type {
   RadiusScaleId,
   ThemeBuilderConfig,
   TypographyPresetId,
-} from "../types/design-system";
+} from "../types/design-system"
 
 export interface NeutralRamp {
-  id: NeutralPresetId;
-  label: string;
-  description: string;
+  id: NeutralPresetId
+  label: string
+  description: string
   dark: {
-    canvas: string;
-    panel: string;
-    subtle: string;
-    muted: string;
-    borderSubtle: string;
-    borderDefault: string;
-    borderStrong: string;
-    fgStrong: string;
-    fgDefault: string;
-    fgMuted: string;
-    fgSubtle: string;
-  };
+    canvas: string
+    panel: string
+    subtle: string
+    muted: string
+    borderSubtle: string
+    borderDefault: string
+    borderStrong: string
+    fgStrong: string
+    fgDefault: string
+    fgMuted: string
+    fgSubtle: string
+  }
   light: {
-    canvas: string;
-    panel: string;
-    subtle: string;
-    muted: string;
-    borderSubtle: string;
-    borderDefault: string;
-    borderStrong: string;
-    fgStrong: string;
-    fgDefault: string;
-    fgMuted: string;
-    fgSubtle: string;
-  };
+    canvas: string
+    panel: string
+    subtle: string
+    muted: string
+    borderSubtle: string
+    borderDefault: string
+    borderStrong: string
+    fgStrong: string
+    fgDefault: string
+    fgMuted: string
+    fgSubtle: string
+  }
 }
 
 export interface AccentPreset {
-  id: Exclude<AccentPresetId, "custom">;
-  label: string;
-  swatch: string;
-  dark: { default: string; hover: string; subtle: string; fg: string };
-  light: { default: string; hover: string; subtle: string; fg: string };
+  id: Exclude<AccentPresetId, "custom">
+  label: string
+  swatch: string
+  dark: { default: string; hover: string; subtle: string; fg: string }
+  light: { default: string; hover: string; subtle: string; fg: string }
 }
 
 export interface RadiusScalePreset {
-  id: RadiusScaleId;
-  label: string;
-  values: { xs: string; sm: string; md: string; lg: string };
+  id: RadiusScaleId
+  label: string
+  values: { xs: string; sm: string; md: string; lg: string }
 }
 
 export interface TypographyPreset {
-  id: TypographyPresetId;
-  label: string;
-  pairLabel: string;
-  display: string;
-  sans: string;
-  mono: string;
+  id: TypographyPresetId
+  label: string
+  pairLabel: string
+  display: string
+  sans: string
+  mono: string
 }
 
 export const DEFAULT_THEME_CONFIG: ThemeBuilderConfig = {
@@ -71,7 +71,7 @@ export const DEFAULT_THEME_CONFIG: ThemeBuilderConfig = {
   packageName: "forgekit-ui",
   includeLightTheme: true,
   enforceZeroInlineStyles: true,
-};
+}
 
 export const NEUTRAL_PRESETS: NeutralRamp[] = [
   {
@@ -198,7 +198,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgSubtle: "#57534E",
     },
   },
-];
+]
 
 export const ACCENT_PRESETS: AccentPreset[] = [
   {
@@ -286,14 +286,14 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       fg: "#FFFFFF",
     },
   },
-];
+]
 
 export const RADIUS_PRESETS: RadiusScalePreset[] = [
   { id: "none", label: "Sharp (0px)", values: { xs: "0px", sm: "0px", md: "0px", lg: "0px" } },
   { id: "sm", label: "Compact (4px)", values: { xs: "2px", sm: "3px", md: "4px", lg: "6px" } },
   { id: "md", label: "Balanced (6px)", values: { xs: "2px", sm: "4px", md: "6px", lg: "8px" } },
   { id: "lg", label: "Soft (10px)", values: { xs: "4px", sm: "6px", md: "10px", lg: "14px" } },
-];
+]
 
 export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
   {
@@ -320,26 +320,26 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
     sans: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
   },
-];
+]
 
 function parseHexToRgb(hex: string): [number, number, number] {
-  const clean = hex.replace("#", "").trim();
+  const clean = hex.replace("#", "").trim()
   const normalized =
     clean.length === 3
       ? clean
           .split("")
           .map((ch) => `${ch}${ch}`)
           .join("")
-      : clean.padEnd(6, "0").slice(0, 6);
-  const num = Number.parseInt(normalized, 16);
+      : clean.padEnd(6, "0").slice(0, 6)
+  const num = Number.parseInt(normalized, 16)
   if (Number.isNaN(num)) {
-    return [16, 185, 129];
+    return [16, 185, 129]
   }
-  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255]
 }
 
 function clampByte(v: number): number {
-  return Math.max(0, Math.min(255, Math.round(v)));
+  return Math.max(0, Math.min(255, Math.round(v)))
 }
 
 function rgbToHex(r: number, g: number, b: number): string {
@@ -349,29 +349,29 @@ function rgbToHex(r: number, g: number, b: number): string {
       .map((channel) => channel.toString(16).padStart(2, "0"))
       .join("")
       .toUpperCase()
-  );
+  )
 }
 
 function srgbToLinear(c: number): number {
-  const s = c / 255;
-  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  const s = c / 255
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
 }
 
 function relativeLuminance(r: number, g: number, b: number): number {
-  return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+  return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b)
 }
 
 function deriveCustomAccent(hex: string): AccentPreset["dark"] & {
-  light: AccentPreset["light"];
+  light: AccentPreset["light"]
 } {
-  const [r, g, b] = parseHexToRgb(hex);
-  const darkDefault = rgbToHex(r, g, b);
-  const darkHover = rgbToHex(r + (255 - r) * 0.22, g + (255 - g) * 0.22, b + (255 - b) * 0.22);
-  const lightDefault = rgbToHex(r * 0.72, g * 0.72, b * 0.72);
-  const lightHover = rgbToHex(r * 0.58, g * 0.58, b * 0.58);
-  const darkFg = relativeLuminance(r, g, b) > 0.32 ? "#090C10" : "#FFFFFF";
-  const [lr, lg, lb] = parseHexToRgb(lightDefault);
-  const lightFg = relativeLuminance(lr, lg, lb) > 0.42 ? "#090C10" : "#FFFFFF";
+  const [r, g, b] = parseHexToRgb(hex)
+  const darkDefault = rgbToHex(r, g, b)
+  const darkHover = rgbToHex(r + (255 - r) * 0.22, g + (255 - g) * 0.22, b + (255 - b) * 0.22)
+  const lightDefault = rgbToHex(r * 0.72, g * 0.72, b * 0.72)
+  const lightHover = rgbToHex(r * 0.58, g * 0.58, b * 0.58)
+  const darkFg = relativeLuminance(r, g, b) > 0.32 ? "#090C10" : "#FFFFFF"
+  const [lr, lg, lb] = parseHexToRgb(lightDefault)
+  const lightFg = relativeLuminance(lr, lg, lb) > 0.42 ? "#090C10" : "#FFFFFF"
 
   return {
     default: darkDefault,
@@ -384,20 +384,20 @@ function deriveCustomAccent(hex: string): AccentPreset["dark"] & {
       subtle: `rgba(${lr}, ${lg}, ${lb}, 0.10)`,
       fg: lightFg,
     },
-  };
+  }
 }
 
 export function resolveThemeTokens(config: ThemeBuilderConfig) {
   const neutral =
-    NEUTRAL_PRESETS.find((preset) => preset.id === config.neutral) ?? NEUTRAL_PRESETS[0];
-  const radius = RADIUS_PRESETS.find((preset) => preset.id === config.radius) ?? RADIUS_PRESETS[2];
+    NEUTRAL_PRESETS.find((preset) => preset.id === config.neutral) ?? NEUTRAL_PRESETS[0]
+  const radius = RADIUS_PRESETS.find((preset) => preset.id === config.radius) ?? RADIUS_PRESETS[2]
   const typography =
-    TYPOGRAPHY_PRESETS.find((preset) => preset.id === config.typography) ?? TYPOGRAPHY_PRESETS[0];
+    TYPOGRAPHY_PRESETS.find((preset) => preset.id === config.typography) ?? TYPOGRAPHY_PRESETS[0]
 
   const accentResolved =
     config.accent === "custom"
       ? (() => {
-          const derived = deriveCustomAccent(config.customAccentHex);
+          const derived = deriveCustomAccent(config.customAccentHex)
           return {
             dark: {
               default: derived.default,
@@ -406,30 +406,30 @@ export function resolveThemeTokens(config: ThemeBuilderConfig) {
               fg: derived.fg,
             },
             light: derived.light,
-          };
+          }
         })()
       : (() => {
           const match =
-            ACCENT_PRESETS.find((preset) => preset.id === config.accent) ?? ACCENT_PRESETS[0];
-          return { dark: match.dark, light: match.light };
-        })();
+            ACCENT_PRESETS.find((preset) => preset.id === config.accent) ?? ACCENT_PRESETS[0]
+          return { dark: match.dark, light: match.light }
+        })()
 
-  return { neutral, accent: accentResolved, radius, typography };
+  return { neutral, accent: accentResolved, radius, typography }
 }
 
 export function buildThemeOverrideCss(
   config: ThemeBuilderConfig,
   scope: "preview" | "global",
 ): string {
-  const { neutral, accent, radius, typography } = resolveThemeTokens(config);
+  const { neutral, accent, radius, typography } = resolveThemeTokens(config)
   const darkSelector =
     scope === "global"
       ? ':root, [data-theme="obsidian"]'
-      : '[data-theme-preview="true"], [data-theme="obsidian"] [data-theme-preview="true"]';
+      : '[data-theme-preview="true"], [data-theme="obsidian"] [data-theme-preview="true"]'
   const lightSelector =
     scope === "global"
       ? '[data-theme="light"], .light'
-      : '[data-theme="light"] [data-theme-preview="true"], .light [data-theme-preview="true"]';
+      : '[data-theme="light"] [data-theme-preview="true"], .light [data-theme-preview="true"]'
 
   return `${darkSelector} {
   --colors-bg-canvas: ${neutral.dark.canvas};
@@ -473,119 +473,81 @@ ${lightSelector} {
   --colors-accent-hover: ${accent.light.hover};
   --colors-accent-subtle: ${accent.light.subtle};
   --colors-accent-fg: ${accent.light.fg};
-}`;
+}`
 }
 
 export function getPresetSlug(packageName: string): string {
-  const trimmed = packageName.trim();
+  const trimmed = packageName.trim()
   if (!trimmed || trimmed === "forgekit-ui") {
-    return "forgekit";
+    return "forgekit"
   }
   const normalized = trimmed
     .toLowerCase()
     .replace(/^@/, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return normalized || "forgekit";
-}
-
-function formatSemanticColorValue(dark: string, light: string, includeLight: boolean): string {
-  if (!includeLight) {
-    return `{ value: '${dark}' }`;
-  }
-  return `{ value: { base: '${dark}', _light: '${light}' } }`;
+    .replace(/^-+|-+$/g, "")
+  return normalized || "forgekit"
 }
 
 export function exportPandaPresetTs(config: ThemeBuilderConfig): string {
-  const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || "forgekit-ui";
-  const slug = getPresetSlug(pkg);
-  const includeLight = config.includeLightTheme;
+  const pkg = config.packageName.trim() || "forgekit-ui"
+  const slug = getPresetSlug(pkg)
   const contractNote = config.enforceZeroInlineStyles
     ? `\n// Contract: Zero inline styles (pair with NoInlineStyle<P> + Oxlint react/forbid-dom-props)`
-    : "";
-  const conditionsBlock = includeLight
-    ? `  conditions: {
-    extend: {
-      light: '[data-theme="light"] &, .light &',
-      dark: '[data-theme="obsidian"] &, .dark &',
-    },
-  },`
-    : `  conditions: {
-    extend: {
-      dark: '[data-theme="obsidian"] &, .dark &',
-    },
-  },`;
+    : ""
+
+  const isDefaultPreset =
+    slug === "forgekit" &&
+    config.neutral === DEFAULT_THEME_CONFIG.neutral &&
+    config.accent === DEFAULT_THEME_CONFIG.accent &&
+    config.radius === DEFAULT_THEME_CONFIG.radius &&
+    config.typography === DEFAULT_THEME_CONFIG.typography &&
+    config.includeLightTheme === DEFAULT_THEME_CONFIG.includeLightTheme
+
+  if (isDefaultPreset) {
+    return `// Package: ${pkg}${contractNote}
+import { forgekitPreset } from 'forgekit-ui/preset';
+
+export { forgekitPreset };
+`
+  }
+
+  const lines: string[] = [
+    `  name: '${slug}-${config.neutral}-${config.accent}',`,
+    `  neutral: '${config.neutral}',`,
+    `  accent: '${config.accent}',`,
+  ]
+  if (config.accent === "custom") {
+    lines.push(`  customAccentHex: '${config.customAccentHex}',`)
+  }
+  lines.push(
+    `  radius: '${config.radius}',`,
+    `  typography: '${config.typography}',`,
+    `  includeLightTheme: ${String(config.includeLightTheme)},`,
+  )
 
   return `// Package: ${pkg}${contractNote}
-import { definePreset } from '@pandacss/dev';
+import { createForgekitPreset } from 'forgekit-ui/preset';
 
-export const forgekitPreset = definePreset({
-  name: '${slug}-${neutral.id}-${config.accent}',
-${conditionsBlock}
-  theme: {
-    extend: {
-      tokens: {
-        fonts: {
-          display: { value: "${typography.display}" },
-          heading: { value: "${typography.display}" },
-          sans: { value: "${typography.sans}" },
-          mono: { value: "${typography.mono}" },
-        },
-        radii: {
-          xs: { value: '${radius.values.xs}' },
-          sm: { value: '${radius.values.sm}' },
-          md: { value: '${radius.values.md}' },
-          lg: { value: '${radius.values.lg}' },
-          full: { value: '9999px' },
-        },
-      },
-      semanticTokens: {
-        colors: {
-          bg: {
-            canvas: ${formatSemanticColorValue(neutral.dark.canvas, neutral.light.canvas, includeLight)},
-            panel: ${formatSemanticColorValue(neutral.dark.panel, neutral.light.panel, includeLight)},
-            subtle: ${formatSemanticColorValue(neutral.dark.subtle, neutral.light.subtle, includeLight)},
-            muted: ${formatSemanticColorValue(neutral.dark.muted, neutral.light.muted, includeLight)},
-          },
-          fg: {
-            strong: ${formatSemanticColorValue(neutral.dark.fgStrong, neutral.light.fgStrong, includeLight)},
-            default: ${formatSemanticColorValue(neutral.dark.fgDefault, neutral.light.fgDefault, includeLight)},
-            muted: ${formatSemanticColorValue(neutral.dark.fgMuted, neutral.light.fgMuted, includeLight)},
-            subtle: ${formatSemanticColorValue(neutral.dark.fgSubtle, neutral.light.fgSubtle, includeLight)},
-          },
-          border: {
-            subtle: ${formatSemanticColorValue(neutral.dark.borderSubtle, neutral.light.borderSubtle, includeLight)},
-            default: ${formatSemanticColorValue(neutral.dark.borderDefault, neutral.light.borderDefault, includeLight)},
-            strong: ${formatSemanticColorValue(neutral.dark.borderStrong, neutral.light.borderStrong, includeLight)},
-          },
-          accent: {
-            default: ${formatSemanticColorValue(accent.dark.default, accent.light.default, includeLight)},
-            hover: ${formatSemanticColorValue(accent.dark.hover, accent.light.hover, includeLight)},
-            subtle: ${formatSemanticColorValue(accent.dark.subtle, accent.light.subtle, includeLight)},
-            fg: ${formatSemanticColorValue(accent.dark.fg, accent.light.fg, includeLight)},
-          },
-        },
-      },
-    },
-  },
+export const forgekitPreset = createForgekitPreset({
+${lines.join("\n")}
 });
-`;
+`
 }
 
 export function exportCssVariables(config: ThemeBuilderConfig): string {
-  const pkg = config.packageName.trim() || "forgekit-ui";
-  const fullCss = buildThemeOverrideCss(config, "global");
-  const cssBody = config.includeLightTheme ? fullCss : fullCss.split('\n\n[data-theme="light"]')[0];
+  const pkg = config.packageName.trim() || "forgekit-ui"
+  const fullCss = buildThemeOverrideCss(config, "global")
+  const cssBody = config.includeLightTheme ? fullCss : fullCss.split('\n\n[data-theme="light"]')[0]
   const contractHeader = config.enforceZeroInlineStyles
     ? " · Zero inline style contract enabled"
-    : "";
-  return `/* ${pkg} — Generated CSS Custom Properties${contractHeader} */\n${cssBody}\n`;
+    : ""
+  return `/* ${pkg} — Generated CSS Custom Properties${contractHeader} */\n${cssBody}\n`
 }
 
 export function exportDtcgJson(config: ThemeBuilderConfig): string {
-  const { neutral, accent, radius, typography } = resolveThemeTokens(config);
-  const pkg = config.packageName.trim() || "forgekit-ui";
+  const { neutral, accent, radius, typography } = resolveThemeTokens(config)
+  const pkg = config.packageName.trim() || "forgekit-ui"
   const obsidianColors = {
     bg: {
       canvas: { $type: "color", $value: neutral.dark.canvas },
@@ -610,7 +572,7 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
       subtle: { $type: "color", $value: accent.dark.subtle },
       fg: { $type: "color", $value: accent.dark.fg },
     },
-  };
+  }
   const lightColors = {
     bg: {
       canvas: { $type: "color", $value: neutral.light.canvas },
@@ -635,7 +597,7 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
       subtle: { $type: "color", $value: accent.light.subtle },
       fg: { $type: "color", $value: accent.light.fg },
     },
-  };
+  }
   const dtcg = {
     $schema: "https://design-tokens.github.io/community-group/format/",
     forgekit: {
@@ -663,6 +625,6 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
         mono: { $type: "fontFamily", $value: typography.mono },
       },
     },
-  };
-  return `${JSON.stringify(dtcg, null, 2)}\n`;
+  }
+  return `${JSON.stringify(dtcg, null, 2)}\n`
 }

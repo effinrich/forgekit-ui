@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const inputRecipe = cva({
   base: {
@@ -35,14 +35,14 @@ export const inputRecipe = cva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const StyledInput = styled(ark.input, inputRecipe);
+const StyledInput = styled(ark.input, inputRecipe)
 
 export type InputProps = NoInlineStyle<ComponentProps<typeof StyledInput>> & {
-  invalid?: boolean;
-};
+  invalid?: boolean
+}
 
 export function Input({ invalid, ...props }: InputProps) {
-  return <StyledInput data-invalid={invalid ? "" : undefined} aria-invalid={invalid} {...props} />;
+  return <StyledInput data-invalid={invalid ? "" : undefined} aria-invalid={invalid} {...props} />
 }

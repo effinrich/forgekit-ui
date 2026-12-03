@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { Drawer } from "./drawer";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { Drawer } from "./drawer"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Drawer",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const AnimatedRightDrawer: Story = {
   render: () => (
@@ -42,14 +42,14 @@ export const AnimatedRightDrawer: Story = {
     </Drawer.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Open Animated Drawer" }));
-    const dialog = await canvas.findByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInRight");
-    await userEvent.click(canvas.getByRole("button", { name: "Close drawer" }));
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Open Animated Drawer" }))
+    const dialog = await canvas.findByRole("dialog")
+    await expect(dialog).toBeVisible()
+    await expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInRight")
+    await userEvent.click(canvas.getByRole("button", { name: "Close drawer" }))
     await waitFor(() => {
-      expect(dialog).not.toBeVisible();
-    });
+      expect(dialog).not.toBeVisible()
+    })
   },
-};
+}

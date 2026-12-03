@@ -1,16 +1,16 @@
-import { useMemo, useState } from "react";
-import { Command, Search } from "lucide-react";
-import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
-import { Highlight } from "@ark-ui/react/highlight";
-import { Listbox as ArkListbox, createListCollection } from "@ark-ui/react/listbox";
-import { css, sva } from "styled-system/css";
-import { Kbd } from "../kbd/kbd";
+import { useMemo, useState } from "react"
+import { Command, Search } from "lucide-react"
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog"
+import { Highlight } from "@ark-ui/react/highlight"
+import { Listbox as ArkListbox, createListCollection } from "@ark-ui/react/listbox"
+import { css, sva } from "styled-system/css"
+import { Kbd } from "../kbd/kbd"
 
 export interface CommandPaletteAction {
-  id: string;
-  label: string;
-  group: string;
-  shortcut?: string;
+  id: string
+  label: string
+  group: string
+  shortcut?: string
 }
 
 export const commandPaletteRecipe = sva({
@@ -150,18 +150,18 @@ export const commandPaletteRecipe = sva({
       color: "fg.muted",
     },
   },
-});
+})
 
-const iconSm = css({ h: "3.5", w: "3.5", color: "fg.muted", flexShrink: 0 });
-const iconMd = css({ h: "4", w: "4", color: "fg.muted", flexShrink: 0 });
-const rightRow = css({ display: "flex", alignItems: "center", gap: "2" });
+const iconSm = css({ h: "3.5", w: "3.5", color: "fg.muted", flexShrink: 0 })
+const iconMd = css({ h: "4", w: "4", color: "fg.muted", flexShrink: 0 })
+const rightRow = css({ display: "flex", alignItems: "center", gap: "2" })
 
 export interface CommandPaletteProps {
-  actions: CommandPaletteAction[];
-  onSelectAction: (action: CommandPaletteAction) => void;
-  triggerLabel?: string;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  actions: CommandPaletteAction[]
+  onSelectAction: (action: CommandPaletteAction) => void
+  triggerLabel?: string
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export function CommandPalette({
@@ -171,25 +171,25 @@ export function CommandPalette({
   open: controlledOpen,
   onOpenChange,
 }: CommandPaletteProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
+  const [query, setQuery] = useState("")
 
-  const isControlled = controlledOpen !== undefined;
-  const open = isControlled ? controlledOpen : uncontrolledOpen;
+  const isControlled = controlledOpen !== undefined
+  const open = isControlled ? controlledOpen : uncontrolledOpen
   const setOpen = (nextOpen: boolean) => {
     if (!isControlled) {
-      setUncontrolledOpen(nextOpen);
+      setUncontrolledOpen(nextOpen)
     }
-    onOpenChange?.(nextOpen);
-  };
+    onOpenChange?.(nextOpen)
+  }
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return actions;
+    const q = query.trim().toLowerCase()
+    if (!q) return actions
     return actions.filter(
       (action) => action.label.toLowerCase().includes(q) || action.group.toLowerCase().includes(q),
-    );
-  }, [actions, query]);
+    )
+  }, [actions, query])
 
   const collection = useMemo(
     () =>
@@ -199,16 +199,16 @@ export function CommandPalette({
         itemToValue: (item) => item.id,
       }),
     [filtered],
-  );
+  )
 
-  const classes = commandPaletteRecipe();
+  const classes = commandPaletteRecipe()
 
   return (
     <ArkDialog.Root
       open={open}
       onOpenChange={(details) => {
-        setOpen(details.open);
-        if (!details.open) setQuery("");
+        setOpen(details.open)
+        if (!details.open) setQuery("")
       }}
     >
       <ArkDialog.Trigger className={classes.trigger}>
@@ -236,11 +236,11 @@ export function CommandPalette({
             <ArkListbox.Root
               collection={collection}
               onValueChange={(details) => {
-                const picked = filtered.find((item) => item.id === details.value[0]);
+                const picked = filtered.find((item) => item.id === details.value[0])
                 if (picked) {
-                  onSelectAction(picked);
-                  setOpen(false);
-                  setQuery("");
+                  onSelectAction(picked)
+                  setOpen(false)
+                  setQuery("")
                 }
               }}
             >
@@ -264,5 +264,5 @@ export function CommandPalette({
         </ArkDialog.Content>
       </ArkDialog.Positioner>
     </ArkDialog.Root>
-  );
+  )
 }

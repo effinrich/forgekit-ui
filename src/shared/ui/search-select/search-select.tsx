@@ -1,15 +1,15 @@
-import { useMemo, useState } from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
-import { Highlight } from "@ark-ui/react/highlight";
-import { Listbox as ArkListbox, createListCollection } from "@ark-ui/react/listbox";
-import { Popover as ArkPopover } from "@ark-ui/react/popover";
-import { css, sva } from "styled-system/css";
+import { useMemo, useState } from "react"
+import { Check, ChevronDown, Search, X } from "lucide-react"
+import { Highlight } from "@ark-ui/react/highlight"
+import { Listbox as ArkListbox, createListCollection } from "@ark-ui/react/listbox"
+import { Popover as ArkPopover } from "@ark-ui/react/popover"
+import { css, sva } from "styled-system/css"
 
 export interface SearchSelectOption {
-  label: string;
-  value: string;
-  group?: string;
-  description?: string;
+  label: string
+  value: string
+  group?: string
+  description?: string
 }
 
 export const searchSelectRecipe = sva({
@@ -155,7 +155,7 @@ export const searchSelectRecipe = sva({
       color: "fg.muted",
     },
   },
-});
+})
 
 const searchIconCss = css({
   position: "absolute",
@@ -164,7 +164,7 @@ const searchIconCss = css({
   w: "3.5",
   color: "fg.muted",
   pointerEvents: "none",
-});
+})
 
 const clearSearchBtnCss = css({
   position: "absolute",
@@ -180,7 +180,7 @@ const clearSearchBtnCss = css({
   border: "none",
   cursor: "pointer",
   _hover: { color: "fg.strong", bg: "bg.subtle" },
-});
+})
 
 const clearSelectionBtnCss = css({
   fontSize: "2xs",
@@ -190,22 +190,22 @@ const clearSelectionBtnCss = css({
   border: "none",
   cursor: "pointer",
   _hover: { textDecoration: "underline" },
-});
+})
 
-const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 });
-const iconMuted = css({ h: "4", w: "4", color: "fg.muted", flexShrink: 0 });
-const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.default", flexShrink: 0 });
-const placeholderTextCss = css({ color: "fg.subtle" });
+const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
+const iconMuted = css({ h: "4", w: "4", color: "fg.muted", flexShrink: 0 })
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.default", flexShrink: 0 })
+const placeholderTextCss = css({ color: "fg.subtle" })
 
 export interface SearchSelectProps {
-  label: string;
-  options: SearchSelectOption[];
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string | undefined) => void;
-  placeholder?: string;
-  searchPlaceholder?: string;
-  emptyText?: string;
+  label: string
+  options: SearchSelectOption[]
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string | undefined) => void
+  placeholder?: string
+  searchPlaceholder?: string
+  emptyText?: string
 }
 
 export function SearchSelect({
@@ -218,32 +218,32 @@ export function SearchSelect({
   searchPlaceholder = "Search options...",
   emptyText = "No matching options found.",
 }: SearchSelectProps) {
-  const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState("")
 
-  const selectedValue = value !== undefined ? value : internalValue;
-  const selectedOption = options.find((opt) => opt.value === selectedValue);
+  const selectedValue = value !== undefined ? value : internalValue
+  const selectedOption = options.find((opt) => opt.value === selectedValue)
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return options;
+    const q = query.trim().toLowerCase()
+    if (!q) return options
     return options.filter(
       (opt) =>
         opt.label.toLowerCase().includes(q) ||
         (opt.description && opt.description.toLowerCase().includes(q)),
-    );
-  }, [options, query]);
+    )
+  }, [options, query])
 
-  const collection = useMemo(() => createListCollection({ items: filtered }), [filtered]);
-  const classes = searchSelectRecipe();
+  const collection = useMemo(() => createListCollection({ items: filtered }), [filtered])
+  const classes = searchSelectRecipe()
 
   const handleSelect = (nextValue: string | undefined) => {
-    if (value === undefined) setInternalValue(nextValue);
-    onValueChange?.(nextValue);
-    setOpen(false);
-    setQuery("");
-  };
+    if (value === undefined) setInternalValue(nextValue)
+    onValueChange?.(nextValue)
+    setOpen(false)
+    setQuery("")
+  }
 
   return (
     <div className={classes.root}>
@@ -251,8 +251,8 @@ export function SearchSelect({
       <ArkPopover.Root
         open={open}
         onOpenChange={(details) => {
-          setOpen(details.open);
-          if (!details.open) setQuery("");
+          setOpen(details.open)
+          if (!details.open) setQuery("")
         }}
         positioning={{ sameWidth: true }}
       >
@@ -336,5 +336,5 @@ export function SearchSelect({
         </ArkPopover.Positioner>
       </ArkPopover.Root>
     </div>
-  );
+  )
 }

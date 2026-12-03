@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { Splitter } from "./splitter";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { Splitter } from "./splitter"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Splitter",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const HorizontalSplit: Story = {
   render: () => (
@@ -19,9 +19,9 @@ export const HorizontalSplit: Story = {
     </Splitter.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Semantic Token Config")).toBeVisible();
-    await expect(canvas.getByText("Extracted Recipe Output")).toBeVisible();
-    await expect(canvas.getByRole("separator", { name: "Resize panels" })).toBeVisible();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Semantic Token Config")).toBeVisible()
+    await expect(canvas.getByText("Extracted Recipe Output")).toBeVisible()
+    await expect(canvas.getByRole("separator", { name: "Resize panels" })).toBeVisible()
   },
-};
+}

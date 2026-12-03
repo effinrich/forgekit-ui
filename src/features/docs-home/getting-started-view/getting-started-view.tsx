@@ -1,13 +1,13 @@
-import { ArrowRight, Check, Copy } from "lucide-react";
-import { css } from "styled-system/css";
-import type { DocsRoute } from "../../../shared/types/design-system";
-import { Button, Clipboard, Code } from "../../../shared/ui";
+import { ArrowRight, Check, Copy } from "lucide-react"
+import { css } from "styled-system/css"
+import type { DocsRoute } from "../../../shared/types/design-system"
+import { Button, Clipboard, Code } from "../../../shared/ui"
 
 interface GettingStartedViewProps {
-  onNavigate: (route: DocsRoute) => void;
+  onNavigate: (route: DocsRoute) => void
 }
 
-const stack = css({ display: "flex", flexDirection: "column", gap: "8" });
+const stack = css({ display: "flex", flexDirection: "column", gap: "8" })
 const headerBlock = css({
   display: "flex",
   flexDirection: "column",
@@ -16,23 +16,23 @@ const headerBlock = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-});
+})
 const titleStyle = css({
   fontFamily: "display",
   fontSize: "2xl",
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-});
-const leadStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" });
-const stepSection = css({ display: "flex", flexDirection: "column", gap: "3" });
+})
+const leadStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" })
+const stepSection = css({ display: "flex", flexDirection: "column", gap: "3" })
 const stepTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "600",
   color: "fg.strong",
-});
-const prose = css({ fontSize: "sm", color: "fg.default", lineHeight: "1.6" });
+})
+const prose = css({ fontSize: "sm", color: "fg.default", lineHeight: "1.6" })
 const codeBlock = css({
   p: "4",
   borderRadius: "md",
@@ -45,27 +45,27 @@ const codeBlock = css({
   color: "fg.default",
   overflowX: "auto",
   lineHeight: "1.65",
-});
-const footerRow = css({ display: "flex", flexWrap: "wrap", gap: "3", pt: "2" });
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" });
+})
+const footerRow = css({ display: "flex", flexWrap: "wrap", gap: "3", pt: "2" })
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
 
 const PANDA_CONFIG_SNIPPET = `import { defineConfig } from '@pandacss/dev';
-import { obsidianPreset } from './src/preset';
+import { forgekitPreset } from 'forgekit-ui/preset';
 
 export default defineConfig({
   preflight: true,
-  presets: ['@pandacss/preset-base', obsidianPreset],
+  presets: ['@pandacss/preset-base', forgekitPreset],
   include: ['./src/**/*.{ts,tsx}'],
   jsxFramework: 'react',
   outdir: 'styled-system',
-});`;
+});`
 
 const THEME_INIT_SNIPPET = `// Toggle between Obsidian Dark and Alabaster High-Contrast Light
 const root = document.documentElement;
 root.dataset.theme = mode; // 'obsidian' | 'light'
 root.classList.toggle('dark', mode === 'obsidian');
-root.classList.toggle('light', mode === 'light');`;
+root.classList.toggle('light', mode === 'light');`
 
 export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
   return (
@@ -74,17 +74,19 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
         <h1 className={titleStyle}>Getting Started</h1>
         <p className={leadStyle}>
           Install Ark UI v5 and Panda CSS v2, register the ForgeKit preset, extract static CSS
-          layers, and import any of the 84 zero-inline-style components.
+          layers, and import any of the 85 zero-inline-style components.
         </p>
       </header>
 
       <section id="install" className={stepSection}>
-        <h2 className={stepTitle}>01. Install Dependencies</h2>
+        <h2 className={stepTitle}>01. Install ForgeKit UI</h2>
         <p className={prose}>
-          ForgeKit UI requires only <Code>@ark-ui/react</Code>, <Code>@pandacss/dev</Code>, and{" "}
-          <Code>lucide-react</Code> for icons. No Tailwind CSS or CSS-in-JS runtime is loaded.
+          Install <Code>forgekit-ui</Code> — <Code>@ark-ui/react</Code> and{" "}
+          <Code>lucide-react</Code> are included as direct dependencies, and{" "}
+          <Code>@pandacss/dev</Code> is optional if you extend <Code>forgekitPreset</Code>. No
+          Tailwind CSS or CSS-in-JS runtime is loaded.
         </p>
-        <Clipboard.Root value="npm install @ark-ui/react @pandacss/dev lucide-react">
+        <Clipboard.Root value="npm install forgekit-ui">
           <Clipboard.Control>
             <Clipboard.Input readOnly />
             <Clipboard.Trigger aria-label="Copy npm install command">
@@ -144,5 +146,5 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
         </Button>
       </div>
     </div>
-  );
+  )
 }

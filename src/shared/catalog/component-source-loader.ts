@@ -1,16 +1,16 @@
-import { COMPONENT_REGISTRY } from "./component-registry";
-import type { ComponentCatalogItem } from "../types/design-system";
+import { COMPONENT_REGISTRY } from "./component-registry"
+import type { ComponentCatalogItem } from "../types/design-system"
 
 const rawComponentModules = import.meta.glob<string>(["../ui/*/*.tsx", "!../ui/*/*.stories.tsx"], {
   query: "?raw",
   import: "default",
-});
+})
 
 export interface ComponentAnatomyRow {
-  part: string;
-  slotKey: string;
-  role: string;
-  contract: string;
+  part: string
+  slotKey: string
+  role: string
+  contract: string
 }
 
 const PART_ROLE_MAP: Record<string, string> = {
@@ -55,33 +55,33 @@ const PART_ROLE_MAP: Record<string, string> = {
   PrevTrigger: "Control stepping backward through pages, slides, or months",
   NextTrigger: "Control stepping forward through pages, slides, or months",
   CancelTrigger: "Secondary dismiss control for destructive confirmations",
-};
+}
 
 export async function loadComponentSource(componentId: string): Promise<string> {
-  const key = `../ui/${componentId}/${componentId}.tsx`;
-  const loader = rawComponentModules[key];
+  const key = `../ui/${componentId}/${componentId}.tsx`
+  const loader = rawComponentModules[key]
   if (!loader) {
-    return `// Source module not found for "${componentId}"`;
+    return `// Source module not found for "${componentId}"`
   }
-  return loader();
+  return loader()
 }
 
 export function getComponentAnatomyRows(item: ComponentCatalogItem): ComponentAnatomyRow[] {
   return item.parts.map((part) => {
-    const slotKey = part === item.name ? "root" : part.charAt(0).toLowerCase() + part.slice(1);
+    const slotKey = part === item.name ? "root" : part.charAt(0).toLowerCase() + part.slice(1)
     const role =
       PART_ROLE_MAP[part] ??
       (part === item.name
         ? `Primary ${item.recipeType.toUpperCase()} component element`
-        : `Styled ${part} slot bound to ${item.name} context`);
+        : `Styled ${part} slot bound to ${item.name} context`)
     const contract =
       item.recipeType === "cva"
         ? "Atomic Panda cva · NoInlineStyle<P>"
         : part === "Context" || part === "HiddenInput" || part === "HiddenSelect"
           ? "Renderless Ark UI primitive"
-          : `Panda sva slot ("${slotKey}")`;
-    return { part, slotKey, role, contract };
-  });
+          : `Panda sva slot ("${slotKey}")`
+    return { part, slotKey, role, contract }
+  })
 }
 
 export function getComponentA11yNotes(item: ComponentCatalogItem): string[] {
@@ -89,31 +89,31 @@ export function getComponentA11yNotes(item: ComponentCatalogItem): string[] {
     "Strict zero-inline-style contract enforced via NoInlineStyle<P> and Oxlint react/forbid-dom-props.",
     "Dual-theme WCAG AA contrast verified across Obsidian dark and Alabaster high-contrast light modes.",
     "Visible keyboard focus ring (:focus-visible) using the semantic accent.default token.",
-  ];
+  ]
 
   if (item.engine.startsWith("Ark UI")) {
     notes.unshift(
       `Powered by ${item.engine} (Zag.js state machine) with WAI-ARIA attributes, keyboard navigation, and focus management.`,
-    );
+    )
   } else {
     notes.unshift(
       "Semantic HTML elements paired with Panda CSS v2 slot recipes and explicit ARIA landmarks where applicable.",
-    );
+    )
   }
 
-  return notes;
+  return notes
 }
 
 export function getAdjacentComponents(componentId: string): {
-  prev: ComponentCatalogItem | null;
-  next: ComponentCatalogItem | null;
+  prev: ComponentCatalogItem | null
+  next: ComponentCatalogItem | null
 } {
-  const index = COMPONENT_REGISTRY.findIndex((entry) => entry.id === componentId);
+  const index = COMPONENT_REGISTRY.findIndex((entry) => entry.id === componentId)
   if (index === -1) {
-    return { prev: null, next: null };
+    return { prev: null, next: null }
   }
   return {
     prev: index > 0 ? COMPONENT_REGISTRY[index - 1] : null,
     next: index < COMPONENT_REGISTRY.length - 1 ? COMPONENT_REGISTRY[index + 1] : null,
-  };
+  }
 }

@@ -9,11 +9,40 @@ export {
   PricingSection,
   SettingsPageSection,
   TwoFactorVerify,
-} from "../shared/blocks";
+  type AgentStepStatus,
+  type AgentTraceStep,
+  type AiAgentRunInspectorProps,
+  type AiChatWorkspaceProps,
+  type AiModelOption,
+  type AuditRecord,
+  type AuthSignInProps,
+  type AuthSignInProvider,
+  type AuthSignInSubmitPayload,
+  type BillingPeriod,
+  type ChatMessage,
+  type CitationSource,
+  type DashboardAccountAction,
+  type DashboardDeploymentRow,
+  type DashboardMetric,
+  type DashboardNavItem,
+  type DashboardShellProps,
+  type DashboardUser,
+  type DataTableInspectorProps,
+  type MasterDetailItem,
+  type MasterDetailWorkspaceProps,
+  type OnboardingRegionOption,
+  type OnboardingResult,
+  type OnboardingWizardProps,
+  type PricingSectionProps,
+  type PricingTier,
+  type SettingsPageSectionProps,
+  type SettingsProfileValues,
+  type TwoFactorVerifyProps,
+} from "../shared/blocks"
 
 export {
   BLOCK_CATEGORIES,
   BLOCK_REGISTRY,
   type BlockCategoryMeta,
-} from "../shared/blocks/block-registry";
-export type { BlockCatalogItem, BlockCategory } from "../shared/types/design-system";
+} from "../shared/blocks/block-registry"
+export type { BlockCatalogItem, BlockCategory } from "../shared/types/design-system"

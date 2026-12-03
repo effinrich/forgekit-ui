@@ -1,19 +1,36 @@
-import { useMemo, useState } from "react";
-import { Check, ChevronsUpDown, Search, X } from "lucide-react";
-import { createListCollection } from "@ark-ui/react/select";
-import { css } from "styled-system/css";
-import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from "../../ui";
+import { useMemo, useState } from "react"
+import { Check, ChevronsUpDown, Search, X } from "lucide-react"
+import { createListCollection } from "@ark-ui/react/select"
+import { css } from "styled-system/css"
+import { Badge, Button, Drawer, Input, Pagination, Select, Status, Table } from "../../ui"
 
-interface AuditRecord {
-  id: string;
-  event: string;
-  actor: string;
-  status: "passed" | "warning";
-  timestamp: string;
-  payload: string;
+export interface AuditRecord {
+  /** Unique record identifier. */
+  id: string
+  /** Event name or code. */
+  event: string
+  /** Actor email or service handle. */
+  actor: string
+  /** Verification status. */
+  status: "passed" | "warning"
+  /** Formatted timestamp string. */
+  timestamp: string
+  /** JSON or string payload inspected inside the slide-over drawer. */
+  payload: string
 }
 
-const AUDIT_RECORDS: AuditRecord[] = [
+export interface DataTableInspectorProps {
+  /** Audit log records displayed in the table. */
+  records?: readonly AuditRecord[]
+  /** Number of rows shown per page. @default 3 */
+  pageSize?: number
+  /** Search input placeholder text. @default "Search events or actors..." */
+  searchPlaceholder?: string
+  /** Callback fired when a row's Inspect button is clicked. */
+  onInspect?: (record: AuditRecord) => void
+}
+
+const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
   {
     id: "evt-101",
     event: "panda.cssgen",
@@ -44,7 +61,7 @@ const AUDIT_RECORDS: AuditRecord[] = [
     actor: "ci-runner",
     status: "passed",
     timestamp: "2026-11-30 08:25:41",
-    payload: '{"components":84,"blocks":8,"resources":3}',
+    payload: '{"components":85,"blocks":10,"resources":4}',
   },
   {
     id: "evt-105",
@@ -62,7 +79,7 @@ const AUDIT_RECORDS: AuditRecord[] = [
     timestamp: "2026-11-30 08:34:55",
     payload: '{"warnings":0,"errors":0,"inlineStyleViolations":0}',
   },
-];
+]
 
 const STATUS_FILTER = createListCollection({
   items: [
@@ -70,9 +87,7 @@ const STATUS_FILTER = createListCollection({
     { label: "Passed only", value: "passed" },
     { label: "Warnings only", value: "warning" },
   ],
-});
-
-const PAGE_SIZE = 3;
+})
 
 const stack = css({
   display: "flex",
@@ -80,14 +95,14 @@ const stack = css({
   gap: "3.5",
   w: "full",
   containerType: "inline-size",
-});
+})
 const toolbar = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
-});
+})
 const searchWrap = css({
   position: "relative",
   w: "full",
@@ -99,7 +114,7 @@ const searchWrap = css({
     w: "auto",
     minW: "14rem",
   },
-});
+})
 const searchIcon = css({
   position: "absolute",
   left: "2.5",
@@ -107,25 +122,25 @@ const searchIcon = css({
   w: "3.5",
   color: "fg.subtle",
   pointerEvents: "none",
-});
-const searchInput = css({ pl: "8" });
+})
+const searchInput = css({ pl: "8" })
 const filterWrap = css({
   w: "full",
   "@container (min-width: 480px)": {
     w: "12rem",
     flexShrink: 0,
   },
-});
-const tableScrollWrap = css({ w: "full", overflowX: "auto", borderRadius: "md" });
-const mono = css({ fontFamily: "mono", fontSize: "xs", fontVariantNumeric: "tabular-nums" });
+})
+const tableScrollWrap = css({ w: "full", overflowX: "auto", borderRadius: "md" })
+const mono = css({ fontFamily: "mono", fontSize: "xs", fontVariantNumeric: "tabular-nums" })
 const footerBar = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
-});
-const countText = css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" });
+})
+const countText = css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" })
 const prePayload = css({
   p: "3",
   borderRadius: "md",
@@ -138,33 +153,39 @@ const prePayload = css({
   color: "fg.default",
   overflowX: "auto",
   margin: "0",
-});
-const drawerMeta = css({ display: "flex", flexDirection: "column", gap: "3" });
-const iconXs = css({ h: "3", w: "3" });
-const iconSm = css({ h: "3.5", w: "3.5" });
+})
+const drawerMeta = css({ display: "flex", flexDirection: "column", gap: "3" })
+const iconXs = css({ h: "3", w: "3" })
+const iconSm = css({ h: "3.5", w: "3.5" })
 
-export function DataTableInspector() {
-  const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string[]>(["all"]);
-  const [page, setPage] = useState(1);
-  const [inspected, setInspected] = useState<AuditRecord | null>(null);
+export function DataTableInspector({
+  records = DEFAULT_AUDIT_RECORDS,
+  pageSize = 3,
+  searchPlaceholder = "Search events or actors...",
+  onInspect,
+}: DataTableInspectorProps = {}) {
+  const [query, setQuery] = useState("")
+  const [statusFilter, setStatusFilter] = useState<string[]>(["all"])
+  const [page, setPage] = useState(1)
+  const [inspected, setInspected] = useState<AuditRecord | null>(null)
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const activeStatus = statusFilter[0] ?? "all";
-    return AUDIT_RECORDS.filter((row) => {
-      if (activeStatus !== "all" && row.status !== activeStatus) return false;
-      if (!q) return true;
+    const q = query.trim().toLowerCase()
+    const activeStatus = statusFilter[0] ?? "all"
+    return records.filter((row) => {
+      if (activeStatus !== "all" && row.status !== activeStatus) return false
+      if (!q) return true
       return (
         row.event.toLowerCase().includes(q) ||
         row.actor.toLowerCase().includes(q) ||
         row.id.toLowerCase().includes(q)
-      );
-    });
-  }, [query, statusFilter]);
+      )
+    })
+  }, [records, query, statusFilter])
 
-  const safePage = Math.min(page, Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)));
-  const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const safePageSize = Math.max(1, pageSize)
+  const safePage = Math.min(page, Math.max(1, Math.ceil(filtered.length / safePageSize)))
+  const pageRows = filtered.slice((safePage - 1) * safePageSize, safePage * safePageSize)
 
   return (
     <div className={stack}>
@@ -175,10 +196,10 @@ export function DataTableInspector() {
             size="sm"
             value={query}
             onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(1);
+              setQuery(event.target.value)
+              setPage(1)
             }}
-            placeholder="Search events or actors..."
+            placeholder={searchPlaceholder}
             aria-label="Search audit log"
             className={searchInput}
           />
@@ -190,8 +211,8 @@ export function DataTableInspector() {
             value={statusFilter}
             onValueChange={(details) => {
               if (details.value.length > 0) {
-                setStatusFilter(details.value);
-                setPage(1);
+                setStatusFilter(details.value)
+                setPage(1)
               }
             }}
           >
@@ -244,7 +265,14 @@ export function DataTableInspector() {
                   </Status.Root>
                 </Table.Cell>
                 <Table.Cell>
-                  <Button variant="outline" size="sm" onClick={() => setInspected(row)}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setInspected(row)
+                      onInspect?.(row)
+                    }}
+                  >
                     Inspect
                   </Button>
                 </Table.Cell>
@@ -261,7 +289,7 @@ export function DataTableInspector() {
 
         <Pagination.Root
           count={filtered.length}
-          pageSize={PAGE_SIZE}
+          pageSize={safePageSize}
           page={safePage}
           onPageChange={(details) => setPage(details.page)}
         >
@@ -290,7 +318,7 @@ export function DataTableInspector() {
         size="sm"
         open={inspected !== null}
         onOpenChange={(details) => {
-          if (!details.open) setInspected(null);
+          if (!details.open) setInspected(null)
         }}
       >
         <Drawer.Backdrop />
@@ -318,5 +346,5 @@ export function DataTableInspector() {
         </Drawer.Positioner>
       </Drawer.Root>
     </div>
-  );
+  )
 }

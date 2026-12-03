@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { Sheet } from "./sheet";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { Sheet } from "./sheet"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Sheet",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const BottomActionSheet: Story = {
   render: () => (
@@ -46,13 +46,13 @@ export const BottomActionSheet: Story = {
     </Sheet.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Open Action Sheet" }));
-    const dialog = await canvas.findByRole("dialog");
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Open Action Sheet" }))
+    const dialog = await canvas.findByRole("dialog")
     await waitFor(() => {
-      expect(dialog).toBeVisible();
-      expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInBottom");
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Close sheet" }));
+      expect(dialog).toBeVisible()
+      expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInBottom")
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Close sheet" }))
   },
-};
+}

@@ -1,7 +1,41 @@
-import { useState } from "react";
-import { CheckCircle2, Trash2, Upload, X } from "lucide-react";
-import { css } from "styled-system/css";
-import { Alert, AlertDialog, Button, Card, Field, Fieldset, FileUpload, Switch } from "../../ui";
+import { useState } from "react"
+import { CheckCircle2, Trash2, Upload, X } from "lucide-react"
+import { css } from "styled-system/css"
+import { Alert, AlertDialog, Button, Card, Field, Fieldset, FileUpload, Switch } from "../../ui"
+
+export interface SettingsProfileValues {
+  /** Maintainer display name. */
+  displayName: string
+  /** Registry handle. */
+  handle: string
+  /** Whether WCAG contrast alerts are enabled. */
+  releaseAlerts: boolean
+  /** Whether weekly digest emails are enabled. */
+  weeklyDigest: boolean
+}
+
+export interface SettingsPageSectionProps {
+  /** Card header title. @default "Profile & Workspace Settings" */
+  title?: string
+  /** Supporting subtitle. @default "Manage maintainer profile, workspace brand mark, and notification preferences." */
+  description?: string
+  /** Initial display name value. @default "Rich Tillman" */
+  defaultDisplayName?: string
+  /** Initial registry handle value. @default "@richtillman" */
+  defaultHandle?: string
+  /** Initial state of the contrast alerts switch. @default true */
+  defaultReleaseAlerts?: boolean
+  /** Initial state of the weekly digest switch. @default false */
+  defaultWeeklyDigest?: boolean
+  /** Shows loading indicator on the Save button. @default false */
+  saving?: boolean
+  /** Toggle visibility of the archive danger-zone card. @default true */
+  showDangerZone?: boolean
+  /** Callback fired when "Save Changes" is clicked. */
+  onSave?: (values: SettingsProfileValues) => void
+  /** Callback fired when the user confirms archiving the workspace. */
+  onArchive?: () => void
+}
 
 const stackLg = css({
   display: "flex",
@@ -9,8 +43,8 @@ const stackLg = css({
   gap: "4",
   maxW: "2xl",
   mx: "auto",
-});
-const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" });
+})
+const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" })
 const switchRow = css({
   display: "flex",
   flexWrap: "wrap",
@@ -21,39 +55,48 @@ const switchRow = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.subtle",
-});
-const switchMeta = css({ display: "flex", flexDirection: "column", gap: "0.5" });
-const switchTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" });
-const switchDesc = css({ fontSize: "xs", color: "fg.muted" });
+})
+const switchMeta = css({ display: "flex", flexDirection: "column", gap: "0.5" })
+const switchTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" })
+const switchDesc = css({ fontSize: "xs", color: "fg.muted" })
 const dangerRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
-});
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconMd = css({ h: "4", w: "4" });
+})
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconMd = css({ h: "4", w: "4" })
 
-export function SettingsPageSection() {
-  const [displayName, setDisplayName] = useState("Rich Tillman");
-  const [handle, setHandle] = useState("@richtillman");
-  const [releaseAlerts, setReleaseAlerts] = useState(true);
-  const [weeklyDigest, setWeeklyDigest] = useState(false);
+export function SettingsPageSection({
+  title = "Profile & Workspace Settings",
+  description = "Manage maintainer profile, workspace brand mark, and notification preferences.",
+  defaultDisplayName = "Rich Tillman",
+  defaultHandle = "@richtillman",
+  defaultReleaseAlerts = true,
+  defaultWeeklyDigest = false,
+  saving = false,
+  showDangerZone = true,
+  onSave,
+  onArchive,
+}: SettingsPageSectionProps = {}) {
+  const [displayName, setDisplayName] = useState(defaultDisplayName)
+  const [handle, setHandle] = useState(defaultHandle)
+  const [releaseAlerts, setReleaseAlerts] = useState(defaultReleaseAlerts)
+  const [weeklyDigest, setWeeklyDigest] = useState(defaultWeeklyDigest)
   const [banner, setBanner] = useState<{
-    tone: "success" | "danger";
-    title: string;
-    body: string;
-  } | null>(null);
+    tone: "success" | "danger"
+    title: string
+    body: string
+  } | null>(null)
 
   return (
     <div className={stackLg}>
       <Card.Root variant="outline">
         <Card.Header>
-          <Card.Title>Profile &amp; Workspace Settings</Card.Title>
-          <Card.Description>
-            Manage maintainer profile, workspace brand mark, and notification preferences.
-          </Card.Description>
+          <Card.Title>{title}</Card.Title>
+          <Card.Description>{description}</Card.Description>
         </Card.Header>
         <Card.Body>
           <div className={stackMd}>
@@ -145,13 +188,15 @@ export function SettingsPageSection() {
           <Button
             variant="solid"
             size="sm"
-            onClick={() =>
+            loading={saving}
+            onClick={() => {
+              onSave?.({ displayName, handle, releaseAlerts, weeklyDigest })
               setBanner({
                 tone: "success",
                 title: "Settings saved",
                 body: `Updated profile for ${displayName} (${handle}).`,
               })
-            }
+            }}
           >
             Save Changes
           </Button>
@@ -172,49 +217,52 @@ export function SettingsPageSection() {
         </Alert.Root>
       )}
 
-      <Card.Root variant="subtle">
-        <Card.Body>
-          <div className={dangerRow}>
-            <div className={switchMeta}>
-              <span className={switchTitle}>Archive Workspace</span>
-              <span className={switchDesc}>
-                Permanently remove local presets and revoke workspace tokens.
-              </span>
-            </div>
+      {showDangerZone && (
+        <Card.Root variant="subtle">
+          <Card.Body>
+            <div className={dangerRow}>
+              <div className={switchMeta}>
+                <span className={switchTitle}>Archive Workspace</span>
+                <span className={switchDesc}>
+                  Permanently remove local presets and revoke workspace tokens.
+                </span>
+              </div>
 
-            <AlertDialog.Root>
-              <AlertDialog.Trigger>
-                <Trash2 className={iconSm} aria-hidden="true" />
-                <span>Archive Workspace</span>
-              </AlertDialog.Trigger>
-              <AlertDialog.Backdrop />
-              <AlertDialog.Positioner>
-                <AlertDialog.Content>
-                  <AlertDialog.Title>Archive {displayName}&apos;s workspace?</AlertDialog.Title>
-                  <AlertDialog.Description>
-                    This removes saved local presets and invalidates active MCP workspace tokens.
-                    You can re-import your DTCG JSON at any time.
-                  </AlertDialog.Description>
-                  <AlertDialog.Footer>
-                    <AlertDialog.CancelTrigger>Cancel</AlertDialog.CancelTrigger>
-                    <AlertDialog.ActionTrigger
-                      onClick={() =>
-                        setBanner({
-                          tone: "danger",
-                          title: "Workspace archived",
-                          body: "Local workspace preset state has been scheduled for cleanup.",
-                        })
-                      }
-                    >
-                      Confirm Archive
-                    </AlertDialog.ActionTrigger>
-                  </AlertDialog.Footer>
-                </AlertDialog.Content>
-              </AlertDialog.Positioner>
-            </AlertDialog.Root>
-          </div>
-        </Card.Body>
-      </Card.Root>
+              <AlertDialog.Root>
+                <AlertDialog.Trigger>
+                  <Trash2 className={iconSm} aria-hidden="true" />
+                  <span>Archive Workspace</span>
+                </AlertDialog.Trigger>
+                <AlertDialog.Backdrop />
+                <AlertDialog.Positioner>
+                  <AlertDialog.Content>
+                    <AlertDialog.Title>Archive {displayName}&apos;s workspace?</AlertDialog.Title>
+                    <AlertDialog.Description>
+                      This removes saved local presets and invalidates active MCP workspace tokens.
+                      You can re-import your DTCG JSON at any time.
+                    </AlertDialog.Description>
+                    <AlertDialog.Footer>
+                      <AlertDialog.CancelTrigger>Cancel</AlertDialog.CancelTrigger>
+                      <AlertDialog.ActionTrigger
+                        onClick={() => {
+                          onArchive?.()
+                          setBanner({
+                            tone: "danger",
+                            title: "Workspace archived",
+                            body: "Local workspace preset state has been scheduled for cleanup.",
+                          })
+                        }}
+                      >
+                        Confirm Archive
+                      </AlertDialog.ActionTrigger>
+                    </AlertDialog.Footer>
+                  </AlertDialog.Content>
+                </AlertDialog.Positioner>
+              </AlertDialog.Root>
+            </div>
+          </Card.Body>
+        </Card.Root>
+      )}
     </div>
-  );
+  )
 }

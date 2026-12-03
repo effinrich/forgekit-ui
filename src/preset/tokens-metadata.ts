@@ -1,21 +1,21 @@
 export interface SemanticTokenEntry {
-  token: string;
-  cssVar: string;
-  obsidianValue: string;
-  lightValue: string;
-  usage: string;
-  swatchKind: "bg" | "fg" | "border";
+  token: string
+  cssVar: string
+  obsidianValue: string
+  lightValue: string
+  usage: string
+  swatchKind: "bg" | "fg" | "border"
 }
 
 export interface PaletteSwatch {
-  token: string;
-  hex: string;
+  token: string
+  hex: string
 }
 
 export interface PaletteGroup {
-  name: string;
-  description: string;
-  swatches: PaletteSwatch[];
+  name: string
+  description: string
+  swatches: PaletteSwatch[]
 }
 
 export const SEMANTIC_COLOR_TOKENS: SemanticTokenEntry[] = [
@@ -123,7 +123,7 @@ export const SEMANTIC_COLOR_TOKENS: SemanticTokenEntry[] = [
     usage: "Destructive actions and validation errors",
     swatchKind: "bg",
   },
-];
+]
 
 export const PALETTE_GROUPS: PaletteGroup[] = [
   {
@@ -171,7 +171,7 @@ export const PALETTE_GROUPS: PaletteGroup[] = [
       { token: "sky.700", hex: "#1D4ED8" },
     ],
   },
-];
+]
 
 export const TYPOGRAPHY_SCALE = [
   {
@@ -192,4 +192,4 @@ export const TYPOGRAPHY_SCALE = [
     role: "Tokens, Code & Tabular Metrics",
     size: "0.75rem / 500",
   },
-] as const;
+] as const

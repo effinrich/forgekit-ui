@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
-import { DatePicker } from "./date-picker";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react"
+import { expect, userEvent, within } from "storybook/test"
+import { DatePicker } from "./date-picker"
 
 const meta: Meta = {
   title: "DesignSystem/Form/DatePicker",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const OpenCalendarAndSelectDay: Story = {
   render: () => (
@@ -72,11 +72,11 @@ export const OpenCalendarAndSelectDay: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: "Open calendar" });
-    await userEvent.click(trigger);
-    const dayFifteen = await canvas.findByRole("button", { name: /15/ });
-    await userEvent.click(dayFifteen);
-    await expect(canvas.getByRole("textbox")).not.toHaveValue("");
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole("button", { name: "Open calendar" })
+    await userEvent.click(trigger)
+    const dayFifteen = await canvas.findByRole("button", { name: /15/ })
+    await userEvent.click(dayFifteen)
+    await expect(canvas.getByRole("textbox")).not.toHaveValue("")
   },
-};
+}

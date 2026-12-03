@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const iconButtonRecipe = cva({
   base: {
@@ -47,14 +47,14 @@ export const iconButtonRecipe = cva({
     variant: "outline",
     size: "md",
   },
-});
+})
 
-const StyledIconButton = styled(ark.button, iconButtonRecipe);
+const StyledIconButton = styled(ark.button, iconButtonRecipe)
 
 export type IconButtonProps = NoInlineStyle<ComponentProps<typeof StyledIconButton>> & {
-  "aria-label": string;
-};
+  "aria-label": string
+}
 
 export function IconButton({ type = "button", ...props }: IconButtonProps) {
-  return <StyledIconButton type={type} {...props} />;
+  return <StyledIconButton type={type} {...props} />
 }

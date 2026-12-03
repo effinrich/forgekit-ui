@@ -1,7 +1,8 @@
-import { Marquee as ArkMarquee } from "@ark-ui/react/marquee";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { Marquee as ArkMarquee } from "@ark-ui/react/marquee"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const marqueeRecipe = sva({
   slots: ["root", "viewport", "content", "item", "edge"],
@@ -65,23 +66,55 @@ export const marqueeRecipe = sva({
       },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(marqueeRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(marqueeRecipe)
 
-const Root = withProvider(ArkMarquee.Root, "root");
-const Viewport = withContext(ArkMarquee.Viewport, "viewport");
-const Content = withContext(ArkMarquee.Content, "content");
-const Item = withContext(ArkMarquee.Item, "item");
-const Edge = withContext(ArkMarquee.Edge, "edge");
+const Root = withProvider(ArkMarquee.Root, "root")
+const Viewport = withContext(ArkMarquee.Viewport, "viewport")
+const Content = withContext(ArkMarquee.Content, "content")
+const Item = withContext(ArkMarquee.Item, "item")
+const Edge = withContext(ArkMarquee.Edge, "edge")
 
-export type MarqueeRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type MarqueeRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Marquee = {
+export interface MarqueeProps {
+  /** Items scrolled continuously across the marquee viewport. */
+  items: readonly ReactNode[]
+  /** Pause scrolling while hovered or focused. @default true */
+  pauseOnInteraction?: boolean
+  /** Reverse scroll direction. @default false */
+  reverse?: boolean
+  /** Render gradient fade edges on both ends. @default true */
+  showEdges?: boolean
+}
+
+function MarqueeBase({
+  items,
+  pauseOnInteraction = true,
+  reverse = false,
+  showEdges = true,
+}: MarqueeProps) {
+  return (
+    <Root pauseOnInteraction={pauseOnInteraction} reverse={reverse}>
+      {showEdges ? <Edge side="start" /> : null}
+      <Viewport>
+        <Content>
+          {items.map((item, index) => (
+            <Item key={index}>{item}</Item>
+          ))}
+        </Content>
+      </Viewport>
+      {showEdges ? <Edge side="end" /> : null}
+    </Root>
+  )
+}
+
+export const Marquee = Object.assign(MarqueeBase, {
   Root,
   Viewport,
   Content,
   Item,
   Edge,
   Context: ArkMarquee.Context,
-};
+})

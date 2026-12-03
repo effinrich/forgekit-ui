@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from "lucide-react";
-import { css } from "styled-system/css";
+import { useState, type ReactNode } from "react"
+import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Accordion,
   ActionBar,
@@ -16,20 +16,20 @@ import {
   Toc,
   TreeView,
   createTreeCollection,
-} from "../../ui";
+} from "../../ui"
 
-const boxMd = css({ w: "full", maxW: "md" });
-const actionsRow = css({ display: "flex", alignItems: "center", gap: "2" });
-const noteStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconMd = css({ h: "4", w: "4" });
-const folderIcon = css({ h: "3.5", w: "3.5", color: "accent.default" });
-const fileIcon = css({ h: "3.5", w: "3.5", color: "fg.muted" });
+const boxMd = css({ w: "full", maxW: "md" })
+const actionsRow = css({ display: "flex", alignItems: "center", gap: "2" })
+const noteStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconMd = css({ h: "4", w: "4" })
+const folderIcon = css({ h: "3.5", w: "3.5", color: "accent.default" })
+const fileIcon = css({ h: "3.5", w: "3.5", color: "fg.muted" })
 
 interface FileNode {
-  id: string;
-  name: string;
-  children?: FileNode[];
+  id: string
+  name: string
+  children?: FileNode[]
 }
 
 const treeCollection = createTreeCollection<FileNode>({
@@ -57,16 +57,16 @@ const treeCollection = createTreeCollection<FileNode>({
       },
     ],
   },
-});
+})
 
 const tocItems = [
   { value: "preview", depth: 2, label: "Live Preview" },
   { value: "usage", depth: 2, label: "Usage & Source" },
   { value: "anatomy", depth: 3, label: "Anatomy & Parts" },
-];
+]
 
 function ActionBarPreview() {
-  const [count, setCount] = useState(3);
+  const [count, setCount] = useState(3)
   if (count === 0) {
     return (
       <div className={actionsRow}>
@@ -75,7 +75,7 @@ function ActionBarPreview() {
           Select 3 Items
         </Button>
       </div>
-    );
+    )
   }
   return (
     <ActionBar.Root role="toolbar" aria-label="Bulk selection actions">
@@ -99,11 +99,11 @@ function ActionBarPreview() {
         <X className={iconSm} aria-hidden="true" />
       </ActionBar.CloseTrigger>
     </ActionBar.Root>
-  );
+  )
 }
 
 function SidebarNavPreview() {
-  const [active, setActive] = useState("components");
+  const [active, setActive] = useState("components")
   return (
     <div className={boxMd}>
       <SidebarNav.Root aria-label="ForgeKit sidebar preview">
@@ -120,8 +120,8 @@ function SidebarNavPreview() {
                   href={`#${item.id}`}
                   aria-current={active === item.id ? "page" : undefined}
                   onClick={(e) => {
-                    e.preventDefault();
-                    setActive(item.id);
+                    e.preventDefault()
+                    setActive(item.id)
                   }}
                 >
                   <span>{item.label}</span>
@@ -133,7 +133,7 @@ function SidebarNavPreview() {
         </SidebarNav.Group>
       </SidebarNav.Root>
     </div>
-  );
+  )
 }
 
 export const NAVIGATION_PREVIEWS: Record<string, () => ReactNode> = {
@@ -353,4 +353,4 @@ export const NAVIGATION_PREVIEWS: Record<string, () => ReactNode> = {
   ),
   "action-bar": () => <ActionBarPreview />,
   "sidebar-nav": () => <SidebarNavPreview />,
-};
+}

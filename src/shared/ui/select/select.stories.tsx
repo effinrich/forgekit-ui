@@ -1,25 +1,25 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check, ChevronDown } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Select, createListCollection } from "./select";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check, ChevronDown } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Select, createListCollection } from "./select"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Select",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const groupedItems = [
   { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
   { label: "High-Contrast Light", value: "light", group: "Themes" },
   { label: "Panda CSS v2", value: "panda-v2", group: "Engine" },
   { label: "Ark UI v5", value: "ark-v5", group: "Engine" },
-];
+]
 
-const collection = createListCollection({ items: groupedItems });
+const collection = createListCollection({ items: groupedItems })
 
 export const GroupedSelectMenu: Story = {
   render: () => (
@@ -59,13 +59,13 @@ export const GroupedSelectMenu: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("combobox", { name: /Preset Target/i });
-    await userEvent.click(trigger);
-    const option = await canvas.findByRole("option", { name: "Panda CSS v2" });
-    await userEvent.click(option);
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole("combobox", { name: /Preset Target/i })
+    await userEvent.click(trigger)
+    const option = await canvas.findByRole("option", { name: "Panda CSS v2" })
+    await userEvent.click(option)
     await waitFor(() => {
-      expect(trigger).toHaveTextContent("Panda CSS v2");
-    });
+      expect(trigger).toHaveTextContent("Panda CSS v2")
+    })
   },
-};
+}

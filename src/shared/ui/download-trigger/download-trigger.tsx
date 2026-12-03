@@ -1,7 +1,7 @@
-import { DownloadTrigger as ArkDownloadTrigger } from "@ark-ui/react/download-trigger";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { DownloadTrigger as ArkDownloadTrigger } from "@ark-ui/react/download-trigger"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const downloadTriggerRecipe = cva({
   base: {
@@ -56,10 +56,10 @@ export const downloadTriggerRecipe = cva({
     variant: "outline",
     size: "md",
   },
-});
+})
 
-const StyledDownloadTrigger = styled(ArkDownloadTrigger, downloadTriggerRecipe);
+const StyledDownloadTrigger = styled(ArkDownloadTrigger, downloadTriggerRecipe)
 
-export type DownloadTriggerProps = NoInlineStyle<ComponentProps<typeof StyledDownloadTrigger>>;
+export type DownloadTriggerProps = NoInlineStyle<ComponentProps<typeof StyledDownloadTrigger>>
 
-export const DownloadTrigger = StyledDownloadTrigger;
+export const DownloadTrigger = StyledDownloadTrigger

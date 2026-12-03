@@ -1,10 +1,10 @@
-import type { BlockCatalogItem, BlockCategory } from "../types/design-system";
+import type { BlockCatalogItem, BlockCategory } from "../types/design-system"
 
 export interface BlockCategoryMeta {
-  id: BlockCategory;
-  label: string;
-  count: number;
-  summary: string;
+  id: BlockCategory
+  label: string
+  count: number
+  summary: string
 }
 
 export const BLOCK_CATEGORIES: BlockCategoryMeta[] = [
@@ -43,7 +43,7 @@ export const BLOCK_CATEGORIES: BlockCategoryMeta[] = [
     summary:
       "Conversational AI workspaces with reasoning traces and citations, plus multi-step MCP agent run and tool-call inspectors.",
   },
-];
+]
 
 export const BLOCK_REGISTRY: BlockCatalogItem[] = [
   {
@@ -167,4 +167,4 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
       "Button",
     ],
   },
-];
+]

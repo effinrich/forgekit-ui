@@ -1,8 +1,8 @@
 export interface IdeMcpConfig {
-  id: string;
-  label: string;
-  fileHint: string;
-  snippet: string;
+  id: string
+  label: string
+  fileHint: string
+  snippet: string
 }
 
 export const IDE_MCP_CONFIGS: IdeMcpConfig[] = [
@@ -15,7 +15,7 @@ export const IDE_MCP_CONFIGS: IdeMcpConfig[] = [
 claude mcp add ark-ui -- npx -y @ark-ui/mcp
 claude mcp add panda-css -- npx -y @pandacss/mcp
 
-# 2. Local ForgeKit UI MCP server (84 recipes, 10 blocks, registry.json & validate_snippet)
+# 2. Local ForgeKit UI MCP server (85 recipes, 10 blocks, registry.json & validate_snippet)
 claude mcp add forgekit-ui -- npx tsx scripts/mcp-server.ts
 
 # 3. Install ForgeKit UI & Panda CSS Agent Skills
@@ -92,14 +92,14 @@ npx forgekit-ui add ai-chat-workspace --dir src/components/blocks`,
   }
 }`,
   },
-];
+]
 
 export const FORGEKIT_MCP_TOOLS = [
   {
     name: "list_components",
     args: "category?, recipeType?",
     description:
-      "Lists all 84 ForgeKit components with category, engine, recipe kind, and parts count.",
+      "Lists all 85 ForgeKit components with category, engine, recipe kind, and parts count.",
   },
   {
     name: "get_component",
@@ -110,7 +110,7 @@ export const FORGEKIT_MCP_TOOLS = [
   {
     name: "search_components",
     args: "query (string)",
-    description: "Fuzzy-searches all 84 components by name, engine, slot part, or summary.",
+    description: "Fuzzy-searches all 85 components by name, engine, slot part, or summary.",
   },
   {
     name: "get_tokens",
@@ -136,7 +136,7 @@ export const FORGEKIT_MCP_TOOLS = [
     description:
       "Validates generated TSX against zero-inline-styles, semantic tokens, valid forgekit-ui imports, and compound sva anatomy.",
   },
-] as const;
+] as const
 
 export const UPSTREAM_LINKS = [
   {
@@ -161,4 +161,4 @@ export const UPSTREAM_LINKS = [
     command: "npx -y @pandacss/mcp · npx skills add chakra-ui/panda",
     detail: "Reads your local panda.config.ts, tokens, and generated recipes.",
   },
-] as const;
+] as const

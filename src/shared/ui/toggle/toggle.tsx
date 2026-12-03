@@ -1,7 +1,8 @@
-import { Toggle as ArkToggle } from "@ark-ui/react/toggle";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { Toggle as ArkToggle } from "@ark-ui/react/toggle"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const toggleRecipe = sva({
   slots: ["root", "indicator"],
@@ -82,17 +83,70 @@ export const toggleRecipe = sva({
     variant: "outline",
     size: "md",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(toggleRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(toggleRecipe)
 
-const Root = withProvider(ArkToggle.Root, "root");
-const Indicator = withContext(ArkToggle.Indicator, "indicator");
+const Root = withProvider(ArkToggle.Root, "root")
+const Indicator = withContext(ArkToggle.Indicator, "indicator")
 
-export type ToggleRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type ToggleRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Toggle = {
+export interface ToggleProps {
+  /** Controlled pressed state. */
+  pressed?: boolean
+  /** Initial pressed state for uncontrolled usage. @default false */
+  defaultPressed?: boolean
+  /** Callback fired when the pressed state changes. */
+  onPressedChange?: (pressed: boolean) => void
+  /** Disables interaction when true. @default false */
+  disabled?: boolean
+  /** Visual style variant. @default "outline" */
+  variant?: "outline" | "subtle" | "ghost"
+  /** Toggle height and padding scale. @default "md" */
+  size?: "sm" | "md" | "lg"
+  /** Optional indicator content rendered when pressed. */
+  pressedIndicator?: ReactNode
+  /** Optional indicator content rendered when unpressed. */
+  fallbackIndicator?: ReactNode
+  /** Accessible label for icon-only toggles. */
+  ariaLabel?: string
+  /** Button content. */
+  children?: ReactNode
+}
+
+function ToggleBase({
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  disabled,
+  variant = "outline",
+  size = "md",
+  pressedIndicator,
+  fallbackIndicator,
+  ariaLabel,
+  children,
+}: ToggleProps) {
+  return (
+    <Root
+      pressed={pressed}
+      defaultPressed={defaultPressed}
+      onPressedChange={onPressedChange}
+      disabled={disabled}
+      variant={variant}
+      size={size}
+      aria-label={ariaLabel}
+    >
+      {pressedIndicator !== undefined || fallbackIndicator !== undefined ? (
+        <Indicator fallback={fallbackIndicator}>{pressedIndicator}</Indicator>
+      ) : null}
+      {children}
+    </Root>
+  )
+}
+
+export const Toggle = Object.assign(ToggleBase, {
   Root,
   Indicator,
   Context: ArkToggle.Context,
-};
+})

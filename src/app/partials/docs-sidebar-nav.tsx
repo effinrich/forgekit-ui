@@ -1,16 +1,16 @@
-import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
-import { css } from "styled-system/css";
-import { BLOCK_REGISTRY } from "../../shared/blocks/block-registry";
-import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../shared/catalog/component-registry";
-import { serializeDocsRoute } from "../../shared/routing/docs-route";
-import type { DocsRoute } from "../../shared/types/design-system";
-import { Input, SidebarNav } from "../../shared/ui";
-import { SIDEBAR_GUIDE_ITEMS, isSidebarGuideActive } from "../consts";
+import { useMemo, useState } from "react"
+import { Search, X } from "lucide-react"
+import { css } from "styled-system/css"
+import { BLOCK_REGISTRY } from "../../shared/blocks/block-registry"
+import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../shared/catalog/component-registry"
+import { serializeDocsRoute } from "../../shared/routing/docs-route"
+import type { DocsRoute } from "../../shared/types/design-system"
+import { Input, SidebarNav } from "../../shared/ui"
+import { SIDEBAR_GUIDE_ITEMS, isSidebarGuideActive } from "../consts"
 
 interface DocsSidebarNavProps {
-  route: DocsRoute;
-  onNavigate: (next: DocsRoute) => void;
+  route: DocsRoute
+  onNavigate: (next: DocsRoute) => void
 }
 
 const sidebarContainer = css({
@@ -18,13 +18,13 @@ const sidebarContainer = css({
   flexDirection: "column",
   gap: "4",
   p: "3.5",
-});
+})
 
 const filterWrap = css({
   position: "relative",
   display: "flex",
   alignItems: "center",
-});
+})
 
 const filterIcon = css({
   position: "absolute",
@@ -33,12 +33,12 @@ const filterIcon = css({
   w: "3.5",
   color: "fg.subtle",
   pointerEvents: "none",
-});
+})
 
 const filterInput = css({
   pl: "8",
   pr: "7",
-});
+})
 
 const clearButton = css({
   position: "absolute",
@@ -52,20 +52,20 @@ const clearButton = css({
   color: "fg.muted",
   cursor: "pointer",
   _hover: { color: "fg.strong", bg: "bg.subtle" },
-});
+})
 
-const clearIcon = css({ h: "3", w: "3" });
+const clearIcon = css({ h: "3", w: "3" })
 
 const emptyNote = css({
   px: "2.5",
   py: "3",
   fontSize: "xs",
   color: "fg.muted",
-});
+})
 
 export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
-  const [filter, setFilter] = useState("");
-  const normalizedFilter = filter.trim().toLowerCase();
+  const [filter, setFilter] = useState("")
+  const normalizedFilter = filter.trim().toLowerCase()
 
   const groupedComponents = useMemo(() => {
     return CATALOG_CATEGORIES.map((category) => {
@@ -75,27 +75,27 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
           (!normalizedFilter ||
             item.name.toLowerCase().includes(normalizedFilter) ||
             item.id.toLowerCase().includes(normalizedFilter)),
-      );
-      return { category, items };
-    }).filter((group) => group.items.length > 0);
-  }, [normalizedFilter]);
+      )
+      return { category, items }
+    }).filter((group) => group.items.length > 0)
+  }, [normalizedFilter])
 
   const filteredGuides = useMemo(() => {
-    if (!normalizedFilter) return SIDEBAR_GUIDE_ITEMS;
+    if (!normalizedFilter) return SIDEBAR_GUIDE_ITEMS
     return SIDEBAR_GUIDE_ITEMS.filter((guide) =>
       guide.label.toLowerCase().includes(normalizedFilter),
-    );
-  }, [normalizedFilter]);
+    )
+  }, [normalizedFilter])
 
   const filteredBlocks = useMemo(() => {
-    if (!normalizedFilter) return BLOCK_REGISTRY;
+    if (!normalizedFilter) return BLOCK_REGISTRY
     return BLOCK_REGISTRY.filter(
       (block) =>
         block.name.toLowerCase().includes(normalizedFilter) ||
         block.id.toLowerCase().includes(normalizedFilter) ||
         block.category.toLowerCase().includes(normalizedFilter),
-    );
-  }, [normalizedFilter]);
+    )
+  }, [normalizedFilter])
 
   return (
     <div className={sidebarContainer}>
@@ -127,22 +127,22 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
             <SidebarNav.GroupLabel>Documentation</SidebarNav.GroupLabel>
             <SidebarNav.List>
               {filteredGuides.map((guide) => {
-                const active = isSidebarGuideActive(guide.id, route);
+                const active = isSidebarGuideActive(guide.id, route)
                 return (
                   <SidebarNav.Item key={guide.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(guide.route)}
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
-                        event.preventDefault();
-                        onNavigate(guide.route);
+                        event.preventDefault()
+                        onNavigate(guide.route)
                       }}
                     >
                       <span>{guide.label}</span>
                       {guide.badge && <SidebarNav.Badge>{guide.badge}</SidebarNav.Badge>}
                     </SidebarNav.Link>
                   </SidebarNav.Item>
-                );
+                )
               })}
             </SidebarNav.List>
           </SidebarNav.Group>
@@ -153,22 +153,22 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
             <SidebarNav.GroupLabel>Page Blocks ({filteredBlocks.length})</SidebarNav.GroupLabel>
             <SidebarNav.List>
               {filteredBlocks.map((block) => {
-                const active = route.kind === "blocks" && route.blockId === block.id;
-                const blockRoute: DocsRoute = { kind: "blocks", blockId: block.id };
+                const active = route.kind === "blocks" && route.blockId === block.id
+                const blockRoute: DocsRoute = { kind: "blocks", blockId: block.id }
                 return (
                   <SidebarNav.Item key={block.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(blockRoute)}
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
-                        event.preventDefault();
-                        onNavigate(blockRoute);
+                        event.preventDefault()
+                        onNavigate(blockRoute)
                       }}
                     >
                       <span>{block.name}</span>
                     </SidebarNav.Link>
                   </SidebarNav.Item>
-                );
+                )
               })}
             </SidebarNav.List>
           </SidebarNav.Group>
@@ -181,22 +181,22 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
             </SidebarNav.GroupLabel>
             <SidebarNav.List>
               {items.map((item) => {
-                const active = route.kind === "component" && route.componentId === item.id;
-                const itemRoute: DocsRoute = { kind: "component", componentId: item.id };
+                const active = route.kind === "component" && route.componentId === item.id
+                const itemRoute: DocsRoute = { kind: "component", componentId: item.id }
                 return (
                   <SidebarNav.Item key={item.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(itemRoute)}
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
-                        event.preventDefault();
-                        onNavigate(itemRoute);
+                        event.preventDefault()
+                        onNavigate(itemRoute)
                       }}
                     >
                       <span>{item.name}</span>
                     </SidebarNav.Link>
                   </SidebarNav.Item>
-                );
+                )
               })}
             </SidebarNav.List>
           </SidebarNav.Group>
@@ -209,5 +209,5 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
           )}
       </SidebarNav.Root>
     </div>
-  );
+  )
 }

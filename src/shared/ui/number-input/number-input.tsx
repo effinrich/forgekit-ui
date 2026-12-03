@@ -1,7 +1,9 @@
-import { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input"
+import { ChevronDown, ChevronUp } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const numberInputRecipe = sva({
   slots: ["root", "label", "control", "input", "incrementTrigger", "decrementTrigger"],
@@ -29,6 +31,9 @@ export const numberInputRecipe = sva({
       _focusVisible: { outline: "none" },
     },
     incrementTrigger: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
       px: "2.5",
       bg: "bg.panel",
       color: "fg.muted",
@@ -39,6 +44,9 @@ export const numberInputRecipe = sva({
       _hover: { bg: "bg.subtle", color: "accent.hover" },
     },
     decrementTrigger: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
       px: "2.5",
       bg: "bg.panel",
       color: "fg.muted",
@@ -52,24 +60,106 @@ export const numberInputRecipe = sva({
       _hover: { bg: "bg.subtle", color: "accent.hover" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(numberInputRecipe);
+const stepperStack = css({
+  display: "grid",
+  gridTemplateRows: "1fr 1fr",
+})
+const iconXs = css({ w: "3", h: "3" })
 
-const Root = withProvider(ArkNumberInput.Root, "root");
-const Label = withContext(ArkNumberInput.Label, "label");
-const Control = withContext(ArkNumberInput.Control, "control");
-const Input = withContext(ArkNumberInput.Input, "input");
-const IncrementTrigger = withContext(ArkNumberInput.IncrementTrigger, "incrementTrigger");
-const DecrementTrigger = withContext(ArkNumberInput.DecrementTrigger, "decrementTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(numberInputRecipe)
 
-export type NumberInputRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkNumberInput.Root, "root")
+const Label = withContext(ArkNumberInput.Label, "label")
+const Control = withContext(ArkNumberInput.Control, "control")
+const Input = withContext(ArkNumberInput.Input, "input")
+const IncrementTrigger = withContext(ArkNumberInput.IncrementTrigger, "incrementTrigger")
+const DecrementTrigger = withContext(ArkNumberInput.DecrementTrigger, "decrementTrigger")
 
-export const NumberInput = {
+export type NumberInputRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface NumberInputProps {
+  /** Label rendered above the numeric control. */
+  label?: ReactNode
+  /** Controlled string representation of the numeric value. */
+  value?: string
+  /** Uncontrolled initial numeric string value. */
+  defaultValue?: string
+  /** Called with formatted string and numeric value. */
+  onValueChange?: (value: string, valueAsNumber: number) => void
+  /** Minimum allowed value. */
+  min?: number
+  /** Maximum allowed value. */
+  max?: number
+  /** Increment/decrement step size. @default 1 */
+  step?: number
+  /** Input placeholder text. */
+  placeholder?: string
+  /** Disables user interaction. */
+  disabled?: boolean
+  /** Marks the control invalid. */
+  invalid?: boolean
+  /** Prevents editing while remaining focusable. */
+  readOnly?: boolean
+  /** Form field name. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function NumberInputBase({
+  label,
+  value,
+  defaultValue,
+  onValueChange,
+  min,
+  max,
+  step = 1,
+  placeholder,
+  disabled,
+  invalid,
+  readOnly,
+  name,
+  className,
+}: NumberInputProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={
+        onValueChange ? (details) => onValueChange(details.value, details.valueAsNumber) : undefined
+      }
+      min={min}
+      max={max}
+      step={step}
+      disabled={disabled}
+      invalid={invalid}
+      readOnly={readOnly}
+      name={name}
+      className={className}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Input placeholder={placeholder} />
+        <div className={stepperStack}>
+          <IncrementTrigger aria-label="Increase value">
+            <ChevronUp className={iconXs} aria-hidden="true" />
+          </IncrementTrigger>
+          <DecrementTrigger aria-label="Decrease value">
+            <ChevronDown className={iconXs} aria-hidden="true" />
+          </DecrementTrigger>
+        </div>
+      </Control>
+    </Root>
+  )
+}
+
+export const NumberInput = Object.assign(NumberInputBase, {
   Root,
   Label,
   Control,
   Input,
   IncrementTrigger,
   DecrementTrigger,
-};
+})

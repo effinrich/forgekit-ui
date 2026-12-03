@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { NumberInput } from "./number-input";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronDown, ChevronUp } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { NumberInput } from "./number-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/NumberInput",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const IncrementAndDecrement: Story = {
   render: () => (
@@ -32,16 +32,16 @@ export const IncrementAndDecrement: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const input = canvas.getByRole("spinbutton");
-    await expect(input).toHaveValue("42");
-    await userEvent.click(canvas.getByRole("button", { name: "Increment" }));
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole("spinbutton")
+    await expect(input).toHaveValue("42")
+    await userEvent.click(canvas.getByRole("button", { name: "Increment" }))
     await waitFor(async () => {
-      await expect(input).toHaveValue("43");
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Decrement" }));
+      await expect(input).toHaveValue("43")
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Decrement" }))
     await waitFor(async () => {
-      await expect(input).toHaveValue("42");
-    });
+      await expect(input).toHaveValue("42")
+    })
   },
-};
+}

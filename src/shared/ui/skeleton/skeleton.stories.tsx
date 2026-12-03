@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
-import { Skeleton } from "./skeleton";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect } from "storybook/test"
+import { Skeleton } from "./skeleton"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Skeleton",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const PlaceholderStack: Story = {
   render: () => (
@@ -20,7 +20,7 @@ export const PlaceholderStack: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const hiddenNodes = canvasElement.querySelectorAll('[aria-hidden="true"]');
-    await expect(hiddenNodes.length).toBe(3);
+    const hiddenNodes = canvasElement.querySelectorAll('[aria-hidden="true"]')
+    await expect(hiddenNodes.length).toBe(3)
   },
-};
+}

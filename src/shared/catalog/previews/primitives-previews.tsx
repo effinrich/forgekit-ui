@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react"
 import {
   ArrowUpRight,
   Bookmark,
@@ -11,13 +11,14 @@ import {
   Sun,
   Volume2,
   VolumeX,
-} from "lucide-react";
-import { css } from "styled-system/css";
+} from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Badge,
   Button,
   Clipboard,
   Code,
+  Container,
   DownloadTrigger,
   Heading,
   Icon,
@@ -30,10 +31,10 @@ import {
   Swap,
   Text,
   Toggle,
-} from "../../ui";
+} from "../../ui"
 
-const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" });
-const colStack = css({ display: "flex", flexDirection: "column", gap: "3", w: "full", maxW: "md" });
+const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" })
+const colStack = css({ display: "flex", flexDirection: "column", gap: "3", w: "full", maxW: "md" })
 const vSepRow = css({
   display: "flex",
   alignItems: "center",
@@ -41,13 +42,31 @@ const vSepRow = css({
   h: "6",
   fontSize: "xs",
   color: "fg.muted",
-});
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconMd = css({ h: "4", w: "4" });
-const accentSm = css({ h: "3.5", w: "3.5", color: "accent.hover" });
+})
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconMd = css({ h: "4", w: "4" })
+const accentSm = css({ h: "3.5", w: "3.5", color: "accent.hover" })
+const containerShell = css({
+  w: "full",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "dashed",
+  borderColor: "border.strong",
+  bg: "bg.subtle",
+})
+const containerInner = css({
+  borderRadius: "sm",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  p: "3",
+  fontSize: "xs",
+  color: "fg.muted",
+})
 
 function SwapPreview() {
-  const [swapped, setSwapped] = useState(false);
+  const [swapped, setSwapped] = useState(false)
   return (
     <Button
       variant="outline"
@@ -65,7 +84,7 @@ function SwapPreview() {
       </Swap.Root>
       <span>{swapped ? "Alabaster Light" : "Obsidian Dark"}</span>
     </Button>
-  );
+  )
 }
 
 export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
@@ -164,6 +183,16 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       <Kbd>Esc</Kbd>
     </div>
   ),
+  container: () => (
+    <div className={containerShell}>
+      <Container size="xl" padding="sm">
+        <div className={containerInner}>
+          Centered <Code>1200px</Code> (<Code>75rem</Code>) default max-width with responsive
+          top/bottom/left/right padding.
+        </div>
+      </Container>
+    </div>
+  ),
   clipboard: () => (
     <div className={colStack}>
       <Clipboard.Root value="npx skills add chakra-ui/panda">
@@ -240,7 +269,7 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       <DownloadTrigger
         variant="solid"
         size="sm"
-        data={JSON.stringify({ preset: "forgekit", components: 84 }, null, 2)}
+        data={JSON.stringify({ preset: "forgekit", components: 85 }, null, 2)}
         fileName="forgekit-preset.json"
         mimeType="application/json"
       >
@@ -281,4 +310,4 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
       </Status.Root>
     </div>
   ),
-};
+}

@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const buttonRecipe = cva({
   base: {
@@ -69,13 +69,13 @@ export const buttonRecipe = cva({
     variant: "solid",
     size: "md",
   },
-});
+})
 
-const StyledButton = styled(ark.button, buttonRecipe);
+const StyledButton = styled(ark.button, buttonRecipe)
 
 export type ButtonProps = NoInlineStyle<ComponentProps<typeof StyledButton>> & {
-  loading?: boolean;
-};
+  loading?: boolean
+}
 
 export function Button({ loading, disabled, type = "button", ...props }: ButtonProps) {
   return (
@@ -85,5 +85,5 @@ export function Button({ loading, disabled, type = "button", ...props }: ButtonP
       data-loading={loading ? "" : undefined}
       {...props}
     />
-  );
+  )
 }

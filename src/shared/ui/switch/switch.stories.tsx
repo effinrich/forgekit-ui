@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-import { Switch } from "./switch";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
+import { Switch } from "./switch"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Switch",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const ToggleSwitch: Story = {
   render: () => (
@@ -21,10 +21,10 @@ export const ToggleSwitch: Story = {
     </Switch.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const control = canvas.getByRole("checkbox");
-    await expect(control).not.toBeChecked();
-    await userEvent.click(canvas.getByText("Use Rust/Oxc compiler"));
-    await expect(control).toBeChecked();
+    const canvas = within(canvasElement)
+    const control = canvas.getByRole("checkbox")
+    await expect(control).not.toBeChecked()
+    await userEvent.click(canvas.getByText("Use Rust/Oxc compiler"))
+    await expect(control).toBeChecked()
   },
-};
+}

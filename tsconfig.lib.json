@@ -17,6 +17,7 @@
     "src/shared/ui/**/*.tsx",
     "src/shared/blocks/**/*.ts",
     "src/shared/blocks/**/*.tsx",
+    "src/shared/theme/theme-presets.ts",
     "src/shared/types/design-system.ts",
     "styled-system/**/*.d.ts"
   ],

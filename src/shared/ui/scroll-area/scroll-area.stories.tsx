@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { ScrollArea } from "./scroll-area";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { ScrollArea } from "./scroll-area"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/ScrollArea",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const tokens = [
   "bg.canvas",
@@ -23,7 +23,7 @@ const tokens = [
   "border.strong",
   "accent.default",
   "accent.hover",
-];
+]
 
 export const ScrollableTokenList: Story = {
   render: () => (
@@ -59,8 +59,8 @@ export const ScrollableTokenList: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("bg.canvas")).toBeInTheDocument();
-    await expect(canvas.getByText("accent.hover")).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("bg.canvas")).toBeInTheDocument()
+    await expect(canvas.getByText("accent.hover")).toBeInTheDocument()
   },
-};
+}

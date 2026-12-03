@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { ToggleGroup } from "./toggle-group";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { AlignCenter, AlignLeft, AlignRight } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { ToggleGroup } from "./toggle-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/ToggleGroup",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const ToggleAlignmentOptions: Story = {
   render: () => (
@@ -27,11 +27,11 @@ export const ToggleAlignmentOptions: Story = {
     </ToggleGroup.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const centerBtn = canvas.getByRole("radio", { name: "Align center" });
-    await userEvent.click(centerBtn);
+    const canvas = within(canvasElement)
+    const centerBtn = canvas.getByRole("radio", { name: "Align center" })
+    await userEvent.click(centerBtn)
     await waitFor(() => {
-      expect(centerBtn).toHaveAttribute("aria-checked", "true");
-    });
+      expect(centerBtn).toHaveAttribute("aria-checked", "true")
+    })
   },
-};
+}

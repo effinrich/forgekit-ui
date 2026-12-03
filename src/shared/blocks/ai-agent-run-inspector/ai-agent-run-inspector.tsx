@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Check, ChevronDown, ChevronRight, Copy, Play, Terminal } from "lucide-react";
-import { css } from "styled-system/css";
+import { useState } from "react"
+import { Check, ChevronDown, ChevronRight, Copy, Play, Terminal } from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Badge,
   Button,
@@ -12,24 +12,49 @@ import {
   Separator,
   Status,
   Tabs,
-} from "../../ui";
+} from "../../ui"
 
-type StepStatus = "completed" | "flagged";
+export type AgentStepStatus = "completed" | "flagged"
 
-interface AgentTraceStep {
-  id: string;
-  order: string;
-  toolName: string;
-  server: string;
-  status: StepStatus;
-  durationMs: number;
-  tokensUsed: number;
-  summary: string;
-  input: Record<string, unknown>;
-  output: Record<string, unknown>;
+export interface AgentTraceStep {
+  /** Unique step identifier. */
+  id: string
+  /** Zero-padded display index (e.g. "01"). */
+  order: string
+  /** Invoked MCP or function tool name. */
+  toolName: string
+  /** Originating MCP server or service name. */
+  server: string
+  /** Execution status for filtering and tone styling. */
+  status: AgentStepStatus
+  /** Step latency in milliseconds. */
+  durationMs: number
+  /** Context tokens consumed by this step. */
+  tokensUsed: number
+  /** Human-readable step summary. */
+  summary: string
+  /** Structured input arguments inspected in JsonTreeView. */
+  input: Record<string, unknown>
+  /** Structured tool response inspected in JsonTreeView. */
+  output: Record<string, unknown>
 }
 
-const INITIAL_STEPS: AgentTraceStep[] = [
+export interface AiAgentRunInspectorProps {
+  /** Inspector header heading. @default "Agent Run Inspector" */
+  title?: string
+  /** Base run identifier prefix. @default "run_9f4c2a" */
+  runId?: string
+  /** Model identifier shown in run metadata. @default "claude-sonnet-4" */
+  model?: string
+  /** Context window token budget limit used for the progress meter. @default 32000 */
+  contextBudgetLimit?: number
+  /** Ordered agent execution steps to inspect. */
+  initialSteps?: readonly AgentTraceStep[]
+  /** Callback fired when the Replay button is clicked. */
+  onReplay?: (revision: number) => void
+}
+
+const DEFAULT_STEPS: readonly AgentTraceStep[] = [
   {
     id: "step-1",
     order: "01",
@@ -119,21 +144,19 @@ const INITIAL_STEPS: AgentTraceStep[] = [
       verifiedImports: ["AlertDialog", "Button", "Separator"],
     },
   },
-];
-
-const CONTEXT_BUDGET_LIMIT = 32000;
+]
 
 const shellRoot = css({
   containerType: "inline-size",
   width: "100%",
-});
+})
 
 const inspectorCard = css({
   display: "flex",
   flexDirection: "column",
   width: "100%",
   overflow: "hidden",
-});
+})
 
 const headerBar = css({
   display: "flex",
@@ -147,21 +170,21 @@ const headerBar = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   bg: "bg.panel",
-});
+})
 
 const headerTitleCol = css({
   display: "flex",
   flexDirection: "column",
   gap: "1",
   minW: "0",
-});
+})
 
 const titleRow = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
   flexWrap: "wrap",
-});
+})
 
 const runTitle = css({
   fontFamily: "display",
@@ -169,21 +192,21 @@ const runTitle = css({
   fontWeight: "600",
   color: "fg.strong",
   margin: "0",
-});
+})
 
 const monoMeta = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const headerActions = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
   flexWrap: "wrap",
-});
+})
 
 const budgetSection = css({
   display: "flex",
@@ -195,7 +218,7 @@ const budgetSection = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   bg: "bg.canvas",
-});
+})
 
 const budgetTopRow = css({
   display: "flex",
@@ -203,7 +226,7 @@ const budgetTopRow = css({
   justifyContent: "space-between",
   gap: "2",
   flexWrap: "wrap",
-});
+})
 
 const bodySection = css({
   display: "flex",
@@ -211,19 +234,19 @@ const bodySection = css({
   gap: "3",
   p: "4",
   bg: "bg.canvas",
-});
+})
 
 const tabsContentClean = css({
   p: "0",
   bg: "transparent",
   borderWidth: "0",
-});
+})
 
 const stepList = css({
   display: "flex",
   flexDirection: "column",
   gap: "2.5",
-});
+})
 
 const triggerLeft = css({
   display: "flex",
@@ -231,7 +254,7 @@ const triggerLeft = css({
   gap: "2.5",
   minW: "0",
   flexWrap: "wrap",
-});
+})
 
 const triggerRight = css({
   display: "flex",
@@ -241,35 +264,35 @@ const triggerRight = css({
   "@container (max-width: 520px)": {
     gap: "1.5",
   },
-});
+})
 
 const stepOrder = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.subtle",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const toolNameCode = css({
   fontFamily: "mono",
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const stepDetailStack = css({
   display: "flex",
   flexDirection: "column",
   gap: "3",
   pt: "1",
-});
+})
 
 const stepSummary = css({
   fontSize: "xs",
   color: "fg.muted",
   lineHeight: "1.55",
   margin: "0",
-});
+})
 
 const payloadGrid = css({
   display: "grid",
@@ -278,14 +301,14 @@ const payloadGrid = css({
   "@container (max-width: 560px)": {
     gridTemplateColumns: "1fr",
   },
-});
+})
 
 const payloadPanel = css({
   display: "flex",
   flexDirection: "column",
   gap: "1.5",
   minW: "0",
-});
+})
 
 const payloadLabel = css({
   fontFamily: "mono",
@@ -294,45 +317,54 @@ const payloadLabel = css({
   color: "fg.muted",
   textTransform: "uppercase",
   letterSpacing: "0.06em",
-});
+})
 
 const compactCopyTrigger = css({
   h: "8",
   px: "2.5",
   fontSize: "xs",
-});
+})
 
-const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 });
-const iconTree = css({ h: "3", w: "3" });
-const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 });
+const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 })
+const iconTree = css({ h: "3", w: "3" })
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 })
 
-export function AiAgentRunInspector() {
-  const [filter, setFilter] = useState<"all" | StepStatus>("all");
-  const [runRevision, setRunRevision] = useState(1);
-  const [steps, setSteps] = useState<AgentTraceStep[]>(INITIAL_STEPS);
+export function AiAgentRunInspector({
+  title = "Agent Run Inspector",
+  runId = "run_9f4c2a",
+  model = "claude-sonnet-4",
+  contextBudgetLimit = 32_000,
+  initialSteps = DEFAULT_STEPS,
+  onReplay,
+}: AiAgentRunInspectorProps = {}) {
+  const [filter, setFilter] = useState<"all" | AgentStepStatus>("all")
+  const [runRevision, setRunRevision] = useState(1)
+  const [steps, setSteps] = useState<AgentTraceStep[]>(() => [...initialSteps])
 
-  const totalTokens = steps.reduce((sum, step) => sum + step.tokensUsed, 0);
-  const totalDurationMs = steps.reduce((sum, step) => sum + step.durationMs, 0);
-  const flaggedCount = steps.filter((step) => step.status === "flagged").length;
-  const completedCount = steps.filter((step) => step.status === "completed").length;
-  const budgetPct = Math.min(100, Math.round((totalTokens / CONTEXT_BUDGET_LIMIT) * 100));
+  const totalTokens = steps.reduce((sum, step) => sum + step.tokensUsed, 0)
+  const totalDurationMs = steps.reduce((sum, step) => sum + step.durationMs, 0)
+  const flaggedCount = steps.filter((step) => step.status === "flagged").length
+  const completedCount = steps.filter((step) => step.status === "completed").length
+  const budgetPct = Math.min(100, Math.round((totalTokens / Math.max(1, contextBudgetLimit)) * 100))
 
-  const visibleSteps = filter === "all" ? steps : steps.filter((step) => step.status === filter);
+  const visibleSteps = filter === "all" ? steps : steps.filter((step) => step.status === filter)
 
   const tracePayload = JSON.stringify(
     {
-      runId: `run_9f4c2a_r${runRevision}`,
-      model: "claude-sonnet-4",
+      runId: `${runId}_r${runRevision}`,
+      model,
       totalDurationMs,
       totalTokens,
       steps,
     },
     null,
     2,
-  );
+  )
 
   function handleVerifyReplay() {
-    setRunRevision((prev) => prev + 1);
+    const nextRevision = runRevision + 1
+    setRunRevision(nextRevision)
+    onReplay?.(nextRevision)
     setSteps((prev) =>
       prev.map((step) =>
         step.id === "step-3"
@@ -345,12 +377,12 @@ export function AiAgentRunInspector() {
                   : "Caught bare <Separator /> anatomy and inline style prop in draft 1.",
               output:
                 step.status === "flagged"
-                  ? { valid: true, errorCount: 0, replayedRevision: runRevision + 1 }
-                  : INITIAL_STEPS[2].output,
+                  ? { valid: true, errorCount: 0, replayedRevision: nextRevision }
+                  : (initialSteps[2]?.output ?? step.output),
             }
           : step,
       ),
-    );
+    )
   }
 
   return (
@@ -360,8 +392,10 @@ export function AiAgentRunInspector() {
           <div className={headerTitleCol}>
             <div className={titleRow}>
               <Terminal className={iconAccent} aria-hidden="true" />
-              <h3 className={runTitle}>Agent Run Inspector</h3>
-              <Badge tone="neutral">run_9f4c2a_r{runRevision}</Badge>
+              <h3 className={runTitle}>{title}</h3>
+              <Badge tone="neutral">
+                {runId}_r{runRevision}
+              </Badge>
               <Status.Root tone={flaggedCount > 0 ? "amber" : "emerald"} size="sm">
                 <Status.Dot />
                 <Status.Label>
@@ -370,7 +404,7 @@ export function AiAgentRunInspector() {
               </Status.Root>
             </div>
             <span className={monoMeta}>
-              claude-sonnet-4 · {steps.length} MCP tool calls · {totalDurationMs}ms total ·{" "}
+              {model} · {steps.length} MCP tool calls · {totalDurationMs}ms total ·{" "}
               {totalTokens.toLocaleString()} tokens
             </span>
           </div>
@@ -408,7 +442,7 @@ export function AiAgentRunInspector() {
             <div className={budgetTopRow}>
               <Progress.Label>Context Token Budget</Progress.Label>
               <span className={monoMeta}>
-                {totalTokens.toLocaleString()} / {CONTEXT_BUDGET_LIMIT.toLocaleString()} tokens (
+                {totalTokens.toLocaleString()} / {contextBudgetLimit.toLocaleString()} tokens (
                 {budgetPct}%)
               </span>
             </div>
@@ -422,9 +456,9 @@ export function AiAgentRunInspector() {
           <Tabs.Root
             value={filter}
             onValueChange={(details) => {
-              const next = details.value;
+              const next = details.value
               if (next === "all" || next === "completed" || next === "flagged") {
-                setFilter(next);
+                setFilter(next)
               }
             }}
           >
@@ -501,5 +535,5 @@ export function AiAgentRunInspector() {
         </div>
       </Card.Root>
     </div>
-  );
+  )
 }

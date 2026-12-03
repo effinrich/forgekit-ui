@@ -1,7 +1,8 @@
-import { Steps as ArkSteps } from "@ark-ui/react/steps";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Steps as ArkSteps } from "@ark-ui/react/steps"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const stepsRecipe = sva({
   slots: [
@@ -114,24 +115,109 @@ export const stepsRecipe = sva({
       _disabled: { opacity: 0.45, cursor: "not-allowed" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(stepsRecipe);
+const controlsRow = css({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "2",
+})
 
-const Root = withProvider(ArkSteps.Root, "root");
-const List = withContext(ArkSteps.List, "list");
-const Item = withContext(ArkSteps.Item, "item");
-const Trigger = withContext(ArkSteps.Trigger, "trigger");
-const Indicator = withContext(ArkSteps.Indicator, "indicator");
-const Separator = withContext(ArkSteps.Separator, "separator");
-const Content = withContext(ArkSteps.Content, "content");
-const CompletedContent = withContext(ArkSteps.CompletedContent, "completedContent");
-const PrevTrigger = withContext(ArkSteps.PrevTrigger, "prevTrigger");
-const NextTrigger = withContext(ArkSteps.NextTrigger, "nextTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(stepsRecipe)
 
-export type StepsRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkSteps.Root, "root")
+const List = withContext(ArkSteps.List, "list")
+const Item = withContext(ArkSteps.Item, "item")
+const Trigger = withContext(ArkSteps.Trigger, "trigger")
+const Indicator = withContext(ArkSteps.Indicator, "indicator")
+const Separator = withContext(ArkSteps.Separator, "separator")
+const Content = withContext(ArkSteps.Content, "content")
+const CompletedContent = withContext(ArkSteps.CompletedContent, "completedContent")
+const PrevTrigger = withContext(ArkSteps.PrevTrigger, "prevTrigger")
+const NextTrigger = withContext(ArkSteps.NextTrigger, "nextTrigger")
 
-export const Steps = {
+export type StepsRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface StepItemOption {
+  title: ReactNode
+  content?: ReactNode
+}
+
+export interface StepsProps {
+  /** Ordered sequence of workflow steps. */
+  steps: StepItemOption[]
+  /** Controlled 0-indexed active step. */
+  step?: number
+  /** Uncontrolled initial 0-indexed step. @default 0 */
+  defaultStep?: number
+  /** Called when the active step index changes. */
+  onStepChange?: (step: number) => void
+  /** Content shown once the final step is completed. */
+  completedContent?: ReactNode
+  /** Displays Back / Next navigation buttons below step content. @default true */
+  showControls?: boolean
+  /** Previous step button label. @default "Back" */
+  prevLabel?: string
+  /** Next step button label. @default "Next" */
+  nextLabel?: string
+  /** Restricts jumping ahead to unvisited steps. @default false */
+  linear?: boolean
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function StepsBase({
+  steps,
+  step,
+  defaultStep = 0,
+  onStepChange,
+  completedContent,
+  showControls = true,
+  prevLabel = "Back",
+  nextLabel = "Next",
+  linear = false,
+  className,
+}: StepsProps) {
+  return (
+    <Root
+      count={steps.length}
+      step={step}
+      defaultStep={step === undefined ? defaultStep : undefined}
+      onStepChange={onStepChange ? (details) => onStepChange(details.step) : undefined}
+      linear={linear}
+      className={className}
+    >
+      <List>
+        {steps.map((item, idx) => (
+          <Item key={idx} index={idx}>
+            <Trigger>
+              <Indicator>{idx + 1}</Indicator>
+              <span>{item.title}</span>
+            </Trigger>
+            {idx < steps.length - 1 ? <Separator /> : null}
+          </Item>
+        ))}
+      </List>
+      {steps.map((item, idx) =>
+        item.content !== undefined ? (
+          <Content key={idx} index={idx}>
+            {item.content}
+          </Content>
+        ) : null,
+      )}
+      {completedContent ? <CompletedContent>{completedContent}</CompletedContent> : null}
+      {showControls ? (
+        <div className={controlsRow}>
+          <PrevTrigger>{prevLabel}</PrevTrigger>
+          <NextTrigger>{nextLabel}</NextTrigger>
+        </div>
+      ) : null}
+    </Root>
+  )
+}
+
+export const Steps = Object.assign(StepsBase, {
   Root,
   List,
   Item,
@@ -142,4 +228,4 @@ export const Steps = {
   CompletedContent,
   PrevTrigger,
   NextTrigger,
-};
+})

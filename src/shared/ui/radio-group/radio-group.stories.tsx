@@ -1,19 +1,19 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-import { RadioGroup } from "./radio-group";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
+import { RadioGroup } from "./radio-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/RadioGroup",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const OPTIONS = [
   { value: "obsidian-dark", label: "Obsidian Dark Semantic Theme" },
   { value: "alabaster-light", label: "Alabaster High-Contrast Light" },
-];
+]
 
 export const SelectArchitectureOption: Story = {
   render: () => (
@@ -29,10 +29,10 @@ export const SelectArchitectureOption: Story = {
     </RadioGroup.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const light = canvas.getByRole("radio", { name: "Alabaster High-Contrast Light" });
-    await expect(light).not.toBeChecked();
-    await userEvent.click(canvas.getByText("Alabaster High-Contrast Light"));
-    await expect(light).toBeChecked();
+    const canvas = within(canvasElement)
+    const light = canvas.getByRole("radio", { name: "Alabaster High-Contrast Light" })
+    await expect(light).not.toBeChecked()
+    await userEvent.click(canvas.getByText("Alabaster High-Contrast Light"))
+    await expect(light).toBeChecked()
   },
-};
+}

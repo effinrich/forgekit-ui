@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { TagsInput } from "./tags-input";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { TagsInput } from "./tags-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/TagsInput",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const AddAndRemoveTags: Story = {
   render: () => (
@@ -42,11 +42,11 @@ export const AddAndRemoveTags: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const input = canvas.getByPlaceholderText("Add tag...");
-    await userEvent.type(input, "oxlint{Enter}");
+    const canvas = within(canvasElement)
+    const input = canvas.getByPlaceholderText("Add tag...")
+    await userEvent.type(input, "oxlint{Enter}")
     await waitFor(() => {
-      expect(canvas.getByText("oxlint")).toBeInTheDocument();
-    });
+      expect(canvas.getByText("oxlint")).toBeInTheDocument()
+    })
   },
-};
+}

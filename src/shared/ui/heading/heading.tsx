@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const headingRecipe = cva({
   base: {
@@ -22,12 +22,12 @@ export const headingRecipe = cva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const StyledHeading = styled(ark.h2, headingRecipe);
+const StyledHeading = styled(ark.h2, headingRecipe)
 
-export type HeadingProps = NoInlineStyle<ComponentProps<typeof StyledHeading>>;
+export type HeadingProps = NoInlineStyle<ComponentProps<typeof StyledHeading>>
 
 export function Heading(props: HeadingProps) {
-  return <StyledHeading {...props} />;
+  return <StyledHeading {...props} />
 }

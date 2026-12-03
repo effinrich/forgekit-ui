@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const kbdRecipe = cva({
   base: {
@@ -25,12 +25,12 @@ export const kbdRecipe = cva({
   defaultVariants: {
     size: "sm",
   },
-});
+})
 
-const StyledKbd = styled(ark.kbd, kbdRecipe);
+const StyledKbd = styled(ark.kbd, kbdRecipe)
 
-export type KbdProps = NoInlineStyle<ComponentProps<typeof StyledKbd>>;
+export type KbdProps = NoInlineStyle<ComponentProps<typeof StyledKbd>>
 
 export function Kbd(props: KbdProps) {
-  return <StyledKbd {...props} />;
+  return <StyledKbd {...props} />
 }

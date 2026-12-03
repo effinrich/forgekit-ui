@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const codeRecipe = cva({
   base: {
@@ -26,12 +26,12 @@ export const codeRecipe = cva({
   defaultVariants: {
     variant: "subtle",
   },
-});
+})
 
-const StyledCode = styled(ark.code, codeRecipe);
+const StyledCode = styled(ark.code, codeRecipe)
 
-export type CodeProps = NoInlineStyle<ComponentProps<typeof StyledCode>>;
+export type CodeProps = NoInlineStyle<ComponentProps<typeof StyledCode>>
 
 export function Code(props: CodeProps) {
-  return <StyledCode {...props} />;
+  return <StyledCode {...props} />
 }

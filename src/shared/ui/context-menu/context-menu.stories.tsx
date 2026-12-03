@@ -1,21 +1,21 @@
-import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check } from "lucide-react";
-import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { ContextMenu } from "./context-menu";
+import { useState } from "react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check } from "lucide-react"
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { ContextMenu } from "./context-menu"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/ContextMenu",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 function ContextMenuDemo() {
-  const [checked, setChecked] = useState(true);
-  const [action, setAction] = useState("None");
+  const [checked, setChecked] = useState(true)
+  const [action, setAction] = useState("None")
 
   return (
     <div className={css({ display: "flex", flexDirection: "column", gap: "2", maxW: "xs" })}>
@@ -44,19 +44,19 @@ function ContextMenuDemo() {
         Action: {action}
       </output>
     </div>
-  );
+  )
 }
 
 export const RightClickAndSelectItem: Story = {
   render: () => <ContextMenuDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const area = canvas.getByText("Right-click this canvas");
-    fireEvent.contextMenu(area);
-    const item = await canvas.findByRole("menuitem", { name: "Copy Token Path" });
-    await userEvent.click(item);
+    const canvas = within(canvasElement)
+    const area = canvas.getByText("Right-click this canvas")
+    fireEvent.contextMenu(area)
+    const item = await canvas.findByRole("menuitem", { name: "Copy Token Path" })
+    await userEvent.click(item)
     await waitFor(() => {
-      expect(canvas.getByText("Action: copy-token")).toBeInTheDocument();
-    });
+      expect(canvas.getByText("Action: copy-token")).toBeInTheDocument()
+    })
   },
-};
+}

@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
-import type { CollectionItem } from "@ark-ui/react/collection";
-import { Combobox as ArkCombobox, createListCollection } from "@ark-ui/react/combobox";
-import { Highlight } from "@ark-ui/react/highlight";
-import { cx, sva } from "styled-system/css";
-import { createSlotRecipeContext } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { useMemo, useState, type ReactNode } from "react"
+import type { CollectionItem } from "@ark-ui/react/collection"
+import { Combobox as ArkCombobox, createListCollection } from "@ark-ui/react/combobox"
+import { Highlight } from "@ark-ui/react/highlight"
+import { Check, ChevronDown, X } from "lucide-react"
+import { css, cx, sva } from "styled-system/css"
+import { createSlotRecipeContext } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const comboboxRecipe = sva({
   slots: [
@@ -132,46 +133,154 @@ export const comboboxRecipe = sva({
     },
     itemIndicator: { color: "accent.default" },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(comboboxRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
+
+const { withRootProvider, withContext } = createSlotRecipeContext(comboboxRecipe)
 
 function SlotScope({ children }: { children?: ReactNode }) {
-  return <>{children}</>;
+  return <>{children}</>
 }
 
-const StyleProvider = withRootProvider(SlotScope);
+const StyleProvider = withRootProvider(SlotScope)
 
 export type ComboboxRootProps<T extends CollectionItem = CollectionItem> = NoInlineStyle<
   ArkCombobox.RootProps<T>
->;
+>
 
 function Root<T extends CollectionItem>({ className, ...props }: ComboboxRootProps<T>) {
-  const classes = comboboxRecipe();
+  const classes = comboboxRecipe()
   return (
     <StyleProvider>
       <ArkCombobox.Root<T> className={cx(classes.root, className)} {...props} />
     </StyleProvider>
-  );
+  )
 }
 
-const Label = withContext(ArkCombobox.Label, "label");
-const Control = withContext(ArkCombobox.Control, "control");
-const Input = withContext(ArkCombobox.Input, "input");
-const Trigger = withContext(ArkCombobox.Trigger, "trigger");
-const ClearTrigger = withContext(ArkCombobox.ClearTrigger, "clearTrigger");
-const Positioner = withContext(ArkCombobox.Positioner, "positioner");
-const Content = withContext(ArkCombobox.Content, "content");
-const ItemGroup = withContext(ArkCombobox.ItemGroup, "itemGroup");
-const ItemGroupLabel = withContext(ArkCombobox.ItemGroupLabel, "itemGroupLabel");
-const Empty = withContext(ArkCombobox.Empty, "empty");
-const Item = withContext(ArkCombobox.Item, "item");
-const ItemText = withContext(ArkCombobox.ItemText, "itemText");
-const ItemIndicator = withContext(ArkCombobox.ItemIndicator, "itemIndicator");
+const Label = withContext(ArkCombobox.Label, "label")
+const Control = withContext(ArkCombobox.Control, "control")
+const Input = withContext(ArkCombobox.Input, "input")
+const Trigger = withContext(ArkCombobox.Trigger, "trigger")
+const ClearTrigger = withContext(ArkCombobox.ClearTrigger, "clearTrigger")
+const Positioner = withContext(ArkCombobox.Positioner, "positioner")
+const Content = withContext(ArkCombobox.Content, "content")
+const ItemGroup = withContext(ArkCombobox.ItemGroup, "itemGroup")
+const ItemGroupLabel = withContext(ArkCombobox.ItemGroupLabel, "itemGroupLabel")
+const Empty = withContext(ArkCombobox.Empty, "empty")
+const Item = withContext(ArkCombobox.Item, "item")
+const ItemText = withContext(ArkCombobox.ItemText, "itemText")
+const ItemIndicator = withContext(ArkCombobox.ItemIndicator, "itemIndicator")
 
-export { createListCollection, Highlight };
+export interface ComboboxOption {
+  value: string
+  label: string
+  disabled?: boolean
+}
 
-export const Combobox = {
+export interface ComboboxProps {
+  /** Filterable option list. */
+  options: ComboboxOption[]
+  /** Visible label rendered above the input. */
+  label?: ReactNode
+  /** Input placeholder text. @default "Search options..." */
+  placeholder?: string
+  /** Empty state message when no items match the query. @default "No matching options." */
+  emptyText?: string
+  /** Controlled selected value. */
+  value?: string
+  /** Uncontrolled initial selected value. */
+  defaultValue?: string
+  /** Called with the selected option value. */
+  onValueChange?: (value: string) => void
+  /** Shows a clear trigger button. @default true */
+  clearable?: boolean
+  /** Disables user interaction. */
+  disabled?: boolean
+  /** Marks the combobox invalid. */
+  invalid?: boolean
+  /** Form field name. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function ComboboxBase({
+  options,
+  label,
+  placeholder = "Search options...",
+  emptyText = "No matching options.",
+  value,
+  defaultValue,
+  onValueChange,
+  clearable = true,
+  disabled,
+  invalid,
+  name,
+  className,
+}: ComboboxProps) {
+  const [query, setQuery] = useState("")
+
+  const collection = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const filtered = q ? options.filter((opt) => opt.label.toLowerCase().includes(q)) : options
+    return createListCollection({
+      items: filtered,
+      itemToString: (item) => item.label,
+      itemToValue: (item) => item.value,
+      isItemDisabled: (item) => Boolean(item.disabled),
+    })
+  }, [options, query])
+
+  return (
+    <Root
+      collection={collection}
+      value={value !== undefined ? (value ? [value] : []) : undefined}
+      defaultValue={defaultValue ? [defaultValue] : undefined}
+      onInputValueChange={(details) => setQuery(details.inputValue)}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value[0] ?? "") : undefined}
+      disabled={disabled}
+      invalid={invalid}
+      name={name}
+      className={className}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Input placeholder={placeholder} />
+        {clearable ? (
+          <ClearTrigger aria-label="Clear search">
+            <X className={iconSm} aria-hidden="true" />
+          </ClearTrigger>
+        ) : null}
+        <Trigger aria-label="Toggle options">
+          <ChevronDown className={iconSm} aria-hidden="true" />
+        </Trigger>
+      </Control>
+      <Positioner>
+        <Content>
+          {collection.items.length === 0 ? (
+            <Empty>{emptyText}</Empty>
+          ) : (
+            collection.items.map((item) => (
+              <Item key={item.value} item={item}>
+                <ItemText>
+                  <Highlight query={query} text={item.label} ignoreCase />
+                </ItemText>
+                <ItemIndicator>
+                  <Check className={iconSm} aria-hidden="true" />
+                </ItemIndicator>
+              </Item>
+            ))
+          )}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export { createListCollection, Highlight }
+
+export const Combobox = Object.assign(ComboboxBase, {
   Root,
   Label,
   Control,
@@ -186,4 +295,4 @@ export const Combobox = {
   Item,
   ItemText,
   ItemIndicator,
-};
+})

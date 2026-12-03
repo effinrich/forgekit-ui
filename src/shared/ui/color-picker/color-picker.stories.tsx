@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { ColorPicker, parseColor } from "./color-picker";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { ColorPicker, parseColor } from "./color-picker"
 
 const meta: Meta = {
   title: "DesignSystem/Form/ColorPicker",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
-const PRESET_SWATCHES = ["#10B981", "#047857", "#F59E0B", "#EF4444", "#38BDF8"];
+const PRESET_SWATCHES = ["#10B981", "#047857", "#F59E0B", "#EF4444", "#38BDF8"]
 
 export const AccentTokenColorPicker: Story = {
   render: () => (
@@ -49,13 +49,13 @@ export const AccentTokenColorPicker: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: "Accent Semantic Token" });
-    await userEvent.click(trigger);
-    const amberSwatch = await canvas.findByRole("button", { name: "Select #F59E0B" });
-    await userEvent.click(amberSwatch);
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole("button", { name: "Accent Semantic Token" })
+    await userEvent.click(trigger)
+    const amberSwatch = await canvas.findByRole("button", { name: "Select #F59E0B" })
+    await userEvent.click(amberSwatch)
     await waitFor(() => {
-      expect(canvas.getByRole("textbox", { name: "Hex color value" })).toHaveValue("#F59E0B");
-    });
+      expect(canvas.getByRole("textbox", { name: "Hex color value" })).toHaveValue("#F59E0B")
+    })
   },
-};
+}

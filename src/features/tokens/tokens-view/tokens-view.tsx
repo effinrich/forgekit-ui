@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
+import { css } from "styled-system/css"
 import {
   PALETTE_GROUPS,
   SEMANTIC_COLOR_TOKENS,
   TYPOGRAPHY_SCALE,
-} from "../../../preset/tokens-metadata";
-import { Code, Heading, Table, Tabs, Text } from "../../../shared/ui";
+} from "../../../preset/tokens-metadata"
+import { Code, Heading, Table, Tabs, Text } from "../../../shared/ui"
 
 const rootStyles = css({
   display: "flex",
   flexDirection: "column",
   gap: "6",
-});
+})
 
 const headerStyles = css({
   display: "flex",
@@ -22,7 +22,7 @@ const headerStyles = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   pb: "5",
-});
+})
 
 const metaRowStyles = css({
   display: "flex",
@@ -32,7 +32,7 @@ const metaRowStyles = css({
   fontSize: "xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const swatchBase = css({
   display: "inline-block",
@@ -43,7 +43,7 @@ const swatchBase = css({
   borderStyle: "solid",
   borderColor: "border.strong",
   verticalAlign: "middle",
-});
+})
 
 const SEMANTIC_SWATCH_CLASSES: Record<string, string> = {
   "bg.canvas": css({ bg: "bg.canvas" }),
@@ -59,7 +59,7 @@ const SEMANTIC_SWATCH_CLASSES: Record<string, string> = {
   "accent.subtle": css({ bg: "accent.subtle" }),
   "status.warning": css({ bg: "status.warning" }),
   "status.danger": css({ bg: "status.danger" }),
-};
+}
 
 const PALETTE_SWATCH_CLASSES: Record<string, string> = {
   "obsidian.950": css({ bg: "obsidian.950" }),
@@ -89,9 +89,9 @@ const PALETTE_SWATCH_CLASSES: Record<string, string> = {
   "crimson.500": css({ bg: "crimson.500" }),
   "crimson.700": css({ bg: "crimson.700" }),
   "sky.700": css({ bg: "sky.700" }),
-};
+}
 
-const paletteGroupStack = css({ display: "flex", flexDirection: "column", gap: "6" });
+const paletteGroupStack = css({ display: "flex", flexDirection: "column", gap: "6" })
 const paletteGrid = css({
   display: "grid",
   gridTemplateColumns: {
@@ -101,7 +101,7 @@ const paletteGrid = css({
   },
   gap: "3",
   mt: "3",
-});
+})
 
 const paletteCard = css({
   borderRadius: "md",
@@ -110,7 +110,7 @@ const paletteCard = css({
   borderColor: "border.default",
   bg: "bg.panel",
   overflow: "hidden",
-});
+})
 
 const paletteChip = css({
   h: "12",
@@ -118,34 +118,34 @@ const paletteChip = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-});
+})
 
 const paletteMeta = css({
   p: "2.5",
   display: "flex",
   flexDirection: "column",
   gap: "0.5",
-});
+})
 
 const paletteName = css({
   fontFamily: "mono",
   fontSize: "xs",
   fontWeight: "500",
   color: "fg.strong",
-});
+})
 
 const paletteHex = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const typeStack = css({
   display: "flex",
   flexDirection: "column",
   gap: "4",
-});
+})
 
 const typeCard = css({
   borderRadius: "md",
@@ -157,7 +157,7 @@ const typeCard = css({
   display: "flex",
   flexDirection: "column",
   gap: "2",
-});
+})
 
 const typeSampleStyles: Record<string, string> = {
   display: css({ fontFamily: "display", fontSize: "2xl", fontWeight: "700", color: "fg.strong" }),
@@ -169,9 +169,9 @@ const typeSampleStyles: Record<string, string> = {
     color: "accent.hover",
     fontVariantNumeric: "tabular-nums",
   }),
-};
+}
 
-const tableWrap = css({ overflowX: "auto" });
+const tableWrap = css({ overflowX: "auto" })
 
 export function TokensView() {
   return (
@@ -280,5 +280,5 @@ export function TokensView() {
         </Tabs.Content>
       </Tabs.Root>
     </div>
-  );
+  )
 }

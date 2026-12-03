@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Trash2, Upload } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { FileUpload } from "./file-upload";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Trash2, Upload } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { FileUpload } from "./file-upload"
 
 const meta: Meta = {
   title: "DesignSystem/Form/FileUpload",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const UploadAndRemoveFile: Story = {
   render: () => (
@@ -44,16 +44,16 @@ export const UploadAndRemoveFile: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const input = canvasElement.querySelector('input[type="file"]');
-    expect(input).not.toBeNull();
-    if (!(input instanceof HTMLInputElement)) return;
+    const canvas = within(canvasElement)
+    const input = canvasElement.querySelector('input[type="file"]')
+    expect(input).not.toBeNull()
+    if (!(input instanceof HTMLInputElement)) return
     const file = new File(['{"tokens":{}}'], "obsidian-tokens.json", {
       type: "application/json",
-    });
-    await userEvent.upload(input, file);
+    })
+    await userEvent.upload(input, file)
     await waitFor(() => {
-      expect(canvas.getByText("obsidian-tokens.json")).toBeInTheDocument();
-    });
+      expect(canvas.getByText("obsidian-tokens.json")).toBeInTheDocument()
+    })
   },
-};
+}

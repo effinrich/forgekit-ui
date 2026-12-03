@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react"
 import {
   AlignCenter,
   AlignLeft,
@@ -16,8 +16,8 @@ import {
   Trash2,
   Upload,
   X,
-} from "lucide-react";
-import { css } from "styled-system/css";
+} from "lucide-react"
+import { css } from "styled-system/css"
 import {
   AngleSlider,
   Checkbox,
@@ -50,30 +50,30 @@ import {
   createListboxCollection,
   createSelectCollection,
   parseColor,
-} from "../../ui";
+} from "../../ui"
 
-const boxSm = css({ w: "full", maxW: "sm" });
-const boxMd = css({ w: "full", maxW: "md" });
-const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" });
-const stepperGrid = css({ display: "grid", gridTemplateRows: "repeat(2, minmax(0, 1fr))" });
-const iconXs = css({ h: "3", w: "3" });
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconMd = css({ h: "4", w: "4" });
-const accentMd = css({ h: "4", w: "4", color: "accent.hover" });
+const boxSm = css({ w: "full", maxW: "sm" })
+const boxMd = css({ w: "full", maxW: "md" })
+const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" })
+const stepperGrid = css({ display: "grid", gridTemplateRows: "repeat(2, minmax(0, 1fr))" })
+const iconXs = css({ h: "3", w: "3" })
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconMd = css({ h: "4", w: "4" })
+const accentMd = css({ h: "4", w: "4", color: "accent.hover" })
 
 const selectItems = [
   { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
   { label: "Alabaster Light", value: "light", group: "Themes" },
   { label: "Panda CSS v2", value: "panda", group: "Engine" },
   { label: "Ark UI v5", value: "ark", group: "Engine" },
-];
-const selectCollection = createSelectCollection({ items: selectItems });
+]
+const selectCollection = createSelectCollection({ items: selectItems })
 
 const searchOptions = [
   { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
   { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
   { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 84 recipes" },
-];
+]
 
 const comboItems = [
   { label: "Accordion", value: "accordion" },
@@ -81,7 +81,7 @@ const comboItems = [
   { label: "DatePicker", value: "date-picker" },
   { label: "SearchSelect", value: "search-select" },
   { label: "SignaturePad", value: "signature-pad" },
-];
+]
 
 const listboxCollection = createListboxCollection({
   items: [
@@ -89,9 +89,9 @@ const listboxCollection = createListboxCollection({
     { label: "Alabaster Light", value: "light" },
     { label: "Zero Inline Styles", value: "no-inline" },
   ],
-});
+})
 
-const swatches = ["#10B981", "#2563EB", "#D97706", "#E11D48", "#7C3AED"];
+const swatches = ["#10B981", "#2563EB", "#D97706", "#E11D48", "#7C3AED"]
 
 const cropSvg =
   "data:image/svg+xml;utf8," +
@@ -108,14 +108,14 @@ const cropSvg =
       <circle cx="300" cy="180" r="90" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-opacity="0.45"/>
       <rect x="200" y="105" width="200" height="150" rx="8" fill="none" stroke="#34D399" stroke-width="3"/>
     </svg>`,
-  );
+  )
 
 function ComboboxPreview() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState("")
   const filtered = comboItems.filter((item) =>
     item.label.toLowerCase().includes(query.trim().toLowerCase()),
-  );
-  const collection = createComboboxCollection({ items: filtered });
+  )
+  const collection = createComboboxCollection({ items: filtered })
   return (
     <div className={boxSm}>
       <Combobox.Root
@@ -149,7 +149,7 @@ function ComboboxPreview() {
         </Combobox.Positioner>
       </Combobox.Root>
     </div>
-  );
+  )
 }
 
 export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
@@ -627,4 +627,4 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       </ImageCropper.Root>
     </div>
   ),
-};
+}

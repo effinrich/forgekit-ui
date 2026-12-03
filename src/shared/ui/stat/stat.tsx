@@ -1,7 +1,8 @@
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const statRecipe = sva({
   slots: ["root", "label", "valueRow", "valueText", "unit", "helpText", "trend"],
@@ -89,21 +90,60 @@ export const statRecipe = sva({
   defaultVariants: {
     variant: "outline",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(statRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(statRecipe)
 
-const Root = withProvider(ark.dl, "root");
-const Label = withContext(ark.dt, "label");
-const ValueRow = withContext(ark.dd, "valueRow");
-const ValueText = withContext(ark.span, "valueText");
-const Unit = withContext(ark.span, "unit");
-const HelpText = withContext(ark.dd, "helpText");
-const Trend = withContext(ark.span, "trend");
+const Root = withProvider(ark.dl, "root")
+const Label = withContext(ark.dt, "label")
+const ValueRow = withContext(ark.dd, "valueRow")
+const ValueText = withContext(ark.span, "valueText")
+const Unit = withContext(ark.span, "unit")
+const HelpText = withContext(ark.dd, "helpText")
+const Trend = withContext(ark.span, "trend")
 
-export type StatRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type StatRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Stat = {
+export interface StatProps {
+  /** Metric label shown above the value. */
+  label: ReactNode
+  /** Primary metric value. */
+  value: ReactNode
+  /** Optional unit suffix beside the value (e.g. "ms", "%"). */
+  unit?: ReactNode
+  /** Optional trend badge text (e.g. "+12.4%"). */
+  trend?: ReactNode
+  /** Semantic direction styling for the trend badge. @default "neutral" */
+  trendDirection?: "up" | "down" | "neutral"
+  /** Optional supporting footnote below the value. */
+  helpText?: ReactNode
+  /** Surface style variant. @default "outline" */
+  variant?: "outline" | "subtle"
+}
+
+function StatBase({
+  label,
+  value,
+  unit,
+  trend,
+  trendDirection = "neutral",
+  helpText,
+  variant = "outline",
+}: StatProps) {
+  return (
+    <Root variant={variant}>
+      <Label>{label}</Label>
+      <ValueRow>
+        <ValueText>{value}</ValueText>
+        {unit ? <Unit>{unit}</Unit> : null}
+        {trend ? <Trend data-trend={trendDirection}>{trend}</Trend> : null}
+      </ValueRow>
+      {helpText ? <HelpText>{helpText}</HelpText> : null}
+    </Root>
+  )
+}
+
+export const Stat = Object.assign(StatBase, {
   Root,
   Label,
   ValueRow,
@@ -111,4 +151,4 @@ export const Stat = {
   Unit,
   HelpText,
   Trend,
-};
+})

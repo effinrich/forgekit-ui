@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const iconRecipe = cva({
   base: {
@@ -33,12 +33,12 @@ export const iconRecipe = cva({
     size: "sm",
     tone: "inherit",
   },
-});
+})
 
-const StyledIcon = styled(ark.span, iconRecipe);
+const StyledIcon = styled(ark.span, iconRecipe)
 
-export type IconProps = NoInlineStyle<ComponentProps<typeof StyledIcon>>;
+export type IconProps = NoInlineStyle<ComponentProps<typeof StyledIcon>>
 
 export function Icon(props: IconProps) {
-  return <StyledIcon aria-hidden="true" {...props} />;
+  return <StyledIcon aria-hidden="true" {...props} />
 }

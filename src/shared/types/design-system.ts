@@ -1,28 +1,28 @@
-export type ThemeMode = "obsidian" | "light";
+export type ThemeMode = "obsidian" | "light"
 
-export type StudioSection = "catalog" | "tokens" | "architecture";
+export type StudioSection = "catalog" | "tokens" | "architecture"
 
-export type ComponentCategory = "primitives" | "forms" | "overlays" | "navigation" | "data-display";
+export type ComponentCategory = "primitives" | "forms" | "overlays" | "navigation" | "data-display"
 
-export type BlockCategory = "shells" | "auth" | "forms" | "saas" | "ai";
+export type BlockCategory = "shells" | "auth" | "forms" | "saas" | "ai"
 
 export interface ComponentCatalogItem {
-  id: string;
-  name: string;
-  category: ComponentCategory;
-  engine: string;
-  recipeType: "cva" | "sva";
-  parts: string[];
-  summary: string;
-  usage: string;
+  id: string
+  name: string
+  category: ComponentCategory
+  engine: string
+  recipeType: "cva" | "sva"
+  parts: string[]
+  summary: string
+  usage: string
 }
 
 export interface BlockCatalogItem {
-  id: string;
-  name: string;
-  category: BlockCategory;
-  summary: string;
-  primitives: string[];
+  id: string
+  name: string
+  category: BlockCategory
+  summary: string
+  primitives: string[]
 }
 
 export type DocsRoute =
@@ -34,21 +34,22 @@ export type DocsRoute =
   | { kind: "tokens" }
   | { kind: "architecture" }
   | { kind: "themes" }
-  | { kind: "ai-mcp" };
+  | { kind: "ai-mcp" }
+  | { kind: "community" }
 
-export type NeutralPresetId = "obsidian" | "slate" | "zinc" | "stone";
-export type AccentPresetId = "emerald" | "cobalt" | "amber" | "rose" | "violet" | "custom";
-export type RadiusScaleId = "none" | "sm" | "md" | "lg";
-export type TypographyPresetId = "obsidian" | "editorial" | "technical";
+export type NeutralPresetId = "obsidian" | "slate" | "zinc" | "stone"
+export type AccentPresetId = "emerald" | "cobalt" | "amber" | "rose" | "violet" | "custom"
+export type RadiusScaleId = "none" | "sm" | "md" | "lg"
+export type TypographyPresetId = "obsidian" | "editorial" | "technical"
 
 export interface ThemeBuilderConfig {
-  neutral: NeutralPresetId;
-  accent: AccentPresetId;
-  customAccentHex: string;
-  radius: RadiusScaleId;
-  typography: TypographyPresetId;
-  applyGlobally: boolean;
-  packageName: string;
-  includeLightTheme: boolean;
-  enforceZeroInlineStyles: boolean;
+  neutral: NeutralPresetId
+  accent: AccentPresetId
+  customAccentHex: string
+  radius: RadiusScaleId
+  typography: TypographyPresetId
+  applyGlobally: boolean
+  packageName: string
+  includeLightTheme: boolean
+  enforceZeroInlineStyles: boolean
 }

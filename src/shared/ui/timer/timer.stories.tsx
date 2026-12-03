@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Pause, Play, RotateCcw } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Timer } from "./timer";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Pause, Play, RotateCcw } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Timer } from "./timer"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Timer",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const DeploymentCountdownTimer: Story = {
   render: () => (
@@ -41,13 +41,13 @@ export const DeploymentCountdownTimer: Story = {
     </Timer.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("01")).toBeInTheDocument();
-    await expect(canvas.getByText("30")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Start" }));
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("01")).toBeInTheDocument()
+    await expect(canvas.getByText("30")).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Start" }))
     await waitFor(() => {
-      expect(canvas.getByRole("button", { name: "Pause" })).toBeVisible();
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Pause" }));
+      expect(canvas.getByRole("button", { name: "Pause" })).toBeVisible()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Pause" }))
   },
-};
+}

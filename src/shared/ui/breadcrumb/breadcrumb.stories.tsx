@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronRight } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Breadcrumb } from "./breadcrumb";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronRight } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Breadcrumb } from "./breadcrumb"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Breadcrumb",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const HierarchicalTrail: Story = {
   render: () => (
@@ -35,8 +35,8 @@ export const HierarchicalTrail: Story = {
     </Breadcrumb.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
-    await expect(canvas.getByText("Breadcrumb")).toHaveAttribute("aria-current", "page");
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument()
+    await expect(canvas.getByText("Breadcrumb")).toHaveAttribute("aria-current", "page")
   },
-};
+}

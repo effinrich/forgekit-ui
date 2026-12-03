@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Eye, EyeOff } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { PasswordInput } from "./password-input";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Eye, EyeOff } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { PasswordInput } from "./password-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/PasswordInput",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const TogglePasswordVisibility: Story = {
   render: () => (
@@ -31,12 +31,12 @@ export const TogglePasswordVisibility: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const input = canvas.getByLabelText("Publish Token");
-    await expect(input).toHaveAttribute("type", "password");
-    await userEvent.click(canvas.getByRole("button", { name: "Toggle password visibility" }));
+    const canvas = within(canvasElement)
+    const input = canvas.getByLabelText("Publish Token")
+    await expect(input).toHaveAttribute("type", "password")
+    await userEvent.click(canvas.getByRole("button", { name: "Toggle password visibility" }))
     await waitFor(() => {
-      expect(input).toHaveAttribute("type", "text");
-    });
+      expect(input).toHaveAttribute("type", "text")
+    })
   },
-};
+}

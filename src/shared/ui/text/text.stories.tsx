@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { Text } from "./text";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { Text } from "./text"
 
 const meta: Meta<typeof Text> = {
   title: "DesignSystem/Primitives/Text",
@@ -12,16 +12,16 @@ const meta: Meta<typeof Text> = {
     tone: "muted",
     truncate: true,
   },
-};
+}
 
-export default meta;
-type Story = StoryObj<typeof Text>;
+export default meta
+type Story = StoryObj<typeof Text>
 
 export const TruncatedText: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const el = canvas.getByText(/Static atomic CSS extracted/i);
-    await expect(el).toHaveAttribute("data-truncate", "");
-    await expect(el.getAttribute("style")).toBeNull();
+    const canvas = within(canvasElement)
+    const el = canvas.getByText(/Static atomic CSS extracted/i)
+    await expect(el).toHaveAttribute("data-truncate", "")
+    await expect(el.getAttribute("style")).toBeNull()
   },
-};
+}
