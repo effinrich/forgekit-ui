@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to `forgekit-ui` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- **Owned Preset API (`forgekit-ui/preset`)**: Exported `createForgekitPreset(options?)` alongside `forgekitPreset` so consumers configure fonts, radii, and Obsidian/Alabaster theme overrides cleanly instead of copying raw `definePreset(...)` boilerplate.
+- **Callable Prop-Driven Components (`forgekit-ui`)**: Upgraded all 68 slot-recipe (`sva`) components into callable React components with exported `*Props` and item/option/column/node interfaces (all 85 components are now directly callable with typed props while preserving compound sub-parts via `Object.assign`).
+- **Prop-Driven Page Blocks (`forgekit-ui/blocks`)**: Refactored all 10 Page Blocks (`AuthSignIn`, `TwoFactorVerify`, `DashboardShell`, `MasterDetailWorkspace`, `OnboardingWizard`, `SettingsPageSection`, `PricingSection`, `DataTableInspector`, `AiChatWorkspace`, `AiAgentRunInspector`) with exported `*Props` and domain item types, callbacks, and sensible preview defaults.
+- **AST-Extracted Props API Across Docs, Registry & MCP**:
+  - Replaced `typescript` AST parsing in `scripts/generate-ai-artifacts.ts` with `oxc-parser` (compatible with TypeScript 7) to extract typed `*Props`, required flags, JSDoc descriptions, and `@default` values for all 85 components and 10 blocks into `public/registry.json`, `public/llms-full.txt`, and `src/shared/ai/generated-artifacts.ts`.
+  - Updated `ComponentDocView` and `BlockShowcaseCard` to showcase live previews, extracted `Props API` tables, and `'forgekit-ui'` / `'forgekit-ui/blocks'` usage snippets.
+  - Updated Theme Builder, Architecture, Getting Started, and MCP server resources to emit compact `forgekit-ui/preset` imports rather than raw recipe dumps.
+
+### Changed
+
+- **Catalog Usage Snippets**: Updated all 85 component usage examples in `src/shared/catalog/component-registry.ts` to demonstrate the prop-driven `'forgekit-ui'` JSX API.
+- **Package Barrel Exports**: Re-exported all component and block `*Props` and supporting data types from `forgekit-ui` (`src/lib/index.ts`) and `forgekit-ui/blocks` (`src/lib/blocks.ts`).
+
+### Fixed
+
+- Forwarded Ark UI's boolean `mask` prop on `PinInput.Root` via `forwardProps: ["mask"]` so Panda CSS's `mask` style prop does not shadow it.
+- Fixed `Toc` link rendering to pass `href={#${item.value}}` instead of `item`.
+- Resolved `jsx-a11y/prefer-tag-over-role` warnings in `Alert` and `Separator`.
+
+## [0.1.1]
+
+### Added
+
+- Initial beta npm release of `forgekit-ui` with 85 Ark UI v5 + Panda CSS v2 components, 10 open-code Page Blocks, dual Obsidian Dark / Alabaster Light themes, CLI scaffolding (`npx forgekit-ui`), `registry.json`, `llms-full.txt`, and stdio MCP server.

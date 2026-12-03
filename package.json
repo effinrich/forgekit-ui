@@ -62,7 +62,8 @@
     "public/SKILL.md",
     "public/registry.json",
     "public/block-sources.json",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
