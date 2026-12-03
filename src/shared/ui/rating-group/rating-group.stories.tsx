@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Star } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { RatingGroup } from "./rating-group";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Star } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { RatingGroup } from "./rating-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/RatingGroup",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const InteractiveStarRating: Story = {
   render: () => (
@@ -42,11 +42,11 @@ export const InteractiveStarRating: Story = {
     </RatingGroup.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const fiveStars = canvas.getByRole("radio", { name: /5 stars/i });
-    await userEvent.click(fiveStars);
+    const canvas = within(canvasElement)
+    const fiveStars = canvas.getByRole("radio", { name: /5 stars/i })
+    await userEvent.click(fiveStars)
     await waitFor(() => {
-      expect(fiveStars).toHaveAttribute("aria-checked", "true");
-    });
+      expect(fiveStars).toHaveAttribute("aria-checked", "true")
+    })
   },
-};
+}

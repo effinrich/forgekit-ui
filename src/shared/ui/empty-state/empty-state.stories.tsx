@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Inbox } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { EmptyState } from "./empty-state";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Inbox } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { EmptyState } from "./empty-state"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/EmptyState",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const DefaultEmptySurface: Story = {
   render: () => (
@@ -36,10 +36,10 @@ export const DefaultEmptySurface: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+    const canvas = within(canvasElement)
     await expect(
       canvas.getByRole("heading", { name: "No custom themes saved" }),
-    ).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Create Preset" })).toBeInTheDocument();
+    ).toBeInTheDocument()
+    await expect(canvas.getByRole("button", { name: "Create Preset" })).toBeInTheDocument()
   },
-};
+}

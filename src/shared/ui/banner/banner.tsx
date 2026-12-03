@@ -1,7 +1,9 @@
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { ark } from "@ark-ui/react/factory"
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const bannerRecipe = sva({
   slots: ["root", "icon", "content", "title", "description", "actions", "closeTrigger"],
@@ -97,21 +99,84 @@ export const bannerRecipe = sva({
   defaultVariants: {
     tone: "info",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(bannerRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withProvider(ark.aside, "root");
-const Icon = withContext(ark.span, "icon");
-const Content = withContext(ark.div, "content");
-const Title = withContext(ark.p, "title");
-const Description = withContext(ark.p, "description");
-const Actions = withContext(ark.div, "actions");
-const CloseTrigger = withContext(ark.button, "closeTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(bannerRecipe)
 
-export type BannerRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ark.aside, "root")
+const Icon = withContext(ark.span, "icon")
+const Content = withContext(ark.div, "content")
+const Title = withContext(ark.p, "title")
+const Description = withContext(ark.p, "description")
+const Actions = withContext(ark.div, "actions")
+const CloseTrigger = withContext(ark.button, "closeTrigger")
 
-export const Banner = {
+export type BannerRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+export type BannerTone = "neutral" | "info" | "success" | "warning" | "danger"
+
+export interface BannerProps {
+  /** Short banner headline. */
+  title?: ReactNode
+  /** Supporting inline description. */
+  description?: ReactNode
+  /** Visual severity tone. @default "info" */
+  tone?: BannerTone
+  /** Custom leading icon; pass `null` to omit. */
+  icon?: ReactNode | null
+  /** Action buttons or links pinned to the trailing edge. */
+  actions?: ReactNode
+  /** When provided, renders a dismiss button that invokes this callback. */
+  onDismiss?: () => void
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function renderBannerIcon(tone: BannerTone): ReactNode {
+  switch (tone) {
+    case "success":
+      return <CheckCircle2 className={iconSm} aria-hidden="true" />
+    case "warning":
+      return <AlertTriangle className={iconSm} aria-hidden="true" />
+    case "danger":
+      return <AlertCircle className={iconSm} aria-hidden="true" />
+    default:
+      return <Info className={iconSm} aria-hidden="true" />
+  }
+}
+
+function BannerBase({
+  title,
+  description,
+  tone = "info",
+  icon,
+  actions,
+  onDismiss,
+  className,
+}: BannerProps) {
+  return (
+    <Root tone={tone} className={className}>
+      {icon !== null ? <Icon>{icon ?? renderBannerIcon(tone)}</Icon> : null}
+      <Content>
+        {title ? <Title>{title}</Title> : null}
+        {description ? <Description>{description}</Description> : null}
+      </Content>
+      {actions || onDismiss ? (
+        <Actions>
+          {actions}
+          {onDismiss ? (
+            <CloseTrigger type="button" onClick={onDismiss} aria-label="Dismiss banner">
+              <X className={iconSm} aria-hidden="true" />
+            </CloseTrigger>
+          ) : null}
+        </Actions>
+      ) : null}
+    </Root>
+  )
+}
+
+export const Banner = Object.assign(BannerBase, {
   Root,
   Icon,
   Content,
@@ -119,4 +184,4 @@ export const Banner = {
   Description,
   Actions,
   CloseTrigger,
-};
+})

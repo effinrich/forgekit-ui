@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { Spinner } from "./spinner";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { Spinner } from "./spinner"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Spinner",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const Sizes: Story = {
   render: () => (
@@ -20,7 +20,7 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByLabelText("Extracting CSS")).toBeVisible();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByLabelText("Extracting CSS")).toBeVisible()
   },
-};
+}

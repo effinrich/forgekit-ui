@@ -1,17 +1,17 @@
-import { useMemo } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Listbox, createListCollection } from "./listbox";
+import { useMemo } from "react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Listbox, createListCollection } from "./listbox"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Listbox",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 function MultiSelectListboxDemo() {
   const collection = useMemo(
@@ -25,7 +25,7 @@ function MultiSelectListboxDemo() {
         ],
       }),
     [],
-  );
+  )
 
   return (
     <div className={css({ maxW: "xs" })}>
@@ -46,18 +46,18 @@ function MultiSelectListboxDemo() {
         </Listbox.Content>
       </Listbox.Root>
     </div>
-  );
+  )
 }
 
 export const MultiSelectGroupedListbox: Story = {
   render: () => <MultiSelectListboxDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const strictOption = canvas.getByRole("option", { name: "Strict Tokens" });
-    await expect(strictOption).toHaveAttribute("aria-selected", "false");
-    await userEvent.click(strictOption);
+    const canvas = within(canvasElement)
+    const strictOption = canvas.getByRole("option", { name: "Strict Tokens" })
+    await expect(strictOption).toHaveAttribute("aria-selected", "false")
+    await userEvent.click(strictOption)
     await waitFor(() => {
-      expect(strictOption).toHaveAttribute("aria-selected", "true");
-    });
+      expect(strictOption).toHaveAttribute("aria-selected", "true")
+    })
   },
-};
+}

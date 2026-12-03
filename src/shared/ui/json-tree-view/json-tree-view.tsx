@@ -1,7 +1,8 @@
-import { JsonTreeView as ArkJsonTreeView } from "@ark-ui/react/json-tree-view";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { JsonTreeView as ArkJsonTreeView } from "@ark-ui/react/json-tree-view"
+import { ChevronRight } from "lucide-react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const jsonTreeViewRecipe = sva({
   slots: ["root", "tree"],
@@ -66,16 +67,31 @@ export const jsonTreeViewRecipe = sva({
       },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(jsonTreeViewRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(jsonTreeViewRecipe)
 
-const Root = withProvider(ArkJsonTreeView.Root, "root");
-const Tree = withContext(ArkJsonTreeView.Tree, "tree");
+const Root = withProvider(ArkJsonTreeView.Root, "root")
+const Tree = withContext(ArkJsonTreeView.Tree, "tree")
 
-export type JsonTreeViewRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type JsonTreeViewRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const JsonTreeView = {
+export interface JsonTreeViewProps {
+  /** JSON-serializable object, array, or primitive to inspect. */
+  data: unknown
+  /** Initial branch expansion depth. @default 2 */
+  defaultExpandedDepth?: number
+}
+
+function JsonTreeViewBase({ data, defaultExpandedDepth = 2 }: JsonTreeViewProps) {
+  return (
+    <Root data={data} defaultExpandedDepth={defaultExpandedDepth}>
+      <Tree arrow={<ChevronRight size={12} aria-hidden="true" />} />
+    </Root>
+  )
+}
+
+export const JsonTreeView = Object.assign(JsonTreeViewBase, {
   Root,
   Tree,
-};
+})

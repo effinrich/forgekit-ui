@@ -1,7 +1,8 @@
-import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const scrollAreaRecipe = sva({
   slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
@@ -51,24 +52,55 @@ export const scrollAreaRecipe = sva({
       bg: "transparent",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(scrollAreaRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(scrollAreaRecipe)
 
-const Root = withProvider(ArkScrollArea.Root, "root");
-const Viewport = withContext(ArkScrollArea.Viewport, "viewport");
-const Content = withContext(ArkScrollArea.Content, "content");
-const Scrollbar = withContext(ArkScrollArea.Scrollbar, "scrollbar");
-const Thumb = withContext(ArkScrollArea.Thumb, "thumb");
-const Corner = withContext(ArkScrollArea.Corner, "corner");
+const Root = withProvider(ArkScrollArea.Root, "root")
+const Viewport = withContext(ArkScrollArea.Viewport, "viewport")
+const Content = withContext(ArkScrollArea.Content, "content")
+const Scrollbar = withContext(ArkScrollArea.Scrollbar, "scrollbar")
+const Thumb = withContext(ArkScrollArea.Thumb, "thumb")
+const Corner = withContext(ArkScrollArea.Corner, "corner")
 
-export type ScrollAreaRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type ScrollAreaRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const ScrollArea = {
+export interface ScrollAreaProps {
+  /** Scrollable body content. */
+  children: ReactNode
+  /** Which scrollbars to render. @default "vertical" */
+  orientation?: "vertical" | "horizontal" | "both"
+}
+
+function ScrollAreaBase({ children, orientation = "vertical" }: ScrollAreaProps) {
+  const showVertical = orientation === "vertical" || orientation === "both"
+  const showHorizontal = orientation === "horizontal" || orientation === "both"
+
+  return (
+    <Root>
+      <Viewport>
+        <Content>{children}</Content>
+      </Viewport>
+      {showVertical ? (
+        <Scrollbar orientation="vertical">
+          <Thumb />
+        </Scrollbar>
+      ) : null}
+      {showHorizontal ? (
+        <Scrollbar orientation="horizontal">
+          <Thumb />
+        </Scrollbar>
+      ) : null}
+      {orientation === "both" ? <Corner /> : null}
+    </Root>
+  )
+}
+
+export const ScrollArea = Object.assign(ScrollAreaBase, {
   Root,
   Viewport,
   Content,
   Scrollbar,
   Thumb,
   Corner,
-};
+})

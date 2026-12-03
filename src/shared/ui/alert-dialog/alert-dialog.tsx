@@ -1,7 +1,8 @@
-import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const alertDialogRecipe = sva({
   slots: [
@@ -124,28 +125,89 @@ export const alertDialogRecipe = sva({
       _hover: { opacity: "0.9" },
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(alertDialogRecipe);
+const { withRootProvider, withContext } = createSlotRecipeContext(alertDialogRecipe)
 
 function AlertDialogRootBase(props: ArkDialog.RootProps) {
-  return <ArkDialog.Root role="alertdialog" closeOnInteractOutside={false} {...props} />;
+  return <ArkDialog.Root role="alertdialog" closeOnInteractOutside={false} {...props} />
 }
 
-const Root = withRootProvider(AlertDialogRootBase);
-const Trigger = withContext(ArkDialog.Trigger, "trigger");
-const Backdrop = withContext(ArkDialog.Backdrop, "backdrop");
-const Positioner = withContext(ArkDialog.Positioner, "positioner");
-const Content = withContext(ArkDialog.Content, "content");
-const Title = withContext(ArkDialog.Title, "title");
-const Description = withContext(ArkDialog.Description, "description");
-const Footer = withContext("footer", "footer");
-const CancelTrigger = withContext(ArkDialog.CloseTrigger, "cancelTrigger");
-const ActionTrigger = withContext(ArkDialog.CloseTrigger, "actionTrigger");
+const Root = withRootProvider(AlertDialogRootBase)
+const Trigger = withContext(ArkDialog.Trigger, "trigger")
+const Backdrop = withContext(ArkDialog.Backdrop, "backdrop")
+const Positioner = withContext(ArkDialog.Positioner, "positioner")
+const Content = withContext(ArkDialog.Content, "content")
+const Title = withContext(ArkDialog.Title, "title")
+const Description = withContext(ArkDialog.Description, "description")
+const Footer = withContext("footer", "footer")
+const CancelTrigger = withContext(ArkDialog.CloseTrigger, "cancelTrigger")
+const ActionTrigger = withContext(ArkDialog.CloseTrigger, "actionTrigger")
 
-export type AlertDialogRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type AlertDialogRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const AlertDialog = {
+export interface AlertDialogProps {
+  /** Optional trigger label rendered inside `<AlertDialog.Trigger>`. */
+  trigger?: ReactNode
+  /** Alert confirmation heading. */
+  title: ReactNode
+  /** Explanation of the irreversible or destructive action. */
+  description?: ReactNode
+  /** Optional additional body content. */
+  children?: ReactNode
+  /** Cancel button label. @default "Cancel" */
+  cancelLabel?: string
+  /** Destructive confirm button label. @default "Confirm" */
+  confirmLabel?: string
+  /** Called when the user clicks the confirm action. */
+  onConfirm?: () => void
+  /** Called when the user clicks cancel. */
+  onCancel?: () => void
+  /** Controlled open state. */
+  open?: boolean
+  /** Uncontrolled initial open state. */
+  defaultOpen?: boolean
+  /** Called whenever open state changes. */
+  onOpenChange?: (open: boolean) => void
+}
+
+function AlertDialogBase({
+  trigger,
+  title,
+  description,
+  children,
+  cancelLabel = "Cancel",
+  confirmLabel = "Confirm",
+  onConfirm,
+  onCancel,
+  open,
+  defaultOpen,
+  onOpenChange,
+}: AlertDialogProps) {
+  return (
+    <Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+    >
+      {trigger ? <Trigger>{trigger}</Trigger> : null}
+      <Backdrop />
+      <Positioner>
+        <Content>
+          <Title>{title}</Title>
+          {description ? <Description>{description}</Description> : null}
+          {children}
+          <Footer>
+            <CancelTrigger onClick={onCancel}>{cancelLabel}</CancelTrigger>
+            <ActionTrigger onClick={onConfirm}>{confirmLabel}</ActionTrigger>
+          </Footer>
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const AlertDialog = Object.assign(AlertDialogBase, {
   Root,
   Trigger,
   Backdrop,
@@ -156,4 +218,4 @@ export const AlertDialog = {
   Footer,
   CancelTrigger,
   ActionTrigger,
-};
+})

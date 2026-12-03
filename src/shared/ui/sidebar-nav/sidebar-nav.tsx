@@ -1,7 +1,8 @@
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { MouseEvent, ReactNode } from "react"
+import { ark } from "@ark-ui/react/factory"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const sidebarNavRecipe = sva({
   slots: ["root", "group", "groupLabel", "list", "item", "link", "badge"],
@@ -85,21 +86,86 @@ export const sidebarNavRecipe = sva({
       fontVariantNumeric: "tabular-nums",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(sidebarNavRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(sidebarNavRecipe)
 
-const Root = withProvider(ark.nav, "root");
-const Group = withContext(ark.div, "group");
-const GroupLabel = withContext(ark.p, "groupLabel");
-const List = withContext(ark.ul, "list");
-const Item = withContext(ark.li, "item");
-const Link = withContext(ark.a, "link");
-const Badge = withContext(ark.span, "badge");
+const Root = withProvider(ark.nav, "root")
+const Group = withContext(ark.div, "group")
+const GroupLabel = withContext(ark.p, "groupLabel")
+const List = withContext(ark.ul, "list")
+const Item = withContext(ark.li, "item")
+const Link = withContext(ark.a, "link")
+const Badge = withContext(ark.span, "badge")
 
-export type SidebarNavRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type SidebarNavRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const SidebarNav = {
+export interface SidebarNavItemOption {
+  id: string
+  label: ReactNode
+  href?: string
+  badge?: ReactNode
+  active?: boolean
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
+}
+
+export interface SidebarNavGroupOption {
+  label?: ReactNode
+  items: SidebarNavItemOption[]
+}
+
+export interface SidebarNavProps {
+  /** Grouped sidebar navigation sections. */
+  groups: SidebarNavGroupOption[]
+  /** Active item id; sets `aria-current="page"` on the matching link. */
+  activeId?: string
+  /** Called with the item id when any link is clicked. */
+  onSelect?: (id: string, event: MouseEvent<HTMLAnchorElement>) => void
+  /** Accessible navigation label. @default "Sidebar navigation" */
+  "aria-label"?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function SidebarNavBase({
+  groups,
+  activeId,
+  onSelect,
+  "aria-label": ariaLabel = "Sidebar navigation",
+  className,
+}: SidebarNavProps) {
+  return (
+    <Root aria-label={ariaLabel} className={className}>
+      {groups.map((group, gIdx) => (
+        <Group key={gIdx}>
+          {group.label ? <GroupLabel>{group.label}</GroupLabel> : null}
+          <List>
+            {group.items.map((item) => {
+              const isCurrent = item.active ?? (activeId !== undefined && activeId === item.id)
+              return (
+                <Item key={item.id}>
+                  <Link
+                    href={item.href ?? `#${item.id}`}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={(event) => {
+                      item.onClick?.(event)
+                      onSelect?.(item.id, event)
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge !== undefined ? <Badge>{item.badge}</Badge> : null}
+                  </Link>
+                </Item>
+              )
+            })}
+          </List>
+        </Group>
+      ))}
+    </Root>
+  )
+}
+
+export const SidebarNav = Object.assign(SidebarNavBase, {
   Root,
   Group,
   GroupLabel,
@@ -107,4 +173,4 @@ export const SidebarNav = {
   Item,
   Link,
   Badge,
-};
+})

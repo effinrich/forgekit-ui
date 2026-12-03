@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronDown } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Collapsible } from "./collapsible";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronDown } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Collapsible } from "./collapsible"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Collapsible",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const ToggleDisclosurePanel: Story = {
   render: () => (
@@ -30,13 +30,13 @@ export const ToggleDisclosurePanel: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: "Static CSS Extraction Details" });
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(trigger);
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole("button", { name: "Static CSS Extraction Details" })
+    await expect(trigger).toHaveAttribute("aria-expanded", "false")
+    await userEvent.click(trigger)
     await waitFor(() => {
-      expect(trigger).toHaveAttribute("aria-expanded", "true");
-      expect(canvas.getByText(/Panda CSS v2 scans recipes at build time/i)).toBeVisible();
-    });
+      expect(trigger).toHaveAttribute("aria-expanded", "true")
+      expect(canvas.getByText(/Panda CSS v2 scans recipes at build time/i)).toBeVisible()
+    })
   },
-};
+}

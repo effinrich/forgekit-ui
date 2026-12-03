@@ -1,7 +1,9 @@
-import { SignaturePad as ArkSignaturePad } from "@ark-ui/react/signature-pad";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { SignaturePad as ArkSignaturePad } from "@ark-ui/react/signature-pad"
+import { RotateCcw } from "lucide-react"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const signaturePadRecipe = sva({
   slots: ["root", "label", "control", "segment", "guide", "clearTrigger"],
@@ -68,20 +70,66 @@ export const signaturePadRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.strong" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(signaturePadRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(signaturePadRecipe)
 
-const Root = withProvider(ArkSignaturePad.Root, "root");
-const Label = withContext(ArkSignaturePad.Label, "label");
-const Control = withContext(ArkSignaturePad.Control, "control");
-const Segment = withContext(ArkSignaturePad.Segment, "segment");
-const Guide = withContext(ArkSignaturePad.Guide, "guide");
-const ClearTrigger = withContext(ArkSignaturePad.ClearTrigger, "clearTrigger");
+const Root = withProvider(ArkSignaturePad.Root, "root")
+const Label = withContext(ArkSignaturePad.Label, "label")
+const Control = withContext(ArkSignaturePad.Control, "control")
+const Segment = withContext(ArkSignaturePad.Segment, "segment")
+const Guide = withContext(ArkSignaturePad.Guide, "guide")
+const ClearTrigger = withContext(ArkSignaturePad.ClearTrigger, "clearTrigger")
 
-export type SignaturePadRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type SignaturePadRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const SignaturePad = {
+export interface SignaturePadProps {
+  /** Optional label above the drawing pad. */
+  label?: ReactNode
+  /** Label for the clear button. @default "Clear" */
+  clearLabel?: string
+  /** Show the horizontal dashed signature guide line. @default true */
+  showGuide?: boolean
+  /** Disables drawing when true. @default false */
+  disabled?: boolean
+  /** Prevents drawing edits when true. @default false */
+  readOnly?: boolean
+  /** Form field name for the hidden input. */
+  name?: string
+  /** Callback fired after a stroke completes with SVG path data. */
+  onDrawEnd?: (paths: string[]) => void
+}
+
+function SignaturePadBase({
+  label,
+  clearLabel = "Clear",
+  showGuide = true,
+  disabled,
+  readOnly,
+  name,
+  onDrawEnd,
+}: SignaturePadProps) {
+  return (
+    <Root
+      disabled={disabled}
+      readOnly={readOnly}
+      name={name}
+      onDrawEnd={onDrawEnd ? (details) => onDrawEnd(details.paths) : undefined}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Segment />
+        <ClearTrigger aria-label={clearLabel}>
+          <RotateCcw size={12} aria-hidden="true" />
+          <span>{clearLabel}</span>
+        </ClearTrigger>
+        {showGuide ? <Guide /> : null}
+      </Control>
+    </Root>
+  )
+}
+
+export const SignaturePad = Object.assign(SignaturePadBase, {
   Root,
   Label,
   Control,
@@ -90,4 +138,4 @@ export const SignaturePad = {
   ClearTrigger,
   Context: ArkSignaturePad.Context,
   HiddenInput: ArkSignaturePad.HiddenInput,
-};
+})

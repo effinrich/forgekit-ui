@@ -1,7 +1,9 @@
-import { FileUpload as ArkFileUpload } from "@ark-ui/react/file-upload";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { FileUpload as ArkFileUpload } from "@ark-ui/react/file-upload"
+import { Trash2, Upload } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const fileUploadRecipe = sva({
   slots: [
@@ -109,24 +111,106 @@ export const fileUploadRecipe = sva({
       _hover: { color: "fg.strong" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(fileUploadRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
+const iconMd = css({ w: "4", h: "4", color: "fg.muted" })
+const itemMeta = css({ display: "flex", flexDirection: "column", gap: "0.5", minW: "0", flex: "1" })
 
-const Root = withProvider(ArkFileUpload.Root, "root");
-const Label = withContext(ArkFileUpload.Label, "label");
-const Dropzone = withContext(ArkFileUpload.Dropzone, "dropzone");
-const Trigger = withContext(ArkFileUpload.Trigger, "trigger");
-const ItemGroup = withContext(ArkFileUpload.ItemGroup, "itemGroup");
-const Item = withContext(ArkFileUpload.Item, "item");
-const ItemName = withContext(ArkFileUpload.ItemName, "itemName");
-const ItemSizeText = withContext(ArkFileUpload.ItemSizeText, "itemSizeText");
-const ItemDeleteTrigger = withContext(ArkFileUpload.ItemDeleteTrigger, "itemDeleteTrigger");
-const ClearTrigger = withContext(ArkFileUpload.ClearTrigger, "clearTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(fileUploadRecipe)
 
-export type FileUploadRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkFileUpload.Root, "root")
+const Label = withContext(ArkFileUpload.Label, "label")
+const Dropzone = withContext(ArkFileUpload.Dropzone, "dropzone")
+const Trigger = withContext(ArkFileUpload.Trigger, "trigger")
+const ItemGroup = withContext(ArkFileUpload.ItemGroup, "itemGroup")
+const Item = withContext(ArkFileUpload.Item, "item")
+const ItemName = withContext(ArkFileUpload.ItemName, "itemName")
+const ItemSizeText = withContext(ArkFileUpload.ItemSizeText, "itemSizeText")
+const ItemDeleteTrigger = withContext(ArkFileUpload.ItemDeleteTrigger, "itemDeleteTrigger")
+const ClearTrigger = withContext(ArkFileUpload.ClearTrigger, "clearTrigger")
 
-export const FileUpload = {
+export type FileUploadRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface FileUploadProps {
+  /** Label rendered above the dropzone. */
+  label?: ReactNode
+  /** Helper copy displayed inside the dropzone. @default "Drag files here or click to browse" */
+  description?: ReactNode
+  /** Label for the file picker button. @default "Browse files" */
+  triggerLabel?: string
+  /** Accepted MIME types or extensions (e.g. `"image/*,.pdf"`). */
+  accept?: string | Record<string, string[]>
+  /** Maximum number of files accepted. @default 5 */
+  maxFiles?: number
+  /** Maximum file size in bytes. */
+  maxFileSize?: number
+  /** Called with accepted files whenever selection changes. */
+  onFilesChange?: (acceptedFiles: File[]) => void
+  /** Disables dropping and file selection. */
+  disabled?: boolean
+  /** Form field name. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function FileUploadBase({
+  label,
+  description = "Drag files here or click to browse",
+  triggerLabel = "Browse files",
+  accept,
+  maxFiles = 5,
+  maxFileSize,
+  onFilesChange,
+  disabled,
+  name,
+  className,
+}: FileUploadProps) {
+  return (
+    <Root
+      accept={accept}
+      maxFiles={maxFiles}
+      maxFileSize={maxFileSize}
+      onFileChange={onFilesChange ? (details) => onFilesChange(details.acceptedFiles) : undefined}
+      disabled={disabled}
+      name={name}
+      className={className}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Dropzone>
+        <Upload className={iconMd} aria-hidden="true" />
+        <span>{description}</span>
+        <Trigger>{triggerLabel}</Trigger>
+      </Dropzone>
+      <ArkFileUpload.Context>
+        {({ acceptedFiles }) =>
+          acceptedFiles.length > 0 ? (
+            <>
+              <ItemGroup>
+                {acceptedFiles.map((file) => (
+                  <Item key={file.name} file={file}>
+                    <div className={itemMeta}>
+                      <ItemName />
+                      <ItemSizeText />
+                    </div>
+                    <ItemDeleteTrigger aria-label={`Remove ${file.name}`}>
+                      <Trash2 className={iconSm} aria-hidden="true" />
+                    </ItemDeleteTrigger>
+                  </Item>
+                ))}
+              </ItemGroup>
+              <ClearTrigger>Clear files</ClearTrigger>
+            </>
+          ) : null
+        }
+      </ArkFileUpload.Context>
+      <ArkFileUpload.HiddenInput />
+    </Root>
+  )
+}
+
+export const FileUpload = Object.assign(FileUploadBase, {
   Root,
   Label,
   Dropzone,
@@ -139,4 +223,4 @@ export const FileUpload = {
   ClearTrigger,
   Context: ArkFileUpload.Context,
   HiddenInput: ArkFileUpload.HiddenInput,
-};
+})

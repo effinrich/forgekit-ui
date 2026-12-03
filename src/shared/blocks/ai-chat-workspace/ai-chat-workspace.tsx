@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useRef, useState } from "react";
+import { type KeyboardEvent, useMemo, useRef, useState } from "react"
 import {
   Check,
   ChevronDown,
@@ -9,8 +9,8 @@ import {
   Square,
   ThumbsDown,
   ThumbsUp,
-} from "lucide-react";
-import { css } from "styled-system/css";
+} from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Avatar,
   Badge,
@@ -24,45 +24,94 @@ import {
   Status,
   Textarea,
   createSelectCollection,
-} from "../../ui";
+} from "../../ui"
 
-interface CitationSource {
-  id: string;
-  label: string;
-  title: string;
-  path: string;
-  excerpt: string;
+export interface CitationSource {
+  /** Unique citation identifier. */
+  id: string
+  /** Inline citation badge label (e.g. "[1]"). */
+  label: string
+  /** Source document title. */
+  title: string
+  /** Repository file path or URL. */
+  path: string
+  /** Short quoted excerpt displayed in the hover card. */
+  excerpt: string
 }
 
-interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  author: string;
-  initials: string;
-  content: string;
-  model?: string;
-  tokens?: number;
-  latencySec?: string;
-  reasoning?: string[];
-  citations?: CitationSource[];
-  feedback?: "up" | "down" | null;
+export interface ChatMessage {
+  /** Unique message identifier. */
+  id: string
+  /** Message speaker role. */
+  role: "user" | "assistant"
+  /** Display name for the message author. */
+  author: string
+  /** Fallback avatar initials. */
+  initials: string
+  /** Main message body text. */
+  content: string
+  /** Model identifier for assistant turns. */
+  model?: string
+  /** Output token count for assistant turns. */
+  tokens?: number
+  /** Formatted latency readout (e.g. "0.8s"). */
+  latencySec?: string
+  /** Optional expandable reasoning trace steps. */
+  reasoning?: readonly string[]
+  /** Optional interactive citation sources. */
+  citations?: readonly CitationSource[]
+  /** User thumbs-up/down feedback state. */
+  feedback?: "up" | "down" | null
 }
 
-const MODELS = [
+export interface AiModelOption {
+  /** Display label for the model selector. */
+  label: string
+  /** Model identifier value. */
+  value: string
+}
+
+export interface AiChatWorkspaceProps {
+  /** Top bar heading. @default "AI Design System Copilot" */
+  title?: string
+  /** Selectable model options rendered in the header dropdown. */
+  models?: readonly AiModelOption[]
+  /** Initial selected model value. @default "gemini-2.5-pro" */
+  defaultModel?: string
+  /** Initial conversation turns. */
+  initialMessages?: readonly ChatMessage[]
+  /** Quick-insert starter prompt chips above the composer. */
+  starterPrompts?: readonly string[]
+  /** Composer textarea placeholder text. */
+  placeholder?: string
+  /** Author name assigned to submitted user turns. @default "Rich" */
+  userAuthor?: string
+  /** Avatar initials assigned to submitted user turns. @default "RT" */
+  userInitials?: string
+  /** Optional async/sync handler returning an assistant ChatMessage for submitted prompts. */
+  onSendMessage?: (
+    prompt: string,
+    model: string,
+  ) => Promise<ChatMessage | void> | ChatMessage | void
+  /** Callback fired when thumbs-up or thumbs-down feedback toggles on a message. */
+  onFeedback?: (messageId: string, feedback: "up" | "down" | null) => void
+  /** Callback fired when the Reset button is clicked. */
+  onReset?: () => void
+}
+
+const DEFAULT_MODELS: readonly AiModelOption[] = [
   { label: "Gemini 2.5 Pro", value: "gemini-2.5-pro" },
   { label: "Claude Sonnet 4", value: "claude-sonnet-4" },
   { label: "GPT-4.1", value: "gpt-4.1" },
-];
+]
 
-const MODEL_COLLECTION = createSelectCollection({ items: MODELS });
-
-const STARTER_PROMPTS = [
+const DEFAULT_STARTER_PROMPTS: readonly string[] = [
   "Audit Dialog anatomy for zero-inline-style compliance",
   "Map semantic tokens for an Alabaster Light alert card",
   "Generate an accessible SearchSelect filter bar",
-];
+]
 
-const INITIAL_MESSAGES: ChatMessage[] = [
+const DEFAULT_MESSAGES: readonly ChatMessage[] = [
   {
     id: "msg-1",
     role: "user",
@@ -106,19 +155,19 @@ const INITIAL_MESSAGES: ChatMessage[] = [
     ],
     feedback: null,
   },
-];
+]
 
 const shellRoot = css({
   containerType: "inline-size",
   width: "100%",
-});
+})
 
 const workspaceCard = css({
   display: "flex",
   flexDirection: "column",
   width: "100%",
   overflow: "hidden",
-});
+})
 
 const topBar = css({
   display: "flex",
@@ -132,14 +181,14 @@ const topBar = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   bg: "bg.panel",
-});
+})
 
 const topBarTitleGroup = css({
   display: "flex",
   flexDirection: "column",
   gap: "0.5",
   minW: "0",
-});
+})
 
 const topBarHeading = css({
   fontFamily: "display",
@@ -147,14 +196,14 @@ const topBarHeading = css({
   fontWeight: "600",
   color: "fg.strong",
   margin: "0",
-});
+})
 
 const topBarMeta = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const topBarControls = css({
   display: "flex",
@@ -165,7 +214,7 @@ const topBarControls = css({
     width: "100%",
     justifyContent: "space-between",
   },
-});
+})
 
 const modelSelectWrap = css({
   w: "44",
@@ -173,7 +222,7 @@ const modelSelectWrap = css({
     flex: "1",
     minW: "36",
   },
-});
+})
 
 const threadScroll = css({
   display: "flex",
@@ -183,14 +232,14 @@ const threadScroll = css({
   bg: "bg.canvas",
   maxH: "26rem",
   overflowY: "auto",
-});
+})
 
 const messageRow = css({
   display: "flex",
   alignItems: "flex-start",
   gap: "3",
   minW: "0",
-});
+})
 
 const messageColumn = css({
   display: "flex",
@@ -198,7 +247,7 @@ const messageColumn = css({
   gap: "2",
   flex: "1",
   minW: "0",
-});
+})
 
 const messageHeader = css({
   display: "flex",
@@ -206,20 +255,20 @@ const messageHeader = css({
   justifyContent: "space-between",
   gap: "2",
   flexWrap: "wrap",
-});
+})
 
 const authorName = css({
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const metaMono = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const userBubble = css({
   px: "3.5",
@@ -232,7 +281,7 @@ const userBubble = css({
   fontSize: "sm",
   color: "fg.strong",
   lineHeight: "1.6",
-});
+})
 
 const assistantBody = css({
   display: "flex",
@@ -245,14 +294,14 @@ const assistantBody = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-});
+})
 
 const assistantText = css({
   fontSize: "sm",
   color: "fg.default",
   lineHeight: "1.65",
   margin: "0",
-});
+})
 
 const reasoningList = css({
   display: "flex",
@@ -264,20 +313,20 @@ const reasoningList = css({
   fontSize: "2xs",
   color: "fg.muted",
   lineHeight: "1.55",
-});
+})
 
 const reasoningTitle = css({
   display: "inline-flex",
   alignItems: "center",
   gap: "2",
-});
+})
 
 const citationsRow = css({
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
   gap: "2",
-});
+})
 
 const citationsLabel = css({
   fontFamily: "mono",
@@ -285,7 +334,7 @@ const citationsLabel = css({
   color: "fg.subtle",
   textTransform: "uppercase",
   letterSpacing: "0.06em",
-});
+})
 
 const citationTrigger = css({
   fontFamily: "mono",
@@ -299,34 +348,34 @@ const citationTrigger = css({
   bg: "bg.subtle",
   color: "accent.hover",
   textDecoration: "none",
-});
+})
 
 const citationCardStack = css({
   display: "flex",
   flexDirection: "column",
   gap: "1.5",
-});
+})
 
 const citationTitle = css({
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
   margin: "0",
-});
+})
 
 const citationPath = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "accent.hover",
   wordBreak: "break-all",
-});
+})
 
 const citationExcerpt = css({
   fontSize: "xs",
   color: "fg.muted",
   lineHeight: "1.5",
   margin: "0",
-});
+})
 
 const messageActions = css({
   display: "flex",
@@ -335,19 +384,19 @@ const messageActions = css({
   gap: "2",
   flexWrap: "wrap",
   pt: "1",
-});
+})
 
 const actionButtons = css({
   display: "flex",
   alignItems: "center",
   gap: "1.5",
-});
+})
 
 const compactCopyTrigger = css({
   h: "7",
   px: "2",
   fontSize: "2xs",
-});
+})
 
 const composerFooter = css({
   display: "flex",
@@ -358,13 +407,13 @@ const composerFooter = css({
   borderTopStyle: "solid",
   borderTopColor: "border.default",
   bg: "bg.panel",
-});
+})
 
 const startersRow = css({
   display: "flex",
   flexWrap: "wrap",
   gap: "1.5",
-});
+})
 
 const composerControls = css({
   display: "flex",
@@ -372,22 +421,22 @@ const composerControls = css({
   justifyContent: "space-between",
   gap: "2",
   flexWrap: "wrap",
-});
+})
 
 const composerTextarea = css({
   minH: "16",
-});
+})
 
-const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 });
-const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 });
-const activeFeedback = css({ color: "accent.hover", borderColor: "accent.default" });
+const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 })
+const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 })
+const activeFeedback = css({ color: "accent.hover", borderColor: "accent.default" })
 
 function buildAssistantReply(prompt: string, model: string): ChatMessage {
-  const lower = prompt.toLowerCase();
+  const lower = prompt.toLowerCase()
   const isTokenQuery =
-    lower.includes("token") || lower.includes("alabaster") || lower.includes("light");
+    lower.includes("token") || lower.includes("alabaster") || lower.includes("light")
   const isSearchQuery =
-    lower.includes("search") || lower.includes("filter") || lower.includes("select");
+    lower.includes("search") || lower.includes("filter") || lower.includes("select")
 
   if (isTokenQuery) {
     return {
@@ -416,7 +465,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
         },
       ],
       feedback: null,
-    };
+    }
   }
 
   if (isSearchQuery) {
@@ -445,7 +494,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
         },
       ],
       feedback: null,
-    };
+    }
   }
 
   return {
@@ -480,75 +529,107 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
       },
     ],
     feedback: null,
-  };
+  }
 }
 
-export function AiChatWorkspace() {
-  const [selectedModel, setSelectedModel] = useState<string[]>(["gemini-2.5-pro"]);
-  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
-  const [draft, setDraft] = useState("");
-  const [isGenerating, setIsGenerating] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+export function AiChatWorkspace({
+  title = "AI Design System Copilot",
+  models = DEFAULT_MODELS,
+  defaultModel = "gemini-2.5-pro",
+  initialMessages = DEFAULT_MESSAGES,
+  starterPrompts = DEFAULT_STARTER_PROMPTS,
+  placeholder = "Ask about component anatomy, semantic tokens, or zero-inline-style recipes...",
+  userAuthor = "Rich",
+  userInitials = "RT",
+  onSendMessage,
+  onFeedback,
+  onReset,
+}: AiChatWorkspaceProps = {}) {
+  const [selectedModel, setSelectedModel] = useState<string[]>([defaultModel])
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [...initialMessages])
+  const [draft, setDraft] = useState("")
+  const [isGenerating, setIsGenerating] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const activeModel = selectedModel[0] ?? "gemini-2.5-pro";
-  const totalTokens = messages.reduce((sum, item) => sum + (item.tokens ?? 0), 0);
+  const modelCollection = useMemo(() => createSelectCollection({ items: [...models] }), [models])
+
+  const activeModel = selectedModel[0] ?? defaultModel
+  const totalTokens = messages.reduce((sum, item) => sum + (item.tokens ?? 0), 0)
 
   function cancelPendingTimer() {
     if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
+      clearTimeout(timerRef.current)
+      timerRef.current = null
     }
   }
 
   function submitPrompt(rawText: string) {
-    const trimmed = rawText.trim();
-    if (!trimmed || isGenerating) return;
+    const trimmed = rawText.trim()
+    if (!trimmed || isGenerating) return
 
     const userTurn: ChatMessage = {
       id: `user-${Date.now()}`,
       role: "user",
-      author: "Rich",
-      initials: "RT",
+      author: userAuthor,
+      initials: userInitials,
       content: trimmed,
-    };
+    }
 
-    setMessages((prev) => [...prev, userTurn]);
-    setDraft("");
-    setIsGenerating(true);
+    setMessages((prev) => [...prev, userTurn])
+    setDraft("")
+    setIsGenerating(true)
 
-    cancelPendingTimer();
+    if (onSendMessage) {
+      void Promise.resolve(onSendMessage(trimmed, activeModel))
+        .then((reply) => {
+          if (reply) {
+            setMessages((prev) => [...prev, reply])
+          }
+        })
+        .finally(() => {
+          setIsGenerating(false)
+        })
+      return
+    }
+
+    cancelPendingTimer()
     timerRef.current = setTimeout(() => {
-      const reply = buildAssistantReply(trimmed, activeModel);
-      setMessages((prev) => [...prev, reply]);
-      setIsGenerating(false);
-      timerRef.current = null;
-    }, 320);
+      const reply = buildAssistantReply(trimmed, activeModel)
+      setMessages((prev) => [...prev, reply])
+      setIsGenerating(false)
+      timerRef.current = null
+    }, 320)
   }
 
   function handleStop() {
-    cancelPendingTimer();
-    setIsGenerating(false);
+    cancelPendingTimer()
+    setIsGenerating(false)
   }
 
   function handleReset() {
-    cancelPendingTimer();
-    setIsGenerating(false);
-    setMessages(INITIAL_MESSAGES);
-    setDraft("");
+    cancelPendingTimer()
+    setIsGenerating(false)
+    setMessages([...initialMessages])
+    setDraft("")
+    onReset?.()
   }
 
   function handleFeedback(messageId: string, next: "up" | "down") {
+    let resolved: "up" | "down" | null = next
     setMessages((prev) =>
-      prev.map((item) =>
-        item.id === messageId ? { ...item, feedback: item.feedback === next ? null : next } : item,
-      ),
-    );
+      prev.map((item) => {
+        if (item.id !== messageId) return item
+        resolved = item.feedback === next ? null : next
+        return { ...item, feedback: resolved }
+      }),
+    )
+    onFeedback?.(messageId, resolved)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      submitPrompt(draft);
+      event.preventDefault()
+      submitPrompt(draft)
     }
   }
 
@@ -557,7 +638,7 @@ export function AiChatWorkspace() {
       <Card.Root variant="outline" className={workspaceCard}>
         <div className={topBar}>
           <div className={topBarTitleGroup}>
-            <h3 className={topBarHeading}>AI Design System Copilot</h3>
+            <h3 className={topBarHeading}>{title}</h3>
             <span className={topBarMeta}>
               {messages.length} turns · {totalTokens} output tokens · MCP grounded
             </span>
@@ -566,7 +647,7 @@ export function AiChatWorkspace() {
           <div className={topBarControls}>
             <div className={modelSelectWrap}>
               <Select.Root
-                collection={MODEL_COLLECTION}
+                collection={modelCollection}
                 size="sm"
                 value={selectedModel}
                 onValueChange={(details) => setSelectedModel(details.value)}
@@ -581,7 +662,7 @@ export function AiChatWorkspace() {
                 </Select.Control>
                 <Select.Positioner>
                   <Select.Content>
-                    {MODELS.map((item) => (
+                    {models.map((item) => (
                       <Select.Item key={item.value} item={item}>
                         <Select.ItemText>{item.label}</Select.ItemText>
                         <Select.ItemIndicator>
@@ -749,26 +830,28 @@ export function AiChatWorkspace() {
         </div>
 
         <div className={composerFooter}>
-          <div className={startersRow} aria-label="Prompt starters">
-            {STARTER_PROMPTS.map((prompt) => (
-              <Button
-                key={prompt}
-                variant="outline"
-                size="sm"
-                disabled={isGenerating}
-                onClick={() => submitPrompt(prompt)}
-              >
-                {prompt}
-              </Button>
-            ))}
-          </div>
+          {starterPrompts.length > 0 && (
+            <div className={startersRow} aria-label="Prompt starters">
+              {starterPrompts.map((prompt) => (
+                <Button
+                  key={prompt}
+                  variant="outline"
+                  size="sm"
+                  disabled={isGenerating}
+                  onClick={() => submitPrompt(prompt)}
+                >
+                  {prompt}
+                </Button>
+              ))}
+            </div>
+          )}
 
           <Textarea
             size="sm"
             resizeMode="none"
             className={composerTextarea}
             aria-label="Ask ForgeKit Copilot"
-            placeholder="Ask about component anatomy, semantic tokens, or zero-inline-style recipes..."
+            placeholder={placeholder}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={handleKeyDown}
@@ -796,5 +879,5 @@ export function AiChatWorkspace() {
         </div>
       </Card.Root>
     </div>
-  );
+  )
 }

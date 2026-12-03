@@ -1,7 +1,8 @@
-import { Toc as ArkToc } from "@ark-ui/react/toc";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Toc as ArkToc } from "@ark-ui/react/toc"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const tocRecipe = sva({
   slots: ["root", "nav", "title", "list", "item", "link", "indicator"],
@@ -80,21 +81,54 @@ export const tocRecipe = sva({
       transitionDuration: "160ms",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(tocRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(tocRecipe)
 
-const Root = withProvider(ArkToc.Root, "root");
-const Nav = withContext(ArkToc.Nav, "nav");
-const Title = withContext(ArkToc.Title, "title");
-const List = withContext(ArkToc.List, "list");
-const Item = withContext(ArkToc.Item, "item");
-const Link = withContext(ArkToc.Link, "link");
-const Indicator = withContext(ArkToc.Indicator, "indicator");
+const Root = withProvider(ArkToc.Root, "root")
+const Nav = withContext(ArkToc.Nav, "nav")
+const Title = withContext(ArkToc.Title, "title")
+const List = withContext(ArkToc.List, "list")
+const Item = withContext(ArkToc.Item, "item")
+const Link = withContext(ArkToc.Link, "link")
+const Indicator = withContext(ArkToc.Indicator, "indicator")
 
-export type TocRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type TocRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Toc = {
+export interface TocItemOption {
+  value: string
+  label: string
+  depth: number
+}
+
+export interface TocProps {
+  /** Heading anchors tracked by scrollspy. */
+  items: TocItemOption[]
+  /** Section heading rendered above the outline. @default "On this page" */
+  title?: ReactNode
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function TocBase({ items, title = "On this page", className }: TocProps) {
+  return (
+    <Root items={items} className={className}>
+      <Nav>
+        {title ? <Title>{title}</Title> : null}
+        <List>
+          <Indicator />
+          {items.map((item) => (
+            <Item key={item.value} item={item}>
+              <Link href={`#${item.value}`}>{item.label}</Link>
+            </Item>
+          ))}
+        </List>
+      </Nav>
+    </Root>
+  )
+}
+
+export const Toc = Object.assign(TocBase, {
   Root,
   Nav,
   Title,
@@ -104,4 +138,4 @@ export const Toc = {
   Indicator,
   Content: ArkToc.Content,
   Context: ArkToc.Context,
-};
+})

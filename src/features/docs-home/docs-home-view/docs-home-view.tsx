@@ -1,14 +1,14 @@
-import { ArrowRight, Check, Copy, Cpu, Layers, Palette } from "lucide-react";
-import { css } from "styled-system/css";
-import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry";
-import type { DocsRoute } from "../../../shared/types/design-system";
-import { Button, Card, Clipboard, Heading, Stat, Text } from "../../../shared/ui";
+import { ArrowRight, Check, Copy, Cpu, Layers, Palette } from "lucide-react"
+import { css } from "styled-system/css"
+import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry"
+import type { DocsRoute } from "../../../shared/types/design-system"
+import { Button, Card, Clipboard, Heading, Stat, Text } from "../../../shared/ui"
 
 interface DocsHomeViewProps {
-  onNavigate: (route: DocsRoute) => void;
+  onNavigate: (route: DocsRoute) => void
 }
 
-const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" });
+const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" })
 const heroSection = css({
   display: "flex",
   flexDirection: "column",
@@ -17,7 +17,7 @@ const heroSection = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-});
+})
 const kickerMeta = css({
   display: "flex",
   flexWrap: "wrap",
@@ -26,7 +26,7 @@ const kickerMeta = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
+})
 const heroTitle = css({
   fontFamily: "display",
   fontSize: { base: "2xl", md: "3xl" },
@@ -36,21 +36,21 @@ const heroTitle = css({
   lineHeight: "1.15",
   maxW: "2xl",
   textWrap: "balance",
-});
+})
 const heroLead = css({
   fontSize: "sm",
   lineHeight: "1.65",
   color: "fg.muted",
   maxW: "2xl",
-});
+})
 const ctaRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: "2.5",
   pt: "1",
-});
-const installBox = css({ maxW: "lg", pt: "1" });
+})
+const installBox = css({ maxW: "lg", pt: "1" })
 const statsGrid = css({
   display: "grid",
   gridTemplateColumns: {
@@ -58,25 +58,25 @@ const statsGrid = css({
     md: "repeat(4, minmax(0, 1fr))",
   },
   gap: "3",
-});
-const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "4" });
+})
+const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "4" })
 const sectionHeader = css({
   display: "flex",
   alignItems: "baseline",
   justifyContent: "space-between",
   gap: "4",
-});
+})
 const sectionTitle = css({
   fontFamily: "display",
   fontSize: "lg",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 const featureGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
   gap: "4",
-});
+})
 const categoryGrid = css({
   display: "grid",
   gridTemplateColumns: {
@@ -85,7 +85,7 @@ const categoryGrid = css({
     lg: "repeat(3, minmax(0, 1fr))",
   },
   gap: "3",
-});
+})
 const categoryButton = css({
   display: "flex",
   flexDirection: "column",
@@ -106,29 +106,29 @@ const categoryButton = css({
     outlineColor: "accent.default",
     outlineOffset: "2px",
   },
-});
+})
 const catTopRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   w: "full",
-});
+})
 const catTitle = css({
   fontFamily: "display",
   fontSize: "sm",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 const catCount = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "accent.hover",
   fontVariantNumeric: "tabular-nums",
-});
-const catDesc = css({ fontSize: "xs", color: "fg.muted", lineHeight: "1.5" });
-const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 });
-const iconAccent = css({ h: "4", w: "4", color: "accent.hover", flexShrink: 0 });
-const cardMetaRow = css({ display: "flex", alignItems: "center", gap: "2", mb: "1" });
+})
+const catDesc = css({ fontSize: "xs", color: "fg.muted", lineHeight: "1.5" })
+const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
+const iconAccent = css({ h: "4", w: "4", color: "accent.hover", flexShrink: 0 })
+const cardMetaRow = css({ display: "flex", alignItems: "center", gap: "2", mb: "1" })
 
 export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
   return (
@@ -163,7 +163,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
           </Button>
           <Button variant="outline" size="md" onClick={() => onNavigate({ kind: "blocks" })}>
             <Layers className={iconSm} aria-hidden="true" />
-            <span>Page Blocks (8)</span>
+            <span>Page Blocks (10)</span>
           </Button>
           <Button variant="outline" size="md" onClick={() => onNavigate({ kind: "themes" })}>
             <Palette className={iconSm} aria-hidden="true" />
@@ -176,7 +176,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
         </div>
 
         <div className={installBox}>
-          <Clipboard.Root value="npm install @ark-ui/react @pandacss/dev">
+          <Clipboard.Root value="npm install forgekit-ui">
             <Clipboard.Label>Quick Install</Clipboard.Label>
             <Clipboard.Control>
               <Clipboard.Input readOnly />
@@ -242,7 +242,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
             <Card.Header>
               <div className={cardMetaRow}>
                 <Layers className={iconAccent} aria-hidden="true" />
-                <Card.Title>84 Live Component Docs</Card.Title>
+                <Card.Title>85 Live Component Docs</Card.Title>
               </div>
               <Card.Description>Interactive previews, usage &amp; recipe source</Card.Description>
             </Card.Header>
@@ -252,7 +252,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
             </Card.Body>
             <Card.Footer>
               <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "overview" })}>
-                Explore All 84
+                Explore All 85
               </Button>
             </Card.Footer>
           </Card.Root>
@@ -326,5 +326,5 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
         </Text>
       </section>
     </div>
-  );
+  )
 }

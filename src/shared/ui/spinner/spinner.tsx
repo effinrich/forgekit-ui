@@ -1,6 +1,6 @@
-import { cva, type RecipeVariantProps } from "styled-system/css";
-import { styled, type HTMLStyledProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { cva, type RecipeVariantProps } from "styled-system/css"
+import { styled, type HTMLStyledProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const spinnerRecipe = cva({
   base: {
@@ -22,15 +22,15 @@ export const spinnerRecipe = cva({
   defaultVariants: {
     size: "md",
   },
-});
+})
 
-const StyledSpinner = styled("output", spinnerRecipe);
+const StyledSpinner = styled("output", spinnerRecipe)
 
 export type SpinnerProps = NoInlineStyle<HTMLStyledProps<"output">> &
   RecipeVariantProps<typeof spinnerRecipe> & {
-    label?: string;
-  };
+    label?: string
+  }
 
 export function Spinner({ label = "Loading", ...props }: SpinnerProps) {
-  return <StyledSpinner aria-label={label} {...props} />;
+  return <StyledSpinner aria-label={label} {...props} />
 }

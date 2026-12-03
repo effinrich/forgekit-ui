@@ -1,7 +1,8 @@
-import { Switch as ArkSwitch } from "@ark-ui/react/switch";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Switch as ArkSwitch } from "@ark-ui/react/switch"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const switchRecipe = sva({
   slots: ["root", "control", "thumb", "label"],
@@ -12,6 +13,7 @@ export const switchRecipe = sva({
       gap: "2.5",
       cursor: "pointer",
       userSelect: "none",
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
     },
     control: {
       display: "inline-flex",
@@ -48,21 +50,95 @@ export const switchRecipe = sva({
       color: "fg.default",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(switchRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(switchRecipe)
 
-const Root = withProvider(ArkSwitch.Root, "root");
-const Control = withContext(ArkSwitch.Control, "control");
-const Thumb = withContext(ArkSwitch.Thumb, "thumb");
-const Label = withContext(ArkSwitch.Label, "label");
+const Root = withProvider(ArkSwitch.Root, "root")
+const Control = withContext(ArkSwitch.Control, "control")
+const Thumb = withContext(ArkSwitch.Thumb, "thumb")
+const Label = withContext(ArkSwitch.Label, "label")
 
-export type SwitchRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type SwitchRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Switch = {
+export interface SwitchProps {
+  /** Visible label displayed beside the switch track. */
+  label?: ReactNode
+  /** Alias for `label` when passing JSX children. */
+  children?: ReactNode
+  /** Controlled checked state. */
+  checked?: boolean
+  /** Initial checked state when uncontrolled. */
+  defaultChecked?: boolean
+  /** Called with the new boolean checked state. */
+  onCheckedChange?: (checked: boolean) => void
+  /** Disables user interaction. */
+  disabled?: boolean
+  /** Marks the switch invalid. */
+  invalid?: boolean
+  /** Prevents toggling while remaining focusable. */
+  readOnly?: boolean
+  /** Marks the switch required for form submission. */
+  required?: boolean
+  /** Form field name submitted via the hidden input. */
+  name?: string
+  /** Form field value submitted when enabled. */
+  value?: string
+  /** Custom DOM id. */
+  id?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+  /** Accessible label when no visible label is rendered. */
+  "aria-label"?: string
+}
+
+function SwitchBase({
+  label,
+  children,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  disabled,
+  invalid,
+  readOnly,
+  required,
+  name,
+  value,
+  id,
+  className,
+  "aria-label": ariaLabel,
+}: SwitchProps) {
+  const content = label ?? children
+  return (
+    <Root
+      id={id}
+      checked={checked}
+      defaultChecked={defaultChecked}
+      onCheckedChange={
+        onCheckedChange ? (details) => onCheckedChange(Boolean(details.checked)) : undefined
+      }
+      disabled={disabled}
+      invalid={invalid}
+      readOnly={readOnly}
+      required={required}
+      name={name}
+      value={value}
+      className={className}
+      aria-label={ariaLabel}
+    >
+      <Control>
+        <Thumb />
+      </Control>
+      {content ? <Label>{content}</Label> : null}
+      <ArkSwitch.HiddenInput />
+    </Root>
+  )
+}
+
+export const Switch = Object.assign(SwitchBase, {
   Root,
   Control,
   Thumb,
   Label,
   HiddenInput: ArkSwitch.HiddenInput,
-};
+})

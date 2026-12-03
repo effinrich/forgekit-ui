@@ -1,7 +1,9 @@
-import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const drawerRecipe = sva({
   slots: [
@@ -197,25 +199,96 @@ export const drawerRecipe = sva({
     placement: "right",
     size: "md",
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(drawerRecipe);
+const iconSm = css({ w: "4", h: "4" })
 
-const Root = withRootProvider(ArkDialog.Root);
-const Trigger = withContext(ArkDialog.Trigger, "trigger");
-const Backdrop = withContext(ArkDialog.Backdrop, "backdrop");
-const Positioner = withContext(ArkDialog.Positioner, "positioner");
-const Content = withContext(ArkDialog.Content, "content");
-const Header = withContext("header", "header");
-const Body = withContext("div", "body");
-const Footer = withContext("footer", "footer");
-const Title = withContext(ArkDialog.Title, "title");
-const Description = withContext(ArkDialog.Description, "description");
-const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger");
+const { withRootProvider, withContext } = createSlotRecipeContext(drawerRecipe)
 
-export type DrawerRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withRootProvider(ArkDialog.Root)
+const Trigger = withContext(ArkDialog.Trigger, "trigger")
+const Backdrop = withContext(ArkDialog.Backdrop, "backdrop")
+const Positioner = withContext(ArkDialog.Positioner, "positioner")
+const Content = withContext(ArkDialog.Content, "content")
+const Header = withContext("header", "header")
+const Body = withContext("div", "body")
+const Footer = withContext("footer", "footer")
+const Title = withContext(ArkDialog.Title, "title")
+const Description = withContext(ArkDialog.Description, "description")
+const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger")
 
-export const Drawer = {
+export type DrawerRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface DrawerProps {
+  /** Optional trigger content rendered inside `<Drawer.Trigger>`. */
+  trigger?: ReactNode
+  /** Drawer header title. */
+  title?: ReactNode
+  /** Drawer header subtitle. */
+  description?: ReactNode
+  /** Scrollable drawer body content. */
+  children?: ReactNode
+  /** Optional footer actions pinned to the bottom. */
+  footer?: ReactNode
+  /** Viewport edge the drawer slides in from. @default "right" */
+  placement?: "right" | "left" | "top" | "bottom"
+  /** Panel width preset for left/right drawers. @default "md" */
+  size?: "sm" | "md" | "lg"
+  /** Controlled open state. */
+  open?: boolean
+  /** Uncontrolled initial open state. */
+  defaultOpen?: boolean
+  /** Called whenever open state changes. */
+  onOpenChange?: (open: boolean) => void
+  /** Renders the top-right close button. @default true */
+  showCloseButton?: boolean
+}
+
+function DrawerBase({
+  trigger,
+  title,
+  description,
+  children,
+  footer,
+  placement = "right",
+  size = "md",
+  open,
+  defaultOpen,
+  onOpenChange,
+  showCloseButton = true,
+}: DrawerProps) {
+  return (
+    <Root
+      placement={placement}
+      size={size}
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+    >
+      {trigger ? <Trigger>{trigger}</Trigger> : null}
+      <Backdrop />
+      <Positioner>
+        <Content>
+          {title || description ? (
+            <Header>
+              {title ? <Title>{title}</Title> : null}
+              {description ? <Description>{description}</Description> : null}
+            </Header>
+          ) : null}
+          <Body>{children}</Body>
+          {footer ? <Footer>{footer}</Footer> : null}
+          {showCloseButton ? (
+            <CloseTrigger aria-label="Close drawer">
+              <X className={iconSm} aria-hidden="true" />
+            </CloseTrigger>
+          ) : null}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const Drawer = Object.assign(DrawerBase, {
   Root,
   Trigger,
   Backdrop,
@@ -227,4 +300,4 @@ export const Drawer = {
   Title,
   Description,
   CloseTrigger,
-};
+})

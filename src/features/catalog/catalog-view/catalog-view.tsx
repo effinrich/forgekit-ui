@@ -1,20 +1,20 @@
-import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
-import { css } from "styled-system/css";
-import type { ComponentCategory } from "../../../shared/types/design-system";
-import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry";
-import { Badge, Button, Code, Heading, Input, Text } from "../../../shared/ui";
-import { DataDisplayShowcase } from "./partials/data-display-showcase";
-import { FormControlsShowcase } from "./partials/form-controls-showcase";
-import { NavigationShowcase } from "./partials/navigation-showcase";
-import { OverlaysShowcase } from "./partials/overlays-showcase";
-import { PrimitivesShowcase } from "./partials/primitives-showcase";
+import { useMemo, useState } from "react"
+import { Search, X } from "lucide-react"
+import { css } from "styled-system/css"
+import type { ComponentCategory } from "../../../shared/types/design-system"
+import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry"
+import { Badge, Button, Code, Heading, Input, Text } from "../../../shared/ui"
+import { DataDisplayShowcase } from "./partials/data-display-showcase"
+import { FormControlsShowcase } from "./partials/form-controls-showcase"
+import { NavigationShowcase } from "./partials/navigation-showcase"
+import { OverlaysShowcase } from "./partials/overlays-showcase"
+import { PrimitivesShowcase } from "./partials/primitives-showcase"
 
 const rootStyles = css({
   display: "flex",
   flexDirection: "column",
   gap: "6",
-});
+})
 
 const heroHeaderStyles = css({
   display: "flex",
@@ -26,7 +26,7 @@ const heroHeaderStyles = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   pb: "5",
-});
+})
 
 const metaRowStyles = css({
   display: "flex",
@@ -37,7 +37,7 @@ const metaRowStyles = css({
   fontSize: "xs",
   color: "fg.muted",
   fontVariantNumeric: "tabular-nums",
-});
+})
 
 const toolbarStyles = css({
   display: "flex",
@@ -49,13 +49,13 @@ const toolbarStyles = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   pb: "3",
-});
+})
 
 const tabListStyles = css({
   display: "flex",
   flexWrap: "wrap",
   gap: "2",
-});
+})
 
 const tabButtonBase = css({
   display: "inline-flex",
@@ -77,13 +77,13 @@ const tabButtonBase = css({
     outlineColor: "accent.default",
     outlineOffset: "2px",
   },
-});
+})
 
 const tabButtonActive = css({
   borderColor: "accent.default",
   bg: "bg.subtle",
   color: "accent.hover",
-});
+})
 
 const tabButtonIdle = css({
   borderColor: "border.default",
@@ -93,14 +93,14 @@ const tabButtonIdle = css({
     borderColor: "border.strong",
     color: "fg.default",
   },
-});
+})
 
 const searchBoxStyles = css({
   position: "relative",
   display: "flex",
   alignItems: "center",
   w: { base: "full", lg: "xs" },
-});
+})
 
 const searchIconStyles = css({
   position: "absolute",
@@ -109,12 +109,12 @@ const searchIconStyles = css({
   w: "3.5",
   color: "fg.muted",
   pointerEvents: "none",
-});
+})
 
 const searchInputStyles = css({
   pl: "8",
   pr: "8",
-});
+})
 
 const clearButtonStyles = css({
   position: "absolute",
@@ -128,7 +128,7 @@ const clearButtonStyles = css({
   color: "fg.muted",
   cursor: "pointer",
   _hover: { color: "fg.strong", bg: "bg.subtle" },
-});
+})
 
 const searchGridStyles = css({
   display: "grid",
@@ -138,7 +138,7 @@ const searchGridStyles = css({
     lg: "repeat(3, minmax(0, 1fr))",
   },
   gap: "4",
-});
+})
 
 const resultCardStyles = css({
   display: "flex",
@@ -150,7 +150,7 @@ const resultCardStyles = css({
   borderColor: "border.default",
   bg: "bg.panel",
   p: "4",
-});
+})
 
 const emptyStateStyles = css({
   display: "flex",
@@ -166,14 +166,14 @@ const emptyStateStyles = css({
   py: "12",
   px: "6",
   textAlign: "center",
-});
+})
 
 const countTextStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   fontVariantNumeric: "tabular-nums",
   opacity: "0.8",
-});
+})
 
 const codePreviewStyles = css({
   display: "block",
@@ -189,42 +189,42 @@ const codePreviewStyles = css({
   fontSize: "2xs",
   color: "fg.default",
   lineHeight: "1.5",
-});
+})
 
 const betweenStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
-});
+})
 
 interface CatalogViewProps {
-  initialCategory?: ComponentCategory;
-  onSelectComponent?: (componentId: string) => void;
+  initialCategory?: ComponentCategory
+  onSelectComponent?: (componentId: string) => void
 }
 
 export function CatalogView({
   initialCategory = "primitives",
   onSelectComponent,
 }: CatalogViewProps) {
-  const [activeCategory, setActiveCategory] = useState<ComponentCategory>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<ComponentCategory>(initialCategory)
+  const [searchQuery, setSearchQuery] = useState("")
 
   const activeTab =
-    CATALOG_CATEGORIES.find((tab) => tab.id === activeCategory) ?? CATALOG_CATEGORIES[0];
+    CATALOG_CATEGORIES.find((tab) => tab.id === activeCategory) ?? CATALOG_CATEGORIES[0]
 
-  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const trimmedQuery = searchQuery.trim().toLowerCase()
 
   const searchResults = useMemo(() => {
-    if (!trimmedQuery) return [];
+    if (!trimmedQuery) return []
     return COMPONENT_REGISTRY.filter(
       (item) =>
         item.name.toLowerCase().includes(trimmedQuery) ||
         item.engine.toLowerCase().includes(trimmedQuery) ||
         item.recipeType.toLowerCase().includes(trimmedQuery) ||
         item.summary.toLowerCase().includes(trimmedQuery),
-    );
-  }, [trimmedQuery]);
+    )
+  }, [trimmedQuery])
 
   return (
     <div className={rootStyles}>
@@ -232,12 +232,12 @@ export function CatalogView({
         <div>
           <Heading size="xl">Component Library</Heading>
           <Text size="sm" tone="muted">
-            84 Ark UI v5 and Panda CSS v2 components statically extracted with zero inline style
+            85 Ark UI v5 and Panda CSS v2 components statically extracted with zero inline style
             attributes.
           </Text>
         </div>
         <div className={metaRowStyles}>
-          <span>84 components</span>
+          <span>85 components</span>
           <span aria-hidden="true">·</span>
           <span>5 categories</span>
           <span aria-hidden="true">·</span>
@@ -248,7 +248,7 @@ export function CatalogView({
       <div className={toolbarStyles}>
         <div role="tablist" aria-label="Component library categories" className={tabListStyles}>
           {CATALOG_CATEGORIES.map((tab) => {
-            const selected = tab.id === activeCategory && !trimmedQuery;
+            const selected = tab.id === activeCategory && !trimmedQuery
             return (
               <button
                 key={tab.id}
@@ -256,15 +256,15 @@ export function CatalogView({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => {
-                  setSearchQuery("");
-                  setActiveCategory(tab.id);
+                  setSearchQuery("")
+                  setActiveCategory(tab.id)
                 }}
                 className={`${tabButtonBase} ${selected ? tabButtonActive : tabButtonIdle}`}
               >
                 <span>{tab.label}</span>
                 <span className={countTextStyles}>{tab.count}</span>
               </button>
-            );
+            )
           })}
         </div>
 
@@ -274,7 +274,7 @@ export function CatalogView({
             size="sm"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Filter 84 components..."
+            placeholder="Filter 85 components..."
             aria-label="Filter components"
             className={searchInputStyles}
           />
@@ -315,8 +315,8 @@ export function CatalogView({
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        setActiveCategory(item.category);
-                        setSearchQuery("");
+                        setActiveCategory(item.category)
+                        setSearchQuery("")
                       }}
                     >
                       Open in {CATALOG_CATEGORIES.find((c) => c.id === item.category)?.label}
@@ -354,5 +354,5 @@ export function CatalogView({
         </>
       )}
     </div>
-  );
+  )
 }

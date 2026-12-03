@@ -1,21 +1,21 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-import { Steps } from "./steps";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
+import { Steps } from "./steps"
 
 const phases = [
   { title: "Tokens", description: "Define obsidian & emerald semantic tokens." },
   { title: "Recipes", description: "Author 84 Ark UI v5 + Panda CSS v2 slot recipes." },
   { title: "Verify", description: "Pass Oxlint, TypeScript, and Storybook tests." },
-];
+]
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Steps",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const AdvanceSteps: Story = {
   render: () => (
@@ -46,11 +46,9 @@ export const AdvanceSteps: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Define obsidian & emerald semantic tokens.")).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Next" }));
-    await expect(
-      canvas.getByText("Author 84 Ark UI v5 + Panda CSS v2 slot recipes."),
-    ).toBeVisible();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Define obsidian & emerald semantic tokens.")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Next" }))
+    await expect(canvas.getByText("Author 84 Ark UI v5 + Panda CSS v2 slot recipes.")).toBeVisible()
   },
-};
+}

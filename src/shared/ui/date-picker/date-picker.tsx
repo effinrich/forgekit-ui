@@ -1,7 +1,9 @@
-import { DatePicker as ArkDatePicker } from "@ark-ui/react/date-picker";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { DatePicker as ArkDatePicker } from "@ark-ui/react/date-picker"
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const datePickerRecipe = sva({
   slots: [
@@ -39,6 +41,9 @@ export const datePickerRecipe = sva({
       borderRadius: "md",
     },
     trigger: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
       h: "9",
       px: "3",
       borderRadius: "md",
@@ -85,29 +90,131 @@ export const datePickerRecipe = sva({
       "&[data-today]": { borderWidth: "1px", borderStyle: "solid", borderColor: "accent.default" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(datePickerRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withProvider(ArkDatePicker.Root, "root");
-const Label = withContext(ArkDatePicker.Label, "label");
-const Control = withContext(ArkDatePicker.Control, "control");
-const Input = withContext(ArkDatePicker.Input, "input");
-const Trigger = withContext(ArkDatePicker.Trigger, "trigger");
-const Positioner = withContext(ArkDatePicker.Positioner, "positioner");
-const Content = withContext(ArkDatePicker.Content, "content");
-const ViewControl = withContext(ArkDatePicker.ViewControl, "viewControl");
-const PrevTrigger = withContext(ArkDatePicker.PrevTrigger, "prevTrigger");
-const NextTrigger = withContext(ArkDatePicker.NextTrigger, "nextTrigger");
-const ViewTrigger = withContext(ArkDatePicker.ViewTrigger, "viewTrigger");
-const Table = withContext(ArkDatePicker.Table, "table");
-const TableHeader = withContext(ArkDatePicker.TableHeader, "tableHeader");
-const TableCell = withContext(ArkDatePicker.TableCell, "tableCell");
-const TableCellTrigger = withContext(ArkDatePicker.TableCellTrigger, "tableCellTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(datePickerRecipe)
 
-export type DatePickerRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkDatePicker.Root, "root")
+const Label = withContext(ArkDatePicker.Label, "label")
+const Control = withContext(ArkDatePicker.Control, "control")
+const Input = withContext(ArkDatePicker.Input, "input")
+const Trigger = withContext(ArkDatePicker.Trigger, "trigger")
+const Positioner = withContext(ArkDatePicker.Positioner, "positioner")
+const Content = withContext(ArkDatePicker.Content, "content")
+const ViewControl = withContext(ArkDatePicker.ViewControl, "viewControl")
+const PrevTrigger = withContext(ArkDatePicker.PrevTrigger, "prevTrigger")
+const NextTrigger = withContext(ArkDatePicker.NextTrigger, "nextTrigger")
+const ViewTrigger = withContext(ArkDatePicker.ViewTrigger, "viewTrigger")
+const Table = withContext(ArkDatePicker.Table, "table")
+const TableHeader = withContext(ArkDatePicker.TableHeader, "tableHeader")
+const TableCell = withContext(ArkDatePicker.TableCell, "tableCell")
+const TableCellTrigger = withContext(ArkDatePicker.TableCellTrigger, "tableCellTrigger")
 
-export const DatePicker = {
+export type DatePickerRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface DatePickerProps {
+  /** Label rendered above the date input. */
+  label?: ReactNode
+  /** Placeholder shown inside the date text input. @default "YYYY-MM-DD" */
+  placeholder?: string
+  /** Controlled Ark date values. */
+  value?: ArkDatePicker.RootProps["value"]
+  /** Uncontrolled initial Ark date values. */
+  defaultValue?: ArkDatePicker.RootProps["defaultValue"]
+  /** Called with formatted ISO date strings when selection changes. */
+  onValueChange?: (valueAsString: string[]) => void
+  /** Selection mode (`single`, `multiple`, or `range`). @default "single" */
+  selectionMode?: "single" | "multiple" | "range"
+  /** Disables user input and calendar popup. */
+  disabled?: boolean
+  /** Prevents editing while remaining focusable. */
+  readOnly?: boolean
+  /** Form field name. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function DatePickerBase({
+  label,
+  placeholder = "YYYY-MM-DD",
+  value,
+  defaultValue,
+  onValueChange,
+  selectionMode = "single",
+  disabled,
+  readOnly,
+  name,
+  className,
+}: DatePickerProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange ? (details) => onValueChange(details.valueAsString) : undefined}
+      selectionMode={selectionMode}
+      disabled={disabled}
+      readOnly={readOnly}
+      name={name}
+      className={className}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Control>
+        <Input placeholder={placeholder} />
+        <Trigger aria-label="Open calendar">
+          <Calendar className={iconSm} aria-hidden="true" />
+        </Trigger>
+      </Control>
+      <Positioner>
+        <Content>
+          <ArkDatePicker.View view="day">
+            <ArkDatePicker.Context>
+              {(api) => (
+                <>
+                  <ViewControl>
+                    <PrevTrigger aria-label="Previous month">
+                      <ChevronLeft className={iconSm} aria-hidden="true" />
+                    </PrevTrigger>
+                    <ViewTrigger>
+                      <ArkDatePicker.RangeText />
+                    </ViewTrigger>
+                    <NextTrigger aria-label="Next month">
+                      <ChevronRight className={iconSm} aria-hidden="true" />
+                    </NextTrigger>
+                  </ViewControl>
+                  <Table>
+                    <ArkDatePicker.TableHead>
+                      <ArkDatePicker.TableRow>
+                        {api.weekDays.map((weekDay, idx) => (
+                          <TableHeader key={idx}>{weekDay.short}</TableHeader>
+                        ))}
+                      </ArkDatePicker.TableRow>
+                    </ArkDatePicker.TableHead>
+                    <ArkDatePicker.TableBody>
+                      {api.weeks.map((week, wIdx) => (
+                        <ArkDatePicker.TableRow key={wIdx}>
+                          {week.map((day, dIdx) => (
+                            <TableCell key={dIdx} value={day}>
+                              <TableCellTrigger>{day.day}</TableCellTrigger>
+                            </TableCell>
+                          ))}
+                        </ArkDatePicker.TableRow>
+                      ))}
+                    </ArkDatePicker.TableBody>
+                  </Table>
+                </>
+              )}
+            </ArkDatePicker.Context>
+          </ArkDatePicker.View>
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const DatePicker = Object.assign(DatePickerBase, {
   Root,
   Label,
   Control,
@@ -129,4 +236,4 @@ export const DatePicker = {
   TableBody: ArkDatePicker.TableBody,
   TableCell,
   TableCellTrigger,
-};
+})

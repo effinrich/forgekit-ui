@@ -1,6 +1,6 @@
-import { cva, type RecipeVariantProps } from "styled-system/css";
-import { styled, type HTMLStyledProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { cva, type RecipeVariantProps } from "styled-system/css"
+import { styled, type HTMLStyledProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const skeletonRecipe = cva({
   base: {
@@ -26,13 +26,13 @@ export const skeletonRecipe = cva({
     height: "sm",
     width: "full",
   },
-});
+})
 
-const StyledSkeleton = styled("div", skeletonRecipe);
+const StyledSkeleton = styled("div", skeletonRecipe)
 
 export type SkeletonProps = NoInlineStyle<HTMLStyledProps<"div">> &
-  RecipeVariantProps<typeof skeletonRecipe>;
+  RecipeVariantProps<typeof skeletonRecipe>
 
 export function Skeleton(props: SkeletonProps) {
-  return <StyledSkeleton aria-hidden="true" {...props} />;
+  return <StyledSkeleton aria-hidden="true" {...props} />
 }

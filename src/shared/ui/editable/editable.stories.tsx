@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Editable } from "./editable";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Editable } from "./editable"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Editable",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const InlineEditAndSave: Story = {
   render: () => (
@@ -38,14 +38,14 @@ export const InlineEditAndSave: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /edit/i }));
-    const input = canvas.getByRole("textbox", { name: "Design System Title" });
-    await userEvent.clear(input);
-    await userEvent.type(input, "ForgeKit v2");
-    await userEvent.click(canvas.getByRole("button", { name: /save|submit/i }));
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: /edit/i }))
+    const input = canvas.getByRole("textbox", { name: "Design System Title" })
+    await userEvent.clear(input)
+    await userEvent.type(input, "ForgeKit v2")
+    await userEvent.click(canvas.getByRole("button", { name: /save|submit/i }))
     await waitFor(() => {
-      expect(canvas.getByText("ForgeKit v2")).toBeInTheDocument();
-    });
+      expect(canvas.getByText("ForgeKit v2")).toBeInTheDocument()
+    })
   },
-};
+}

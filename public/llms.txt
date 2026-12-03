@@ -1,6 +1,6 @@
 # ForgeKit UI
 
-> Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 page blocks) with dual Obsidian Dark & Alabaster High-Contrast Light semantic tokens, machine-readable registry.json, and zero inline styles.
+> Pure Ark UI v5 + Panda CSS v2 React component kit (85 components + 10 prop-driven page blocks) with dual Obsidian Dark & Alabaster High-Contrast Light semantic tokens, configurable forgekitPreset, machine-readable registry.json, and zero inline styles.
 
 ## Documentation & Machine-Readable Endpoints
 
@@ -23,15 +23,15 @@
 - Ark UI MCP (upstream): `npx -y @ark-ui/mcp`
 - Panda CSS MCP (upstream): `npx -y @pandacss/mcp`
 
-## Categories (84 Components)
+## Categories (85 Components)
 
-- Primitives (16): Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard.
+- Primitives (17): Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, responsive page containers, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard.
 - Form Controls (26): Ark UI v5 Zag.js state machines for inputs, selects, search menus, listboxes, color pickers, ratings, angle sliders, segmented dates, signatures, and image croppers.
 - Overlays & Floating (15): Accessible dialogs, alert dialogs, animated drawers, bottom sheets, guided tours, floating panels, banners, command palettes, context menus, popovers, and toasts.
 - Navigation (12): Keyboard-navigable tabs, animated accordions, collapsibles, breadcrumbs, TOC, action bars, sidebar nav, navigation menus, pagination, steps, and tree views.
 - Data Display (15): Variant cards, semantic tables, KPI stats, empty states, carousels, JSON tree views, timers, marquees, timelines, avatars, scroll areas, skeletons, spinners, and split panes.
 
-## Page Blocks (10 Free Open-Code Sections)
+## Page Blocks (10 Prop-Driven Open-Code Sections)
 
 - DashboardShell (`dashboard-shell`, shells): Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table. [Uses: SidebarNav, Drawer, Avatar, Menu, Stat, Table, Badge, Button]
 - MasterDetailWorkspace (`master-detail-workspace`, shells): Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar. [Uses: Splitter, Input, Listbox, Card, Badge, Status, ActionBar, Button]
@@ -46,7 +46,7 @@
 
 ## Component Index
 
-### Primitives (16)
+### Primitives (17)
 
 - Button (`button`): Primary, outline, ghost, and danger actions with focus-visible rings.
 - IconButton (`icon-button`): Square icon-only trigger requiring an accessible aria-label.
@@ -57,6 +57,7 @@
 - Link (`link`): Accessible inline navigation link with hover underline and accent tones.
 - Code (`code`): Inline monospace code token rendered in JetBrains Mono.
 - Kbd (`kbd`): Keyboard shortcut keycap with subtle border elevation.
+- Container (`container`): Centered page layout container defaulting to 1200px (75rem) max-width with standard responsive top, bottom, left, and right padding and Ark asChild support.
 - Clipboard (`clipboard`): Copy-to-clipboard control with timed copied feedback indicator.
 - Separator (`separator`): Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.
 - Toggle (`toggle`): Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.

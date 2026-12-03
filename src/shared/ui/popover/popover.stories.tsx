@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
-import { Popover } from "./popover";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, within } from "storybook/test"
+import { Popover } from "./popover"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Popover",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const TogglePopover: Story = {
   render: () => (
@@ -30,9 +30,9 @@ export const TogglePopover: Story = {
     </Popover.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Token Reference" }));
-    await expect(await canvas.findByText("Semantic Tokens")).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Close popover" }));
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Token Reference" }))
+    await expect(await canvas.findByText("Semantic Tokens")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Close popover" }))
   },
-};
+}

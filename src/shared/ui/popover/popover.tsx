@@ -1,7 +1,9 @@
-import { Popover as ArkPopover } from "@ark-ui/react/popover";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Popover as ArkPopover } from "@ark-ui/react/popover"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const popoverRecipe = sva({
   slots: ["trigger", "positioner", "content", "title", "description", "closeTrigger"],
@@ -61,21 +63,75 @@ export const popoverRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.strong" },
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(popoverRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withRootProvider(ArkPopover.Root);
-const Trigger = withContext(ArkPopover.Trigger, "trigger");
-const Positioner = withContext(ArkPopover.Positioner, "positioner");
-const Content = withContext(ArkPopover.Content, "content");
-const Title = withContext(ArkPopover.Title, "title");
-const Description = withContext(ArkPopover.Description, "description");
-const CloseTrigger = withContext(ArkPopover.CloseTrigger, "closeTrigger");
+const { withRootProvider, withContext } = createSlotRecipeContext(popoverRecipe)
 
-export type PopoverRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withRootProvider(ArkPopover.Root)
+const Trigger = withContext(ArkPopover.Trigger, "trigger")
+const Positioner = withContext(ArkPopover.Positioner, "positioner")
+const Content = withContext(ArkPopover.Content, "content")
+const Title = withContext(ArkPopover.Title, "title")
+const Description = withContext(ArkPopover.Description, "description")
+const CloseTrigger = withContext(ArkPopover.CloseTrigger, "closeTrigger")
 
-export const Popover = {
+export type PopoverRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface PopoverProps {
+  /** Trigger element or label rendered inside `<Popover.Trigger>`. */
+  trigger: ReactNode
+  /** Optional popover title. */
+  title?: ReactNode
+  /** Optional popover description. */
+  description?: ReactNode
+  /** Popover body content. */
+  children?: ReactNode
+  /** Controlled open state. */
+  open?: boolean
+  /** Uncontrolled initial open state. */
+  defaultOpen?: boolean
+  /** Called whenever open state changes. */
+  onOpenChange?: (open: boolean) => void
+  /** Renders the top-right close button. @default true */
+  showCloseButton?: boolean
+}
+
+function PopoverBase({
+  trigger,
+  title,
+  description,
+  children,
+  open,
+  defaultOpen,
+  onOpenChange,
+  showCloseButton = true,
+}: PopoverProps) {
+  return (
+    <Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+    >
+      <Trigger>{trigger}</Trigger>
+      <Positioner>
+        <Content>
+          {title ? <Title>{title}</Title> : null}
+          {description ? <Description>{description}</Description> : null}
+          {children}
+          {showCloseButton ? (
+            <CloseTrigger aria-label="Close popover">
+              <X className={iconSm} aria-hidden="true" />
+            </CloseTrigger>
+          ) : null}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const Popover = Object.assign(PopoverBase, {
   Root,
   Trigger,
   Positioner,
@@ -83,4 +139,4 @@ export const Popover = {
   Title,
   Description,
   CloseTrigger,
-};
+})

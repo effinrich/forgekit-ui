@@ -1,7 +1,9 @@
-import { FloatingPanel as ArkFloatingPanel } from "@ark-ui/react/floating-panel";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { FloatingPanel as ArkFloatingPanel } from "@ark-ui/react/floating-panel"
+import { GripHorizontal, Maximize2, Minimize2, Minus, X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const floatingPanelRecipe = sva({
   slots: [
@@ -148,26 +150,102 @@ export const floatingPanelRecipe = sva({
       },
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(floatingPanelRecipe);
+const iconXs = css({ w: "3.5", h: "3.5" })
 
-const Root = withRootProvider(ArkFloatingPanel.Root);
-const Trigger = withContext(ArkFloatingPanel.Trigger, "trigger");
-const Positioner = withContext(ArkFloatingPanel.Positioner, "positioner");
-const Content = withContext(ArkFloatingPanel.Content, "content");
-const Header = withContext(ArkFloatingPanel.Header, "header");
-const DragTrigger = withContext(ArkFloatingPanel.DragTrigger, "dragTrigger");
-const Title = withContext(ArkFloatingPanel.Title, "title");
-const Control = withContext(ArkFloatingPanel.Control, "control");
-const StageTrigger = withContext(ArkFloatingPanel.StageTrigger, "stageTrigger");
-const CloseTrigger = withContext(ArkFloatingPanel.CloseTrigger, "closeTrigger");
-const Body = withContext(ArkFloatingPanel.Body, "body");
-const ResizeTrigger = withContext(ArkFloatingPanel.ResizeTrigger, "resizeTrigger");
+const { withRootProvider, withContext } = createSlotRecipeContext(floatingPanelRecipe)
 
-export type FloatingPanelRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withRootProvider(ArkFloatingPanel.Root)
+const Trigger = withContext(ArkFloatingPanel.Trigger, "trigger")
+const Positioner = withContext(ArkFloatingPanel.Positioner, "positioner")
+const Content = withContext(ArkFloatingPanel.Content, "content")
+const Header = withContext(ArkFloatingPanel.Header, "header")
+const DragTrigger = withContext(ArkFloatingPanel.DragTrigger, "dragTrigger")
+const Title = withContext(ArkFloatingPanel.Title, "title")
+const Control = withContext(ArkFloatingPanel.Control, "control")
+const StageTrigger = withContext(ArkFloatingPanel.StageTrigger, "stageTrigger")
+const CloseTrigger = withContext(ArkFloatingPanel.CloseTrigger, "closeTrigger")
+const Body = withContext(ArkFloatingPanel.Body, "body")
+const ResizeTrigger = withContext(ArkFloatingPanel.ResizeTrigger, "resizeTrigger")
 
-export const FloatingPanel = {
+export type FloatingPanelRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface FloatingPanelProps {
+  /** Trigger label or element to open the floating panel. */
+  trigger?: ReactNode
+  /** Panel title rendered in the draggable header bar. */
+  title: ReactNode
+  /** Panel body content. */
+  children?: ReactNode
+  /** Controlled open state. */
+  open?: boolean
+  /** Uncontrolled initial open state. */
+  defaultOpen?: boolean
+  /** Called whenever open state changes. */
+  onOpenChange?: (open: boolean) => void
+  /** Enables dragging via the header handle. @default true */
+  draggable?: boolean
+  /** Enables corner and edge resize handles. @default true */
+  resizable?: boolean
+}
+
+function FloatingPanelBase({
+  trigger,
+  title,
+  children,
+  open,
+  defaultOpen,
+  onOpenChange,
+  draggable = true,
+  resizable = true,
+}: FloatingPanelProps) {
+  return (
+    <Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+      draggable={draggable}
+      resizable={resizable}
+    >
+      {trigger ? <Trigger>{trigger}</Trigger> : null}
+      <Positioner>
+        <Content>
+          <Header>
+            <DragTrigger>
+              <GripHorizontal className={iconXs} aria-hidden="true" />
+              <Title>{title}</Title>
+            </DragTrigger>
+            <Control>
+              <StageTrigger stage="minimized" aria-label="Minimize panel">
+                <Minus className={iconXs} aria-hidden="true" />
+              </StageTrigger>
+              <StageTrigger stage="maximized" aria-label="Maximize panel">
+                <Maximize2 className={iconXs} aria-hidden="true" />
+              </StageTrigger>
+              <StageTrigger stage="default" aria-label="Restore panel">
+                <Minimize2 className={iconXs} aria-hidden="true" />
+              </StageTrigger>
+              <CloseTrigger aria-label="Close panel">
+                <X className={iconXs} aria-hidden="true" />
+              </CloseTrigger>
+            </Control>
+          </Header>
+          <Body>{children}</Body>
+          {resizable ? (
+            <>
+              <ResizeTrigger axis="e" />
+              <ResizeTrigger axis="s" />
+              <ResizeTrigger axis="se" />
+            </>
+          ) : null}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const FloatingPanel = Object.assign(FloatingPanelBase, {
   Root,
   Trigger,
   Positioner,
@@ -181,4 +259,4 @@ export const FloatingPanel = {
   Body,
   ResizeTrigger,
   Context: ArkFloatingPanel.Context,
-};
+})

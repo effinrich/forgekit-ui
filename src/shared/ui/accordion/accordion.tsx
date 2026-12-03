@@ -1,7 +1,9 @@
-import { Accordion as ArkAccordion } from "@ark-ui/react/accordion";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Accordion as ArkAccordion } from "@ark-ui/react/accordion"
+import { ChevronDown } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const accordionRecipe = sva({
   slots: ["root", "item", "itemTrigger", "itemIndicator", "itemContent"],
@@ -113,22 +115,89 @@ export const accordionRecipe = sva({
     variant: "outline",
     size: "md",
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(accordionRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withProvider(ArkAccordion.Root, "root");
-const Item = withContext(ArkAccordion.Item, "item");
-const ItemTrigger = withContext(ArkAccordion.ItemTrigger, "itemTrigger");
-const ItemIndicator = withContext(ArkAccordion.ItemIndicator, "itemIndicator");
-const ItemContent = withContext(ArkAccordion.ItemContent, "itemContent");
+const { withProvider, withContext } = createSlotRecipeContext(accordionRecipe)
 
-export type AccordionRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkAccordion.Root, "root")
+const Item = withContext(ArkAccordion.Item, "item")
+const ItemTrigger = withContext(ArkAccordion.ItemTrigger, "itemTrigger")
+const ItemIndicator = withContext(ArkAccordion.ItemIndicator, "itemIndicator")
+const ItemContent = withContext(ArkAccordion.ItemContent, "itemContent")
 
-export const Accordion = {
+export type AccordionRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface AccordionItemOption {
+  value: string
+  title: ReactNode
+  content: ReactNode
+  disabled?: boolean
+}
+
+export interface AccordionProps {
+  /** Accordion sections with triggers and collapsible body content. */
+  items: AccordionItemOption[]
+  /** Controlled array of expanded item values. */
+  value?: string[]
+  /** Uncontrolled initial expanded item values. */
+  defaultValue?: string[]
+  /** Called whenever expanded sections change. */
+  onValueChange?: (value: string[]) => void
+  /** Allows multiple sections to remain expanded simultaneously. @default false */
+  multiple?: boolean
+  /** Allows collapsing the currently open section. @default true */
+  collapsible?: boolean
+  /** Visual container style. @default "outline" */
+  variant?: "outline" | "subtle" | "flush"
+  /** Trigger and content padding density. @default "md" */
+  size?: "sm" | "md"
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function AccordionBase({
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  multiple = false,
+  collapsible = true,
+  variant = "outline",
+  size = "md",
+  className,
+}: AccordionProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value) : undefined}
+      multiple={multiple}
+      collapsible={collapsible}
+      variant={variant}
+      size={size}
+      className={className}
+    >
+      {items.map((item) => (
+        <Item key={item.value} value={item.value} disabled={item.disabled}>
+          <ItemTrigger>
+            <span>{item.title}</span>
+            <ItemIndicator>
+              <ChevronDown className={iconSm} aria-hidden="true" />
+            </ItemIndicator>
+          </ItemTrigger>
+          <ItemContent>{item.content}</ItemContent>
+        </Item>
+      ))}
+    </Root>
+  )
+}
+
+export const Accordion = Object.assign(AccordionBase, {
   Root,
   Item,
   ItemTrigger,
   ItemIndicator,
   ItemContent,
-};
+})

@@ -1,13 +1,13 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronRight, FileCode2, Folder } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
-import { TreeView, createTreeCollection } from "./tree-view";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronRight, FileCode2, Folder } from "lucide-react"
+import { expect, userEvent, within } from "storybook/test"
+import { TreeView, createTreeCollection } from "./tree-view"
 
 interface FileNode {
-  id: string;
-  name: string;
-  children?: FileNode[];
+  id: string
+  name: string
+  children?: FileNode[]
 }
 
 const fileCollection = createTreeCollection<FileNode>({
@@ -28,7 +28,7 @@ const fileCollection = createTreeCollection<FileNode>({
       { id: "panda-config", name: "panda.config.ts" },
     ],
   },
-});
+})
 
 function FileTreeNode({ node, indexPath }: { node: FileNode; indexPath: number[] }) {
   return (
@@ -61,16 +61,16 @@ function FileTreeNode({ node, indexPath }: { node: FileNode; indexPath: number[]
         </TreeView.Item>
       )}
     </TreeView.NodeProvider>
-  );
+  )
 }
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/TreeView",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const ExpandDirectoryBranch: Story = {
   render: () => (
@@ -86,8 +86,8 @@ export const ExpandDirectoryBranch: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByText("src/shared/ui"));
-    await expect(await canvas.findByText("button/button.tsx")).toBeVisible();
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByText("src/shared/ui"))
+    await expect(await canvas.findByText("button/button.tsx")).toBeVisible()
   },
-};
+}

@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check, Layers, Sparkles } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Timeline } from "./timeline";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check, Layers, Sparkles } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Timeline } from "./timeline"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Timeline",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const ReleaseMilestoneTimeline: Story = {
   render: () => (
@@ -67,8 +67,8 @@ export const ReleaseMilestoneTimeline: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Tier 1 — Core Interactive Primitives")).toBeInTheDocument();
-    await expect(canvas.getByText("v3.0 · 84 components")).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Tier 1 — Core Interactive Primitives")).toBeInTheDocument()
+    await expect(canvas.getByText("v3.0 · 84 components")).toBeInTheDocument()
   },
-};
+}

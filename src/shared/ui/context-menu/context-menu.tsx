@@ -1,7 +1,8 @@
-import { Menu as ArkMenu } from "@ark-ui/react/menu";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { Fragment, type ReactNode } from "react"
+import { Menu as ArkMenu } from "@ark-ui/react/menu"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const contextMenuRecipe = sva({
   slots: [
@@ -70,6 +71,7 @@ export const contextMenuRecipe = sva({
       color: "fg.default",
       cursor: "pointer",
       "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
     },
     checkboxItem: {
       display: "flex",
@@ -108,27 +110,73 @@ export const contextMenuRecipe = sva({
       borderColor: "border.default",
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(contextMenuRecipe);
+const shortcutStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.subtle" })
 
-const Root = withRootProvider(ArkMenu.Root);
-const ContextTrigger = withContext(ArkMenu.ContextTrigger, "contextTrigger");
-const Positioner = withContext(ArkMenu.Positioner, "positioner");
-const Content = withContext(ArkMenu.Content, "content");
-const ItemGroup = withContext(ArkMenu.ItemGroup, "itemGroup");
-const ItemGroupLabel = withContext(ArkMenu.ItemGroupLabel, "itemGroupLabel");
-const Item = withContext(ArkMenu.Item, "item");
-const CheckboxItem = withContext(ArkMenu.CheckboxItem, "checkboxItem");
-const RadioItemGroup = ArkMenu.RadioItemGroup;
-const RadioItem = withContext(ArkMenu.RadioItem, "radioItem");
-const ItemIndicator = withContext(ArkMenu.ItemIndicator, "itemIndicator");
-const ItemText = withContext(ArkMenu.ItemText, "itemText");
-const Separator = withContext(ArkMenu.Separator, "separator");
+const { withRootProvider, withContext } = createSlotRecipeContext(contextMenuRecipe)
 
-export type ContextMenuRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withRootProvider(ArkMenu.Root)
+const ContextTrigger = withContext(ArkMenu.ContextTrigger, "contextTrigger")
+const Positioner = withContext(ArkMenu.Positioner, "positioner")
+const Content = withContext(ArkMenu.Content, "content")
+const ItemGroup = withContext(ArkMenu.ItemGroup, "itemGroup")
+const ItemGroupLabel = withContext(ArkMenu.ItemGroupLabel, "itemGroupLabel")
+const Item = withContext(ArkMenu.Item, "item")
+const CheckboxItem = withContext(ArkMenu.CheckboxItem, "checkboxItem")
+const RadioItemGroup = ArkMenu.RadioItemGroup
+const RadioItem = withContext(ArkMenu.RadioItem, "radioItem")
+const ItemIndicator = withContext(ArkMenu.ItemIndicator, "itemIndicator")
+const ItemText = withContext(ArkMenu.ItemText, "itemText")
+const Separator = withContext(ArkMenu.Separator, "separator")
 
-export const ContextMenu = {
+export type ContextMenuRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface ContextMenuItemOption {
+  value: string
+  label: ReactNode
+  shortcut?: string
+  disabled?: boolean
+  separatorBefore?: boolean
+  onSelect?: () => void
+}
+
+export interface ContextMenuProps {
+  /** Right-click target surface content. */
+  children: ReactNode
+  /** Menu items displayed at the pointer coordinates on right-click. */
+  items: ContextMenuItemOption[]
+  /** Called with the selected item's `value`. */
+  onSelect?: (value: string) => void
+}
+
+function ContextMenuBase({ children, items, onSelect }: ContextMenuProps) {
+  return (
+    <Root
+      onSelect={(details) => {
+        onSelect?.(details.value)
+        items.find((item) => item.value === details.value)?.onSelect?.()
+      }}
+    >
+      <ContextTrigger>{children}</ContextTrigger>
+      <Positioner>
+        <Content>
+          {items.map((item) => (
+            <Fragment key={item.value}>
+              {item.separatorBefore ? <Separator /> : null}
+              <Item value={item.value} disabled={item.disabled}>
+                <ItemText>{item.label}</ItemText>
+                {item.shortcut ? <span className={shortcutStyle}>{item.shortcut}</span> : null}
+              </Item>
+            </Fragment>
+          ))}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const ContextMenu = Object.assign(ContextMenuBase, {
   Root,
   ContextTrigger,
   Positioner,
@@ -142,4 +190,4 @@ export const ContextMenu = {
   ItemIndicator,
   ItemText,
   Separator,
-};
+})

@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Carousel } from "./carousel";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Carousel } from "./carousel"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Carousel",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const SLIDES = [
   {
@@ -25,7 +25,7 @@ const SLIDES = [
     title: "Dual-Theme Semantics",
     detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS custom properties.",
   },
-];
+]
 
 export const SlideDeckNavigation: Story = {
   render: () => (
@@ -71,11 +71,11 @@ export const SlideDeckNavigation: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const secondIndicator = canvas.getByRole("button", { name: "Go to slide 2" });
-    await userEvent.click(secondIndicator);
+    const canvas = within(canvasElement)
+    const secondIndicator = canvas.getByRole("button", { name: "Go to slide 2" })
+    await userEvent.click(secondIndicator)
     await waitFor(() => {
-      expect(secondIndicator).toHaveAttribute("data-current", "");
-    });
+      expect(secondIndicator).toHaveAttribute("data-current", "")
+    })
   },
-};
+}

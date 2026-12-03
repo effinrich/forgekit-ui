@@ -1,7 +1,8 @@
-import { Editable as ArkEditable } from "@ark-ui/react/editable";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { Editable as ArkEditable } from "@ark-ui/react/editable"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const editableRecipe = sva({
   slots: [
@@ -90,23 +91,94 @@ export const editableRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.default" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(editableRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(editableRecipe)
 
-const Root = withProvider(ArkEditable.Root, "root");
-const Label = withContext(ArkEditable.Label, "label");
-const Area = withContext(ArkEditable.Area, "area");
-const Preview = withContext(ArkEditable.Preview, "preview");
-const Input = withContext(ArkEditable.Input, "input");
-const Control = withContext(ArkEditable.Control, "control");
-const EditTrigger = withContext(ArkEditable.EditTrigger, "editTrigger");
-const SubmitTrigger = withContext(ArkEditable.SubmitTrigger, "submitTrigger");
-const CancelTrigger = withContext(ArkEditable.CancelTrigger, "cancelTrigger");
+const Root = withProvider(ArkEditable.Root, "root")
+const Label = withContext(ArkEditable.Label, "label")
+const Area = withContext(ArkEditable.Area, "area")
+const Preview = withContext(ArkEditable.Preview, "preview")
+const Input = withContext(ArkEditable.Input, "input")
+const Control = withContext(ArkEditable.Control, "control")
+const EditTrigger = withContext(ArkEditable.EditTrigger, "editTrigger")
+const SubmitTrigger = withContext(ArkEditable.SubmitTrigger, "submitTrigger")
+const CancelTrigger = withContext(ArkEditable.CancelTrigger, "cancelTrigger")
 
-export type EditableRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type EditableRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Editable = {
+export interface EditableProps {
+  /** Controlled text value. */
+  value?: string
+  /** Initial text value for uncontrolled usage. */
+  defaultValue?: string
+  /** Callback fired as the user types. */
+  onValueChange?: (value: string) => void
+  /** Callback fired when edits are submitted. */
+  onValueCommit?: (value: string) => void
+  /** Optional label above the inline-editable field. */
+  label?: ReactNode
+  /** Placeholder text when value is empty. */
+  placeholder?: string
+  /** Edit button label. @default "Edit" */
+  editLabel?: ReactNode
+  /** Save button label. @default "Save" */
+  submitLabel?: ReactNode
+  /** Cancel button label. @default "Cancel" */
+  cancelLabel?: ReactNode
+  /** Disables editing when true. @default false */
+  disabled?: boolean
+  /** Prevents changes when true. @default false */
+  readOnly?: boolean
+}
+
+function EditableBase({
+  value,
+  defaultValue,
+  onValueChange,
+  onValueCommit,
+  label,
+  placeholder,
+  editLabel = "Edit",
+  submitLabel = "Save",
+  cancelLabel = "Cancel",
+  disabled,
+  readOnly,
+}: EditableProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      placeholder={placeholder}
+      disabled={disabled}
+      readOnly={readOnly}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value) : undefined}
+      onValueCommit={onValueCommit ? (details) => onValueCommit(details.value) : undefined}
+    >
+      {label ? <Label>{label}</Label> : null}
+      <Area>
+        <Input />
+        <Preview />
+      </Area>
+      <ArkEditable.Context>
+        {(api) => (
+          <Control>
+            {api.editing ? (
+              <>
+                <SubmitTrigger>{submitLabel}</SubmitTrigger>
+                <CancelTrigger>{cancelLabel}</CancelTrigger>
+              </>
+            ) : (
+              <EditTrigger>{editLabel}</EditTrigger>
+            )}
+          </Control>
+        )}
+      </ArkEditable.Context>
+    </Root>
+  )
+}
+
+export const Editable = Object.assign(EditableBase, {
   Root,
   Label,
   Area,
@@ -117,4 +189,4 @@ export const Editable = {
   SubmitTrigger,
   CancelTrigger,
   Context: ArkEditable.Context,
-};
+})

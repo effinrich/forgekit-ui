@@ -1,7 +1,13 @@
-import { Toast as ArkToast, Toaster, createToaster } from "@ark-ui/react/toast";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import {
+  Toast as ArkToast,
+  Toaster,
+  createToaster,
+  type CreateToasterReturn,
+} from "@ark-ui/react/toast"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const toastRecipe = sva({
   slots: ["root", "title", "description", "actionTrigger", "closeTrigger"],
@@ -59,24 +65,48 @@ export const toastRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.strong" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(toastRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withProvider(ArkToast.Root, "root");
-const Title = withContext(ArkToast.Title, "title");
-const Description = withContext(ArkToast.Description, "description");
-const ActionTrigger = withContext(ArkToast.ActionTrigger, "actionTrigger");
-const CloseTrigger = withContext(ArkToast.CloseTrigger, "closeTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(toastRecipe)
 
-export type ToastRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkToast.Root, "root")
+const Title = withContext(ArkToast.Title, "title")
+const Description = withContext(ArkToast.Description, "description")
+const ActionTrigger = withContext(ArkToast.ActionTrigger, "actionTrigger")
+const CloseTrigger = withContext(ArkToast.CloseTrigger, "closeTrigger")
 
-export { Toaster, createToaster };
+export type ToastRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Toast = {
+export interface ToastProps {
+  /** Toaster controller created via `createToaster(...)`. */
+  toaster: CreateToasterReturn
+}
+
+function ToastBase({ toaster }: ToastProps) {
+  return (
+    <Toaster toaster={toaster}>
+      {(toast) => (
+        <Root key={toast.id}>
+          {toast.title ? <Title>{toast.title}</Title> : null}
+          {toast.description ? <Description>{toast.description}</Description> : null}
+          {toast.action ? <ActionTrigger>{toast.action.label}</ActionTrigger> : null}
+          <CloseTrigger aria-label="Dismiss notification">
+            <X className={iconSm} aria-hidden="true" />
+          </CloseTrigger>
+        </Root>
+      )}
+    </Toaster>
+  )
+}
+
+export { Toaster, createToaster }
+
+export const Toast = Object.assign(ToastBase, {
   Root,
   Title,
   Description,
   ActionTrigger,
   CloseTrigger,
-};
+})

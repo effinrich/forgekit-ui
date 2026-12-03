@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { GripHorizontal, Maximize2, Minimize2, X } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { FloatingPanel } from "./floating-panel";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { GripHorizontal, Maximize2, Minimize2, X } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { FloatingPanel } from "./floating-panel"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/FloatingPanel",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const DraggableInspectorPanel: Story = {
   render: () => (
@@ -46,14 +46,14 @@ export const DraggableInspectorPanel: Story = {
     </FloatingPanel.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Open Token Inspector" }));
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Open Token Inspector" }))
     await waitFor(() => {
-      expect(canvas.getByText(/Inspect live CSS custom properties/i)).toBeVisible();
-    });
-    await userEvent.click(canvas.getByRole("button", { name: "Close panel" }));
+      expect(canvas.getByText(/Inspect live CSS custom properties/i)).toBeVisible()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Close panel" }))
     await waitFor(() => {
-      expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible();
-    });
+      expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible()
+    })
   },
-};
+}

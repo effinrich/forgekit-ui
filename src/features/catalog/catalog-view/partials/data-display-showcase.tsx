@@ -8,8 +8,8 @@ import {
   RotateCcw,
   Sparkles,
   TrendingUp,
-} from "lucide-react";
-import { css } from "styled-system/css";
+} from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Avatar,
   Button,
@@ -27,13 +27,13 @@ import {
   Table,
   Timeline,
   Timer,
-} from "../../../../shared/ui";
+} from "../../../../shared/ui"
 
 const gridStyles = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
   gap: "4",
-});
+})
 
 const tileStyles = css({
   borderRadius: "md",
@@ -42,44 +42,44 @@ const tileStyles = css({
   borderColor: "border.default",
   bg: "bg.panel",
   p: "4",
-});
+})
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   mb: "3",
-});
+})
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
+})
 
 const cardVariantGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
   gap: "3",
-});
+})
 
-const stackLgStyles = css({ display: "flex", flexDirection: "column", gap: "4" });
-const stackSmStyles = css({ display: "flex", flexDirection: "column", gap: "2" });
-const avatarRowStyles = css({ display: "flex", alignItems: "center", gap: "3" });
+const stackLgStyles = css({ display: "flex", flexDirection: "column", gap: "4" })
+const stackSmStyles = css({ display: "flex", flexDirection: "column", gap: "2" })
+const avatarRowStyles = css({ display: "flex", alignItems: "center", gap: "3" })
 const betweenStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-});
-const codeLabelStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "accent.hover" });
-const copyMutedStyles = css({ mt: "1", fontSize: "xs", color: "fg.muted" });
+})
+const codeLabelStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "accent.hover" })
+const copyMutedStyles = css({ mt: "1", fontSize: "xs", color: "fg.muted" })
 const scrollItemStyles = css({
   fontFamily: "mono",
   fontSize: "xs",
@@ -89,7 +89,7 @@ const scrollItemStyles = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   _last: { borderBottomWidth: "0" },
-});
+})
 
 const scrollTokens = [
   "bg.canvas",
@@ -103,7 +103,7 @@ const scrollTokens = [
   "border.strong",
   "accent.default",
   "shadows.elevated",
-];
+]
 
 const carouselSlides = [
   {
@@ -118,14 +118,14 @@ const carouselSlides = [
     title: "Dual-Theme Semantics",
     detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS vars.",
   },
-];
+]
 
 const sampleTokenJson = {
   preset: "obsidianPreset",
   components: 84,
   inlineStyles: 0,
   themes: { obsidian: "#090C10", light: "#F8FAFC" },
-};
+}
 
 const marqueeTokens = [
   "bg.canvas",
@@ -135,12 +135,12 @@ const marqueeTokens = [
   "status.emerald.fg",
   "border.subtle",
   "shadows.elevated",
-];
+]
 
-const iconXsStyles = css({ h: "3", w: "3" });
-const iconSmStyles = css({ h: "3.5", w: "3.5" });
-const iconMdStyles = css({ h: "5", w: "5" });
-const slideTitleStyles = css({ fontSize: "sm", fontWeight: "600", color: "fg.strong", mt: "1" });
+const iconXsStyles = css({ h: "3", w: "3" })
+const iconSmStyles = css({ h: "3.5", w: "3.5" })
+const iconMdStyles = css({ h: "5", w: "5" })
+const slideTitleStyles = css({ fontSize: "sm", fontWeight: "600", color: "fg.strong", mt: "1" })
 
 export function DataDisplayShowcase() {
   return (
@@ -489,5 +489,5 @@ export function DataDisplayShowcase() {
         </Timeline.Root>
       </section>
     </div>
-  );
+  )
 }

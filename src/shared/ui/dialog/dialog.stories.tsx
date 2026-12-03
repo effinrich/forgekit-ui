@@ -1,16 +1,16 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
-import { Dialog } from "./dialog";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, within } from "storybook/test"
+import { Dialog } from "./dialog"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Dialog",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const OpenAndCloseDialog: Story = {
   render: () => (
@@ -31,11 +31,11 @@ export const OpenAndCloseDialog: Story = {
     </Dialog.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Inspect Cutover Gate" }));
-    const dialog = await canvas.findByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Close dialog" }));
-    await expect(dialog).not.toBeVisible();
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Inspect Cutover Gate" }))
+    const dialog = await canvas.findByRole("dialog")
+    await expect(dialog).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Close dialog" }))
+    await expect(dialog).not.toBeVisible()
   },
-};
+}

@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const textRecipe = cva({
   base: {
@@ -31,14 +31,14 @@ export const textRecipe = cva({
     size: "sm",
     tone: "default",
   },
-});
+})
 
-const StyledText = styled(ark.p, textRecipe);
+const StyledText = styled(ark.p, textRecipe)
 
 export type TextProps = NoInlineStyle<ComponentProps<typeof StyledText>> & {
-  truncate?: boolean;
-};
+  truncate?: boolean
+}
 
 export function Text({ truncate, ...props }: TextProps) {
-  return <StyledText data-truncate={truncate ? "" : undefined} {...props} />;
+  return <StyledText data-truncate={truncate ? "" : undefined} {...props} />
 }

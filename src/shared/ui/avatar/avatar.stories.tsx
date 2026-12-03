@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { Avatar } from "./avatar";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { Avatar } from "./avatar"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Avatar",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const FallbackInitials: Story = {
   render: () => (
@@ -26,8 +26,8 @@ export const FallbackInitials: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("RT")).toBeVisible();
-    await expect(canvas.getByText("PV")).toBeVisible();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("RT")).toBeVisible()
+    await expect(canvas.getByText("PV")).toBeVisible()
   },
-};
+}

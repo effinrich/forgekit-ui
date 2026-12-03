@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const linkRecipe = cva({
   base: {
@@ -34,14 +34,14 @@ export const linkRecipe = cva({
   defaultVariants: {
     tone: "accent",
   },
-});
+})
 
-const StyledLink = styled(ark.a, linkRecipe);
+const StyledLink = styled(ark.a, linkRecipe)
 
 export type LinkProps = NoInlineStyle<ComponentProps<typeof StyledLink>> & {
-  current?: boolean;
-};
+  current?: boolean
+}
 
 export function Link({ current, ...props }: LinkProps) {
-  return <StyledLink data-current={current ? "" : undefined} {...props} />;
+  return <StyledLink data-current={current ? "" : undefined} {...props} />
 }

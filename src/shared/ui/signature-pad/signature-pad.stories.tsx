@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RotateCcw } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { SignaturePad } from "./signature-pad";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { RotateCcw } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { SignaturePad } from "./signature-pad"
 
 const meta: Meta = {
   title: "DesignSystem/Form/SignaturePad",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const VectorApprovalSignature: Story = {
   render: () => (
@@ -29,8 +29,8 @@ export const VectorApprovalSignature: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Design Sign-Off")).toBeInTheDocument();
-    await expect(canvas.getByRole("application", { name: "signature pad" })).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Design Sign-Off")).toBeInTheDocument()
+    await expect(canvas.getByRole("application", { name: "signature pad" })).toBeInTheDocument()
   },
-};
+}

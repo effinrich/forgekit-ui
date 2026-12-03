@@ -1,23 +1,23 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Button } from "../button/button";
-import { Card } from "./card";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Button } from "../button/button"
+import { Card } from "./card"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Card",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const gridCss = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
   gap: "4",
   maxW: "2xl",
-});
+})
 
 export const VariantsAndSizes: Story = {
   render: () => (
@@ -61,10 +61,10 @@ export const VariantsAndSizes: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByRole("heading", { name: "Outline Card" })).toBeInTheDocument();
-    await expect(canvas.getByRole("heading", { name: "Subtle Card" })).toBeInTheDocument();
-    await expect(canvas.getByRole("heading", { name: "Elevated Card" })).toBeInTheDocument();
-    await expect(canvas.getByRole("heading", { name: "Interactive Card" })).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole("heading", { name: "Outline Card" })).toBeInTheDocument()
+    await expect(canvas.getByRole("heading", { name: "Subtle Card" })).toBeInTheDocument()
+    await expect(canvas.getByRole("heading", { name: "Elevated Card" })).toBeInTheDocument()
+    await expect(canvas.getByRole("heading", { name: "Interactive Card" })).toBeInTheDocument()
   },
-};
+}

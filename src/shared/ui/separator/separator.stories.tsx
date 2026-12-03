@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Separator } from "./separator";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Separator } from "./separator"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Separator",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const OrientationsAndLabel: Story = {
   render: () => (
@@ -32,8 +32,8 @@ export const OrientationsAndLabel: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Semantic Boundary")).toBeInTheDocument();
-    await expect(canvas.getAllByRole("separator").length).toBeGreaterThanOrEqual(3);
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Semantic Boundary")).toBeInTheDocument()
+    await expect(canvas.getAllByRole("separator").length).toBeGreaterThanOrEqual(3)
   },
-};
+}

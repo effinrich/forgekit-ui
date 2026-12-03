@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { X } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
-import { Button } from "../button/button";
-import { Toast, Toaster, createToaster } from "./toast";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { X } from "lucide-react"
+import { expect, userEvent, within } from "storybook/test"
+import { Button } from "../button/button"
+import { Toast, Toaster, createToaster } from "./toast"
 
 const storyToaster = createToaster({
   placement: "bottom-end",
   overlap: true,
   gap: 12,
-});
+})
 
 function ToastDemo() {
   return (
@@ -38,22 +38,22 @@ function ToastDemo() {
         )}
       </Toaster>
     </div>
-  );
+  )
 }
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Toast",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const DispatchToast: Story = {
   render: () => <ToastDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Trigger Toast" }));
-    await expect(await canvas.findByText("Panda CSS extracted")).toBeVisible();
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Trigger Toast" }))
+    await expect(await canvas.findByText("Panda CSS extracted")).toBeVisible()
   },
-};
+}

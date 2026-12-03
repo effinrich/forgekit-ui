@@ -1,8 +1,10 @@
-import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
-import { ark } from "@ark-ui/react/factory";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog"
+import { ark } from "@ark-ui/react/factory"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const sheetRecipe = sva({
   slots: [
@@ -147,26 +149,93 @@ export const sheetRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.strong" },
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(sheetRecipe);
+const iconSm = css({ w: "4", h: "4" })
 
-const Root = withRootProvider(ArkDialog.Root);
-const Trigger = withContext(ArkDialog.Trigger, "trigger");
-const Backdrop = withContext(ArkDialog.Backdrop, "backdrop");
-const Positioner = withContext(ArkDialog.Positioner, "positioner");
-const Content = withContext(ArkDialog.Content, "content");
-const Handle = withContext(ark.div, "handle");
-const Header = withContext(ark.div, "header");
-const Title = withContext(ArkDialog.Title, "title");
-const Description = withContext(ArkDialog.Description, "description");
-const Body = withContext(ark.div, "body");
-const Footer = withContext(ark.div, "footer");
-const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger");
+const { withRootProvider, withContext } = createSlotRecipeContext(sheetRecipe)
 
-export type SheetRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withRootProvider(ArkDialog.Root)
+const Trigger = withContext(ArkDialog.Trigger, "trigger")
+const Backdrop = withContext(ArkDialog.Backdrop, "backdrop")
+const Positioner = withContext(ArkDialog.Positioner, "positioner")
+const Content = withContext(ArkDialog.Content, "content")
+const Handle = withContext(ark.div, "handle")
+const Header = withContext(ark.div, "header")
+const Title = withContext(ArkDialog.Title, "title")
+const Description = withContext(ArkDialog.Description, "description")
+const Body = withContext(ark.div, "body")
+const Footer = withContext(ark.div, "footer")
+const CloseTrigger = withContext(ArkDialog.CloseTrigger, "closeTrigger")
 
-export const Sheet = {
+export type SheetRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface SheetProps {
+  /** Optional trigger content rendered inside `<Sheet.Trigger>`. */
+  trigger?: ReactNode
+  /** Bottom sheet heading. */
+  title?: ReactNode
+  /** Bottom sheet subtitle. */
+  description?: ReactNode
+  /** Sheet body content. */
+  children?: ReactNode
+  /** Optional footer bar actions. */
+  footer?: ReactNode
+  /** Renders the top grabber pill handle. @default true */
+  showHandle?: boolean
+  /** Renders the close button in the top-right corner. @default true */
+  showCloseButton?: boolean
+  /** Controlled open state. */
+  open?: boolean
+  /** Uncontrolled initial open state. */
+  defaultOpen?: boolean
+  /** Called whenever open state toggles. */
+  onOpenChange?: (open: boolean) => void
+}
+
+function SheetBase({
+  trigger,
+  title,
+  description,
+  children,
+  footer,
+  showHandle = true,
+  showCloseButton = true,
+  open,
+  defaultOpen,
+  onOpenChange,
+}: SheetProps) {
+  return (
+    <Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+    >
+      {trigger ? <Trigger>{trigger}</Trigger> : null}
+      <Backdrop />
+      <Positioner>
+        <Content>
+          {showHandle ? <Handle aria-hidden="true" /> : null}
+          {title || description ? (
+            <Header>
+              {title ? <Title>{title}</Title> : null}
+              {description ? <Description>{description}</Description> : null}
+            </Header>
+          ) : null}
+          <Body>{children}</Body>
+          {footer ? <Footer>{footer}</Footer> : null}
+          {showCloseButton ? (
+            <CloseTrigger aria-label="Close sheet">
+              <X className={iconSm} aria-hidden="true" />
+            </CloseTrigger>
+          ) : null}
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const Sheet = Object.assign(SheetBase, {
   Root,
   Trigger,
   Backdrop,
@@ -179,4 +248,4 @@ export const Sheet = {
   Body,
   Footer,
   CloseTrigger,
-};
+})

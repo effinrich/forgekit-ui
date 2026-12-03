@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Bookmark, Volume2, VolumeX } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Toggle } from "./toggle";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Bookmark, Volume2, VolumeX } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Toggle } from "./toggle"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Toggle",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const StatefulToggleButton: Story = {
   render: () => (
@@ -30,12 +30,12 @@ export const StatefulToggleButton: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const muteBtn = canvas.getByRole("button", { name: "Mute notifications" });
-    await expect(muteBtn).toHaveAttribute("aria-pressed", "false");
-    await userEvent.click(muteBtn);
+    const canvas = within(canvasElement)
+    const muteBtn = canvas.getByRole("button", { name: "Mute notifications" })
+    await expect(muteBtn).toHaveAttribute("aria-pressed", "false")
+    await userEvent.click(muteBtn)
     await waitFor(() => {
-      expect(muteBtn).toHaveAttribute("aria-pressed", "true");
-    });
+      expect(muteBtn).toHaveAttribute("aria-pressed", "true")
+    })
   },
-};
+}

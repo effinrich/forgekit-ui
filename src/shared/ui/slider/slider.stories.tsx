@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-import { Slider } from "./slider";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
+import { Slider } from "./slider"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Slider",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const KeyboardAdjust: Story = {
   render: () => (
@@ -37,11 +37,11 @@ export const KeyboardAdjust: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const thumb = canvas.getByRole("slider");
-    await expect(thumb).toHaveAttribute("aria-valuenow", "40");
-    thumb.focus();
-    await userEvent.keyboard("{ArrowRight}");
-    await expect(thumb).toHaveAttribute("aria-valuenow", "50");
+    const canvas = within(canvasElement)
+    const thumb = canvas.getByRole("slider")
+    await expect(thumb).toHaveAttribute("aria-valuenow", "40")
+    thumb.focus()
+    await userEvent.keyboard("{ArrowRight}")
+    await expect(thumb).toHaveAttribute("aria-valuenow", "50")
   },
-};
+}

@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { TrendingUp } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Stat } from "./stat";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { TrendingUp } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Stat } from "./stat"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Stat",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const MetricGridWithTrends: Story = {
   render: () => (
@@ -44,9 +44,9 @@ export const MetricGridWithTrends: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Components")).toBeInTheDocument();
-    await expect(canvas.getByText("70")).toBeInTheDocument();
-    await expect(canvas.getByText("+14")).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Components")).toBeInTheDocument()
+    await expect(canvas.getByText("70")).toBeInTheDocument()
+    await expect(canvas.getByText("+14")).toBeInTheDocument()
   },
-};
+}

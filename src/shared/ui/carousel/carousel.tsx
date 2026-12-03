@@ -1,7 +1,9 @@
-import { Carousel as ArkCarousel } from "@ark-ui/react/carousel";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { Carousel as ArkCarousel } from "@ark-ui/react/carousel"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import type { ReactNode } from "react"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const carouselRecipe = sva({
   slots: [
@@ -107,23 +109,112 @@ export const carouselRecipe = sva({
       fontVariantNumeric: "tabular-nums",
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(carouselRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(carouselRecipe)
 
-const Root = withProvider(ArkCarousel.Root, "root");
-const Control = withContext(ArkCarousel.Control, "control");
-const PrevTrigger = withContext(ArkCarousel.PrevTrigger, "prevTrigger");
-const NextTrigger = withContext(ArkCarousel.NextTrigger, "nextTrigger");
-const IndicatorGroup = withContext(ArkCarousel.IndicatorGroup, "indicatorGroup");
-const Indicator = withContext(ArkCarousel.Indicator, "indicator");
-const ItemGroup = withContext(ArkCarousel.ItemGroup, "itemGroup");
-const Item = withContext(ArkCarousel.Item, "item");
-const ProgressText = withContext(ArkCarousel.ProgressText, "progressText");
+const Root = withProvider(ArkCarousel.Root, "root")
+const Control = withContext(ArkCarousel.Control, "control")
+const PrevTrigger = withContext(ArkCarousel.PrevTrigger, "prevTrigger")
+const NextTrigger = withContext(ArkCarousel.NextTrigger, "nextTrigger")
+const IndicatorGroup = withContext(ArkCarousel.IndicatorGroup, "indicatorGroup")
+const Indicator = withContext(ArkCarousel.Indicator, "indicator")
+const ItemGroup = withContext(ArkCarousel.ItemGroup, "itemGroup")
+const Item = withContext(ArkCarousel.Item, "item")
+const ProgressText = withContext(ArkCarousel.ProgressText, "progressText")
 
-export type CarouselRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type CarouselRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const Carousel = {
+export interface CarouselSlide {
+  /** Optional stable identifier for the slide. */
+  id?: string
+  /** Rendered slide content. */
+  content: ReactNode
+}
+
+export interface CarouselProps {
+  /** Slides rendered inside the carousel track. */
+  slides: readonly CarouselSlide[]
+  /** Controlled active slide index. */
+  page?: number
+  /** Initial active slide index. @default 0 */
+  defaultPage?: number
+  /** Callback fired when the active slide changes. */
+  onPageChange?: (page: number) => void
+  /** Loop continuously past first and last slides. @default false */
+  loop?: boolean
+  /** Render dot indicators between controls. @default true */
+  showIndicators?: boolean
+  /** Render previous/next navigation controls. @default true */
+  showControls?: boolean
+  /** Previous button label. @default "Prev" */
+  prevLabel?: ReactNode
+  /** Next button label. @default "Next" */
+  nextLabel?: ReactNode
+}
+
+function CarouselBase({
+  slides,
+  page,
+  defaultPage = 0,
+  onPageChange,
+  loop = false,
+  showIndicators = true,
+  showControls = true,
+  prevLabel = "Prev",
+  nextLabel = "Next",
+}: CarouselProps) {
+  return (
+    <Root
+      slideCount={slides.length}
+      page={page}
+      defaultPage={defaultPage}
+      loop={loop}
+      onPageChange={onPageChange ? (details) => onPageChange(details.page) : undefined}
+    >
+      <ItemGroup>
+        {slides.map((slide, index) => (
+          <Item key={slide.id ?? String(index)} index={index}>
+            {slide.content}
+          </Item>
+        ))}
+      </ItemGroup>
+      {showControls || showIndicators ? (
+        <Control>
+          {showControls ? (
+            <PrevTrigger aria-label="Previous slide">
+              <ChevronLeft size={14} aria-hidden="true" />
+              <span>{prevLabel}</span>
+            </PrevTrigger>
+          ) : (
+            <span />
+          )}
+          {showIndicators ? (
+            <IndicatorGroup>
+              {slides.map((slide, index) => (
+                <Indicator
+                  key={slide.id ?? String(index)}
+                  index={index}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </IndicatorGroup>
+          ) : null}
+          {showControls ? (
+            <NextTrigger aria-label="Next slide">
+              <span>{nextLabel}</span>
+              <ChevronRight size={14} aria-hidden="true" />
+            </NextTrigger>
+          ) : (
+            <span />
+          )}
+        </Control>
+      ) : null}
+    </Root>
+  )
+}
+
+export const Carousel = Object.assign(CarouselBase, {
   Root,
   Control,
   PrevTrigger,
@@ -134,4 +225,4 @@ export const Carousel = {
   Item,
   ProgressText,
   Context: ArkCarousel.Context,
-};
+})

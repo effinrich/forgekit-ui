@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronRight } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { JsonTreeView } from "./json-tree-view";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronRight } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { JsonTreeView } from "./json-tree-view"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/JsonTreeView",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const SAMPLE_TOKENS = {
   preset: "obsidianPreset",
@@ -20,7 +20,7 @@ const SAMPLE_TOKENS = {
     obsidian: "#090C10",
     light: "#F8FAFC",
   },
-};
+}
 
 export const InspectTokenTree: Story = {
   render: () => (
@@ -33,8 +33,8 @@ export const InspectTokenTree: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText('"obsidianPreset"')).toBeInTheDocument();
-    await expect(canvas.getByText('"#090C10"')).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('"obsidianPreset"')).toBeInTheDocument()
+    await expect(canvas.getByText('"#090C10"')).toBeInTheDocument()
   },
-};
+}

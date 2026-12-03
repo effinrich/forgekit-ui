@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from "lucide-react";
-import { css } from "styled-system/css";
+import { useState } from "react"
+import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Alert,
   AlertDialog,
@@ -22,19 +22,19 @@ import {
   createToaster,
   useTour,
   type TourStepDetails,
-} from "../../../../shared/ui";
+} from "../../../../shared/ui"
 
 const catalogToaster = createToaster({
   placement: "bottom-end",
   overlap: true,
   gap: 12,
-});
+})
 
 const commandActions = [
   { id: "theme", label: "Toggle Obsidian / Light Theme", group: "Theme", shortcut: "T" },
   { id: "tokens", label: "Inspect Semantic Tokens", group: "Studio", shortcut: "G T" },
   { id: "cssgen", label: "Extract Static Panda CSS", group: "CLI", shortcut: "⌘B" },
-];
+]
 
 const gridStyles = css({
   display: "grid",
@@ -44,7 +44,7 @@ const gridStyles = css({
     lg: "repeat(3, minmax(0, 1fr))",
   },
   gap: "4",
-});
+})
 
 const tileStyles = css({
   borderRadius: "md",
@@ -53,40 +53,40 @@ const tileStyles = css({
   borderColor: "border.default",
   bg: "bg.panel",
   p: "4",
-});
+})
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   mb: "3",
-});
+})
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
+})
 
-const stackStyles = css({ display: "flex", flexDirection: "column", gap: "2" });
-const rowWrapStyles = css({ display: "flex", flexWrap: "wrap", gap: "2" });
-const hoverTitleStyles = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" });
-const hoverCopyStyles = css({ mt: "1", fontSize: "xs", color: "fg.muted" });
+const stackStyles = css({ display: "flex", flexDirection: "column", gap: "2" })
+const rowWrapStyles = css({ display: "flex", flexWrap: "wrap", gap: "2" })
+const hoverTitleStyles = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" })
+const hoverCopyStyles = css({ mt: "1", fontSize: "xs", color: "fg.muted" })
 const outputStyles = css({
   display: "block",
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
-const iconSmStyles = css({ h: "3.5", w: "3.5" });
-const iconMdStyles = css({ h: "4", w: "4" });
+})
+const iconSmStyles = css({ h: "3.5", w: "3.5" })
+const iconMdStyles = css({ h: "4", w: "4" })
 
 const tourSteps: TourStepDetails[] = [
   {
@@ -106,13 +106,13 @@ const tourSteps: TourStepDetails[] = [
       { label: "Done", action: "dismiss" },
     ],
   },
-];
+]
 
 export function OverlaysShowcase() {
-  const [lastAction, setLastAction] = useState("None");
-  const [lastCommand, setLastCommand] = useState("None");
-  const [gridVisible, setGridVisible] = useState(true);
-  const tour = useTour({ steps: tourSteps });
+  const [lastAction, setLastAction] = useState("None")
+  const [lastCommand, setLastCommand] = useState("None")
+  const [gridVisible, setGridVisible] = useState(true)
+  const tour = useTour({ steps: tourSteps })
 
   return (
     <div className={gridStyles}>
@@ -469,5 +469,5 @@ export function OverlaysShowcase() {
         </Sheet.Root>
       </section>
     </div>
-  );
+  )
 }

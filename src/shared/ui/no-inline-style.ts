@@ -1,1 +1,1 @@
-export type NoInlineStyle<P> = Omit<P, "style">;
+export type NoInlineStyle<P> = Omit<P, "style">

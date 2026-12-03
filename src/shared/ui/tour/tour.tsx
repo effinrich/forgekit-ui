@@ -1,7 +1,13 @@
-import { Tour as ArkTour, useTour, type TourStepDetails } from "@ark-ui/react/tour";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import {
+  Tour as ArkTour,
+  useTour,
+  type TourStepDetails,
+  type UseTourReturn,
+} from "@ark-ui/react/tour"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const tourRecipe = sva({
   slots: [
@@ -130,29 +136,72 @@ export const tourRecipe = sva({
       _hover: { bg: "bg.subtle", color: "fg.strong" },
     },
   },
-});
+})
 
-const { withRootProvider, withContext } = createSlotRecipeContext(tourRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
+const actionsGroup = css({ display: "inline-flex", alignItems: "center", gap: "1.5" })
 
-const Root = withRootProvider(ArkTour.Root);
-const Backdrop = withContext(ArkTour.Backdrop, "backdrop");
-const Spotlight = withContext(ArkTour.Spotlight, "spotlight");
-const Positioner = withContext(ArkTour.Positioner, "positioner");
-const Content = withContext(ArkTour.Content, "content");
-const Arrow = withContext(ArkTour.Arrow, "arrow");
-const ArrowTip = withContext(ArkTour.ArrowTip, "arrowTip");
-const Title = withContext(ArkTour.Title, "title");
-const Description = withContext(ArkTour.Description, "description");
-const ProgressText = withContext(ArkTour.ProgressText, "progressText");
-const Control = withContext(ArkTour.Control, "control");
-const ActionTrigger = withContext(ArkTour.ActionTrigger, "actionTrigger");
-const CloseTrigger = withContext(ArkTour.CloseTrigger, "closeTrigger");
+const { withRootProvider, withContext } = createSlotRecipeContext(tourRecipe)
 
-export type TourRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
-export type { TourStepDetails };
-export { useTour };
+const Root = withRootProvider(ArkTour.Root)
+const Backdrop = withContext(ArkTour.Backdrop, "backdrop")
+const Spotlight = withContext(ArkTour.Spotlight, "spotlight")
+const Positioner = withContext(ArkTour.Positioner, "positioner")
+const Content = withContext(ArkTour.Content, "content")
+const Arrow = withContext(ArkTour.Arrow, "arrow")
+const ArrowTip = withContext(ArkTour.ArrowTip, "arrowTip")
+const Title = withContext(ArkTour.Title, "title")
+const Description = withContext(ArkTour.Description, "description")
+const ProgressText = withContext(ArkTour.ProgressText, "progressText")
+const Control = withContext(ArkTour.Control, "control")
+const ActionTrigger = withContext(ArkTour.ActionTrigger, "actionTrigger")
+const CloseTrigger = withContext(ArkTour.CloseTrigger, "closeTrigger")
 
-export const Tour = {
+export type TourRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+export type { TourStepDetails }
+export { useTour }
+
+export interface TourProps {
+  /** Tour controller returned by `useTour({ steps })`. */
+  tour: UseTourReturn
+}
+
+function TourBase({ tour }: TourProps) {
+  return (
+    <Root tour={tour}>
+      <Backdrop />
+      <Spotlight />
+      <Positioner>
+        <Content>
+          <Arrow>
+            <ArrowTip />
+          </Arrow>
+          <Title />
+          <Description />
+          <Control>
+            <ProgressText />
+            <ArkTour.Actions>
+              {(actions) => (
+                <div className={actionsGroup}>
+                  {actions.map((action) => (
+                    <ActionTrigger key={action.label} action={action}>
+                      {action.label}
+                    </ActionTrigger>
+                  ))}
+                </div>
+              )}
+            </ArkTour.Actions>
+          </Control>
+          <CloseTrigger aria-label="Close tour">
+            <X className={iconSm} aria-hidden="true" />
+          </CloseTrigger>
+        </Content>
+      </Positioner>
+    </Root>
+  )
+}
+
+export const Tour = Object.assign(TourBase, {
   Root,
   Backdrop,
   Spotlight,
@@ -168,4 +217,4 @@ export const Tour = {
   ActionTrigger,
   CloseTrigger,
   Context: ArkTour.Context,
-};
+})

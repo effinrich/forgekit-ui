@@ -1,7 +1,9 @@
-import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input"
+import { X } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const tagsInputRecipe = sva({
   slots: [
@@ -93,24 +95,106 @@ export const tagsInputRecipe = sva({
       _hover: { color: "fg.strong" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(tagsInputRecipe);
+const iconXs = css({ w: "3", h: "3" })
 
-const Root = withProvider(ArkTagsInput.Root, "root");
-const Label = withContext(ArkTagsInput.Label, "label");
-const Control = withContext(ArkTagsInput.Control, "control");
-const Item = withContext(ArkTagsInput.Item, "item");
-const ItemPreview = withContext(ArkTagsInput.ItemPreview, "itemPreview");
-const ItemText = withContext(ArkTagsInput.ItemText, "itemText");
-const ItemInput = withContext(ArkTagsInput.ItemInput, "itemInput");
-const ItemDeleteTrigger = withContext(ArkTagsInput.ItemDeleteTrigger, "itemDeleteTrigger");
-const Input = withContext(ArkTagsInput.Input, "input");
-const ClearTrigger = withContext(ArkTagsInput.ClearTrigger, "clearTrigger");
+const { withProvider, withContext } = createSlotRecipeContext(tagsInputRecipe)
 
-export type TagsInputRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkTagsInput.Root, "root")
+const Label = withContext(ArkTagsInput.Label, "label")
+const Control = withContext(ArkTagsInput.Control, "control")
+const Item = withContext(ArkTagsInput.Item, "item")
+const ItemPreview = withContext(ArkTagsInput.ItemPreview, "itemPreview")
+const ItemText = withContext(ArkTagsInput.ItemText, "itemText")
+const ItemInput = withContext(ArkTagsInput.ItemInput, "itemInput")
+const ItemDeleteTrigger = withContext(ArkTagsInput.ItemDeleteTrigger, "itemDeleteTrigger")
+const Input = withContext(ArkTagsInput.Input, "input")
+const ClearTrigger = withContext(ArkTagsInput.ClearTrigger, "clearTrigger")
 
-export const TagsInput = {
+export type TagsInputRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface TagsInputProps {
+  /** Label rendered above the tag list. */
+  label?: ReactNode
+  /** Controlled array of tag values. */
+  value?: string[]
+  /** Uncontrolled initial tag values. */
+  defaultValue?: string[]
+  /** Called whenever tags are added, edited, or removed. */
+  onValueChange?: (value: string[]) => void
+  /** Input placeholder text. @default "Add tag..." */
+  placeholder?: string
+  /** Maximum number of tags allowed. */
+  max?: number
+  /** Allows inline editing of existing tags on double-click. @default true */
+  editable?: boolean
+  /** Shows a Clear All trigger below the control. */
+  clearable?: boolean
+  /** Disables user interaction. */
+  disabled?: boolean
+  /** Marks the control invalid. */
+  invalid?: boolean
+  /** Form field name. */
+  name?: string
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function TagsInputBase({
+  label,
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder = "Add tag...",
+  max,
+  editable = true,
+  clearable = false,
+  disabled,
+  invalid,
+  name,
+  className,
+}: TagsInputProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value) : undefined}
+      max={max}
+      editable={editable}
+      disabled={disabled}
+      invalid={invalid}
+      name={name}
+      className={className}
+    >
+      <ArkTagsInput.Context>
+        {(api) => (
+          <>
+            {label ? <Label>{label}</Label> : null}
+            <Control>
+              {api.value.map((tag, index) => (
+                <Item key={`${tag}-${index}`} index={index} value={tag}>
+                  <ItemPreview>
+                    <ItemText>{tag}</ItemText>
+                    <ItemDeleteTrigger aria-label={`Remove ${tag}`}>
+                      <X className={iconXs} aria-hidden="true" />
+                    </ItemDeleteTrigger>
+                  </ItemPreview>
+                  <ItemInput />
+                </Item>
+              ))}
+              <Input placeholder={placeholder} />
+            </Control>
+            {clearable && api.value.length > 0 ? <ClearTrigger>Clear all</ClearTrigger> : null}
+          </>
+        )}
+      </ArkTagsInput.Context>
+      <ArkTagsInput.HiddenInput />
+    </Root>
+  )
+}
+
+export const TagsInput = Object.assign(TagsInputBase, {
   Root,
   Label,
   Control,
@@ -123,4 +207,4 @@ export const TagsInput = {
   ClearTrigger,
   Context: ArkTagsInput.Context,
   HiddenInput: ArkTagsInput.HiddenInput,
-};
+})

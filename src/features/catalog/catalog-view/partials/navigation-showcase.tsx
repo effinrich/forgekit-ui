@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from "lucide-react";
-import { css } from "styled-system/css";
+import { useState } from "react"
+import { Archive, ChevronDown, ChevronRight, FileCode2, Folder, Trash2, X } from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Accordion,
   ActionBar,
@@ -16,18 +16,18 @@ import {
   Toc,
   TreeView,
   createTreeCollection,
-} from "../../../../shared/ui";
+} from "../../../../shared/ui"
 
 const tocItems = [
   { value: "tokens", depth: 2, label: "Semantic Tokens" },
   { value: "dual-theme", depth: 3, label: "Obsidian & Light" },
   { value: "recipes", depth: 2, label: "Slot Recipes" },
-];
+]
 
 interface FileNode {
-  id: string;
-  name: string;
-  children?: FileNode[];
+  id: string
+  name: string
+  children?: FileNode[]
 }
 
 const treeCollection = createTreeCollection<FileNode>({
@@ -56,13 +56,13 @@ const treeCollection = createTreeCollection<FileNode>({
       },
     ],
   },
-});
+})
 
 const gridStyles = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
   gap: "4",
-});
+})
 
 const tileStyles = css({
   borderRadius: "md",
@@ -71,40 +71,40 @@ const tileStyles = css({
   borderColor: "border.default",
   bg: "bg.panel",
   p: "4",
-});
+})
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   mb: "3",
-});
+})
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
+})
 
-const stackStyles = css({ display: "flex", flexDirection: "column", gap: "4" });
-const actionsRowStyles = css({ display: "flex", alignItems: "center", gap: "2" });
-const iconSmStyles = css({ h: "3.5", w: "3.5" });
-const iconMdStyles = css({ h: "4", w: "4" });
-const folderIconStyles = css({ h: "3.5", w: "3.5", color: "accent.default" });
-const fileIconStyles = css({ h: "3.5", w: "3.5", color: "fg.muted" });
+const stackStyles = css({ display: "flex", flexDirection: "column", gap: "4" })
+const actionsRowStyles = css({ display: "flex", alignItems: "center", gap: "2" })
+const iconSmStyles = css({ h: "3.5", w: "3.5" })
+const iconMdStyles = css({ h: "4", w: "4" })
+const folderIconStyles = css({ h: "3.5", w: "3.5", color: "accent.default" })
+const fileIconStyles = css({ h: "3.5", w: "3.5", color: "fg.muted" })
 
-const selectedNoteStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
+const selectedNoteStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
 
 export function NavigationShowcase() {
-  const [selectedCount, setSelectedCount] = useState(3);
-  const [activeNav, setActiveNav] = useState("components");
+  const [selectedCount, setSelectedCount] = useState(3)
+  const [activeNav, setActiveNav] = useState("components")
 
   return (
     <div className={gridStyles}>
@@ -423,8 +423,8 @@ export function NavigationShowcase() {
                     href={`#${entry.id}`}
                     aria-current={activeNav === entry.id ? "page" : undefined}
                     onClick={(event) => {
-                      event.preventDefault();
-                      setActiveNav(entry.id);
+                      event.preventDefault()
+                      setActiveNav(entry.id)
                     }}
                   >
                     <span>{entry.label}</span>
@@ -437,5 +437,5 @@ export function NavigationShowcase() {
         </SidebarNav.Root>
       </section>
     </div>
-  );
+  )
 }

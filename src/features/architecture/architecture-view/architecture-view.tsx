@@ -1,26 +1,29 @@
-import { useMemo, useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { css } from "styled-system/css";
-import { COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry";
-import { Badge, Button, Card, Code, Heading, Input, Text } from "../../../shared/ui";
+import { useMemo, useState } from "react"
+import { Check, Copy } from "lucide-react"
+import { css } from "styled-system/css"
+import { COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry"
+import { Badge, Button, Card, Code, Heading, Input, Text } from "../../../shared/ui"
 
 const PRESET_SNIPPET = `import { defineConfig } from '@pandacss/dev';
 import presetBase from '@pandacss/preset-base';
-import { obsidianPreset } from './src/preset';
+import { createForgekitPreset } from 'forgekit-ui/preset';
 
 export default defineConfig({
-  presets: [presetBase, obsidianPreset],
+  presets: [
+    presetBase,
+    createForgekitPreset({ neutral: 'obsidian', accent: 'emerald' }),
+  ],
   preflight: true,
   jsxFramework: 'react',
   include: ['./src/**/*.{ts,tsx}'],
   outdir: 'styled-system',
-});`;
+});`
 
 const rootStyles = css({
   display: "flex",
   flexDirection: "column",
   gap: "6",
-});
+})
 
 const headerStyles = css({
   display: "flex",
@@ -30,14 +33,14 @@ const headerStyles = css({
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
   pb: "5",
-});
+})
 
 const splitLayout = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", lg: "280px minmax(0, 1fr)" },
   gap: "5",
   alignItems: "start",
-});
+})
 
 const listPanel = css({
   borderRadius: "md",
@@ -46,21 +49,21 @@ const listPanel = css({
   borderColor: "border.default",
   bg: "bg.panel",
   overflow: "hidden",
-});
+})
 
 const listSearchWrap = css({
   p: "3",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-});
+})
 
 const listScroll = css({
   maxH: "360px",
   overflowY: "auto",
   display: "flex",
   flexDirection: "column",
-});
+})
 
 const listItemBase = css({
   display: "flex",
@@ -82,19 +85,19 @@ const listItemBase = css({
     outlineColor: "accent.default",
     outlineOffset: "-2px",
   },
-});
+})
 
 const listItemActive = css({
   bg: "bg.subtle",
   color: "accent.hover",
   fontWeight: "600",
-});
+})
 
 const listItemIdle = css({
   bg: "transparent",
   color: "fg.default",
   _hover: { bg: "bg.subtle" },
-});
+})
 
 const codeBlock = css({
   display: "block",
@@ -110,60 +113,60 @@ const codeBlock = css({
   fontSize: "xs",
   color: "fg.default",
   lineHeight: "1.6",
-});
+})
 
 const partsRow = css({
   display: "flex",
   flexWrap: "wrap",
   gap: "1.5",
   mt: "2",
-});
+})
 
 const headerRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
-});
+})
 
-const iconSm = css({ h: "3.5", w: "3.5" });
-const recipeBadge = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
-const detailStack = css({ display: "flex", flexDirection: "column", gap: "4" });
+const iconSm = css({ h: "3.5", w: "3.5" })
+const recipeBadge = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
+const detailStack = css({ display: "flex", flexDirection: "column", gap: "4" })
 
 export function ArchitectureView() {
-  const [filter, setFilter] = useState("");
-  const [selectedId, setSelectedId] = useState(COMPONENT_REGISTRY[0].id);
-  const [copiedTarget, setCopiedTarget] = useState<"snippet" | "preset" | null>(null);
+  const [filter, setFilter] = useState("")
+  const [selectedId, setSelectedId] = useState(COMPONENT_REGISTRY[0].id)
+  const [copiedTarget, setCopiedTarget] = useState<"snippet" | "preset" | null>(null)
 
   const visibleItems = useMemo(() => {
-    const q = filter.trim().toLowerCase();
-    if (!q) return COMPONENT_REGISTRY;
+    const q = filter.trim().toLowerCase()
+    if (!q) return COMPONENT_REGISTRY
     return COMPONENT_REGISTRY.filter(
       (item) =>
         item.name.toLowerCase().includes(q) ||
         item.engine.toLowerCase().includes(q) ||
         item.recipeType.toLowerCase().includes(q),
-    );
-  }, [filter]);
+    )
+  }, [filter])
 
   const activeItem =
-    COMPONENT_REGISTRY.find((item) => item.id === selectedId) ?? COMPONENT_REGISTRY[0];
+    COMPONENT_REGISTRY.find((item) => item.id === selectedId) ?? COMPONENT_REGISTRY[0]
 
   const handleCopy = async (text: string, target: "snippet" | "preset") => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text)
     } catch {
       // Clipboard API may be restricted in headless contexts
     }
-    setCopiedTarget(target);
-  };
+    setCopiedTarget(target)
+  }
 
   return (
     <div className={rootStyles}>
       <header className={headerStyles}>
         <Heading size="xl">Preset &amp; Recipe Architecture</Heading>
         <Text size="sm" tone="muted">
-          Inspect any of the 84 component recipes, exported compound parts, and the reusable
+          Inspect any of the 85 component recipes, exported compound parts, and the reusable
           obsidianPreset configuration.
         </Text>
       </header>
@@ -181,22 +184,22 @@ export function ArchitectureView() {
           </div>
           <div className={listScroll}>
             {visibleItems.map((item) => {
-              const isSelected = item.id === activeItem.id;
+              const isSelected = item.id === activeItem.id
               return (
                 <button
                   key={item.id}
                   type="button"
                   aria-current={isSelected ? "true" : undefined}
                   onClick={() => {
-                    setSelectedId(item.id);
-                    setCopiedTarget(null);
+                    setSelectedId(item.id)
+                    setCopiedTarget(null)
                   }}
                   className={`${listItemBase} ${isSelected ? listItemActive : listItemIdle}`}
                 >
                   <span>{item.name}</span>
                   <span className={recipeBadge}>{item.recipeType}</span>
                 </button>
-              );
+              )
             })}
           </div>
         </aside>
@@ -288,5 +291,5 @@ export function ArchitectureView() {
         </div>
       </div>
     </div>
-  );
+  )
 }

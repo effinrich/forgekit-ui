@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Download } from "lucide-react";
-import { expect, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { DownloadTrigger } from "./download-trigger";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Download } from "lucide-react"
+import { expect, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { DownloadTrigger } from "./download-trigger"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/DownloadTrigger",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
-const SAMPLE_JSON = JSON.stringify({ preset: "obsidianPreset", components: 84 }, null, 2);
+const SAMPLE_JSON = JSON.stringify({ preset: "obsidianPreset", components: 84 }, null, 2)
 
 export const ExportPresetJson: Story = {
   render: () => (
@@ -40,8 +40,8 @@ export const ExportPresetJson: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByRole("button", { name: "Export JSON" })).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Export CSS" })).toBeInTheDocument();
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole("button", { name: "Export JSON" })).toBeInTheDocument()
+    await expect(canvas.getByRole("button", { name: "Export CSS" })).toBeInTheDocument()
   },
-};
+}

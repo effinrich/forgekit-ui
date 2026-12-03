@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Suggestion Board & Docs
+    url: https://ui.forgekit.cloud/#/community
+    about: Browse ForgeKit UI docs, live component previews, and the public suggestion board.

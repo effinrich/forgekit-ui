@@ -1,7 +1,7 @@
-import { ark } from "@ark-ui/react/factory";
-import { cva } from "styled-system/css";
-import { styled, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import { ark } from "@ark-ui/react/factory"
+import { cva } from "styled-system/css"
+import { styled, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const badgeRecipe = cva({
   base: {
@@ -29,12 +29,12 @@ export const badgeRecipe = cva({
   defaultVariants: {
     tone: "neutral",
   },
-});
+})
 
-const StyledBadge = styled(ark.span, badgeRecipe);
+const StyledBadge = styled(ark.span, badgeRecipe)
 
-export type BadgeProps = NoInlineStyle<ComponentProps<typeof StyledBadge>>;
+export type BadgeProps = NoInlineStyle<ComponentProps<typeof StyledBadge>>
 
 export function Badge(props: BadgeProps) {
-  return <StyledBadge {...props} />;
+  return <StyledBadge {...props} />
 }

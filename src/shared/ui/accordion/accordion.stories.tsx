@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChevronDown } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Accordion } from "./accordion";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ChevronDown } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Accordion } from "./accordion"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Accordion",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const VariantsAndAnimatedDisclosure: Story = {
   render: () => (
@@ -56,12 +56,12 @@ export const VariantsAndAnimatedDisclosure: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const secondTrigger = canvas.getByRole("button", { name: "Zero Inline Styles" });
-    await userEvent.click(secondTrigger);
+    const canvas = within(canvasElement)
+    const secondTrigger = canvas.getByRole("button", { name: "Zero Inline Styles" })
+    await userEvent.click(secondTrigger)
     await waitFor(() => {
-      expect(secondTrigger).toHaveAttribute("aria-expanded", "true");
-      expect(canvas.getByText("Blocked at both compile time and Oxlint lint time.")).toBeVisible();
-    });
+      expect(secondTrigger).toHaveAttribute("aria-expanded", "true")
+      expect(canvas.getByText("Blocked at both compile time and Oxlint lint time.")).toBeVisible()
+    })
   },
-};
+}

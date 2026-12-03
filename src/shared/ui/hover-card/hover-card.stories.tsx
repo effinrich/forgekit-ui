@@ -1,15 +1,15 @@
-import { css } from "styled-system/css";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-import { HoverCard } from "./hover-card";
+import { css } from "styled-system/css"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
+import { HoverCard } from "./hover-card"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/HoverCard",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const PreviewOnHover: Story = {
   render: () => (
@@ -30,8 +30,8 @@ export const PreviewOnHover: Story = {
     </HoverCard.Root>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.hover(canvas.getByRole("link", { name: "@ark-ui/react" }));
-    await expect(await canvas.findByText("Ark UI v5")).toBeVisible();
+    const canvas = within(canvasElement)
+    await userEvent.hover(canvas.getByRole("link", { name: "@ark-ui/react" }))
+    await expect(await canvas.findByText("Ark UI v5")).toBeVisible()
   },
-};
+}

@@ -1,7 +1,8 @@
-import { ToggleGroup as ArkToggleGroup } from "@ark-ui/react/toggle-group";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { ToggleGroup as ArkToggleGroup } from "@ark-ui/react/toggle-group"
+import { sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const toggleGroupRecipe = sva({
   slots: ["root", "item"],
@@ -46,16 +47,80 @@ export const toggleGroupRecipe = sva({
       },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(toggleGroupRecipe);
+const { withProvider, withContext } = createSlotRecipeContext(toggleGroupRecipe)
 
-const Root = withProvider(ArkToggleGroup.Root, "root");
-const Item = withContext(ArkToggleGroup.Item, "item");
+const Root = withProvider(ArkToggleGroup.Root, "root")
+const Item = withContext(ArkToggleGroup.Item, "item")
 
-export type ToggleGroupRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+export type ToggleGroupRootProps = NoInlineStyle<ComponentProps<typeof Root>>
 
-export const ToggleGroup = {
+export interface ToggleGroupItemOption {
+  value: string
+  label: ReactNode
+  disabled?: boolean
+  "aria-label"?: string
+}
+
+export interface ToggleGroupProps {
+  /** Toggle items rendered inside the group. */
+  items: ToggleGroupItemOption[]
+  /** Controlled array of active toggle values. */
+  value?: string[]
+  /** Uncontrolled initial active toggle values. */
+  defaultValue?: string[]
+  /** Called with the updated array of pressed values. */
+  onValueChange?: (value: string[]) => void
+  /** Allows pressing more than one item simultaneously. @default false */
+  multiple?: boolean
+  /** Allows unpressing the last active item. @default true */
+  deselectable?: boolean
+  /** Disables all items in the group. */
+  disabled?: boolean
+  /** Additional Panda CSS class name. */
+  className?: string
+  /** Accessible group label. */
+  "aria-label"?: string
+}
+
+function ToggleGroupBase({
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  multiple = false,
+  deselectable = true,
+  disabled,
+  className,
+  "aria-label": ariaLabel,
+}: ToggleGroupProps) {
+  return (
+    <Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange ? (details) => onValueChange(details.value) : undefined}
+      multiple={multiple}
+      deselectable={deselectable}
+      disabled={disabled}
+      className={className}
+      aria-label={ariaLabel}
+    >
+      {items.map((item) => (
+        <Item
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          aria-label={item["aria-label"]}
+        >
+          {item.label}
+        </Item>
+      ))}
+    </Root>
+  )
+}
+
+export const ToggleGroup = Object.assign(ToggleGroupBase, {
   Root,
   Item,
-};
+})

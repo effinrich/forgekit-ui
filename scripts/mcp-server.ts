@@ -31,6 +31,7 @@ const KNOWN_HELPER_EXPORTS = new Set([
   'useTour',
   'Toaster',
   'createToaster',
+  'createForgekitPreset',
   'forgekitPreset',
   'obsidianPreset',
   'COMPONENT_REGISTRY',
@@ -124,8 +125,13 @@ function validateForgeKitSnippet(code: string): {
     match = normalizedImportRe.exec(code);
   }
 
-  // 4. Compound component anatomy checks (catching bare <Separator /> or <Card> without .Root)
+  // 4. Compound component anatomy checks (only for components without a callable root API)
   for (const [componentName, parts] of COMPOUND_COMPONENTS.entries()) {
+    const entry = COMPONENT_REGISTRY.find((c) => c.name === componentName);
+    if (entry) {
+      const schema = readRegistryComponentSchema(entry.id);
+      if (schema.callable) continue;
+    }
     const bareTagRe = new RegExp(`<${componentName}(?=[\\s/>])`, 'g');
     let bareMatch = bareTagRe.exec(code);
     while (bareMatch !== null) {
@@ -138,7 +144,7 @@ function validateForgeKitSnippet(code: string): {
         rule: 'compound-anatomy',
         severity: 'error',
         line: getLineNumber(code, bareMatch.index),
-        message: `<${componentName}> is a Panda sva compound component and cannot be rendered directly without its slot parts.`,
+        message: `<${componentName}> requires composing its slot parts.`,
         fix: `Compose using ${hint} (available parts: ${parts.join(', ')}).`,
       });
       bareMatch = bareTagRe.exec(code);
@@ -185,13 +191,30 @@ function validateForgeKitSnippet(code: string): {
   };
 }
 
+interface RegistryPropEntry {
+  name: string;
+  type: string;
+  required: boolean;
+  defaultValue?: string;
+  description?: string;
+}
+
 interface RegistryComponentEntry {
   id: string;
+  callable?: boolean;
+  props?: RegistryPropEntry[];
   variants?: Record<string, string[]>;
   defaultVariants?: Record<string, string>;
 }
 
+interface RegistryBlockEntry {
+  id: string;
+  props?: RegistryPropEntry[];
+}
+
 function readRegistryComponentSchema(id: string): {
+  callable: boolean;
+  props: RegistryPropEntry[];
   variants: Record<string, string[]>;
   defaultVariants: Record<string, string>;
 } {
@@ -200,17 +223,30 @@ function readRegistryComponentSchema(id: string): {
     const parsed = JSON.parse(raw) as { components?: RegistryComponentEntry[] };
     const found = parsed.components?.find((item) => item.id === id);
     return {
+      callable: Boolean(found?.callable),
+      props: found?.props ?? [],
       variants: found?.variants ?? {},
       defaultVariants: found?.defaultVariants ?? {},
     };
   } catch {
-    return { variants: {}, defaultVariants: {} };
+    return { callable: false, props: [], variants: {}, defaultVariants: {} };
+  }
+}
+
+function readRegistryBlockProps(id: string): RegistryPropEntry[] {
+  try {
+    const raw = readRepoFile('public/registry.json');
+    const parsed = JSON.parse(raw) as { blocks?: RegistryBlockEntry[] };
+    const found = parsed.blocks?.find((item) => item.id === id);
+    return found?.props ?? [];
+  } catch {
+    return [];
   }
 }
 
 const server = new McpServer({
   name: 'forgekit-ui',
-  version: '1.4.0',
+  version: '0.1.1',
 });
 
 server.registerTool(
@@ -218,7 +254,7 @@ server.registerTool(
   {
     title: 'List ForgeKit UI Components',
     description:
-      'List all 84 ForgeKit UI Ark UI v5 + Panda CSS v2 components, optionally filtered by category or recipe type.',
+      'List all 85 ForgeKit UI Ark UI v5 + Panda CSS v2 components, optionally filtered by category or recipe type.',
     inputSchema: {
       category: z
         .enum(['primitives', 'forms', 'overlays', 'navigation', 'data-display'])
@@ -296,6 +332,8 @@ server.registerTool(
             {
               ...entry,
               importStatement: `import { ${entry.name} } from 'forgekit-ui';`,
+              callable: schema.callable,
+              props: schema.props,
               variants: schema.variants,
               defaultVariants: schema.defaultVariants,
               source,
@@ -313,7 +351,7 @@ server.registerTool(
   'search_components',
   {
     title: 'Search ForgeKit Components',
-    description: 'Search the 84 ForgeKit UI components by name, engine, slot part, or summary.',
+    description: 'Search the 85 ForgeKit UI components by name, engine, slot part, or summary.',
     inputSchema: {
       query: z.string().min(1).describe('Search keyword (e.g. "picker", "drawer", "date", "table")'),
     },
@@ -454,6 +492,7 @@ server.registerTool(
               ...entry,
               importStatement: `import { ${entry.name} } from 'forgekit-ui/blocks';`,
               cliCommand: `npx forgekit-ui add ${entry.id}`,
+              props: readRegistryBlockProps(entry.id),
               source,
             },
             null,
@@ -494,7 +533,7 @@ server.registerResource(
   {
     title: 'ForgeKit UI Machine-Readable Registry (registry.json)',
     description:
-      'Complete JSON manifest of all 84 components (with extracted variant unions and anatomy parts), 10 page blocks, composition rules, and semantic tokens.',
+      'Complete JSON manifest of all 85 components (with extracted variant unions and anatomy parts), 10 page blocks, composition rules, and semantic tokens.',
     mimeType: 'application/json',
   },
   async (uri) => ({

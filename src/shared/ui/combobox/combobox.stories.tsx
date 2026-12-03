@@ -1,17 +1,17 @@
-import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Check, ChevronDown } from "lucide-react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { Combobox, Highlight, createListCollection } from "./combobox";
+import { useState } from "react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Check, ChevronDown } from "lucide-react"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { Combobox, Highlight, createListCollection } from "./combobox"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Combobox",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 const allItems = [
   { label: "Accordion", value: "accordion" },
@@ -19,14 +19,14 @@ const allItems = [
   { label: "CommandPalette", value: "command-palette" },
   { label: "DatePicker", value: "date-picker" },
   { label: "SearchSelect", value: "search-select" },
-];
+]
 
 function AutocompleteDemo() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState("")
   const filtered = allItems.filter((item) =>
     item.label.toLowerCase().includes(query.trim().toLowerCase()),
-  );
-  const collection = createListCollection({ items: filtered });
+  )
+  const collection = createListCollection({ items: filtered })
 
   return (
     <div className={css({ maxW: "xs" })}>
@@ -61,20 +61,20 @@ function AutocompleteDemo() {
         </Combobox.Positioner>
       </Combobox.Root>
     </div>
-  );
+  )
 }
 
 export const AutocompleteWithHighlighting: Story = {
   render: () => <AutocompleteDemo />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const input = canvas.getByRole("combobox", { name: /Autocomplete Component/i });
-    await userEvent.click(input);
-    await userEvent.type(input, "Command");
-    const option = await canvas.findByRole("option", { name: "CommandPalette" });
-    await userEvent.click(option);
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole("combobox", { name: /Autocomplete Component/i })
+    await userEvent.click(input)
+    await userEvent.type(input, "Command")
+    const option = await canvas.findByRole("option", { name: "CommandPalette" })
+    await userEvent.click(option)
     await waitFor(() => {
-      expect(input).toHaveValue("CommandPalette");
-    });
+      expect(input).toHaveValue("CommandPalette")
+    })
   },
-};
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "react"
 import {
   ArrowUpRight,
   Bookmark,
@@ -11,13 +11,14 @@ import {
   Sun,
   Volume2,
   VolumeX,
-} from "lucide-react";
-import { css } from "styled-system/css";
+} from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Badge,
   Button,
   Clipboard,
   Code,
+  Container,
   DownloadTrigger,
   Heading,
   Icon,
@@ -30,7 +31,7 @@ import {
   Swap,
   Text,
   Toggle,
-} from "../../../../shared/ui";
+} from "../../../../shared/ui"
 
 const gridStyles = css({
   display: "grid",
@@ -40,7 +41,7 @@ const gridStyles = css({
     lg: "repeat(3, minmax(0, 1fr))",
   },
   gap: "4",
-});
+})
 
 const tileStyles = css({
   borderRadius: "md",
@@ -49,40 +50,40 @@ const tileStyles = css({
   borderColor: "border.default",
   bg: "bg.panel",
   p: "4",
-});
+})
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   mb: "3",
-});
+})
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-});
+})
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-});
+})
 
 const rowWrapStyles = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: "2",
-});
+})
 
 const stackStyles = css({
   display: "flex",
   flexDirection: "column",
   gap: "2.5",
-});
+})
 
 const verticalSepRow = css({
   display: "flex",
@@ -91,20 +92,40 @@ const verticalSepRow = css({
   h: "6",
   fontSize: "xs",
   color: "fg.muted",
-});
+})
 
-const iconSizeStyles = css({ h: "4", w: "4" });
-const smallIconStyles = css({ h: "3.5", w: "3.5" });
-const accentIconStyles = css({ h: "3.5", w: "3.5", color: "accent.hover" });
+const iconSizeStyles = css({ h: "4", w: "4" })
+const smallIconStyles = css({ h: "3.5", w: "3.5" })
+const accentIconStyles = css({ h: "3.5", w: "3.5", color: "accent.hover" })
+
+const containerPreviewShell = css({
+  w: "full",
+  borderRadius: "sm",
+  borderWidth: "1px",
+  borderStyle: "dashed",
+  borderColor: "border.strong",
+  bg: "bg.subtle",
+})
+
+const containerPreviewBody = css({
+  borderRadius: "sm",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
+  bg: "bg.panel",
+  p: "2.5",
+  fontSize: "xs",
+  color: "fg.muted",
+})
 
 const presetExportPayload = JSON.stringify(
-  { preset: "forgekit-ui", components: 84, inlineStyles: 0 },
+  { preset: "forgekit-ui", components: 85, inlineStyles: 0 },
   null,
   2,
-);
+)
 
 export function PrimitivesShowcase() {
-  const [swapped, setSwapped] = useState(false);
+  const [swapped, setSwapped] = useState(false)
 
   return (
     <div className={gridStyles}>
@@ -205,6 +226,20 @@ export function PrimitivesShowcase() {
           <Code>definePreset(obsidianPreset)</Code>
           <Kbd>⌘K</Kbd>
           <Kbd>Esc</Kbd>
+        </div>
+      </section>
+
+      <section className={tileStyles}>
+        <div className={tileHeaderStyles}>
+          <h3 className={tileTitleStyles}>Container</h3>
+          <span className={tileMetaStyles}>cva · 1200px default</span>
+        </div>
+        <div className={containerPreviewShell}>
+          <Container size="xl" padding="sm">
+            <div className={containerPreviewBody}>
+              Centered 75rem (1200px) max-width with responsive padding.
+            </div>
+          </Container>
         </div>
       </section>
 
@@ -360,5 +395,5 @@ export function PrimitivesShowcase() {
         </div>
       </section>
     </div>
-  );
+  )
 }

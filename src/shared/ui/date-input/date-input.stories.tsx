@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { css } from "styled-system/css";
-import { DateInput } from "./date-input";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { css } from "styled-system/css"
+import { DateInput } from "./date-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/DateInput",
   tags: ["autodocs"],
-};
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const SegmentedKeyboardDateInput: Story = {
   render: () => (
@@ -32,21 +32,21 @@ export const SegmentedKeyboardDateInput: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const monthSpin = canvas.getByRole("spinbutton", { name: /month/i });
-    await userEvent.click(monthSpin);
-    await userEvent.keyboard("{ArrowUp}");
-    let firstMonth = 0;
+    const canvas = within(canvasElement)
+    const monthSpin = canvas.getByRole("spinbutton", { name: /month/i })
+    await userEvent.click(monthSpin)
+    await userEvent.keyboard("{ArrowUp}")
+    let firstMonth = 0
     await waitFor(() => {
-      const val = Number(monthSpin.getAttribute("aria-valuenow"));
-      expect(val).toBeGreaterThanOrEqual(1);
-      expect(val).toBeLessThanOrEqual(12);
-      firstMonth = val;
-    });
-    const expectedNext = String((firstMonth % 12) + 1);
-    await userEvent.keyboard("{ArrowUp}");
+      const val = Number(monthSpin.getAttribute("aria-valuenow"))
+      expect(val).toBeGreaterThanOrEqual(1)
+      expect(val).toBeLessThanOrEqual(12)
+      firstMonth = val
+    })
+    const expectedNext = String((firstMonth % 12) + 1)
+    await userEvent.keyboard("{ArrowUp}")
     await waitFor(() => {
-      expect(monthSpin).toHaveAttribute("aria-valuenow", expectedNext);
-    });
+      expect(monthSpin).toHaveAttribute("aria-valuenow", expectedNext)
+    })
   },
-};
+}

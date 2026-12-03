@@ -1,0 +1,24 @@
+name: Page Block or AI/MCP Request
+description: Propose a new open-code Page Block or MCP/CLI workflow improvement
+title: "[Suggestion]: "
+labels: ["enhancement", "block-request"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Page Block (open-code template)
+        - AI Interfaces Block
+        - MCP Server / Agent Skills / CLI
+        - Tokens & Themes
+        - Documentation / Storybook
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we build?
+      description: Outline the layout, components composed, and target developer workflow.
+    validations:
+      required: true

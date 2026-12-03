@@ -1,19 +1,19 @@
-import type { ComponentCatalogItem, ComponentCategory } from "../types/design-system";
+import type { ComponentCatalogItem, ComponentCategory } from "../types/design-system"
 
 export interface CategoryMeta {
-  id: ComponentCategory;
-  label: string;
-  count: number;
-  summary: string;
+  id: ComponentCategory
+  label: string
+  count: number
+  summary: string
 }
 
 export const CATALOG_CATEGORIES: CategoryMeta[] = [
   {
     id: "primitives",
     label: "Primitives",
-    count: 16,
+    count: 17,
     summary:
-      "Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard.",
+      "Panda CSS v2 cva/sva recipes with NoInlineStyle<P> guards, responsive page containers, download triggers, icon swaps, live statuses, separators, toggles, QR codes, and clipboard.",
   },
   {
     id: "forms",
@@ -43,7 +43,7 @@ export const CATALOG_CATEGORIES: CategoryMeta[] = [
     summary:
       "Variant cards, semantic tables, KPI stats, empty states, carousels, JSON tree views, timers, marquees, timelines, avatars, scroll areas, skeletons, spinners, and split panes.",
   },
-];
+]
 
 export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
   {
@@ -124,7 +124,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "cva",
     parts: ["Code"],
     summary: "Inline monospace code token rendered in JetBrains Mono.",
-    usage: `<Code>definePreset(obsidianPreset)</Code>`,
+    usage: `<Code>createForgekitPreset({ accent: "emerald" })</Code>`,
   },
   {
     id: "kbd",
@@ -135,6 +135,17 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Kbd"],
     summary: "Keyboard shortcut keycap with subtle border elevation.",
     usage: `<Kbd>⌘K</Kbd>`,
+  },
+  {
+    id: "container",
+    name: "Container",
+    category: "primitives",
+    engine: "Panda cva",
+    recipeType: "cva",
+    parts: ["Container"],
+    summary:
+      "Centered page layout container defaulting to 1200px (75rem) max-width with standard responsive top, bottom, left, and right padding and Ark asChild support.",
+    usage: `<Container size="xl" padding="md">Page content</Container>`,
   },
   {
     id: "input",
@@ -164,7 +175,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Input", "Textarea", "HelperText", "ErrorText"],
     summary: "Accessible form field linking label, helper text, and error message via ARIA.",
-    usage: `<Field.Root>\n  <Field.Label>Package Name</Field.Label>\n  <Field.Input defaultValue="@acme/ui" />\n  <Field.HelperText>Published ESM + Panda preset.</Field.HelperText>\n</Field.Root>`,
+    usage: `<Field\n  label="Package Name"\n  defaultValue="forgekit-ui"\n  helperText="Published ESM + Panda preset."\n/>`,
   },
   {
     id: "checkbox",
@@ -174,7 +185,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Control", "Indicator", "Label", "HiddenInput"],
     summary: "Tri-state accessible checkbox with data-state checked styling.",
-    usage: `<Checkbox.Root defaultChecked>\n  <Checkbox.Control><Checkbox.Indicator><Check /></Checkbox.Indicator></Checkbox.Control>\n  <Checkbox.Label>Enforce zero inline styles</Checkbox.Label>\n  <Checkbox.HiddenInput />\n</Checkbox.Root>`,
+    usage: `<Checkbox label="Enforce zero inline styles" defaultChecked />`,
   },
   {
     id: "switch",
@@ -184,7 +195,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Control", "Thumb", "Label", "HiddenInput"],
     summary: "Binary toggle switch animated strictly via compositor transform.",
-    usage: `<Switch.Root>\n  <Switch.Control><Switch.Thumb /></Switch.Control>\n  <Switch.Label>Strict mode</Switch.Label>\n  <Switch.HiddenInput />\n</Switch.Root>`,
+    usage: `<Switch label="Strict token mode" defaultChecked />`,
   },
   {
     id: "radio-group",
@@ -194,7 +205,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Item", "ItemControl", "ItemText", "ItemHiddenInput"],
     summary: "Arrow-key navigable radio group with roving focus.",
-    usage: `<RadioGroup.Root defaultValue="obsidian">\n  <RadioGroup.Item value="obsidian">\n    <RadioGroup.ItemControl />\n    <RadioGroup.ItemText>Obsidian</RadioGroup.ItemText>\n    <RadioGroup.ItemHiddenInput />\n  </RadioGroup.Item>\n</RadioGroup.Root>`,
+    usage: `<RadioGroup\n  label="Theme"\n  defaultValue="obsidian"\n  options={[\n    { label: "Obsidian Dark", value: "obsidian" },\n    { label: "Alabaster Light", value: "light" },\n  ]}\n/>`,
   },
   {
     id: "select",
@@ -204,7 +215,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Trigger", "ValueText", "Positioner", "Content", "Item"],
     summary: "Type-safe generic listbox select powered by createListCollection.",
-    usage: `<Select.Root collection={collection}>\n  <Select.Control><Select.Trigger><Select.ValueText /></Select.Trigger></Select.Control>\n  <Select.Positioner><Select.Content>...</Select.Content></Select.Positioner>\n</Select.Root>`,
+    usage: `<Select\n  label="Region"\n  placeholder="Select region"\n  options={[\n    { label: "US East", value: "us-east" },\n    { label: "EU West", value: "eu-west" },\n  ]}\n/>`,
   },
   {
     id: "combobox",
@@ -214,7 +225,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "Trigger", "Positioner", "Content", "Item"],
     summary: "Searchable autocomplete combobox with live collection filtering.",
-    usage: `<Combobox.Root collection={collection} onInputValueChange={onFilter}>\n  <Combobox.Control><Combobox.Input /><Combobox.Trigger /></Combobox.Control>\n  <Combobox.Positioner><Combobox.Content>...</Combobox.Content></Combobox.Positioner>\n</Combobox.Root>`,
+    usage: `<Combobox\n  label="Framework"\n  placeholder="Search frameworks..."\n  options={[\n    { label: "React 19", value: "react" },\n    { label: "Panda CSS v2", value: "panda" },\n  ]}\n/>`,
   },
   {
     id: "slider",
@@ -224,7 +235,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "ValueText", "Control", "Track", "Range", "Thumb"],
     summary: "Keyboard-accessible range slider with live value readout.",
-    usage: `<Slider.Root defaultValue={[65]}>\n  <Slider.Control><Slider.Track><Slider.Range /></Slider.Track><Slider.Thumb index={0} /></Slider.Control>\n</Slider.Root>`,
+    usage: `<Slider label="Opacity" defaultValue={[65]} min={0} max={100} />`,
   },
   {
     id: "number-input",
@@ -234,7 +245,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "IncrementTrigger", "DecrementTrigger"],
     summary: "Precision numeric stepper with min/max clamping and spin buttons.",
-    usage: `<NumberInput.Root defaultValue="42" min={1} max={100}>\n  <NumberInput.Control><NumberInput.Input /></NumberInput.Control>\n</NumberInput.Root>`,
+    usage: `<NumberInput label="Concurrency" defaultValue="42" min={1} max={100} />`,
   },
   {
     id: "pin-input",
@@ -244,7 +255,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "HiddenInput"],
     summary: "Segmented OTP / verification code input with auto-advance and paste support.",
-    usage: `<PinInput.Root count={4}>\n  <PinInput.Control>{[0, 1, 2, 3].map((i) => <PinInput.Input key={i} index={i} />)}</PinInput.Control>\n</PinInput.Root>`,
+    usage: `<PinInput label="Verification Code" length={6} otp onValueComplete={handleVerify} />`,
   },
   {
     id: "date-picker",
@@ -254,7 +265,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "Trigger", "Positioner", "Content", "Table"],
     summary: "Calendar date picker with keyboard grid navigation and month/year views.",
-    usage: `<DatePicker.Root>\n  <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger /></DatePicker.Control>\n  <DatePicker.Positioner><DatePicker.Content>...</DatePicker.Content></DatePicker.Positioner>\n</DatePicker.Root>`,
+    usage: `<DatePicker label="Release Date" placeholder="Pick a date" />`,
   },
   {
     id: "dialog",
@@ -273,7 +284,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "CloseTrigger",
     ],
     summary: "Focus-trapped modal dialog with semantic backdrop token and Escape dismissal.",
-    usage: `<Dialog.Root>\n  <Dialog.Trigger>Open Dialog</Dialog.Trigger>\n  <Dialog.Backdrop />\n  <Dialog.Positioner><Dialog.Content><Dialog.Title>Title</Dialog.Title></Dialog.Content></Dialog.Positioner>\n</Dialog.Root>`,
+    usage: `<Dialog\n  trigger="Open Dialog"\n  title="Publish Preset"\n  description="Ship your semantic tokens to npm."\n>\n  <p>Confirm package version and changelog.</p>\n</Dialog>`,
   },
   {
     id: "drawer",
@@ -292,7 +303,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "CloseTrigger",
     ],
     summary: "Edge-docked slide-over sheet supporting left and right placements.",
-    usage: `<Drawer.Root placement="right">\n  <Drawer.Trigger>Inspect</Drawer.Trigger>\n  <Drawer.Backdrop />\n  <Drawer.Positioner><Drawer.Content>...</Drawer.Content></Drawer.Positioner>\n</Drawer.Root>`,
+    usage: `<Drawer trigger="Inspect Tokens" title="Token Inspector" placement="right">\n  <p>Review active semantic variables.</p>\n</Drawer>`,
   },
   {
     id: "popover",
@@ -302,7 +313,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Trigger", "Positioner", "Content", "Title", "Description", "CloseTrigger"],
     summary: "Anchored floating panel with collision detection and outside-click dismissal.",
-    usage: `<Popover.Root>\n  <Popover.Trigger>Details</Popover.Trigger>\n  <Popover.Positioner><Popover.Content><Popover.Title>Token</Popover.Title></Popover.Content></Popover.Positioner>\n</Popover.Root>`,
+    usage: `<Popover trigger="Token Info" title="accent.default" description="Primary interactive accent">\n  <p>Adapts between Obsidian and Alabaster themes.</p>\n</Popover>`,
   },
   {
     id: "tooltip",
@@ -312,7 +323,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Trigger", "Positioner", "Content"],
     summary: "Hover and focus micro-hint with configurable open delay.",
-    usage: `<Tooltip.Root>\n  <Tooltip.Trigger>Hover</Tooltip.Trigger>\n  <Tooltip.Positioner><Tooltip.Content>Static Panda CSS</Tooltip.Content></Tooltip.Positioner>\n</Tooltip.Root>`,
+    usage: `<Tooltip content="Statically extracted by Panda CSS v2">\n  <Button variant="outline">Hover me</Button>\n</Tooltip>`,
   },
   {
     id: "hover-card",
@@ -322,7 +333,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Trigger", "Positioner", "Content"],
     summary: "Rich preview surface revealed on pointer hover or keyboard focus.",
-    usage: `<HoverCard.Root>\n  <HoverCard.Trigger asChild><a href="#ark">@ark-ui/react</a></HoverCard.Trigger>\n  <HoverCard.Positioner><HoverCard.Content>...</HoverCard.Content></HoverCard.Positioner>\n</HoverCard.Root>`,
+    usage: `<HoverCard trigger={<Link href="#ark">@ark-ui/react</Link>}>\n  <p>Headless state machines powered by Zag.js.</p>\n</HoverCard>`,
   },
   {
     id: "menu",
@@ -332,7 +343,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Trigger", "Positioner", "Content", "Item", "Separator"],
     summary: "Dropdown action menu with typeahead search and arrow-key navigation.",
-    usage: `<Menu.Root onSelect={handleSelect}>\n  <Menu.Trigger>Actions</Menu.Trigger>\n  <Menu.Positioner><Menu.Content><Menu.Item value="copy">Copy</Menu.Item></Menu.Content></Menu.Positioner>\n</Menu.Root>`,
+    usage: `<Menu\n  trigger="Actions"\n  items={[\n    { value: "copy", label: "Copy token" },\n    { value: "export", label: "Export preset" },\n  ]}\n  onSelect={handleSelect}\n/>`,
   },
   {
     id: "toast",
@@ -342,7 +353,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Toaster", "Root", "Title", "Description", "CloseTrigger", "createToaster"],
     summary: "Imperative toast queue with accessible live regions and auto-dismiss.",
-    usage: `const toaster = createToaster({ placement: 'bottom-end' });\ntoaster.create({ title: 'Copied', type: 'success' });`,
+    usage: `const toaster = createToaster({ placement: "bottom-end" })\n// Render once at app root:\n<Toast toaster={toaster} />\n// Trigger anywhere:\ntoaster.create({ title: "Copied", type: "success" })`,
   },
   {
     id: "alert",
@@ -352,7 +363,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Icon", "Content", "Title", "Description"],
     summary: "Inline contextual callout supporting info, success, warning, and danger tones.",
-    usage: `<Alert.Root tone="success" role="alert">\n  <Alert.Content><Alert.Title>Ready</Alert.Title><Alert.Description>Dual-theme verified.</Alert.Description></Alert.Content>\n</Alert.Root>`,
+    usage: `<Alert tone="success" title="Ready" description="Dual-theme contrast verified." />`,
   },
   {
     id: "tabs",
@@ -362,7 +373,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "List", "Trigger", "Content"],
     summary: "Accessible tabbed panel switching with active indicator border.",
-    usage: `<Tabs.Root defaultValue="tokens">\n  <Tabs.List><Tabs.Trigger value="tokens">Tokens</Tabs.Trigger></Tabs.List>\n  <Tabs.Content value="tokens">...</Tabs.Content>\n</Tabs.Root>`,
+    usage: `<Tabs\n  defaultValue="tokens"\n  items={[\n    { value: "tokens", label: "Tokens", content: <p>Semantic palette</p> },\n    { value: "recipes", label: "Recipes", content: <p>Typed Panda recipes</p> },\n  ]}\n/>`,
   },
   {
     id: "accordion",
@@ -372,7 +383,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Item", "ItemTrigger", "ItemIndicator", "ItemContent"],
     summary: "Collapsible disclosure stack supporting single or multiple open panels.",
-    usage: `<Accordion.Root collapsible>\n  <Accordion.Item value="preset">\n    <Accordion.ItemTrigger>Preset Architecture</Accordion.ItemTrigger>\n    <Accordion.ItemContent>...</Accordion.ItemContent>\n  </Accordion.Item>\n</Accordion.Root>`,
+    usage: `<Accordion\n  collapsible\n  items={[\n    { value: "preset", title: "Preset Architecture", content: "Exported from forgekit-ui/preset." },\n  ]}\n/>`,
   },
   {
     id: "pagination",
@@ -382,7 +393,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "PrevTrigger", "Item", "Ellipsis", "NextTrigger", "Context"],
     summary: "Page sequence navigation with automatic ellipsis truncation.",
-    usage: `<Pagination.Root count={120} pageSize={10} siblingCount={1}>...</Pagination.Root>`,
+    usage: `<Pagination count={120} pageSize={10} siblingCount={1} onPageChange={setPage} />`,
   },
   {
     id: "segment-group",
@@ -392,7 +403,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Item", "ItemText", "ItemControl", "ItemHiddenInput"],
     summary: 'Compact segmented mode selector styled via data-state="checked".',
-    usage: `<SegmentGroup.Root defaultValue="all">\n  <SegmentGroup.Item value="all"><SegmentGroup.ItemText>All</SegmentGroup.ItemText><SegmentGroup.ItemHiddenInput /></SegmentGroup.Item>\n</SegmentGroup.Root>`,
+    usage: `<SegmentGroup\n  defaultValue="all"\n  options={[\n    { value: "all", label: "All" },\n    { value: "active", label: "Active" },\n  ]}\n/>`,
   },
   {
     id: "steps",
@@ -412,7 +423,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "NextTrigger",
     ],
     summary: "Multi-step guided workflow indicator with completion states.",
-    usage: `<Steps.Root count={3} defaultStep={0}>...</Steps.Root>`,
+    usage: `<Steps\n  steps={[\n    { title: "Install", content: "Add forgekit-ui" },\n    { title: "Configure", content: "Import forgekitPreset" },\n    { title: "Ship", content: "Build with typed tokens" },\n  ]}\n/>`,
   },
   {
     id: "tree-view",
@@ -422,7 +433,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Tree", "Branch", "BranchControl", "BranchTrigger", "BranchContent", "Item"],
     summary: "Hierarchical keyboard-navigable tree view backed by createTreeCollection.",
-    usage: `<TreeView.Root collection={treeCollection}><TreeView.Tree>...</TreeView.Tree></TreeView.Root>`,
+    usage: `<TreeView\n  label="Design System"\n  nodes={[\n    { id: "src", name: "src", children: [{ id: "preset", name: "preset.ts" }] },\n  ]}\n/>`,
   },
   {
     id: "card",
@@ -432,7 +443,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Header", "Title", "Description", "Body", "Footer"],
     summary: "Structured single-elevation panel with semantic header, body, and footer slots.",
-    usage: `<Card.Root>\n  <Card.Header><Card.Title>Preset</Card.Title></Card.Header>\n  <Card.Body>Adapts automatically to light and obsidian themes.</Card.Body>\n</Card.Root>`,
+    usage: `<Card title="ForgeKit Preset" description="Dual-theme semantic tokens">\n  Adapts automatically to light and obsidian themes.\n</Card>`,
   },
   {
     id: "table",
@@ -442,7 +453,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Caption", "Head", "Body", "Row", "Header", "Cell"],
     summary: "High-density data table with tabular numerals and subtle row hover state.",
-    usage: `<Table.Root>\n  <Table.Head><Table.Row><Table.Header>Token</Table.Header></Table.Row></Table.Head>\n  <Table.Body><Table.Row><Table.Cell>bg.panel</Table.Cell></Table.Row></Table.Body>\n</Table.Root>`,
+    usage: `<Table\n  columns={[\n    { key: "token", header: "Token" },\n    { key: "value", header: "Value" },\n  ]}\n  rows={[{ token: "bg.panel", value: "#11161D" }]}\n/>`,
   },
   {
     id: "avatar",
@@ -452,7 +463,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Fallback", "Image"],
     summary: "User avatar with graceful initials fallback across sm, md, and lg sizes.",
-    usage: `<Avatar.Root size="md"><Avatar.Fallback>DS</Avatar.Fallback></Avatar.Root>`,
+    usage: `<Avatar name="Design System" size="md" />`,
   },
   {
     id: "progress",
@@ -462,7 +473,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "ValueText", "Track", "Range"],
     summary: "Linear progress meter with ARIA valuenow/valuemin/valuemax semantics.",
-    usage: `<Progress.Root value={80} min={0} max={100}>\n  <Progress.Track><Progress.Range /></Progress.Track>\n</Progress.Root>`,
+    usage: `<Progress label="Token Coverage" value={80} max={100} />`,
   },
   {
     id: "skeleton",
@@ -492,7 +503,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Panel", "ResizeTrigger"],
     summary: "Pointer and keyboard resizable split-pane layout container.",
-    usage: `<Splitter.Root panels={[{ id: 'a' }, { id: 'b' }]} defaultSize={[50, 50]}>\n  <Splitter.Panel id="a">Left</Splitter.Panel>\n  <Splitter.ResizeTrigger id="a:b" />\n  <Splitter.Panel id="b">Right</Splitter.Panel>\n</Splitter.Root>`,
+    usage: `<Splitter\n  defaultSize={[50, 50]}\n  panels={[\n    { id: "tokens", content: "Semantic Token Config" },\n    { id: "output", content: "Compiled CSS Output" },\n  ]}\n/>`,
   },
   {
     id: "clipboard",
@@ -502,7 +513,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "Trigger", "Indicator"],
     summary: "Copy-to-clipboard control with timed copied feedback indicator.",
-    usage: `<Clipboard.Root value="npm i @ark-ui/react @pandacss/dev">\n  <Clipboard.Control><Clipboard.Input readOnly /><Clipboard.Trigger>Copy</Clipboard.Trigger></Clipboard.Control>\n</Clipboard.Root>`,
+    usage: `<Clipboard label="Install" value="npm i forgekit-ui @ark-ui/react" />`,
   },
   {
     id: "search-select",
@@ -532,7 +543,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "Input",
     ],
     summary: "Multi-tag chip input with keyboard creation, backspace removal, and inline edit.",
-    usage: `<TagsInput.Root defaultValue={['ark-ui', 'panda-v2']}>...</TagsInput.Root>`,
+    usage: `<TagsInput label="Keywords" defaultValue={["ark-ui", "panda-v2"]} placeholder="Add tag..." />`,
   },
   {
     id: "password-input",
@@ -542,7 +553,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "VisibilityTrigger", "Indicator"],
     summary: "Accessible password field with show/hide visibility toggle.",
-    usage: `<PasswordInput.Root>\n  <PasswordInput.Label>Token</PasswordInput.Label>\n  <PasswordInput.Control><PasswordInput.Input /><PasswordInput.VisibilityTrigger /></PasswordInput.Control>\n</PasswordInput.Root>`,
+    usage: `<PasswordInput label="API Token" placeholder="Enter secret token" />`,
   },
   {
     id: "file-upload",
@@ -562,7 +573,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "ItemDeleteTrigger",
     ],
     summary: "Drag-and-drop file upload zone with accepted file list and delete actions.",
-    usage: `<FileUpload.Root maxFiles={3}><FileUpload.Dropzone><FileUpload.Trigger>Browse</FileUpload.Trigger></FileUpload.Dropzone></FileUpload.Root>`,
+    usage: `<FileUpload label="Upload Theme JSON" maxFiles={3} accept={{ "application/json": [".json"] }} />`,
   },
   {
     id: "toggle-group",
@@ -572,7 +583,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Item"],
     summary: "Single or multi-select toolbar toggle buttons with pressed state styling.",
-    usage: `<ToggleGroup.Root defaultValue={['left']}><ToggleGroup.Item value="left">Left</ToggleGroup.Item></ToggleGroup.Root>`,
+    usage: `<ToggleGroup\n  defaultValue={["left"]}\n  items={[\n    { value: "left", label: "Left" },\n    { value: "center", label: "Center" },\n    { value: "right", label: "Right" },\n  ]}\n/>`,
   },
   {
     id: "fieldset",
@@ -582,7 +593,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Legend", "HelperText", "ErrorText"],
     summary: "Semantic HTML fieldset and legend wrapper with shared helper and error messaging.",
-    usage: `<Fieldset.Root><Fieldset.Legend>Preset Metadata</Fieldset.Legend><Fieldset.HelperText>...</Fieldset.HelperText></Fieldset.Root>`,
+    usage: `<Fieldset legend="Preset Metadata" helperText="Published with your npm package.">\n  <Field label="Package Name" defaultValue="forgekit-ui" />\n</Fieldset>`,
   },
   {
     id: "editable",
@@ -602,7 +613,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "CancelTrigger",
     ],
     summary: "Inline click-to-edit text field with Save and Cancel triggers.",
-    usage: `<Editable.Root defaultValue="ForgeKit UI"><Editable.Area><Editable.Input /><Editable.Preview /></Editable.Area></Editable.Root>`,
+    usage: `<Editable label="Project Title" defaultValue="ForgeKit UI" onValueCommit={handleSave} />`,
   },
   {
     id: "alert-dialog",
@@ -624,7 +635,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       'Destructive confirmation dialog enforcing role="alertdialog" and explicit user confirmation.',
-    usage: `<AlertDialog.Root><AlertDialog.Trigger>Delete</AlertDialog.Trigger>...</AlertDialog.Root>`,
+    usage: `<AlertDialog\n  trigger="Delete Project"\n  title="Delete workspace?"\n  description="This action cannot be undone."\n  actionLabel="Delete"\n  onConfirm={handleDelete}\n/>`,
   },
   {
     id: "command-palette",
@@ -655,7 +666,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
       "Separator",
     ],
     summary: "Right-click context menu supporting checkable and radio menu items.",
-    usage: `<ContextMenu.Root><ContextMenu.ContextTrigger>Right-click</ContextMenu.ContextTrigger>...</ContextMenu.Root>`,
+    usage: `<ContextMenu\n  items={[\n    { value: "inspect", label: "Inspect token" },\n    { value: "copy", label: "Copy value" },\n  ]}\n  onSelect={handleSelect}\n>\n  <div>Right-click this panel</div>\n</ContextMenu>`,
   },
   {
     id: "collapsible",
@@ -665,7 +676,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Trigger", "Indicator", "Content"],
     summary: "Animated single-panel disclosure with smooth height transition and rotating chevron.",
-    usage: `<Collapsible.Root><Collapsible.Trigger>Details</Collapsible.Trigger><Collapsible.Content>...</Collapsible.Content></Collapsible.Root>`,
+    usage: `<Collapsible trigger="Show Advanced Options">\n  <p>Zero-runtime Panda CSS extraction enabled.</p>\n</Collapsible>`,
   },
   {
     id: "navigation-menu",
@@ -675,7 +686,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "List", "Item", "Trigger", "Content", "Link"],
     summary: "Accessible top-bar dropdown navigation menu with keyboard arrow traversal.",
-    usage: `<NavigationMenu.Root><NavigationMenu.List><NavigationMenu.Item value="docs">...</NavigationMenu.Item></NavigationMenu.List></NavigationMenu.Root>`,
+    usage: `<NavigationMenu\n  items={[\n    { value: "docs", label: "Docs", href: "#docs" },\n    { value: "blocks", label: "Blocks", href: "#blocks" },\n  ]}\n/>`,
   },
   {
     id: "scroll-area",
@@ -685,7 +696,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Viewport", "Content", "Scrollbar", "Thumb", "Corner"],
     summary: "Cross-browser custom styled scroll container backed by Ark UI ScrollArea.",
-    usage: `<ScrollArea.Root><ScrollArea.Viewport><ScrollArea.Content>...</ScrollArea.Content></ScrollArea.Viewport><ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar></ScrollArea.Root>`,
+    usage: `<ScrollArea orientation="vertical">\n  <p>Scrollable token manifest...</p>\n</ScrollArea>`,
   },
   {
     id: "separator",
@@ -696,7 +707,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Line", "Label"],
     summary:
       "Horizontal or vertical semantic divider with subtle, default, and strong tones plus optional label.",
-    usage: `<Separator.Root tone="strong"><Separator.Line /><Separator.Label>Section</Separator.Label><Separator.Line /></Separator.Root>`,
+    usage: `<Separator tone="strong" label="Section" />`,
   },
   {
     id: "toggle",
@@ -707,7 +718,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Indicator", "Context"],
     summary:
       "Single stateful toggle button with outline, subtle, and ghost variants plus fallback indicator.",
-    usage: `<Toggle.Root variant="outline" aria-label="Pin"><Toggle.Indicator>Pinned</Toggle.Indicator></Toggle.Root>`,
+    usage: `<Toggle variant="outline" defaultPressed>Pinned</Toggle>`,
   },
   {
     id: "qr-code",
@@ -717,7 +728,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Frame", "Pattern", "Overlay", "DownloadTrigger"],
     summary: "Theme-adaptive SVG QR code generator with built-in SVG download trigger.",
-    usage: `<QrCode.Root value="https://obsidian-ui.dev"><QrCode.Frame><QrCode.Pattern /></QrCode.Frame></QrCode.Root>`,
+    usage: `<QrCode value="https://ui.forgekit.cloud" size="md" downloadFileName="forgekit-qr.png" />`,
   },
   {
     id: "listbox",
@@ -739,7 +750,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Standalone accessible scrollable option list with grouped items and multi-select support.",
-    usage: `<Listbox.Root collection={collection} selectionMode="multiple"><Listbox.Content>...</Listbox.Content></Listbox.Root>`,
+    usage: `<Listbox\n  label="Environments"\n  selectionMode="multiple"\n  options={[\n    { label: "Production", value: "prod" },\n    { label: "Staging", value: "staging" },\n  ]}\n/>`,
   },
   {
     id: "color-picker",
@@ -767,7 +778,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Accessible HSV/HEX color picker with saturation area, hue slider, hex input, and preset swatches.",
-    usage: `<ColorPicker.Root defaultValue={parseColor('#10B981')}><ColorPicker.Control>...</ColorPicker.Control></ColorPicker.Root>`,
+    usage: `<ColorPicker label="Accent Color" defaultValue="#10B981" onValueChange={setAccent} />`,
   },
   {
     id: "rating-group",
@@ -778,7 +789,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Label", "Control", "Item", "Context", "ItemContext", "HiddenInput"],
     summary:
       "Keyboard-navigable star rating input with accessible radio semantics and highlight state.",
-    usage: `<RatingGroup.Root count={5} defaultValue={4}><RatingGroup.Control>...</RatingGroup.Control></RatingGroup.Root>`,
+    usage: `<RatingGroup label="Component Quality" count={5} defaultValue={4} />`,
   },
   {
     id: "floating-panel",
@@ -802,7 +813,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Draggable, resizable floating inspector window with minimize, maximize, and close stages.",
-    usage: `<FloatingPanel.Root defaultSize={{ width: 320, height: 180 }}><FloatingPanel.Trigger>Inspect</FloatingPanel.Trigger>...</FloatingPanel.Root>`,
+    usage: `<FloatingPanel trigger="Open Inspector" title="Token Inspector">\n  <p>Drag or resize this floating panel.</p>\n</FloatingPanel>`,
   },
   {
     id: "banner",
@@ -813,7 +824,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Icon", "Content", "Title", "Description", "Actions", "CloseTrigger"],
     summary:
       "Full-width system announcement strip with five semantic tones and dismissible action slot.",
-    usage: `<Banner.Root tone="success"><Banner.Content><Banner.Title>v2 Ready</Banner.Title></Banner.Content></Banner.Root>`,
+    usage: `<Banner tone="success" title="ForgeKit v1 Ready" description="Typed presets and prop-driven blocks." dismissible />`,
   },
   {
     id: "breadcrumb",
@@ -823,7 +834,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "List", "Item", "Link", "Separator", "CurrentPage"],
     summary: "Semantic navigation trail with aria-current page indicator and chevron separators.",
-    usage: `<Breadcrumb.Root aria-label="Breadcrumb"><Breadcrumb.List>...</Breadcrumb.List></Breadcrumb.Root>`,
+    usage: `<Breadcrumb\n  items={[\n    { label: "Docs", href: "#docs" },\n    { label: "Components", href: "#components" },\n    { label: "Breadcrumb" },\n  ]}\n/>`,
   },
   {
     id: "toc",
@@ -834,7 +845,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Nav", "Title", "List", "Item", "Link", "Indicator"],
     summary:
       "Active-heading Table of Contents navigator with depth indentation and focus indicator.",
-    usage: `<Toc.Root items={headings}><Toc.Nav><Toc.Title>On This Page</Toc.Title><Toc.List>...</Toc.List></Toc.Nav></Toc.Root>`,
+    usage: `<Toc\n  title="On This Page"\n  items={[\n    { value: "overview", label: "Overview", depth: 2 },\n    { value: "props", label: "Props API", depth: 2 },\n  ]}\n/>`,
   },
   {
     id: "stat",
@@ -845,7 +856,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Label", "ValueRow", "ValueText", "Unit", "HelpText", "Trend"],
     summary:
       "KPI metric tile with tabular numerals, semantic up/down trend badges, and unit labels.",
-    usage: `<Stat.Root><Stat.Label>Components</Stat.Label><Stat.ValueRow><Stat.ValueText>70</Stat.ValueText></Stat.ValueRow></Stat.Root>`,
+    usage: `<Stat label="Components" value="85" trend="+12%" trendDirection="up" helpText="Ark UI v5 + Panda v2" />`,
   },
   {
     id: "empty-state",
@@ -856,7 +867,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Icon", "Title", "Description", "Actions"],
     summary:
       "Structured empty-state container with dashed surface, icon frame, and primary/secondary actions.",
-    usage: `<EmptyState.Root size="md"><EmptyState.Title>No presets yet</EmptyState.Title><EmptyState.Actions>...</EmptyState.Actions></EmptyState.Root>`,
+    usage: `<EmptyState\n  title="No presets yet"\n  description="Create a semantic token preset to get started."\n  actions={<Button size="sm">Create Preset</Button>}\n/>`,
   },
   {
     id: "carousel",
@@ -877,7 +888,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Accessible slide deck with prev/next controls, expanding indicator pills, and keyboard traversal.",
-    usage: `<Carousel.Root slideCount={3}><Carousel.ItemGroup>...</Carousel.ItemGroup><Carousel.Control>...</Carousel.Control></Carousel.Root>`,
+    usage: `<Carousel\n  slides={[\n    { id: "1", content: <div>Zero-Runtime Extraction</div> },\n    { id: "2", content: <div>Zag.js State Machines</div> },\n  ]}\n/>`,
   },
   {
     id: "json-tree-view",
@@ -888,7 +899,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Tree"],
     summary:
       "Interactive collapsible JSON token inspector with semantic syntax coloring for primitives.",
-    usage: `<JsonTreeView.Root data={tokens} defaultExpandedDepth={2}><JsonTreeView.Tree /></JsonTreeView.Root>`,
+    usage: `<JsonTreeView data={{ preset: "forgekit", strict: true }} defaultExpandedDepth={2} />`,
   },
   {
     id: "download-trigger",
@@ -910,7 +921,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Indicator"],
     summary:
       "Animated binary state icon or content swapper with spring-in keyframes for theme and media toggles.",
-    usage: `<Swap.Root swap={active}><Swap.Indicator type="on">...</Swap.Indicator><Swap.Indicator type="off">...</Swap.Indicator></Swap.Root>`,
+    usage: `<Swap swap={isDark} onContent={<Moon size={16} />} offContent={<Sun size={16} />} />`,
   },
   {
     id: "status",
@@ -921,7 +932,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Dot", "Pulse", "Label"],
     summary:
       "Live presence and system health indicator dot with optional pulsing ring and semantic tones.",
-    usage: `<Status.Root tone="emerald"><Status.Dot><Status.Pulse /></Status.Dot><Status.Label>Operational</Status.Label></Status.Root>`,
+    usage: `<Status tone="emerald" pulse label="All Systems Operational" />`,
   },
   {
     id: "angle-slider",
@@ -941,7 +952,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Circular 0–360° rotational dial with degree markers and keyboard step control for gradient and transform tools.",
-    usage: `<AngleSlider.Root defaultValue={45}><AngleSlider.Control><AngleSlider.Thumb /></AngleSlider.Control><AngleSlider.ValueText /></AngleSlider.Root>`,
+    usage: `<AngleSlider label="Gradient Angle" defaultValue={45} onValueChange={setAngle} />`,
   },
   {
     id: "date-input",
@@ -952,7 +963,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Label", "Control", "SegmentGroup", "Segment", "Context", "HiddenInput"],
     summary:
       "Accessible keyboard-segmented date input with individual month, day, and year spinbuttons.",
-    usage: `<DateInput.Root><DateInput.Control><DateInput.SegmentGroup>...</DateInput.SegmentGroup></DateInput.Control></DateInput.Root>`,
+    usage: `<DateInput label="Release Freeze Date" locale="en-US" />`,
   },
   {
     id: "signature-pad",
@@ -963,7 +974,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Label", "Control", "Segment", "Guide", "ClearTrigger", "HiddenInput"],
     summary:
       "Pointer and touch freehand SVG signature canvas with baseline guide and one-click clear control.",
-    usage: `<SignaturePad.Root><SignaturePad.Control><SignaturePad.Segment /><SignaturePad.Guide /><SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger></SignaturePad.Control></SignaturePad.Root>`,
+    usage: `<SignaturePad label="Design Sign-Off" onDrawEnd={setPaths} />`,
   },
   {
     id: "image-cropper",
@@ -974,7 +985,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Viewport", "Image", "Selection", "Grid", "Handle", "Context"],
     summary:
       "Interactive crop region editor with rule-of-thirds overlay and 8-direction resize handles.",
-    usage: `<ImageCropper.Root><ImageCropper.Viewport><ImageCropper.Image src="..." /><ImageCropper.Selection>...</ImageCropper.Selection></ImageCropper.Viewport></ImageCropper.Root>`,
+    usage: `<ImageCropper src="/cover.png" alt="Cover asset" aspectRatio={16 / 9} />`,
   },
   {
     id: "tour",
@@ -1000,7 +1011,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Guided multi-step product walkthrough with target spotlighting, progress counter, and step actions.",
-    usage: `<Tour.Root tour={tour}><Tour.Backdrop /><Tour.Spotlight /><Tour.Positioner><Tour.Content>...</Tour.Content></Tour.Positioner></Tour.Root>`,
+    usage: `const tour = useTour({ steps })\n<Tour tour={tour} />`,
   },
   {
     id: "sheet",
@@ -1024,7 +1035,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Animated bottom action sheet with grab handle, focus trap, and slide-up entrance keyframes.",
-    usage: `<Sheet.Root><Sheet.Trigger>Open Sheet</Sheet.Trigger><Sheet.Backdrop /><Sheet.Positioner><Sheet.Content><Sheet.Handle />...</Sheet.Content></Sheet.Positioner></Sheet.Root>`,
+    usage: `<Sheet trigger="Open Sheet" title="Quick Filters">\n  <p>Filter components by category or engine.</p>\n</Sheet>`,
   },
   {
     id: "action-bar",
@@ -1035,7 +1046,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "SelectionBadge", "Separator", "Actions", "CloseTrigger"],
     summary:
       "Floating bulk-selection command toolbar displaying selected item counts and contextual batch actions.",
-    usage: `<ActionBar.Root role="toolbar"><ActionBar.SelectionBadge>3 selected</ActionBar.SelectionBadge><ActionBar.Actions>...</ActionBar.Actions></ActionBar.Root>`,
+    usage: `<ActionBar\n  selectionText="3 selected"\n  actions={<Button size="sm" variant="danger">Delete</Button>}\n  onClose={clearSelection}\n/>`,
   },
   {
     id: "sidebar-nav",
@@ -1046,7 +1057,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Group", "GroupLabel", "List", "Item", "Link", "Badge"],
     summary:
       "Grouped application navigation rail with uppercase section headings, active aria-current rail indicator, and count badges.",
-    usage: `<SidebarNav.Root><SidebarNav.Group><SidebarNav.GroupLabel>Studio</SidebarNav.GroupLabel><SidebarNav.List>...</SidebarNav.List></SidebarNav.Group></SidebarNav.Root>`,
+    usage: `<SidebarNav\n  activeValue="overview"\n  groups={[\n    {\n      label: "Workspace",\n      items: [\n        { value: "overview", label: "Overview" },\n        { value: "tokens", label: "Tokens", badge: "48" },\n      ],\n    },\n  ]}\n/>`,
   },
   {
     id: "timer",
@@ -1057,7 +1068,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Area", "Item", "Separator", "Control", "ActionTrigger", "Context"],
     summary:
       "Tabular-numeral stopwatch and countdown timer with start, pause, resume, and reset state actions.",
-    usage: `<Timer.Root countdown startMs={60000}><Timer.Area><Timer.Item type="minutes" /><Timer.Separator>:</Timer.Separator><Timer.Item type="seconds" /></Timer.Area></Timer.Root>`,
+    usage: `<Timer countdown startMs={90_000} showControls />`,
   },
   {
     id: "marquee",
@@ -1068,7 +1079,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     parts: ["Root", "Viewport", "Content", "Item", "Edge", "Context"],
     summary:
       "Continuous horizontal ticker strip with feathered edge masks and pause-on-hover state control.",
-    usage: `<Marquee.Root pauseOnInteraction><Marquee.Edge side="start" /><Marquee.Viewport><Marquee.Content>...</Marquee.Content></Marquee.Viewport><Marquee.Edge side="end" /></Marquee.Root>`,
+    usage: `<Marquee items={["bg.canvas", "bg.panel", "fg.strong", "accent.default"]} pauseOnInteraction />`,
   },
   {
     id: "timeline",
@@ -1089,6 +1100,6 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     ],
     summary:
       "Chronological release and audit-log activity feed with semantic status indicators and auto-terminating rail connectors.",
-    usage: `<Timeline.Root><Timeline.Item><Timeline.Connector><Timeline.Indicator /><Timeline.Line /></Timeline.Connector><Timeline.Content>...</Timeline.Content></Timeline.Item></Timeline.Root>`,
+    usage: `<Timeline\n  items={[\n    { title: "Published forgekit-ui", description: "Typed Panda v2 preset", meta: "2m ago", tone: "emerald" },\n  ]}\n/>`,
   },
-];
+]

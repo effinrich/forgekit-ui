@@ -1,7 +1,9 @@
-import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible";
-import { sva } from "styled-system/css";
-import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx";
-import type { NoInlineStyle } from "../no-inline-style";
+import type { ReactNode } from "react"
+import { Collapsible as ArkCollapsible } from "@ark-ui/react/collapsible"
+import { ChevronDown } from "lucide-react"
+import { css, sva } from "styled-system/css"
+import { createSlotRecipeContext, type ComponentProps } from "styled-system/jsx"
+import type { NoInlineStyle } from "../no-inline-style"
 
 export const collapsibleRecipe = sva({
   slots: ["root", "trigger", "indicator", "content"],
@@ -60,20 +62,67 @@ export const collapsibleRecipe = sva({
       "&[hidden]": { display: "none" },
     },
   },
-});
+})
 
-const { withProvider, withContext } = createSlotRecipeContext(collapsibleRecipe);
+const iconSm = css({ w: "3.5", h: "3.5" })
 
-const Root = withProvider(ArkCollapsible.Root, "root");
-const Trigger = withContext(ArkCollapsible.Trigger, "trigger");
-const Indicator = withContext(ArkCollapsible.Indicator, "indicator");
-const Content = withContext(ArkCollapsible.Content, "content");
+const { withProvider, withContext } = createSlotRecipeContext(collapsibleRecipe)
 
-export type CollapsibleRootProps = NoInlineStyle<ComponentProps<typeof Root>>;
+const Root = withProvider(ArkCollapsible.Root, "root")
+const Trigger = withContext(ArkCollapsible.Trigger, "trigger")
+const Indicator = withContext(ArkCollapsible.Indicator, "indicator")
+const Content = withContext(ArkCollapsible.Content, "content")
 
-export const Collapsible = {
+export type CollapsibleRootProps = NoInlineStyle<ComponentProps<typeof Root>>
+
+export interface CollapsibleProps {
+  /** Header button label or node that toggles the collapsible panel. */
+  trigger: ReactNode
+  /** Collapsible panel body content. */
+  children: ReactNode
+  /** Controlled expanded state. */
+  open?: boolean
+  /** Uncontrolled initial expanded state. */
+  defaultOpen?: boolean
+  /** Called whenever expanded state toggles. */
+  onOpenChange?: (open: boolean) => void
+  /** Disables expanding/collapsing. */
+  disabled?: boolean
+  /** Additional Panda CSS class name. */
+  className?: string
+}
+
+function CollapsibleBase({
+  trigger,
+  children,
+  open,
+  defaultOpen,
+  onOpenChange,
+  disabled,
+  className,
+}: CollapsibleProps) {
+  return (
+    <Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange ? (details) => onOpenChange(details.open) : undefined}
+      disabled={disabled}
+      className={className}
+    >
+      <Trigger>
+        <span>{trigger}</span>
+        <Indicator>
+          <ChevronDown className={iconSm} aria-hidden="true" />
+        </Indicator>
+      </Trigger>
+      <Content>{children}</Content>
+    </Root>
+  )
+}
+
+export const Collapsible = Object.assign(CollapsibleBase, {
   Root,
   Trigger,
   Indicator,
   Content,
-};
+})

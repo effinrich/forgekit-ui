@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from "lucide-react";
-import { css } from "styled-system/css";
+import { useState, type ReactNode } from "react"
+import { Check, CheckCircle2, Compass, GripHorizontal, Sparkles, X } from "lucide-react"
+import { css } from "styled-system/css"
 import {
   Alert,
   AlertDialog,
@@ -22,23 +22,23 @@ import {
   createToaster,
   useTour,
   type TourStepDetails,
-} from "../../ui";
+} from "../../ui"
 
-const previewToaster = createToaster({ placement: "bottom-end", overlap: true, gap: 12 });
+const previewToaster = createToaster({ placement: "bottom-end", overlap: true, gap: 12 })
 
-const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" });
-const colStack = css({ display: "flex", flexDirection: "column", gap: "2", w: "full", maxW: "md" });
-const outputStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" });
-const hoverTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" });
-const hoverBody = css({ mt: "1", fontSize: "xs", color: "fg.muted" });
-const iconSm = css({ h: "3.5", w: "3.5" });
-const iconMd = css({ h: "4", w: "4" });
+const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" })
+const colStack = css({ display: "flex", flexDirection: "column", gap: "2", w: "full", maxW: "md" })
+const outputStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
+const hoverTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" })
+const hoverBody = css({ mt: "1", fontSize: "xs", color: "fg.muted" })
+const iconSm = css({ h: "3.5", w: "3.5" })
+const iconMd = css({ h: "4", w: "4" })
 
 const paletteActions = [
   { id: "theme", label: "Toggle Obsidian / Light Theme", group: "Theme", shortcut: "T" },
   { id: "tokens", label: "Inspect Semantic Tokens", group: "Docs", shortcut: "G T" },
   { id: "mcp", label: "Open AI & MCP Hub", group: "AI", shortcut: "G M" },
-];
+]
 
 const tourSteps: TourStepDetails[] = [
   {
@@ -58,10 +58,10 @@ const tourSteps: TourStepDetails[] = [
       { label: "Done", action: "dismiss" },
     ],
   },
-];
+]
 
 function MenuPreview() {
-  const [selected, setSelected] = useState("None");
+  const [selected, setSelected] = useState("None")
   return (
     <div className={colStack}>
       <Menu.Root onSelect={(details) => setSelected(details.value)}>
@@ -77,21 +77,21 @@ function MenuPreview() {
       </Menu.Root>
       <output className={outputStyle}>Selected: {selected}</output>
     </div>
-  );
+  )
 }
 
 function CommandPalettePreview() {
-  const [last, setLast] = useState("None");
+  const [last, setLast] = useState("None")
   return (
     <div className={colStack}>
       <CommandPalette actions={paletteActions} onSelectAction={(a) => setLast(a.label)} />
       <output className={outputStyle}>Last command: {last}</output>
     </div>
-  );
+  )
 }
 
 function ContextMenuPreview() {
-  const [grid, setGrid] = useState(true);
+  const [grid, setGrid] = useState(true)
   return (
     <div className={colStack}>
       <ContextMenu.Root>
@@ -116,11 +116,11 @@ function ContextMenuPreview() {
         </ContextMenu.Positioner>
       </ContextMenu.Root>
     </div>
-  );
+  )
 }
 
 function TourPreview() {
-  const tour = useTour({ steps: tourSteps });
+  const tour = useTour({ steps: tourSteps })
   return (
     <div>
       <Button variant="solid" size="sm" onClick={() => tour.start()}>
@@ -156,7 +156,7 @@ function TourPreview() {
         </Tour.Positioner>
       </Tour.Root>
     </div>
-  );
+  )
 }
 
 export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
@@ -372,4 +372,4 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
       </Sheet.Positioner>
     </Sheet.Root>
   ),
-};
+}
