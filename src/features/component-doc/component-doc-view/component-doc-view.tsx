@@ -135,7 +135,7 @@ export function ComponentDocView({ componentId, onNavigate }: ComponentDocViewPr
   const item = COMPONENT_REGISTRY.find((entry) => entry.id === componentId) ?? COMPONENT_REGISTRY[0]
   const category = CATALOG_CATEGORIES.find((cat) => cat.id === item.category)
   const propsList = COMPONENT_PROPS_MAP[item.id] ?? []
-  const isCallable = Boolean(COMPONENT_CALLABLE_MAP[item.id])
+  const isCallable = COMPONENT_CALLABLE_MAP[item.id]
   const anatomyRows = getComponentAnatomyRows(item)
   const a11yNotes = getComponentA11yNotes(item)
   const { prev, next } = getAdjacentComponents(item.id)

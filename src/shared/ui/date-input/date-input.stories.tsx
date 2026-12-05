@@ -37,16 +37,16 @@ export const SegmentedKeyboardDateInput: Story = {
     await userEvent.click(monthSpin)
     await userEvent.keyboard("{ArrowUp}")
     let firstMonth = 0
-    await waitFor(() => {
+    await waitFor(async () => {
       const val = Number(monthSpin.getAttribute("aria-valuenow"))
-      expect(val).toBeGreaterThanOrEqual(1)
-      expect(val).toBeLessThanOrEqual(12)
+      await expect(val).toBeGreaterThanOrEqual(1)
+      await expect(val).toBeLessThanOrEqual(12)
       firstMonth = val
     })
     const expectedNext = String((firstMonth % 12) + 1)
     await userEvent.keyboard("{ArrowUp}")
-    await waitFor(() => {
-      expect(monthSpin).toHaveAttribute("aria-valuenow", expectedNext)
+    await waitFor(async () => {
+      await expect(monthSpin).toHaveAttribute("aria-valuenow", expectedNext)
     })
   },
 }

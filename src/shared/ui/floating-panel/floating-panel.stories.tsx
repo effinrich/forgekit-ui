@@ -48,12 +48,12 @@ export const DraggableInspectorPanel: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Open Token Inspector" }))
-    await waitFor(() => {
-      expect(canvas.getByText(/Inspect live CSS custom properties/i)).toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.getByText(/Inspect live CSS custom properties/i)).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Close panel" }))
-    await waitFor(() => {
-      expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible()
     })
   },
 }

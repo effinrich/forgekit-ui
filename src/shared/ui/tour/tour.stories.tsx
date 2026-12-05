@@ -75,16 +75,16 @@ export const GuidedWalkthroughTour: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Start Studio Tour" }))
-    await waitFor(() => {
-      expect(canvas.getByText("Welcome to ForgeKit UI")).toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.getByText("Welcome to ForgeKit UI")).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Next" }))
-    await waitFor(() => {
-      expect(canvas.getByText("Ready to Ship")).toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.getByText("Ready to Ship")).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Done" }))
-    await waitFor(() => {
-      expect(canvas.queryByText("Ready to Ship")).not.toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.queryByText("Ready to Ship")).not.toBeVisible()
     })
   },
 }

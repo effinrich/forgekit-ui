@@ -34,9 +34,9 @@ export const ToggleDisclosurePanel: Story = {
     const trigger = canvas.getByRole("button", { name: "Static CSS Extraction Details" })
     await expect(trigger).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(trigger)
-    await waitFor(() => {
-      expect(trigger).toHaveAttribute("aria-expanded", "true")
-      expect(canvas.getByText(/Panda CSS v2 scans recipes at build time/i)).toBeVisible()
+    await waitFor(async () => {
+      await expect(trigger).toHaveAttribute("aria-expanded", "true")
+      await expect(canvas.getByText(/Panda CSS v2 scans recipes at build time/i)).toBeVisible()
     })
   },
 }

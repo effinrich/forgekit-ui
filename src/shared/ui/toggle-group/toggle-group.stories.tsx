@@ -30,8 +30,8 @@ export const ToggleAlignmentOptions: Story = {
     const canvas = within(canvasElement)
     const centerBtn = canvas.getByRole("radio", { name: "Align center" })
     await userEvent.click(centerBtn)
-    await waitFor(() => {
-      expect(centerBtn).toHaveAttribute("aria-checked", "true")
+    await waitFor(async () => {
+      await expect(centerBtn).toHaveAttribute("aria-checked", "true")
     })
   },
 }

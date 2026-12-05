@@ -12,7 +12,7 @@ export function useThemeBuilderStyleSheet(config: ThemeBuilderConfig, active: bo
       if (existing) {
         existing.remove()
       }
-      return
+      return undefined
     }
 
     const styleEl =

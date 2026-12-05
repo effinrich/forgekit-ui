@@ -40,8 +40,8 @@ export const SearchInsidePopoverMenu: Story = {
     const option = await canvas.findByRole("option", { name: /Panda CSS v2/i })
     await userEvent.click(option)
 
-    await waitFor(() => {
-      expect(trigger).toHaveTextContent("Panda CSS v2")
+    await waitFor(async () => {
+      await expect(trigger).toHaveTextContent("Panda CSS v2")
     })
   },
 }

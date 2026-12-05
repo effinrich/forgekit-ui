@@ -46,14 +46,14 @@ export const UploadAndRemoveFile: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvasElement.querySelector('input[type="file"]')
-    expect(input).not.toBeNull()
+    await expect(input).not.toBeNull()
     if (!(input instanceof HTMLInputElement)) return
     const file = new File(['{"tokens":{}}'], "obsidian-tokens.json", {
       type: "application/json",
     })
     await userEvent.upload(input, file)
-    await waitFor(() => {
-      expect(canvas.getByText("obsidian-tokens.json")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("obsidian-tokens.json")).toBeInTheDocument()
     })
   },
 }

@@ -47,12 +47,12 @@ export const ConfirmDestructiveAction: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Delete Preset" }))
     const alertDialog = await canvas.findByRole("alertdialog")
-    await waitFor(() => {
-      expect(alertDialog).toBeVisible()
+    await waitFor(async () => {
+      await expect(alertDialog).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Confirm Delete" }))
-    await waitFor(() => {
-      expect(canvas.getByText("Status: Deleted")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("Status: Deleted")).toBeInTheDocument()
     })
   },
 }

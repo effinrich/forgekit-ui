@@ -305,8 +305,8 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
             <SegmentGroup.Root
               value={config.radius}
               onValueChange={(details) => {
-                if (details.value) {
-                  updateRadius(details.value as RadiusScaleId)
+                if (details.value && isRadiusScaleId(details.value)) {
+                  updateRadius(details.value)
                 }
               }}
             >
@@ -347,7 +347,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
             <Switch.Root
               checked={config.applyGlobally}
               onCheckedChange={(details) =>
-                onChange({ ...config, applyGlobally: Boolean(details.checked) })
+                onChange({ ...config, applyGlobally: details.checked })
               }
             >
               <Switch.Control>

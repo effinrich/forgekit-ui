@@ -30,7 +30,7 @@ function ContextMenuDemo() {
             <ContextMenu.CheckboxItem
               value="show-grid"
               checked={checked}
-              onCheckedChange={(next) => setChecked(Boolean(next))}
+              onCheckedChange={(next) => setChecked(next)}
             >
               <ContextMenu.ItemText>Show Hairline Grid</ContextMenu.ItemText>
               <ContextMenu.ItemIndicator>
@@ -52,11 +52,11 @@ export const RightClickAndSelectItem: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const area = canvas.getByText("Right-click this canvas")
-    fireEvent.contextMenu(area)
+    await fireEvent.contextMenu(area)
     const item = await canvas.findByRole("menuitem", { name: "Copy Token Path" })
     await userEvent.click(item)
-    await waitFor(() => {
-      expect(canvas.getByText("Action: copy-token")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("Action: copy-token")).toBeInTheDocument()
     })
   },
 }

@@ -74,6 +74,10 @@ export function isTopNavActive(itemId: TopNavItem["id"], route: DocsRoute): bool
       return route.kind === "ai-mcp"
     case "community":
       return route.kind === "community"
+    default: {
+      const exhaustiveCheck: never = itemId
+      return exhaustiveCheck
+    }
   }
 }
 
@@ -136,5 +140,9 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
     case "tokens":
     case "architecture":
       return []
+    default: {
+      const exhaustiveCheck: never = route
+      return exhaustiveCheck
+    }
   }
 }

@@ -115,7 +115,7 @@ function SwitchBase({
       checked={checked}
       defaultChecked={defaultChecked}
       onCheckedChange={
-        onCheckedChange ? (details) => onCheckedChange(Boolean(details.checked)) : undefined
+        onCheckedChange ? (details) => onCheckedChange(details.checked satisfies boolean) : undefined
       }
       disabled={disabled}
       invalid={invalid}

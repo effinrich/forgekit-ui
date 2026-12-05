@@ -23,25 +23,25 @@ export const FilterInteractAndInspectSource: Story = {
     await expect(canvas.getByRole("heading", { name: "DashboardShell" })).toBeInTheDocument()
 
     const dashboardCard = canvas.getByRole("heading", { name: "DashboardShell" }).closest("article")
-    expect(dashboardCard).not.toBeNull()
+    await expect(dashboardCard).not.toBeNull()
     if (!dashboardCard) return
 
     await userEvent.click(within(dashboardCard).getByRole("button", { name: "Tablet" }))
-    await waitFor(() => {
+    await waitFor(async () => {
       const tabletFrame = dashboardCard.querySelector('[data-viewport="tablet"]')
-      expect(tabletFrame).not.toBeNull()
-      expect(Math.round(tabletFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(610)
-      expect(
+      await expect(tabletFrame).not.toBeNull()
+      await expect(Math.round(tabletFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(610)
+      await expect(
         within(dashboardCard).getByRole("button", { name: "Open shell navigation" }),
       ).toBeVisible()
     })
 
     await userEvent.click(within(dashboardCard).getByRole("button", { name: "Mobile" }))
-    await waitFor(() => {
+    await waitFor(async () => {
       const mobileFrame = dashboardCard.querySelector('[data-viewport="mobile"]')
-      expect(mobileFrame).not.toBeNull()
-      expect(Math.round(mobileFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(380)
-      expect(
+      await expect(mobileFrame).not.toBeNull()
+      await expect(Math.round(mobileFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(380)
+      await expect(
         within(dashboardCard).getByRole("button", { name: "Open shell navigation" }),
       ).toBeVisible()
     })
@@ -49,16 +49,16 @@ export const FilterInteractAndInspectSource: Story = {
     const masterDetailCard = canvas
       .getByRole("heading", { name: "MasterDetailWorkspace" })
       .closest("article")
-    expect(masterDetailCard).not.toBeNull()
+    await expect(masterDetailCard).not.toBeNull()
     if (!masterDetailCard) return
 
     await userEvent.click(within(masterDetailCard).getByRole("button", { name: "Mobile" }))
-    await waitFor(() => {
+    await waitFor(async () => {
       const splitterRoot = masterDetailCard.querySelector(
         '[data-scope="splitter"][data-part="root"]',
       )
-      expect(splitterRoot).not.toBeNull()
-      expect(getComputedStyle(splitterRoot!).flexDirection).toBe("column")
+      await expect(splitterRoot).not.toBeNull()
+      await expect(getComputedStyle(splitterRoot!).flexDirection).toBe("column")
     })
 
     const categoryTabs = canvas.getByRole("tablist", { name: /Block categories/i })
@@ -68,7 +68,7 @@ export const FilterInteractAndInspectSource: Story = {
     await expect(canvas.getByRole("heading", { name: "DataTableInspector" })).toBeInTheDocument()
 
     const pricingCard = canvas.getByRole("heading", { name: "PricingSection" }).closest("article")
-    expect(pricingCard).not.toBeNull()
+    await expect(pricingCard).not.toBeNull()
     if (!pricingCard) return
 
     await userEvent.click(within(pricingCard).getByRole("button", { name: "Mobile" }))
@@ -78,13 +78,13 @@ export const FilterInteractAndInspectSource: Story = {
     await expect(within(pricingCard).getByText(/Team Sync \(\$24\/mo/i)).toBeInTheDocument()
 
     await userEvent.click(within(pricingCard).getByRole("tab", { name: "Source Code" }))
-    await waitFor(() => {
-      expect(within(pricingCard).getByText(/export function PricingSection/i)).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(within(pricingCard).getByText(/export function PricingSection/i)).toBeInTheDocument()
     })
 
     await userEvent.click(within(categoryTabs).getByRole("tab", { name: /Flows & Settings/i }))
     const wizardCard = canvas.getByRole("heading", { name: "OnboardingWizard" }).closest("article")
-    expect(wizardCard).not.toBeNull()
+    await expect(wizardCard).not.toBeNull()
     if (!wizardCard) return
 
     await userEvent.click(within(wizardCard).getByRole("button", { name: "Continue" }))
@@ -95,16 +95,16 @@ export const FilterInteractAndInspectSource: Story = {
     await expect(canvas.getByRole("heading", { name: "AiAgentRunInspector" })).toBeInTheDocument()
 
     const chatCard = canvas.getByRole("heading", { name: "AiChatWorkspace" }).closest("article")
-    expect(chatCard).not.toBeNull()
+    await expect(chatCard).not.toBeNull()
     if (!chatCard) return
 
     const chatPreview = chatCard.querySelector<HTMLElement>("[data-viewport]")
-    expect(chatPreview).not.toBeNull()
+    await expect(chatPreview).not.toBeNull()
     if (!chatPreview) return
 
     await userEvent.click(within(chatPreview).getByRole("button", { name: /Reasoning trace/i }))
-    await waitFor(() => {
-      expect(within(chatPreview).getByText(/Queried forgekit:\/\/registry/i)).toBeVisible()
+    await waitFor(async () => {
+      await expect(within(chatPreview).getByText(/Queried forgekit:\/\/registry/i)).toBeVisible()
     })
 
     await userEvent.click(
@@ -112,9 +112,9 @@ export const FilterInteractAndInspectSource: Story = {
         name: /Map semantic tokens for an Alabaster Light alert card/i,
       }),
     )
-    await waitFor(() => {
-      expect(within(chatPreview).getByText(/4 turns/i)).toBeInTheDocument()
-      expect(within(chatPreview).getByText(/Bind alert surfaces to bg\.panel/i)).toBeVisible()
+    await waitFor(async () => {
+      await expect(within(chatPreview).getByText(/4 turns/i)).toBeInTheDocument()
+      await expect(within(chatPreview).getByText(/Bind alert surfaces to bg\.panel/i)).toBeVisible()
     })
 
     await userEvent.click(within(chatCard).getByRole("button", { name: "Mobile" }))
@@ -123,11 +123,11 @@ export const FilterInteractAndInspectSource: Story = {
     const inspectorCard = canvas
       .getByRole("heading", { name: "AiAgentRunInspector" })
       .closest("article")
-    expect(inspectorCard).not.toBeNull()
+    await expect(inspectorCard).not.toBeNull()
     if (!inspectorCard) return
 
     const inspectorPreview = inspectorCard.querySelector<HTMLElement>("[data-viewport]")
-    expect(inspectorPreview).not.toBeNull()
+    await expect(inspectorPreview).not.toBeNull()
     if (!inspectorPreview) return
 
     await userEvent.click(within(inspectorPreview).getByRole("tab", { name: /Flagged \(1\)/i }))

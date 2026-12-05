@@ -85,7 +85,7 @@ export function ThemePreviewCanvas({
               <Switch.Root
                 checked={config.includeLightTheme}
                 onCheckedChange={(details) =>
-                  onChange({ ...config, includeLightTheme: Boolean(details.checked) })
+                  onChange({ ...config, includeLightTheme: details.checked })
                 }
               >
                 <Switch.Control>

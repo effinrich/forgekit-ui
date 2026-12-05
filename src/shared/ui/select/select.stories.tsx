@@ -64,8 +64,8 @@ export const GroupedSelectMenu: Story = {
     await userEvent.click(trigger)
     const option = await canvas.findByRole("option", { name: "Panda CSS v2" })
     await userEvent.click(option)
-    await waitFor(() => {
-      expect(trigger).toHaveTextContent("Panda CSS v2")
+    await waitFor(async () => {
+      await expect(trigger).toHaveTextContent("Panda CSS v2")
     })
   },
 }

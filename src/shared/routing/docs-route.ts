@@ -10,6 +10,15 @@ const VALID_CATEGORIES = new Set<ComponentCategory>([
   "data-display",
 ])
 
+function isComponentCategory(value: string): value is ComponentCategory {
+  for (const category of VALID_CATEGORIES) {
+    if (category === value) {
+      return true
+    }
+  }
+  return false
+}
+
 export function parseDocsHash(rawHash: string): DocsRoute {
   const cleaned = rawHash.replace(/^#\/?/, "").trim()
   if (!cleaned || cleaned === "docs") {
@@ -50,8 +59,8 @@ export function parseDocsHash(rawHash: string): DocsRoute {
     return { kind: "overview" }
   }
   if (cleaned.startsWith("docs/components/category/")) {
-    const cat = cleaned.slice("docs/components/category/".length) as ComponentCategory
-    return VALID_CATEGORIES.has(cat) ? { kind: "overview", category: cat } : { kind: "overview" }
+    const cat = cleaned.slice("docs/components/category/".length)
+    return isComponentCategory(cat) ? { kind: "overview", category: cat } : { kind: "overview" }
   }
   if (cleaned.startsWith("docs/components/")) {
     const id = cleaned.slice("docs/components/".length)
@@ -86,5 +95,9 @@ export function serializeDocsRoute(route: DocsRoute): string {
       return "#/ai-mcp"
     case "community":
       return "#/community"
+    default: {
+      const exhaustiveCheck: never = route
+      return exhaustiveCheck
+    }
   }
 }

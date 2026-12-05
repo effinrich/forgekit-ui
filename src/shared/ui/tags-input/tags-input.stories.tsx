@@ -45,8 +45,8 @@ export const AddAndRemoveTags: Story = {
     const canvas = within(canvasElement)
     const input = canvas.getByPlaceholderText("Add tag...")
     await userEvent.type(input, "oxlint{Enter}")
-    await waitFor(() => {
-      expect(canvas.getByText("oxlint")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("oxlint")).toBeInTheDocument()
     })
   },
 }

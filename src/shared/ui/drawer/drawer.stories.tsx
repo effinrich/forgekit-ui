@@ -48,8 +48,8 @@ export const AnimatedRightDrawer: Story = {
     await expect(dialog).toBeVisible()
     await expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInRight")
     await userEvent.click(canvas.getByRole("button", { name: "Close drawer" }))
-    await waitFor(() => {
-      expect(dialog).not.toBeVisible()
+    await waitFor(async () => {
+      await expect(dialog).not.toBeVisible()
     })
   },
 }

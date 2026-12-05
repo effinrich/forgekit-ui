@@ -43,8 +43,8 @@ export const AnimatedIconSwap: Story = {
     const canvas = within(canvasElement)
     const btn = canvas.getByRole("button", { name: "Obsidian Dark" })
     await userEvent.click(btn)
-    await waitFor(() => {
-      expect(canvas.getByRole("button", { name: "Alabaster Light" })).toHaveAttribute(
+    await waitFor(async () => {
+      await expect(canvas.getByRole("button", { name: "Alabaster Light" })).toHaveAttribute(
         "aria-pressed",
         "true",
       )

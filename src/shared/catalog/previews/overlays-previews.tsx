@@ -105,7 +105,7 @@ function ContextMenuPreview() {
             <ContextMenu.CheckboxItem
               value="grid"
               checked={grid}
-              onCheckedChange={(next) => setGrid(Boolean(next))}
+              onCheckedChange={(next) => setGrid(next)}
             >
               <ContextMenu.ItemText>Show Hairline Grid</ContextMenu.ItemText>
               <ContextMenu.ItemIndicator>
