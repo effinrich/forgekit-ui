@@ -12,3 +12,7 @@ marketing/drafts/
 .vercel
 Python/
 loopany/**
+/.agents/skills/idea-evaluation
+/.agents/skills/idea-market-check
+/.agents/skills/idea-redteam
+/.agents/skills/idea-to-plan
