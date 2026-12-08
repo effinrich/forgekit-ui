@@ -49,6 +49,12 @@ const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" })
 const betweenRow = css({ display: "flex", alignItems: "center", justifyContent: "space-between" })
 const iconXs = css({ h: "3", w: "3" })
 const iconMd = css({ h: "4", w: "4" })
+const previewSectionTitle = css({
+  fontFamily: "heading",
+  fontSize: "sm",
+  fontWeight: "600",
+  color: "fg.strong",
+})
 
 export function ThemePreviewCanvas({
   config,
@@ -64,7 +70,7 @@ export function ThemePreviewCanvas({
       <div className={topGrid}>
         <Card.Root variant="outline">
           <Card.Header>
-            <Card.Title>Workspace Preferences</Card.Title>
+            <h2 className={previewSectionTitle}>Workspace Preferences</h2>
             <Card.Description>
               Controls exported preset metadata while previewing live tokens, radii, and typography.
             </Card.Description>
