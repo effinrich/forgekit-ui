@@ -7,6 +7,8 @@ import { useCallback, useMemo, useState } from "react"
 import { Menu, Moon, Sun, X } from "lucide-react"
 import { css } from "styled-system/css"
 import { AiMcpView } from "../features/ai-mcp/ai-mcp-view/ai-mcp-view"
+import { ApiDocsView } from "../features/api-docs/api-docs-view/api-docs-view"
+import { ApiKeysView } from "../features/api-keys/api-keys-view/api-keys-view"
 import { ArchitectureView } from "../features/architecture/architecture-view/architecture-view"
 import { BlocksView } from "../features/blocks/blocks-view/blocks-view"
 import { CatalogView } from "../features/catalog/catalog-view/catalog-view"
@@ -14,6 +16,7 @@ import { CommunityView } from "../features/community/community-view/community-vi
 import { ComponentDocView } from "../features/component-doc/component-doc-view/component-doc-view"
 import { DocsHomeView } from "../features/docs-home/docs-home-view/docs-home-view"
 import { GettingStartedView } from "../features/docs-home/getting-started-view/getting-started-view"
+import { PricingView } from "../features/pricing/pricing-view/pricing-view"
 import { ThemeBuilderView } from "../features/theme-builder/theme-builder-view/theme-builder-view"
 import { TokensView } from "../features/tokens/tokens-view/tokens-view"
 import { BLOCK_REGISTRY } from "../shared/blocks/block-registry"
@@ -511,6 +514,9 @@ export default function App() {
             )}
             {route.kind === "ai-mcp" && <AiMcpView />}
             {route.kind === "community" && <CommunityView />}
+            {route.kind === "pricing" && <PricingView onNavigate={handleNavigate} />}
+            {route.kind === "docs-api" && <ApiDocsView onNavigate={handleNavigate} />}
+            {route.kind === "keys" && <ApiKeysView onNavigate={handleNavigate} />}
           </div>
         </main>
 

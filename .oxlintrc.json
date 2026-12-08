@@ -37,6 +37,7 @@
     "storybook-static",
     "styled-system",
     "node_modules",
-    "scripts"
+    "scripts",
+    "**/Python"
   ]
 }

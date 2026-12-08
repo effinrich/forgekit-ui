@@ -9,3 +9,6 @@ coverage/
 .env*
 !.env.example
 marketing/drafts/
+.vercel
+Python/
+loopany/**

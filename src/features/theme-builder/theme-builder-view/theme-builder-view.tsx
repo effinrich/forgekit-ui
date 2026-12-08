@@ -31,6 +31,10 @@ import {
 } from "../../../shared/ui"
 import { ThemePreviewCanvas } from "./partials/theme-preview-canvas"
 
+function isRadiusScaleId(value: string): value is RadiusScaleId {
+  return value === "none" || value === "sm" || value === "md" || value === "lg"
+}
+
 interface ThemeBuilderViewProps {
   config: ThemeBuilderConfig
   onChange: (next: ThemeBuilderConfig) => void

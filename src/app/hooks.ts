@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react"
 import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks"
-import { parseDocsHash, serializeDocsRoute } from "../shared/routing/docs-route"
+import {
+  normalizePathname,
+  pathnameForDocsRoute,
+  publicPathHashSync,
+  resolveLocationRoute,
+  serializeDocsRoute,
+} from "../shared/routing/docs-route"
 import { DEFAULT_THEME_CONFIG } from "../shared/theme/theme-presets"
 import type {
   AccentPresetId,
@@ -83,9 +89,7 @@ function loadInitialThemeConfig(): ThemeBuilderConfig {
       return DEFAULT_THEME_CONFIG
     }
     return {
-      neutral: isNeutralPresetId(parsed.neutral)
-        ? parsed.neutral
-        : DEFAULT_THEME_CONFIG.neutral,
+      neutral: isNeutralPresetId(parsed.neutral) ? parsed.neutral : DEFAULT_THEME_CONFIG.neutral,
       accent: isAccentPresetId(parsed.accent) ? parsed.accent : DEFAULT_THEME_CONFIG.accent,
       customAccentHex:
         typeof parsed.customAccentHex === "string"
@@ -133,21 +137,43 @@ export function useThemeBuilderConfig(isThemeBuilderRoute: boolean) {
   return { config, setConfig }
 }
 
+function writePublicPathHash(): void {
+  const nextUrl = publicPathHashSync(window.location)
+  if (!nextUrl) {
+    return
+  }
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
+  if (current !== nextUrl) {
+    window.history.replaceState(window.history.state, "", nextUrl)
+  }
+}
+
 export function useDocsRoute() {
-  const [route, setRoute] = useState<DocsRoute>(() => parseDocsHash(window.location.hash))
+  const [route, setRoute] = useState<DocsRoute>(() => resolveLocationRoute(window.location))
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setRoute(parseDocsHash(window.location.hash))
+    writePublicPathHash()
+    const applyLocation = () => {
+      writePublicPathHash()
+      setRoute(resolveLocationRoute(window.location))
     }
-    window.addEventListener("hashchange", handleHashChange)
-    return () => window.removeEventListener("hashchange", handleHashChange)
+    window.addEventListener("hashchange", applyLocation)
+    window.addEventListener("popstate", applyLocation)
+    return () => {
+      window.removeEventListener("hashchange", applyLocation)
+      window.removeEventListener("popstate", applyLocation)
+    }
   }, [])
 
   const navigate = useCallback((next: DocsRoute) => {
     const nextHash = serializeDocsRoute(next)
+    const nextPath = pathnameForDocsRoute(next)
+    const currentPath = normalizePathname(window.location.pathname)
     setRoute(next)
-    if (window.location.hash !== nextHash) {
+    if (currentPath !== nextPath) {
+      const search = next.kind === "keys" && currentPath === "/keys" ? window.location.search : ""
+      window.history.pushState(window.history.state, "", `${nextPath}${search}${nextHash}`)
+    } else if (window.location.hash !== nextHash) {
       window.location.hash = nextHash
     }
     window.scrollTo({ top: 0 })

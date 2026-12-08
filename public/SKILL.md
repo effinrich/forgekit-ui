@@ -97,3 +97,35 @@ Run `npm run mcp` (stdio) to query live repository state:
 - `validate_snippet`: Lint generated TSX for zero-inline-styles, semantic tokens, and valid `forgekit-ui` imports.
 
 MCP Resources: `forgekit://registry`, `forgekit://skill`, `forgekit://llms`, `forgekit://tokens`.
+
+## Keyed HTTP API
+
+Use this when you cannot run the local stdio MCP server. It exposes the same catalog (components, blocks, tokens, snippet validation) plus account and key provisioning.
+
+- Base URL: `https://ui.forgekit.cloud/api/v1`
+- Header: `Authorization: Bearer fk_live_…` or `X-Api-Key: fk_live_…`
+- Probe: `GET /api/v1/account` returns **200** `{ "plan": "free", "email" }` for a valid key and **401** for a missing or invalid key.
+- Get a key: open https://ui.forgekit.cloud/keys (`#/keys`), `POST /api/v1/keys/request` with `{ "email" }`, then open the magic link (`GET /api/v1/keys/claim?token=…`). The key is shown once.
+- Contract: https://ui.forgekit.cloud/api/v1/openapi.json (no auth). Docs: https://ui.forgekit.cloud/docs/api (`#/docs/api`). Pricing: https://ui.forgekit.cloud/pricing (`#/pricing`, free and rate-limited).
+- Free limit is about 1,000 calls per day per key. **429** means the key is over that limit.
+- Contact: rich@forgekit.cloud
+
+| Method | Path | Auth | Input |
+| --- | --- | --- | --- |
+| GET | `/api/v1/account` | Bearer | — |
+| POST | `/api/v1/keys/request` | none | `{ "email" }` |
+| GET | `/api/v1/keys/claim` | `token` query | one-time reveal |
+| GET | `/api/v1/components` | Bearer | `category`, `recipeType` |
+| GET | `/api/v1/components/search` | Bearer | `q` |
+| GET | `/api/v1/components/{id}` | Bearer | — |
+| GET | `/api/v1/blocks` | Bearer | — |
+| GET | `/api/v1/blocks/{id}` | Bearer | — |
+| GET | `/api/v1/tokens` | Bearer | — |
+| POST | `/api/v1/validate` | Bearer | `{ "code" }` |
+| GET | `/api/v1/openapi.json` | none | — |
+
+```bash
+curl -s https://ui.forgekit.cloud/api/v1/account -H "Authorization: Bearer fk_live_…"
+```
+
+`/components`, `/components/search`, `/components/{id}`, `/blocks`, `/blocks/{id}`, `/tokens`, and `/validate` match MCP tools `list_components`, `search_components`, `get_component`, `list_blocks`, `get_block`, `get_tokens`, and `validate_snippet`.

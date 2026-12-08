@@ -533,6 +533,9 @@ function buildLlmsTxt(): string {
 - Structured Component & Block Registry: /registry.json (\`forgekit-ui/registry.json\`)
 - Full API & Token Reference: /llms-full.txt (\`forgekit-ui/llms-full.txt\`)
 - Agent Skill Definition: /SKILL.md (\`forgekit-ui/SKILL.md\`)
+- Keyed HTTP API: https://ui.forgekit.cloud/api/v1 (OpenAPI: https://ui.forgekit.cloud/api/v1/openapi.json)
+- API docs: https://ui.forgekit.cloud/docs/api (\`#/docs/api\`)
+- Pricing: https://ui.forgekit.cloud/pricing (\`#/pricing\`)
 - Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
 - Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
 
@@ -548,6 +551,24 @@ function buildLlmsTxt(): string {
 - ForgeKit UI MCP (local stdio, 7 tools + 4 resources): \`npx tsx scripts/mcp-server.ts\` (or \`npm run mcp\`)
 - Ark UI MCP (upstream): \`npx -y @ark-ui/mcp\`
 - Panda CSS MCP (upstream): \`npx -y @pandacss/mcp\`
+
+## Keyed HTTP API
+
+Free HTTP API at https://ui.forgekit.cloud/api/v1. Same catalog as the local MCP server. Send \`Authorization: Bearer fk_live_…\` or \`X-Api-Key\`. About 1,000 calls per day per key; over the limit returns 429. Contact: rich@forgekit.cloud
+
+- \`GET /api/v1/account\` (auth): probe. **200** \`{ "plan": "free", "email" }\` when the key is valid, **401** when it is not.
+- \`POST /api/v1/keys/request\` (no auth): body \`{ "email" }\` sends a magic link. Start at https://ui.forgekit.cloud/keys (\`#/keys\`).
+- \`GET /api/v1/keys/claim?token=\` (claim token): creates the key and reveals it once (HTML or JSON).
+- \`GET /api/v1/components\` (auth): list. Query \`category\`, \`recipeType\`.
+- \`GET /api/v1/components/search\` (auth): query \`q\`.
+- \`GET /api/v1/components/{id}\` (auth): component detail.
+- \`GET /api/v1/blocks\` (auth): list page blocks.
+- \`GET /api/v1/blocks/{id}\` (auth): block detail.
+- \`GET /api/v1/tokens\` (auth): semantic tokens.
+- \`POST /api/v1/validate\` (auth): body \`{ "code" }\`.
+- \`GET /api/v1/openapi.json\` (no auth): OpenAPI contract.
+- Pricing: https://ui.forgekit.cloud/pricing (\`#/pricing\`). Docs: https://ui.forgekit.cloud/docs/api (\`#/docs/api\`).
+- \`/registry.json\`, \`/llms.txt\`, \`/SKILL.md\`, and \`/llms-full.txt\` stay unauthenticated.
 
 ## Categories (${COMPONENT_REGISTRY.length} Components)
 
@@ -633,7 +654,11 @@ ${item.usage}
 2. **Configurable Preset**: Import \`forgekitPreset\` or \`createForgekitPreset({ neutral, accent, radius, typography })\` from \`forgekit-ui/preset\`.
 3. **Headless State Machines**: Interactive primitives wrap \`@ark-ui/react@5.40.1\` subpaths.
 4. **Dual-Theme Semantics**: Toggle \`data-theme="obsidian"\` + \`.dark\` vs \`data-theme="light"\` + \`.light\` on \`document.documentElement\`.
-5. **Validate Before Returning Code**: Run the MCP \`validate_snippet\` tool on generated TSX to verify zero inline styles, valid \`forgekit-ui\` imports, and semantic tokens.
+5. **Validate Before Returning Code**: Run the MCP \`validate_snippet\` tool, or \`POST /api/v1/validate\` with \`{ "code" }\`, on generated TSX to verify zero inline styles, valid \`forgekit-ui\` imports, and semantic tokens.
+
+## Keyed HTTP API
+
+Base URL: https://ui.forgekit.cloud/api/v1. Auth: \`Authorization: Bearer fk_live_…\` or \`X-Api-Key\`. Probe \`GET /api/v1/account\` returns **200** \`{ "plan": "free", "email" }\` or **401**. Mint a key via \`POST /api/v1/keys/request\` (\`{ "email" }\`) and \`GET /api/v1/keys/claim?token=\` (shown once). Catalog routes (auth): \`GET /components\`, \`GET /components/search?q=\`, \`GET /components/{id}\`, \`GET /blocks\`, \`GET /blocks/{id}\`, \`GET /tokens\`, \`POST /validate\`. OpenAPI (no auth): https://ui.forgekit.cloud/api/v1/openapi.json. Docs: https://ui.forgekit.cloud/docs/api. Pricing: https://ui.forgekit.cloud/pricing. About 1,000 calls/day/key, then 429. Contact: rich@forgekit.cloud
 
 ## Semantic Color Tokens
 
@@ -747,6 +772,38 @@ Run \`npm run mcp\` (stdio) to query live repository state:
 - \`validate_snippet\`: Lint generated TSX for zero-inline-styles, semantic tokens, and valid \`forgekit-ui\` imports.
 
 MCP Resources: \`forgekit://registry\`, \`forgekit://skill\`, \`forgekit://llms\`, \`forgekit://tokens\`.
+
+## Keyed HTTP API
+
+Use this when you cannot run the local stdio MCP server. It exposes the same catalog (components, blocks, tokens, snippet validation) plus account and key provisioning.
+
+- Base URL: \`https://ui.forgekit.cloud/api/v1\`
+- Header: \`Authorization: Bearer fk_live_…\` or \`X-Api-Key: fk_live_…\`
+- Probe: \`GET /api/v1/account\` returns **200** \`{ "plan": "free", "email" }\` for a valid key and **401** for a missing or invalid key.
+- Get a key: open https://ui.forgekit.cloud/keys (\`#/keys\`), \`POST /api/v1/keys/request\` with \`{ "email" }\`, then open the magic link (\`GET /api/v1/keys/claim?token=…\`). The key is shown once.
+- Contract: https://ui.forgekit.cloud/api/v1/openapi.json (no auth). Docs: https://ui.forgekit.cloud/docs/api (\`#/docs/api\`). Pricing: https://ui.forgekit.cloud/pricing (\`#/pricing\`, free and rate-limited).
+- Free limit is about 1,000 calls per day per key. **429** means the key is over that limit.
+- Contact: rich@forgekit.cloud
+
+| Method | Path | Auth | Input |
+| --- | --- | --- | --- |
+| GET | \`/api/v1/account\` | Bearer | — |
+| POST | \`/api/v1/keys/request\` | none | \`{ "email" }\` |
+| GET | \`/api/v1/keys/claim\` | \`token\` query | one-time reveal |
+| GET | \`/api/v1/components\` | Bearer | \`category\`, \`recipeType\` |
+| GET | \`/api/v1/components/search\` | Bearer | \`q\` |
+| GET | \`/api/v1/components/{id}\` | Bearer | — |
+| GET | \`/api/v1/blocks\` | Bearer | — |
+| GET | \`/api/v1/blocks/{id}\` | Bearer | — |
+| GET | \`/api/v1/tokens\` | Bearer | — |
+| POST | \`/api/v1/validate\` | Bearer | \`{ "code" }\` |
+| GET | \`/api/v1/openapi.json\` | none | — |
+
+\`\`\`bash
+curl -s https://ui.forgekit.cloud/api/v1/account -H "Authorization: Bearer fk_live_…"
+\`\`\`
+
+\`/components\`, \`/components/search\`, \`/components/{id}\`, \`/blocks\`, \`/blocks/{id}\`, \`/tokens\`, and \`/validate\` match MCP tools \`list_components\`, \`search_components\`, \`get_component\`, \`list_blocks\`, \`get_block\`, \`get_tokens\`, and \`validate_snippet\`.
 `;
 }
 
