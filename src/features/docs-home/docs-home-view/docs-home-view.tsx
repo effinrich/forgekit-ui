@@ -161,11 +161,11 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
             <span>Browse Components</span>
             <ArrowRight className={iconSm} aria-hidden="true" />
           </Button>
-          <Button variant="outline" size="md" onClick={() => onNavigate({ kind: "blocks" })}>
+          <Button variant="ghost" size="md" onClick={() => onNavigate({ kind: "blocks" })}>
             <Layers className={iconSm} aria-hidden="true" />
             <span>Page Blocks (10)</span>
           </Button>
-          <Button variant="outline" size="md" onClick={() => onNavigate({ kind: "themes" })}>
+          <Button variant="ghost" size="md" onClick={() => onNavigate({ kind: "themes" })}>
             <Palette className={iconSm} aria-hidden="true" />
             <span>Open Theme Builder</span>
           </Button>
