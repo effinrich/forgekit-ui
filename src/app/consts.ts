@@ -53,6 +53,9 @@ export const SIDEBAR_GUIDE_ITEMS: SidebarGuideItem[] = [
   { id: "themes", label: "Theme Builder", route: { kind: "themes" } },
   { id: "ai-mcp", label: "AI, Skills & MCP", route: { kind: "ai-mcp" } },
   { id: "community", label: "Suggestions & Discord", route: { kind: "community" }, badge: "New" },
+  { id: "docs-api", label: "HTTP API", route: { kind: "docs-api" } },
+  { id: "pricing", label: "API Pricing", route: { kind: "pricing" } },
+  { id: "keys", label: "API Keys", route: { kind: "keys" } },
 ]
 
 export function isTopNavActive(itemId: TopNavItem["id"], route: DocsRoute): boolean {
@@ -74,6 +77,10 @@ export function isTopNavActive(itemId: TopNavItem["id"], route: DocsRoute): bool
       return route.kind === "ai-mcp"
     case "community":
       return route.kind === "community"
+    default: {
+      const exhaustiveCheck: never = itemId
+      return exhaustiveCheck
+    }
   }
 }
 
@@ -132,9 +139,30 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
         { value: "submit", depth: 2, label: "02. Propose a Feature" },
         { value: "discord", depth: 2, label: "03. Discord & GitHub" },
       ]
+    case "pricing":
+      return [
+        { value: "plan", depth: 2, label: "Free plan" },
+        { value: "included", depth: 2, label: "What a key can call" },
+        { value: "get-key", depth: 2, label: "Get a key" },
+      ]
+    case "docs-api":
+      return [
+        { value: "auth", depth: 2, label: "Authentication" },
+        { value: "endpoints", depth: 2, label: "Endpoints" },
+        { value: "limits", depth: 2, label: "Limits" },
+      ]
+    case "keys":
+      return [
+        { value: "request", depth: 2, label: "Request a key" },
+        { value: "claim", depth: 2, label: "One-time key" },
+      ]
     case "overview":
     case "tokens":
     case "architecture":
       return []
+    default: {
+      const exhaustiveCheck: never = route
+      return exhaustiveCheck
+    }
   }
 }

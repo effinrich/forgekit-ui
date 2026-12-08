@@ -34,8 +34,8 @@ export const GradientAngleDial: Story = {
     await expect(slider).toHaveAttribute("aria-valuenow", "45")
     slider.focus()
     await userEvent.keyboard("{ArrowRight}")
-    await waitFor(() => {
-      expect(slider).toHaveAttribute("aria-valuenow", "60")
+    await waitFor(async () => {
+      await expect(slider).toHaveAttribute("aria-valuenow", "60")
     })
   },
 }

@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "unicorn", "jsx-a11y"],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -27,5 +31,13 @@
       }
     ]
   },
-  "ignorePatterns": ["dist", "dist-lib", "storybook-static", "styled-system", "node_modules", "scripts"]
+  "ignorePatterns": [
+    "dist",
+    "dist-lib",
+    "storybook-static",
+    "styled-system",
+    "node_modules",
+    "scripts",
+    "**/Python"
+  ]
 }

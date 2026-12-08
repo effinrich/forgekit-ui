@@ -44,8 +44,8 @@ export const InlineEditAndSave: Story = {
     await userEvent.clear(input)
     await userEvent.type(input, "ForgeKit v2")
     await userEvent.click(canvas.getByRole("button", { name: /save|submit/i }))
-    await waitFor(() => {
-      expect(canvas.getByText("ForgeKit v2")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("ForgeKit v2")).toBeInTheDocument()
     })
   },
 }

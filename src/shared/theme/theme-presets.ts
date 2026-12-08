@@ -89,7 +89,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#F0F6FC",
       fgDefault: "#E6EDF3",
       fgMuted: "#8B949E",
-      fgSubtle: "#526071",
+      fgSubtle: "#738190",
     },
     light: {
       canvas: "#F8FAFC",

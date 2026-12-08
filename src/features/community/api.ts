@@ -1,10 +1,6 @@
 import { GITHUB_ISSUES_API_URL, inferSuggestionCategory } from "./consts"
 import type { SuggestionItem } from "./types"
 
-interface RawGitHubLabel {
-  name?: unknown
-}
-
 interface RawGitHubUser {
   login?: unknown
   html_url?: unknown
@@ -52,8 +48,8 @@ function parseIssue(raw: unknown): SuggestionItem | null {
     ? issue.labels
         .map((entry) => {
           if (typeof entry === "string") return entry
-          if (isRecord(entry) && typeof (entry as RawGitHubLabel).name === "string") {
-            return (entry as RawGitHubLabel).name as string
+          if (isRecord(entry) && typeof entry.name === "string") {
+            return entry.name
           }
           return null
         })

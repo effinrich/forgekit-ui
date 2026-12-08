@@ -45,8 +45,8 @@ export const DeploymentCountdownTimer: Story = {
     await expect(canvas.getByText("01")).toBeInTheDocument()
     await expect(canvas.getByText("30")).toBeInTheDocument()
     await userEvent.click(canvas.getByRole("button", { name: "Start" }))
-    await waitFor(() => {
-      expect(canvas.getByRole("button", { name: "Pause" })).toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.getByRole("button", { name: "Pause" })).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Pause" }))
   },

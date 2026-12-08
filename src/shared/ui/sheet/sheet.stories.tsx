@@ -49,9 +49,9 @@ export const BottomActionSheet: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Open Action Sheet" }))
     const dialog = await canvas.findByRole("dialog")
-    await waitFor(() => {
-      expect(dialog).toBeVisible()
-      expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInBottom")
+    await waitFor(async () => {
+      await expect(dialog).toBeVisible()
+      await expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInBottom")
     })
     await userEvent.click(canvas.getByRole("button", { name: "Close sheet" }))
   },

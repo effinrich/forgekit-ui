@@ -39,8 +39,8 @@ export const SearchAndExecuteCommand: Story = {
     await userEvent.type(search, "Panda")
     const option = await canvas.findByRole("option", { name: /Run Panda CSS Extraction/i })
     await userEvent.click(option)
-    await waitFor(() => {
-      expect(canvas.getByText("Ran: Run Panda CSS Extraction")).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByText("Ran: Run Panda CSS Extraction")).toBeInTheDocument()
     })
   },
 }

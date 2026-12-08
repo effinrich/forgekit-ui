@@ -48,9 +48,9 @@ export const CopyCommandToClipboard: Story = {
         "npm install @ark-ui/react @pandacss/dev",
       )
       await userEvent.click(trigger)
-      await waitFor(() => {
-        expect(writeTextSpy).toHaveBeenCalledWith("npm install @ark-ui/react @pandacss/dev")
-        expect(canvas.getByText("Copied")).toBeVisible()
+      await waitFor(async () => {
+        await expect(writeTextSpy).toHaveBeenCalledWith("npm install @ark-ui/react @pandacss/dev")
+        await expect(canvas.getByText("Copied")).toBeVisible()
       })
     } finally {
       writeTextSpy.mockRestore()

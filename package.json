@@ -80,6 +80,7 @@
     "lint": "oxlint --deny-warnings && tsc --noEmit",
     "format": "oxfmt src .storybook",
     "format:check": "oxfmt --check src .storybook",
+    "typecheck": "oxlint --type-aware --type-check",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "stories:sync": "tsx scripts/sync-stories.ts",
@@ -89,7 +90,8 @@
     "panda:css": "panda cssgen --outfile src/styles/panda.css",
     "validate:arch": "node scripts/validate-architecture.mjs",
     "generate:ai": "tsx scripts/generate-ai-artifacts.ts",
-    "mcp": "tsx scripts/mcp-server.ts"
+    "mcp": "tsx scripts/mcp-server.ts",
+    "chromatic": "npx chromatic --project-token=chpt_d15e24a5c4df619 --exit-once-uploa"
   },
   "peerDependencies": {
     "@ark-ui/react": "^5.40.0",
@@ -121,6 +123,7 @@
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser-playwright": "^5.1.1",
     "autoprefixer": "^10.4.21",
+    "chromatic": "^18.17.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
@@ -131,6 +134,7 @@
     "playwright": "^1.65.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "shadow-dom-testing-library": "^1.14.2",
     "storybook": "11.0.0-beta.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",

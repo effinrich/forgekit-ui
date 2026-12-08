@@ -73,8 +73,8 @@ export const AutocompleteWithHighlighting: Story = {
     await userEvent.type(input, "Command")
     const option = await canvas.findByRole("option", { name: "CommandPalette" })
     await userEvent.click(option)
-    await waitFor(() => {
-      expect(input).toHaveValue("CommandPalette")
+    await waitFor(async () => {
+      await expect(input).toHaveValue("CommandPalette")
     })
   },
 }

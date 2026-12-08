@@ -23,7 +23,7 @@ export function useSuggestions(initialItems?: SuggestionItem[]): UseSuggestionsR
 
   useEffect(() => {
     if (initialItems && reloadTick === 0) {
-      return
+      return undefined
     }
 
     const controller = new AbortController()

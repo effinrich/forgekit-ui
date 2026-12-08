@@ -36,8 +36,8 @@ export const OpenDropdownNavSection: Story = {
     const canvas = within(canvasElement)
     const trigger = canvas.getByRole("button", { name: "Components" })
     await userEvent.click(trigger)
-    await waitFor(() => {
-      expect(canvas.getByRole("link", { name: "Form Controls" })).toBeVisible()
+    await waitFor(async () => {
+      await expect(canvas.getByRole("link", { name: "Form Controls" })).toBeVisible()
     })
   },
 }

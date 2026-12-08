@@ -85,7 +85,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
               800: { value: "#1C2430" },
               700: { value: "#222B36" },
               600: { value: "#303C4B" },
-              500: { value: "#526071" },
+              500: { value: "#738190" },
               400: { value: "#8B949E" },
               300: { value: "#9CA7B5" },
               200: { value: "#C9D1D9" },

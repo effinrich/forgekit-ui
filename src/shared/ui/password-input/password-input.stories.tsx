@@ -35,8 +35,8 @@ export const TogglePasswordVisibility: Story = {
     const input = canvas.getByLabelText("Publish Token")
     await expect(input).toHaveAttribute("type", "password")
     await userEvent.click(canvas.getByRole("button", { name: "Toggle password visibility" }))
-    await waitFor(() => {
-      expect(input).toHaveAttribute("type", "text")
+    await waitFor(async () => {
+      await expect(input).toHaveAttribute("type", "text")
     })
   },
 }

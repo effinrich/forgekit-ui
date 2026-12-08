@@ -34,8 +34,8 @@ export const StatefulToggleButton: Story = {
     const muteBtn = canvas.getByRole("button", { name: "Mute notifications" })
     await expect(muteBtn).toHaveAttribute("aria-pressed", "false")
     await userEvent.click(muteBtn)
-    await waitFor(() => {
-      expect(muteBtn).toHaveAttribute("aria-pressed", "true")
+    await waitFor(async () => {
+      await expect(muteBtn).toHaveAttribute("aria-pressed", "true")
     })
   },
 }

@@ -201,7 +201,7 @@ export function OverlaysShowcase() {
               <ContextMenu.CheckboxItem
                 value="grid"
                 checked={gridVisible}
-                onCheckedChange={(next) => setGridVisible(Boolean(next))}
+                onCheckedChange={(next) => setGridVisible(next)}
               >
                 <ContextMenu.ItemText>Show Hairline Grid</ContextMenu.ItemText>
                 <ContextMenu.ItemIndicator>

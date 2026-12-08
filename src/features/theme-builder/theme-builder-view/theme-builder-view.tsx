@@ -31,6 +31,10 @@ import {
 } from "../../../shared/ui"
 import { ThemePreviewCanvas } from "./partials/theme-preview-canvas"
 
+function isRadiusScaleId(value: string): value is RadiusScaleId {
+  return value === "none" || value === "sm" || value === "md" || value === "lg"
+}
+
 interface ThemeBuilderViewProps {
   config: ThemeBuilderConfig
   onChange: (next: ThemeBuilderConfig) => void
@@ -305,8 +309,8 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
             <SegmentGroup.Root
               value={config.radius}
               onValueChange={(details) => {
-                if (details.value) {
-                  updateRadius(details.value as RadiusScaleId)
+                if (details.value && isRadiusScaleId(details.value)) {
+                  updateRadius(details.value)
                 }
               }}
             >
@@ -347,7 +351,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
             <Switch.Root
               checked={config.applyGlobally}
               onCheckedChange={(details) =>
-                onChange({ ...config, applyGlobally: Boolean(details.checked) })
+                onChange({ ...config, applyGlobally: details.checked })
               }
             >
               <Switch.Control>

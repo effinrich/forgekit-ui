@@ -45,8 +45,8 @@ export const InteractiveStarRating: Story = {
     const canvas = within(canvasElement)
     const fiveStars = canvas.getByRole("radio", { name: /5 stars/i })
     await userEvent.click(fiveStars)
-    await waitFor(() => {
-      expect(fiveStars).toHaveAttribute("aria-checked", "true")
+    await waitFor(async () => {
+      await expect(fiveStars).toHaveAttribute("aria-checked", "true")
     })
   },
 }

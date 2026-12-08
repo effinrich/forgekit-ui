@@ -6,7 +6,11 @@
 2. **Configurable Preset**: Import `forgekitPreset` or `createForgekitPreset({ neutral, accent, radius, typography })` from `forgekit-ui/preset`.
 3. **Headless State Machines**: Interactive primitives wrap `@ark-ui/react@5.40.1` subpaths.
 4. **Dual-Theme Semantics**: Toggle `data-theme="obsidian"` + `.dark` vs `data-theme="light"` + `.light` on `document.documentElement`.
-5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool on generated TSX to verify zero inline styles, valid `forgekit-ui` imports, and semantic tokens.
+5. **Validate Before Returning Code**: Run the MCP `validate_snippet` tool, or `POST /api/v1/validate` with `{ "code" }`, on generated TSX to verify zero inline styles, valid `forgekit-ui` imports, and semantic tokens.
+
+## Keyed HTTP API
+
+Base URL: https://ui.forgekit.cloud/api/v1. Auth: `Authorization: Bearer fk_live_…` or `X-Api-Key`. Probe `GET /api/v1/account` returns **200** `{ "plan": "free", "email" }` or **401**. Mint a key via `POST /api/v1/keys/request` (`{ "email" }`) and `GET /api/v1/keys/claim?token=` (shown once). Catalog routes (auth): `GET /components`, `GET /components/search?q=`, `GET /components/{id}`, `GET /blocks`, `GET /blocks/{id}`, `GET /tokens`, `POST /validate`. OpenAPI (no auth): https://ui.forgekit.cloud/api/v1/openapi.json. Docs: https://ui.forgekit.cloud/docs/api. Pricing: https://ui.forgekit.cloud/pricing. About 1,000 calls/day/key, then 429. Contact: rich@forgekit.cloud
 
 ## Semantic Color Tokens
 

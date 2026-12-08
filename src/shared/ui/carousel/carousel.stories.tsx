@@ -74,8 +74,8 @@ export const SlideDeckNavigation: Story = {
     const canvas = within(canvasElement)
     const secondIndicator = canvas.getByRole("button", { name: "Go to slide 2" })
     await userEvent.click(secondIndicator)
-    await waitFor(() => {
-      expect(secondIndicator).toHaveAttribute("data-current", "")
+    await waitFor(async () => {
+      await expect(secondIndicator).toHaveAttribute("data-current", "")
     })
   },
 }

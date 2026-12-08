@@ -31,10 +31,10 @@ export const CustomizeAndExportTheme: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Slate" }))
     await userEvent.click(canvas.getByRole("button", { name: "Cobalt" }))
 
-    await waitFor(() => {
+    await waitFor(async () => {
       const styleEl = document.getElementById("forgekit-theme-overrides")
-      expect(styleEl).not.toBeNull()
-      expect(styleEl?.textContent).toContain("#3B82F6")
+      await expect(styleEl).not.toBeNull()
+      await expect(styleEl?.textContent).toContain("#3B82F6")
     })
 
     await expect(canvas.getByText("forgekit-slate-cobalt-preset.ts")).toBeInTheDocument()

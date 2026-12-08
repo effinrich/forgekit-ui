@@ -54,8 +54,8 @@ export const AccentTokenColorPicker: Story = {
     await userEvent.click(trigger)
     const amberSwatch = await canvas.findByRole("button", { name: "Select #F59E0B" })
     await userEvent.click(amberSwatch)
-    await waitFor(() => {
-      expect(canvas.getByRole("textbox", { name: "Hex color value" })).toHaveValue("#F59E0B")
+    await waitFor(async () => {
+      await expect(canvas.getByRole("textbox", { name: "Hex color value" })).toHaveValue("#F59E0B")
     })
   },
 }

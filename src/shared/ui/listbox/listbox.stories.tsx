@@ -56,8 +56,8 @@ export const MultiSelectGroupedListbox: Story = {
     const strictOption = canvas.getByRole("option", { name: "Strict Tokens" })
     await expect(strictOption).toHaveAttribute("aria-selected", "false")
     await userEvent.click(strictOption)
-    await waitFor(() => {
-      expect(strictOption).toHaveAttribute("aria-selected", "true")
+    await waitFor(async () => {
+      await expect(strictOption).toHaveAttribute("aria-selected", "true")
     })
   },
 }

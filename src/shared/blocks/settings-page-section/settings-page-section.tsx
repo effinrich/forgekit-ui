@@ -153,7 +153,7 @@ export function SettingsPageSection({
                 </div>
                 <Switch.Root
                   checked={releaseAlerts}
-                  onCheckedChange={(details) => setReleaseAlerts(Boolean(details.checked))}
+                  onCheckedChange={(details) => setReleaseAlerts(details.checked)}
                 >
                   <Switch.Control>
                     <Switch.Thumb />
@@ -172,7 +172,7 @@ export function SettingsPageSection({
                 </div>
                 <Switch.Root
                   checked={weeklyDigest}
-                  onCheckedChange={(details) => setWeeklyDigest(Boolean(details.checked))}
+                  onCheckedChange={(details) => setWeeklyDigest(details.checked)}
                 >
                   <Switch.Control>
                     <Switch.Thumb />

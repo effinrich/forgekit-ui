@@ -59,9 +59,9 @@ export const VariantsAndAnimatedDisclosure: Story = {
     const canvas = within(canvasElement)
     const secondTrigger = canvas.getByRole("button", { name: "Zero Inline Styles" })
     await userEvent.click(secondTrigger)
-    await waitFor(() => {
-      expect(secondTrigger).toHaveAttribute("aria-expanded", "true")
-      expect(canvas.getByText("Blocked at both compile time and Oxlint lint time.")).toBeVisible()
+    await waitFor(async () => {
+      await expect(secondTrigger).toHaveAttribute("aria-expanded", "true")
+      await expect(canvas.getByText("Blocked at both compile time and Oxlint lint time.")).toBeVisible()
     })
   },
 }
