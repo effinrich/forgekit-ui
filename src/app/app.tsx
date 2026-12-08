@@ -132,7 +132,7 @@ const topNavStyles = css({
 const topNavLinkBase = css({
   display: "inline-flex",
   alignItems: "center",
-  h: "8",
+  h: "10",
   px: "3",
   borderRadius: "sm",
   fontSize: "xs",
@@ -183,7 +183,7 @@ const mobileMenuButtonStyles = css({
 const themeToggleStyles = css({
   display: "inline-flex",
   alignItems: "center",
-  h: "8",
+  h: "10",
   gap: "2",
   flexShrink: 0,
   whiteSpace: "nowrap",

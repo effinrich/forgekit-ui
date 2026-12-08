@@ -31,7 +31,7 @@ export const commandPaletteRecipe = sva({
     trigger: {
       display: "inline-flex",
       alignItems: "center",
-      h: "8",
+      h: "10",
       gap: "2",
       px: "2.5",
       fontSize: "xs",
