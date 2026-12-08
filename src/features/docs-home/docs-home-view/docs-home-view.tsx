@@ -156,7 +156,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
           <Button
             variant="solid"
             size="md"
-            onClick={() => onNavigate({ kind: "component", componentId: "accordion" })}
+            onClick={() => onNavigate({ kind: "overview" })}
           >
             <span>Browse Components</span>
             <ArrowRight className={iconSm} aria-hidden="true" />
