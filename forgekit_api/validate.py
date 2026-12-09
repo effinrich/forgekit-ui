@@ -29,7 +29,7 @@ KNOWN_HELPER_EXPORTS = frozenset(
 STYLE_RE = re.compile(r"\bstyle\s*=\s*\{")
 RAW_HTML_RE = re.compile(r"\bdangerouslySetInnerHTML\b")
 IMPORT_RE = re.compile(
-    r"""import\s*\{([^}]+)\}\s*from\s*['"]((?:@forgekit/ui|forgekit-ui)(?:/blocks)?|(?:\.\.?/)+(?:shared/)?ui)['"]"""
+    r"""import\s*\{([^{}]+)\}\s*from\s*['"]((?:@forgekit/ui|forgekit-ui)(?:/blocks)?|(?:\.\.?/)+(?:shared/)?ui)['"]"""
 )
 HEX_RE = re.compile(r"""['"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['"]""")
 TAILWIND_RE = re.compile(
