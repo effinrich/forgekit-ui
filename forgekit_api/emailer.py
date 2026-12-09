@@ -42,7 +42,7 @@ def send_magic_link(email: str, link: str) -> None:
             response.read()
     except urllib.error.HTTPError as exc:
         raise _resend_error(exc) from exc
-    except urllib.error.URLError as exc:
+    except (urllib.error.URLError, TimeoutError) as exc:
         raise ApiError(502, "Could not send the magic link.") from exc
 
 
