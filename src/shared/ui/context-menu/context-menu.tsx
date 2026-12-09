@@ -16,7 +16,7 @@ export const contextMenuRecipe = sva({
     "radioItem",
     "itemIndicator",
     "itemText",
-    "separator",
+    "separator"
   ],
   base: {
     contextTrigger: {
@@ -34,7 +34,7 @@ export const contextMenuRecipe = sva({
       color: "fg.muted",
       fontSize: "xs",
       userSelect: "none",
-      cursor: "context-menu",
+      cursor: "context-menu"
     },
     positioner: { zIndex: 55 },
     content: {
@@ -46,7 +46,7 @@ export const contextMenuRecipe = sva({
       borderRadius: "md",
       boxShadow: "elevated",
       p: "1",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     itemGroup: { py: "0.5" },
     itemGroupLabel: {
@@ -57,7 +57,7 @@ export const contextMenuRecipe = sva({
       fontWeight: "600",
       color: "fg.muted",
       textTransform: "uppercase",
-      letterSpacing: "0.06em",
+      letterSpacing: "0.06em"
     },
     item: {
       display: "flex",
@@ -71,7 +71,7 @@ export const contextMenuRecipe = sva({
       color: "fg.default",
       cursor: "pointer",
       "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     checkboxItem: {
       display: "flex",
@@ -84,7 +84,7 @@ export const contextMenuRecipe = sva({
       fontSize: "xs",
       color: "fg.default",
       cursor: "pointer",
-      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
+      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" }
     },
     radioItem: {
       display: "flex",
@@ -97,19 +97,19 @@ export const contextMenuRecipe = sva({
       fontSize: "xs",
       color: "fg.default",
       cursor: "pointer",
-      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
+      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" }
     },
     itemIndicator: {
       color: "accent.default",
       display: "inline-flex",
-      alignItems: "center",
+      alignItems: "center"
     },
     itemText: { fontWeight: "500" },
     separator: {
       my: "1",
-      borderColor: "border.default",
-    },
-  },
+      borderColor: "border.default"
+    }
+  }
 })
 
 const shortcutStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.subtle" })
@@ -189,5 +189,5 @@ export const ContextMenu = Object.assign(ContextMenuBase, {
   RadioItem,
   ItemIndicator,
   ItemText,
-  Separator,
+  Separator
 })

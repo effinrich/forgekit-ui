@@ -37,12 +37,12 @@ export {
   type PricingTier,
   type SettingsPageSectionProps,
   type SettingsProfileValues,
-  type TwoFactorVerifyProps,
+  type TwoFactorVerifyProps
 } from "../shared/blocks"
 
 export {
   BLOCK_CATEGORIES,
   BLOCK_REGISTRY,
-  type BlockCategoryMeta,
+  type BlockCategoryMeta
 } from "../shared/blocks/block-registry"
 export type { BlockCatalogItem, BlockCategory } from "../shared/types/design-system"

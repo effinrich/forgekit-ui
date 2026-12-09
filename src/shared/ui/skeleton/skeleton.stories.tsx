@@ -5,7 +5,7 @@ import { Skeleton } from "./skeleton"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Skeleton",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -22,5 +22,5 @@ export const PlaceholderStack: Story = {
   play: async ({ canvasElement }) => {
     const hiddenNodes = canvasElement.querySelectorAll('[aria-hidden="true"]')
     await expect(hiddenNodes.length).toBe(3)
-  },
+  }
 }

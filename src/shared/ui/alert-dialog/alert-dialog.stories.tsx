@@ -6,7 +6,7 @@ import { AlertDialog } from "./alert-dialog"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/AlertDialog",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -54,5 +54,5 @@ export const ConfirmDestructiveAction: Story = {
     await waitFor(async () => {
       await expect(canvas.getByText("Status: Deleted")).toBeInTheDocument()
     })
-  },
+  }
 }

@@ -16,7 +16,7 @@ const heroSection = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const kickerMeta = css({
   display: "flex",
@@ -25,7 +25,7 @@ const kickerMeta = css({
   gap: "2",
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 const heroTitle = css({
   fontFamily: "display",
@@ -35,56 +35,56 @@ const heroTitle = css({
   color: "fg.strong",
   lineHeight: "1.15",
   maxW: "2xl",
-  textWrap: "balance",
+  textWrap: "balance"
 })
 const heroLead = css({
   fontSize: "sm",
   lineHeight: "1.65",
   color: "fg.muted",
-  maxW: "2xl",
+  maxW: "2xl"
 })
 const ctaRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: "2.5",
-  pt: "1",
+  pt: "1"
 })
 const installBox = css({ maxW: "lg", pt: "1" })
 const statsGrid = css({
   display: "grid",
   gridTemplateColumns: {
     base: "repeat(2, minmax(0, 1fr))",
-    md: "repeat(4, minmax(0, 1fr))",
+    md: "repeat(4, minmax(0, 1fr))"
   },
-  gap: "3",
+  gap: "3"
 })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "4" })
 const sectionHeader = css({
   display: "flex",
   alignItems: "baseline",
   justifyContent: "space-between",
-  gap: "4",
+  gap: "4"
 })
 const sectionTitle = css({
   fontFamily: "display",
   fontSize: "lg",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const featureGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-  gap: "4",
+  gap: "4"
 })
 const categoryGrid = css({
   display: "grid",
   gridTemplateColumns: {
     base: "1fr",
     sm: "repeat(2, minmax(0, 1fr))",
-    lg: "repeat(3, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))"
   },
-  gap: "3",
+  gap: "3"
 })
 const categoryButton = css({
   display: "flex",
@@ -104,26 +104,26 @@ const categoryButton = css({
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "2px",
-  },
+    outlineOffset: "2px"
+  }
 })
 const catTopRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  w: "full",
+  w: "full"
 })
 const catTitle = css({
   fontFamily: "display",
   fontSize: "sm",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const catCount = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "accent.hover",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 const catDesc = css({ fontSize: "xs", color: "fg.muted", lineHeight: "1.5" })
 const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -153,11 +153,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
         </p>
 
         <div className={ctaRow}>
-          <Button
-            variant="solid"
-            size="md"
-            onClick={() => onNavigate({ kind: "overview" })}
-          >
+          <Button variant="solid" size="md" onClick={() => onNavigate({ kind: "overview" })}>
             <span>Browse Components</span>
             <ArrowRight className={iconSm} aria-hidden="true" />
           </Button>

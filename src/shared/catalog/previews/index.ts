@@ -10,7 +10,7 @@ const ALL_COMPONENT_PREVIEWS: Record<string, () => ReactNode> = {
   ...FORMS_PREVIEWS,
   ...OVERLAYS_PREVIEWS,
   ...NAVIGATION_PREVIEWS,
-  ...DATA_DISPLAY_PREVIEWS,
+  ...DATA_DISPLAY_PREVIEWS
 }
 
 export function renderComponentPreview(componentId: string): ReactNode {

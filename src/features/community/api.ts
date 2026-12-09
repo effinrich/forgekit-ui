@@ -79,16 +79,16 @@ function parseIssue(raw: unknown): SuggestionItem | null {
     votes: Math.max(plusOne, totalReactions),
     comments: typeof issue.comments === "number" ? issue.comments : 0,
     labels,
-    category: inferSuggestionCategory(labels, issue.title),
+    category: inferSuggestionCategory(labels, issue.title)
   }
 }
 
 export async function fetchGitHubSuggestions(signal?: AbortSignal): Promise<SuggestionItem[]> {
   const response = await fetch(GITHUB_ISSUES_API_URL, {
     headers: {
-      Accept: "application/vnd.github+json",
+      Accept: "application/vnd.github+json"
     },
-    signal,
+    signal
   })
 
   if (!response.ok) {

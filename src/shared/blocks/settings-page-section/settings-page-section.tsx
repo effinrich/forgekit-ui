@@ -42,7 +42,7 @@ const stackLg = css({
   flexDirection: "column",
   gap: "4",
   maxW: "2xl",
-  mx: "auto",
+  mx: "auto"
 })
 const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" })
 const switchRow = css({
@@ -54,7 +54,7 @@ const switchRow = css({
   py: "2",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.subtle",
+  borderBottomColor: "border.subtle"
 })
 const switchMeta = css({ display: "flex", flexDirection: "column", gap: "0.5" })
 const switchTitle = css({ fontSize: "xs", fontWeight: "600", color: "fg.strong" })
@@ -64,7 +64,7 @@ const dangerRow = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconMd = css({ h: "4", w: "4" })
@@ -79,7 +79,7 @@ export function SettingsPageSection({
   saving = false,
   showDangerZone = true,
   onSave,
-  onArchive,
+  onArchive
 }: SettingsPageSectionProps = {}) {
   const [displayName, setDisplayName] = useState(defaultDisplayName)
   const [handle, setHandle] = useState(defaultHandle)
@@ -194,7 +194,7 @@ export function SettingsPageSection({
               setBanner({
                 tone: "success",
                 title: "Settings saved",
-                body: `Updated profile for ${displayName} (${handle}).`,
+                body: `Updated profile for ${displayName} (${handle}).`
               })
             }}
           >
@@ -249,7 +249,7 @@ export function SettingsPageSection({
                           setBanner({
                             tone: "danger",
                             title: "Workspace archived",
-                            body: "Local workspace preset state has been scheduled for cleanup.",
+                            body: "Local workspace preset state has been scheduled for cleanup."
                           })
                         }}
                       >

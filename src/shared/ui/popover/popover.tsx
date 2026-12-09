@@ -23,7 +23,7 @@ export const popoverRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     positioner: { zIndex: 50 },
     content: {
@@ -36,19 +36,19 @@ export const popoverRecipe = sva({
       borderRadius: "md",
       p: "4",
       color: "fg.default",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     title: {
       fontFamily: "heading",
       fontSize: "sm",
       fontWeight: "600",
       color: "fg.strong",
-      mb: "1",
+      mb: "1"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
-      lineHeight: "1.5",
+      lineHeight: "1.5"
     },
     closeTrigger: {
       position: "absolute",
@@ -60,9 +60,9 @@ export const popoverRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -106,7 +106,7 @@ function PopoverBase({
   open,
   defaultOpen,
   onOpenChange,
-  showCloseButton = true,
+  showCloseButton = true
 }: PopoverProps) {
   return (
     <Root
@@ -138,5 +138,5 @@ export const Popover = Object.assign(PopoverBase, {
   Content,
   Title,
   Description,
-  CloseTrigger,
+  CloseTrigger
 })

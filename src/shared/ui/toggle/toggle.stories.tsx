@@ -6,7 +6,7 @@ import { Toggle } from "./toggle"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Toggle",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -37,5 +37,5 @@ export const StatefulToggleButton: Story = {
     await waitFor(async () => {
       await expect(muteBtn).toHaveAttribute("aria-pressed", "true")
     })
-  },
+  }
 }

@@ -16,19 +16,19 @@ export const badgeRecipe = cva({
     borderRadius: "sm",
     borderWidth: "1px",
     borderStyle: "solid",
-    whiteSpace: "nowrap",
+    whiteSpace: "nowrap"
   },
   variants: {
     tone: {
       neutral: { bg: "bg.subtle", color: "fg.default", borderColor: "border.default" },
       emerald: { bg: "bg.panel", color: "accent.hover", borderColor: "accent.default" },
       amber: { bg: "bg.panel", color: "warning.fg", borderColor: "warning.default" },
-      crimson: { bg: "bg.panel", color: "danger.fg", borderColor: "danger.default" },
-    },
+      crimson: { bg: "bg.panel", color: "danger.fg", borderColor: "danger.default" }
+    }
   },
   defaultVariants: {
-    tone: "neutral",
-  },
+    tone: "neutral"
+  }
 })
 
 const StyledBadge = styled(ark.span, badgeRecipe)

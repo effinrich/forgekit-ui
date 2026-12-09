@@ -3,20 +3,20 @@ import {
   AiAgentRunInspector,
   type AgentStepStatus,
   type AgentTraceStep,
-  type AiAgentRunInspectorProps,
+  type AiAgentRunInspectorProps
 } from "./ai-agent-run-inspector/ai-agent-run-inspector"
 import {
   AiChatWorkspace,
   type AiChatWorkspaceProps,
   type AiModelOption,
   type ChatMessage,
-  type CitationSource,
+  type CitationSource
 } from "./ai-chat-workspace/ai-chat-workspace"
 import {
   AuthSignIn,
   type AuthSignInProps,
   type AuthSignInProvider,
-  type AuthSignInSubmitPayload,
+  type AuthSignInSubmitPayload
 } from "./auth-sign-in/auth-sign-in"
 import {
   DashboardShell,
@@ -25,34 +25,34 @@ import {
   type DashboardMetric,
   type DashboardNavItem,
   type DashboardShellProps,
-  type DashboardUser,
+  type DashboardUser
 } from "./dashboard-shell/dashboard-shell"
 import {
   DataTableInspector,
   type AuditRecord,
-  type DataTableInspectorProps,
+  type DataTableInspectorProps
 } from "./data-table-inspector/data-table-inspector"
 import {
   MasterDetailWorkspace,
   type MasterDetailItem,
-  type MasterDetailWorkspaceProps,
+  type MasterDetailWorkspaceProps
 } from "./master-detail-workspace/master-detail-workspace"
 import {
   OnboardingWizard,
   type OnboardingRegionOption,
   type OnboardingResult,
-  type OnboardingWizardProps,
+  type OnboardingWizardProps
 } from "./onboarding-wizard/onboarding-wizard"
 import {
   PricingSection,
   type BillingPeriod,
   type PricingSectionProps,
-  type PricingTier,
+  type PricingTier
 } from "./pricing-section/pricing-section"
 import {
   SettingsPageSection,
   type SettingsPageSectionProps,
-  type SettingsProfileValues,
+  type SettingsProfileValues
 } from "./settings-page-section/settings-page-section"
 import { TwoFactorVerify, type TwoFactorVerifyProps } from "./two-factor-verify/two-factor-verify"
 
@@ -95,7 +95,7 @@ export {
   type PricingTier,
   type SettingsPageSectionProps,
   type SettingsProfileValues,
-  type TwoFactorVerifyProps,
+  type TwoFactorVerifyProps
 }
 
 export function renderBlockPreview(blockId: string): ReactNode {

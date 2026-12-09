@@ -5,7 +5,7 @@ import { SearchSelect } from "./search-select"
 
 const meta: Meta = {
   title: "DesignSystem/Form/SearchSelect",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -15,7 +15,7 @@ const frameworkOptions = [
   { label: "Ark UI v5", value: "ark", description: "Headless Zag.js state machines" },
   { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
   { label: "Storybook 11", value: "storybook", description: "Component docs & Vitest runner" },
-  { label: "Oxlint", value: "oxlint", description: "Rust linter enforcing zero inline styles" },
+  { label: "Oxlint", value: "oxlint", description: "Rust linter enforcing zero inline styles" }
 ]
 
 export const SearchInsidePopoverMenu: Story = {
@@ -43,5 +43,5 @@ export const SearchInsidePopoverMenu: Story = {
     await waitFor(async () => {
       await expect(trigger).toHaveTextContent("Panda CSS v2")
     })
-  },
+  }
 }

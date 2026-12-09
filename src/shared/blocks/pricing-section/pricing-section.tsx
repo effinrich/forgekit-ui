@@ -51,8 +51,8 @@ const DEFAULT_TIERS: readonly PricingTier[] = [
     features: [
       "85 zero-inline-style components",
       "Obsidian & Alabaster dual themes",
-      "SKILL.md, llms.txt & stdio MCP",
-    ],
+      "SKILL.md, llms.txt & stdio MCP"
+    ]
   },
   {
     id: "team",
@@ -64,9 +64,9 @@ const DEFAULT_TIERS: readonly PricingTier[] = [
     features: [
       "Everything in Open Source",
       "Automated WCAG contrast CI gate",
-      "Private npm preset distribution",
+      "Private npm preset distribution"
     ],
-    recommended: true,
+    recommended: true
   },
   {
     id: "enterprise",
@@ -78,9 +78,9 @@ const DEFAULT_TIERS: readonly PricingTier[] = [
     features: [
       "Everything in Team Sync",
       "SAML SSO & audit log exports",
-      "Custom native token pipelines",
-    ],
-  },
+      "Custom native token pipelines"
+    ]
+  }
 ]
 
 const stack = css({
@@ -88,21 +88,21 @@ const stack = css({
   flexDirection: "column",
   gap: "5",
   w: "full",
-  containerType: "inline-size",
+  containerType: "inline-size"
 })
 const headerRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 const heading = css({
   fontFamily: "display",
   fontSize: "lg",
   fontWeight: "700",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const sub = css({ fontSize: "xs", color: "fg.muted", margin: "0" })
 const tierGrid = css({
@@ -110,24 +110,24 @@ const tierGrid = css({
   gridTemplateColumns: "1fr",
   gap: "4",
   "@container (min-width: 500px)": {
-    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
   },
   "@container (min-width: 720px)": {
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-  },
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
+  }
 })
 const titleRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 const priceRow = css({
   display: "flex",
   alignItems: "baseline",
   gap: "1",
   fontFamily: "mono",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 const priceNumber = css({ fontSize: "2xl", fontWeight: "700", color: "fg.strong" })
 const priceUnit = css({ fontSize: "xs", color: "fg.muted" })
@@ -137,14 +137,14 @@ const featureList = css({
   gap: "2",
   listStyle: "none",
   margin: "0",
-  padding: "0",
+  padding: "0"
 })
 const featureItem = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
   fontSize: "xs",
-  color: "fg.default",
+  color: "fg.default"
 })
 const bodyStack = css({ display: "flex", flexDirection: "column", gap: "3" })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 })
@@ -157,7 +157,7 @@ export function PricingSection({
   defaultBilling = "annual",
   currencySymbol = "$",
   unitLabel = "/ seat / mo",
-  onSelectPlan,
+  onSelectPlan
 }: PricingSectionProps = {}) {
   const [period, setPeriod] = useState<BillingPeriod>(defaultBilling)
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)

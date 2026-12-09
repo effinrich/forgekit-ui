@@ -5,7 +5,7 @@ import { Progress } from "./progress"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Progress",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -19,7 +19,7 @@ export const DeterminateProgress: Story = {
           className={css({
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            justifyContent: "space-between"
           })}
         >
           <Progress.Label>Recipe Coverage</Progress.Label>
@@ -35,5 +35,5 @@ export const DeterminateProgress: Story = {
     const canvas = within(canvasElement)
     const bar = canvas.getByRole("progressbar")
     await expect(bar).toHaveAttribute("aria-valuenow", "84")
-  },
+  }
 }

@@ -15,13 +15,13 @@ import {
   Tabs,
   Toc,
   TreeView,
-  createTreeCollection,
+  createTreeCollection
 } from "../../../../shared/ui"
 
 const tocItems = [
   { value: "tokens", depth: 2, label: "Semantic Tokens" },
   { value: "dual-theme", depth: 3, label: "Obsidian & Light" },
-  { value: "recipes", depth: 2, label: "Slot Recipes" },
+  { value: "recipes", depth: 2, label: "Slot Recipes" }
 ]
 
 interface FileNode {
@@ -42,8 +42,8 @@ const treeCollection = createTreeCollection<FileNode>({
         name: "src/preset",
         children: [
           { id: "preset-index", name: "index.ts" },
-          { id: "preset-meta", name: "tokens-metadata.ts" },
-        ],
+          { id: "preset-meta", name: "tokens-metadata.ts" }
+        ]
       },
       {
         id: "ui",
@@ -51,17 +51,17 @@ const treeCollection = createTreeCollection<FileNode>({
         children: [
           { id: "ui-card", name: "card/card.tsx" },
           { id: "ui-drawer", name: "drawer/drawer.tsx" },
-          { id: "ui-search-select", name: "search-select/search-select.tsx" },
-        ],
-      },
-    ],
-  },
+          { id: "ui-search-select", name: "search-select/search-select.tsx" }
+        ]
+      }
+    ]
+  }
 })
 
 const gridStyles = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-  gap: "4",
+  gap: "4"
 })
 
 const tileStyles = css({
@@ -70,27 +70,27 @@ const tileStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  mb: "3",
+  mb: "3"
 })
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const stackStyles = css({ display: "flex", flexDirection: "column", gap: "4" })
@@ -246,7 +246,7 @@ export function NavigationShowcase() {
                     <Pagination.Ellipsis key={`e-${index}`} index={index}>
                       &#8230;
                     </Pagination.Ellipsis>
-                  ),
+                  )
                 )
               }
             </Pagination.Context>
@@ -416,7 +416,7 @@ export function NavigationShowcase() {
               {[
                 { id: "components", label: "Components", count: "84" },
                 { id: "tokens", label: "Semantic Tokens", count: "34" },
-                { id: "stories", label: "Browser Stories", count: "88" },
+                { id: "stories", label: "Browser Stories", count: "88" }
               ].map((entry) => (
                 <SidebarNav.Item key={entry.id}>
                   <SidebarNav.Link

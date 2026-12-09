@@ -19,7 +19,7 @@ const headerBlock = css({
   pb: "5",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
@@ -27,20 +27,20 @@ const titleStyle = css({
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const leadStyle = css({
   fontSize: "sm",
   color: "fg.muted",
   lineHeight: "1.6",
   maxW: "2xl",
-  margin: "0",
+  margin: "0"
 })
 const filterBar = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
-  gap: "2",
+  gap: "2"
 })
 const pillBtnBase = css({
   display: "inline-flex",
@@ -55,25 +55,25 @@ const pillBtnBase = css({
   fontWeight: "500",
   cursor: "pointer",
   whiteSpace: "nowrap",
-  transition: "border-color 140ms ease, background-color 140ms ease, color 140ms ease",
+  transition: "border-color 140ms ease, background-color 140ms ease, color 140ms ease"
 })
 const pillBtnActive = css({
   borderColor: "accent.default",
   bg: "bg.subtle",
   color: "accent.hover",
-  fontWeight: "600",
+  fontWeight: "600"
 })
 const pillBtnIdle = css({
   borderColor: "border.default",
   bg: "bg.panel",
   color: "fg.muted",
-  _hover: { borderColor: "border.strong", color: "fg.default" },
+  _hover: { borderColor: "border.strong", color: "fg.default" }
 })
 const countMono = css({
   fontFamily: "mono",
   fontSize: "2xs",
   fontVariantNumeric: "tabular-nums",
-  opacity: "0.8",
+  opacity: "0.8"
 })
 const blocksStack = css({ display: "flex", flexDirection: "column", gap: "6" })
 const iconSm = css({ h: "3.5", w: "3.5" })

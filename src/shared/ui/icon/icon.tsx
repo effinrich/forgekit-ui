@@ -12,27 +12,27 @@ export const iconRecipe = cva({
     color: "currentColor",
     "& svg": {
       width: "100%",
-      height: "100%",
-    },
+      height: "100%"
+    }
   },
   variants: {
     size: {
       xs: { w: "3.5", h: "3.5" },
       sm: { w: "4", h: "4" },
       md: { w: "5", h: "5" },
-      lg: { w: "6", h: "6" },
+      lg: { w: "6", h: "6" }
     },
     tone: {
       inherit: { color: "currentColor" },
       accent: { color: "accent.default" },
       muted: { color: "fg.muted" },
-      danger: { color: "danger.fg" },
-    },
+      danger: { color: "danger.fg" }
+    }
   },
   defaultVariants: {
     size: "sm",
-    tone: "inherit",
-  },
+    tone: "inherit"
+  }
 })
 
 const StyledIcon = styled(ark.span, iconRecipe)

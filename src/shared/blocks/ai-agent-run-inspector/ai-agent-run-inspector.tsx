@@ -11,7 +11,7 @@ import {
   Progress,
   Separator,
   Status,
-  Tabs,
+  Tabs
 } from "forgekit-ui"
 
 export type AgentStepStatus = "completed" | "flagged"
@@ -66,12 +66,12 @@ const DEFAULT_STEPS: readonly AgentTraceStep[] = [
     summary: "Resolved overlay primitives for the billing confirmation flow.",
     input: {
       category: "overlays",
-      recipeType: "sva",
+      recipeType: "sva"
     },
     output: {
       total: 15,
-      selected: ["alert-dialog", "dialog", "toast"],
-    },
+      selected: ["alert-dialog", "dialog", "toast"]
+    }
   },
   {
     id: "step-2",
@@ -84,7 +84,7 @@ const DEFAULT_STEPS: readonly AgentTraceStep[] = [
     summary: "Loaded AlertDialog and Separator compound slot recipes + variant unions.",
     input: {
       id: "alert-dialog",
-      includeVariants: true,
+      includeVariants: true
     },
     output: {
       recipeType: "sva",
@@ -96,10 +96,10 @@ const DEFAULT_STEPS: readonly AgentTraceStep[] = [
         "Content",
         "Title",
         "Description",
-        "Footer",
+        "Footer"
       ],
-      zeroInlineStyles: true,
-    },
+      zeroInlineStyles: true
+    }
   },
   {
     id: "step-3",
@@ -112,16 +112,16 @@ const DEFAULT_STEPS: readonly AgentTraceStep[] = [
     summary: "Caught bare <Separator /> anatomy and inline style prop in draft 1.",
     input: {
       targetFile: "DeleteWorkspaceModal.tsx",
-      strictTokens: true,
+      strictTokens: true
     },
     output: {
       valid: false,
       errorCount: 2,
       issues: [
         'Forbid inline style={{ marginTop: 12 }} — use Panda css({ mt: "3" }).',
-        "Separator is compound: use <Separator.Root><Separator.Line /></Separator.Root>.",
-      ],
-    },
+        "Separator is compound: use <Separator.Root><Separator.Line /></Separator.Root>."
+      ]
+    }
   },
   {
     id: "step-4",
@@ -135,27 +135,27 @@ const DEFAULT_STEPS: readonly AgentTraceStep[] = [
     input: {
       targetFile: "DeleteWorkspaceModal.tsx",
       strictTokens: true,
-      revision: 2,
+      revision: 2
     },
     output: {
       valid: true,
       errorCount: 0,
       warningCount: 0,
-      verifiedImports: ["AlertDialog", "Button", "Separator"],
-    },
-  },
+      verifiedImports: ["AlertDialog", "Button", "Separator"]
+    }
+  }
 ]
 
 const shellRoot = css({
   containerType: "inline-size",
-  width: "100%",
+  width: "100%"
 })
 
 const inspectorCard = css({
   display: "flex",
   flexDirection: "column",
   width: "100%",
-  overflow: "hidden",
+  overflow: "hidden"
 })
 
 const headerBar = css({
@@ -169,21 +169,21 @@ const headerBar = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const headerTitleCol = css({
   display: "flex",
   flexDirection: "column",
   gap: "1",
-  minW: "0",
+  minW: "0"
 })
 
 const titleRow = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const runTitle = css({
@@ -191,21 +191,21 @@ const runTitle = css({
   fontSize: "sm",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 
 const monoMeta = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const headerActions = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const budgetSection = css({
@@ -217,7 +217,7 @@ const budgetSection = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  bg: "bg.canvas",
+  bg: "bg.canvas"
 })
 
 const budgetTopRow = css({
@@ -225,7 +225,7 @@ const budgetTopRow = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const bodySection = css({
@@ -233,19 +233,19 @@ const bodySection = css({
   flexDirection: "column",
   gap: "3",
   p: "4",
-  bg: "bg.canvas",
+  bg: "bg.canvas"
 })
 
 const tabsContentClean = css({
   p: "0",
   bg: "transparent",
-  borderWidth: "0",
+  borderWidth: "0"
 })
 
 const stepList = css({
   display: "flex",
   flexDirection: "column",
-  gap: "2.5",
+  gap: "2.5"
 })
 
 const triggerLeft = css({
@@ -253,7 +253,7 @@ const triggerLeft = css({
   alignItems: "center",
   gap: "2.5",
   minW: "0",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const triggerRight = css({
@@ -262,36 +262,36 @@ const triggerRight = css({
   gap: "2.5",
   flexShrink: 0,
   "@container (max-width: 520px)": {
-    gap: "1.5",
-  },
+    gap: "1.5"
+  }
 })
 
 const stepOrder = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.subtle",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const toolNameCode = css({
   fontFamily: "mono",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const stepDetailStack = css({
   display: "flex",
   flexDirection: "column",
   gap: "3",
-  pt: "1",
+  pt: "1"
 })
 
 const stepSummary = css({
   fontSize: "xs",
   color: "fg.muted",
   lineHeight: "1.55",
-  margin: "0",
+  margin: "0"
 })
 
 const payloadGrid = css({
@@ -299,15 +299,15 @@ const payloadGrid = css({
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: "3",
   "@container (max-width: 560px)": {
-    gridTemplateColumns: "1fr",
-  },
+    gridTemplateColumns: "1fr"
+  }
 })
 
 const payloadPanel = css({
   display: "flex",
   flexDirection: "column",
   gap: "1.5",
-  minW: "0",
+  minW: "0"
 })
 
 const payloadLabel = css({
@@ -316,13 +316,13 @@ const payloadLabel = css({
   fontWeight: "600",
   color: "fg.muted",
   textTransform: "uppercase",
-  letterSpacing: "0.06em",
+  letterSpacing: "0.06em"
 })
 
 const compactCopyTrigger = css({
   h: "8",
   px: "2.5",
-  fontSize: "xs",
+  fontSize: "xs"
 })
 
 const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -335,7 +335,7 @@ export function AiAgentRunInspector({
   model = "claude-sonnet-4",
   contextBudgetLimit = 32_000,
   initialSteps = DEFAULT_STEPS,
-  onReplay,
+  onReplay
 }: AiAgentRunInspectorProps = {}) {
   const [filter, setFilter] = useState<"all" | AgentStepStatus>("all")
   const [runRevision, setRunRevision] = useState(1)
@@ -355,10 +355,10 @@ export function AiAgentRunInspector({
       model,
       totalDurationMs,
       totalTokens,
-      steps,
+      steps
     },
     null,
-    2,
+    2
   )
 
   function handleVerifyReplay() {
@@ -378,10 +378,10 @@ export function AiAgentRunInspector({
               output:
                 step.status === "flagged"
                   ? { valid: true, errorCount: 0, replayedRevision: nextRevision }
-                  : (initialSteps[2]?.output ?? step.output),
+                  : (initialSteps[2]?.output ?? step.output)
             }
-          : step,
-      ),
+          : step
+      )
     )
   }
 

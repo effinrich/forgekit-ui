@@ -8,8 +8,8 @@ const meta: Meta<typeof Heading> = {
   tags: ["autodocs"],
   args: {
     children: "Panda CSS v2 Token Scale",
-    size: "lg",
-  },
+    size: "lg"
+  }
 }
 
 export default meta
@@ -21,5 +21,5 @@ export const LargeHeading: Story = {
     const heading = canvas.getByRole("heading", { name: "Panda CSS v2 Token Scale" })
     await expect(heading).toBeInTheDocument()
     await expect(heading.getAttribute("style")).toBeNull()
-  },
+  }
 }

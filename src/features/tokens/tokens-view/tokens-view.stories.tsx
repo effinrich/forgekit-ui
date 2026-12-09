@@ -4,7 +4,7 @@ import { TokensView } from "./tokens-view"
 
 const meta: Meta<typeof TokensView> = {
   title: "Studio/TokensView",
-  component: TokensView,
+  component: TokensView
 }
 
 export default meta
@@ -22,7 +22,7 @@ export const InspectSemanticAndScaleTokens: Story = {
 
     await userEvent.click(canvas.getByRole("tab", { name: "Typography" }))
     await expect(
-      canvas.getByText("Plus Jakarta Sans — Headings & Section Titles"),
+      canvas.getByText("Plus Jakarta Sans — Headings & Section Titles")
     ).toBeInTheDocument()
-  },
+  }
 }

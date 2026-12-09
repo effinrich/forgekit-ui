@@ -9,7 +9,7 @@ export const breadcrumbRecipe = sva({
   slots: ["root", "list", "item", "link", "separator", "currentPage"],
   base: {
     root: {
-      display: "block",
+      display: "block"
     },
     list: {
       display: "flex",
@@ -19,12 +19,12 @@ export const breadcrumbRecipe = sva({
       listStyle: "none",
       margin: "0",
       padding: "0",
-      fontSize: "xs",
+      fontSize: "xs"
     },
     item: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1.5",
+      gap: "1.5"
     },
     link: {
       color: "fg.muted",
@@ -36,20 +36,20 @@ export const breadcrumbRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
+        outlineOffset: "2px"
+      }
     },
     separator: {
       display: "inline-flex",
       alignItems: "center",
       color: "fg.subtle",
-      userSelect: "none",
+      userSelect: "none"
     },
     currentPage: {
       color: "fg.strong",
-      fontWeight: "600",
-    },
-  },
+      fontWeight: "600"
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -86,7 +86,7 @@ function BreadcrumbBase({
   items,
   separator,
   "aria-label": ariaLabel = "Breadcrumb",
-  className,
+  className
 }: BreadcrumbProps) {
   return (
     <Root aria-label={ariaLabel} className={className}>
@@ -121,5 +121,5 @@ export const Breadcrumb = Object.assign(BreadcrumbBase, {
   Item,
   Link,
   Separator,
-  CurrentPage,
+  CurrentPage
 })

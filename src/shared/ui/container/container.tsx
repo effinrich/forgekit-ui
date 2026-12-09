@@ -11,8 +11,8 @@ export const containerRecipe = cva({
     "&[data-center-content]": {
       display: "flex",
       flexDirection: "column",
-      alignItems: "center",
-    },
+      alignItems: "center"
+    }
   },
   variants: {
     size: {
@@ -21,19 +21,19 @@ export const containerRecipe = cva({
       lg: { maxW: "64rem" },
       xl: { maxW: "75rem" },
       "2xl": { maxW: "90rem" },
-      full: { maxW: "full" },
+      full: { maxW: "full" }
     },
     padding: {
       none: { px: "0", py: "0" },
       sm: { px: { base: "4", md: "5" }, py: { base: "4", md: "5" } },
       md: { px: { base: "4", sm: "6", lg: "8" }, py: { base: "6", md: "8" } },
-      lg: { px: { base: "5", sm: "8", lg: "10" }, py: { base: "8", md: "12" } },
-    },
+      lg: { px: { base: "5", sm: "8", lg: "10" }, py: { base: "8", md: "12" } }
+    }
   },
   defaultVariants: {
     size: "xl",
-    padding: "md",
-  },
+    padding: "md"
+  }
 })
 
 const StyledContainer = styled(ark.div, containerRecipe)

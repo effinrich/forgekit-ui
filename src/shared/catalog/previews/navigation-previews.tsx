@@ -15,7 +15,7 @@ import {
   Tabs,
   Toc,
   TreeView,
-  createTreeCollection,
+  createTreeCollection
 } from "../../ui"
 
 const boxMd = css({ w: "full", maxW: "md" })
@@ -44,25 +44,25 @@ const treeCollection = createTreeCollection<FileNode>({
         name: "src/preset",
         children: [
           { id: "preset-index", name: "index.ts" },
-          { id: "preset-meta", name: "tokens-metadata.ts" },
-        ],
+          { id: "preset-meta", name: "tokens-metadata.ts" }
+        ]
       },
       {
         id: "ui",
         name: "src/shared/ui",
         children: [
           { id: "ui-card", name: "card/card.tsx" },
-          { id: "ui-drawer", name: "drawer/drawer.tsx" },
-        ],
-      },
-    ],
-  },
+          { id: "ui-drawer", name: "drawer/drawer.tsx" }
+        ]
+      }
+    ]
+  }
 })
 
 const tocItems = [
   { value: "preview", depth: 2, label: "Live Preview" },
   { value: "usage", depth: 2, label: "Usage & Source" },
-  { value: "anatomy", depth: 3, label: "Anatomy & Parts" },
+  { value: "anatomy", depth: 3, label: "Anatomy & Parts" }
 ]
 
 function ActionBarPreview() {
@@ -113,7 +113,7 @@ function SidebarNavPreview() {
             {[
               { id: "components", label: "Components", count: "84" },
               { id: "themes", label: "Theme Builder", count: "4" },
-              { id: "ai", label: "AI & MCP Hub", count: "3" },
+              { id: "ai", label: "AI & MCP Hub", count: "3" }
             ].map((item) => (
               <SidebarNav.Item key={item.id}>
                 <SidebarNav.Link
@@ -225,7 +225,7 @@ export const NAVIGATION_PREVIEWS: Record<string, () => ReactNode> = {
               <Pagination.Ellipsis key={`e-${index}`} index={index}>
                 &#8230;
               </Pagination.Ellipsis>
-            ),
+            )
           )
         }
       </Pagination.Context>
@@ -352,5 +352,5 @@ export const NAVIGATION_PREVIEWS: Record<string, () => ReactNode> = {
     </div>
   ),
   "action-bar": () => <ActionBarPreview />,
-  "sidebar-nav": () => <SidebarNavPreview />,
+  "sidebar-nav": () => <SidebarNavPreview />
 }

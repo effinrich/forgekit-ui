@@ -16,7 +16,7 @@ export const toggleGroupRecipe = sva({
       borderColor: "border.default",
       bg: "bg.panel",
       p: "0.5",
-      gap: "0.5",
+      gap: "0.5"
     },
     item: {
       display: "inline-flex",
@@ -38,15 +38,15 @@ export const toggleGroupRecipe = sva({
       '&[data-state="on"]': {
         bg: "accent.subtle",
         color: "accent.hover",
-        fontWeight: "600",
+        fontWeight: "600"
       },
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
-    },
-  },
+        outlineOffset: "1px"
+      }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(toggleGroupRecipe)
@@ -93,7 +93,7 @@ function ToggleGroupBase({
   deselectable = true,
   disabled,
   className,
-  "aria-label": ariaLabel,
+  "aria-label": ariaLabel
 }: ToggleGroupProps) {
   return (
     <Root
@@ -122,5 +122,5 @@ function ToggleGroupBase({
 
 export const ToggleGroup = Object.assign(ToggleGroupBase, {
   Root,
-  Item,
+  Item
 })

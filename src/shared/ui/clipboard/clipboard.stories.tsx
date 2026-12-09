@@ -6,7 +6,7 @@ import { Clipboard } from "./clipboard"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Clipboard",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -45,7 +45,7 @@ export const CopyCommandToClipboard: Story = {
     try {
       const trigger = canvas.getByRole("button", { name: "Copy install command" })
       await expect(canvas.getByLabelText("Install Dependencies")).toHaveValue(
-        "npm install @ark-ui/react @pandacss/dev",
+        "npm install @ark-ui/react @pandacss/dev"
       )
       await userEvent.click(trigger)
       await waitFor(async () => {
@@ -55,5 +55,5 @@ export const CopyCommandToClipboard: Story = {
     } finally {
       writeTextSpy.mockRestore()
     }
-  },
+  }
 }

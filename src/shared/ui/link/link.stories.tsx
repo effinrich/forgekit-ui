@@ -9,8 +9,8 @@ const meta: Meta<typeof Link> = {
   args: {
     href: "#/docs/getting-started",
     children: "Read ForgeKit Getting Started Guide",
-    current: true,
-  },
+    current: true
+  }
 }
 
 export default meta
@@ -22,5 +22,5 @@ export const CurrentLink: Story = {
     const link = canvas.getByRole("link", { name: "Read ForgeKit Getting Started Guide" })
     await expect(link).toHaveAttribute("data-current", "")
     await expect(link.getAttribute("style")).toBeNull()
-  },
+  }
 }

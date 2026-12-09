@@ -15,14 +15,14 @@ const headerBlock = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
   fontSize: "2xl",
   fontWeight: "700",
   letterSpacing: "-0.02em",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const leadStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" })
 const stepSection = css({ display: "flex", flexDirection: "column", gap: "3" })
@@ -30,7 +30,7 @@ const stepTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const prose = css({ fontSize: "sm", color: "fg.default", lineHeight: "1.6" })
 const codeBlock = css({
@@ -44,7 +44,7 @@ const codeBlock = css({
   fontSize: "xs",
   color: "fg.default",
   overflowX: "auto",
-  lineHeight: "1.65",
+  lineHeight: "1.65"
 })
 const footerRow = css({ display: "flex", flexWrap: "wrap", gap: "3", pt: "2" })
 const iconSm = css({ h: "3.5", w: "3.5" })

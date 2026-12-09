@@ -22,9 +22,9 @@ export const iconButtonRecipe = cva({
       outlineWidth: "2px",
       outlineStyle: "solid",
       outlineColor: "accent.default",
-      outlineOffset: "2px",
+      outlineOffset: "2px"
     },
-    _disabled: { opacity: 0.45, cursor: "not-allowed" },
+    _disabled: { opacity: 0.45, cursor: "not-allowed" }
   },
   variants: {
     variant: {
@@ -33,20 +33,20 @@ export const iconButtonRecipe = cva({
         bg: "accent.default",
         borderColor: "accent.default",
         color: "accent.fg",
-        _hover: { bg: "accent.hover", borderColor: "accent.hover" },
+        _hover: { bg: "accent.hover", borderColor: "accent.hover" }
       },
-      ghost: { bg: "transparent", borderColor: "transparent" },
+      ghost: { bg: "transparent", borderColor: "transparent" }
     },
     size: {
       sm: { w: "8", h: "8" },
       md: { w: "9", h: "9" },
-      lg: { w: "10", h: "10" },
-    },
+      lg: { w: "10", h: "10" }
+    }
   },
   defaultVariants: {
     variant: "outline",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledIconButton = styled(ark.button, iconButtonRecipe)

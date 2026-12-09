@@ -10,8 +10,8 @@ const meta: Meta<typeof Text> = {
     children: "Static atomic CSS extracted via Rust/Oxc with zero runtime style attributes.",
     size: "sm",
     tone: "muted",
-    truncate: true,
-  },
+    truncate: true
+  }
 }
 
 export default meta
@@ -23,5 +23,5 @@ export const TruncatedText: Story = {
     const el = canvas.getByText(/Static atomic CSS extracted/i)
     await expect(el).toHaveAttribute("data-truncate", "")
     await expect(el.getAttribute("style")).toBeNull()
-  },
+  }
 }

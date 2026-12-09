@@ -8,19 +8,19 @@ import type { ComposerCategory } from "../../types"
 const formStack = css({
   display: "flex",
   flexDirection: "column",
-  gap: "4",
+  gap: "4"
 })
 
 const fieldGroup = css({
   display: "flex",
   flexDirection: "column",
-  gap: "1.5",
+  gap: "1.5"
 })
 
 const labelText = css({
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const footerRow = css({
@@ -29,13 +29,13 @@ const footerRow = css({
   justifyContent: "space-between",
   flexWrap: "wrap",
   gap: "3",
-  w: "full",
+  w: "full"
 })
 
 const helperNote = css({
   fontSize: "xs",
   color: "fg.muted",
-  margin: "0",
+  margin: "0"
 })
 
 const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -51,12 +51,12 @@ export function SuggestionComposer() {
 
   const activeCategoryMeta = useMemo(
     () => COMPOSER_CATEGORIES.find((item) => item.id === category) ?? COMPOSER_CATEGORIES[0],
-    [category],
+    [category]
   )
 
   const issueHref = useMemo(
     () => buildGitHubSuggestionUrl({ category, title, details }),
-    [category, title, details],
+    [category, title, details]
   )
 
   const hasTitle = title.trim().length > 0

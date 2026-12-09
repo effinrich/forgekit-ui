@@ -18,7 +18,7 @@ export const sheetRecipe = sva({
     "description",
     "body",
     "footer",
-    "closeTrigger",
+    "closeTrigger"
   ],
   base: {
     trigger: {
@@ -37,7 +37,7 @@ export const sheetRecipe = sva({
       fontSize: "xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     backdrop: {
       position: "fixed",
@@ -46,7 +46,7 @@ export const sheetRecipe = sva({
       bg: "bg.backdrop",
       '&[data-state="open"]': { animation: "overlayFadeIn 180ms ease-out" },
       '&[data-state="closed"]': { animation: "overlayFadeOut 150ms ease-in forwards" },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     positioner: {
       position: "fixed",
@@ -55,7 +55,7 @@ export const sheetRecipe = sva({
       display: "flex",
       alignItems: "flex-end",
       justifyContent: "center",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     content: {
       position: "relative",
@@ -75,12 +75,12 @@ export const sheetRecipe = sva({
       boxShadow: "elevated",
       overflow: "hidden",
       '&[data-state="open"]': {
-        animation: "drawerSlideInBottom 240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "drawerSlideInBottom 240ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "drawerSlideOutBottom 180ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "drawerSlideOutBottom 180ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     handle: {
       mx: "auto",
@@ -90,7 +90,7 @@ export const sheetRecipe = sva({
       h: "1",
       borderRadius: "full",
       bg: "border.strong",
-      flexShrink: 0,
+      flexShrink: 0
     },
     header: {
       px: "5",
@@ -98,27 +98,27 @@ export const sheetRecipe = sva({
       pb: "3",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.default",
+      borderBottomColor: "border.default"
     },
     title: {
       fontFamily: "heading",
       fontSize: "md",
       fontWeight: "600",
       color: "fg.strong",
-      margin: "0",
+      margin: "0"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
       mt: "1",
-      margin: "0",
+      margin: "0"
     },
     body: {
       flex: "1",
       overflowY: "auto",
       p: "5",
       fontSize: "sm",
-      color: "fg.default",
+      color: "fg.default"
     },
     footer: {
       display: "flex",
@@ -130,7 +130,7 @@ export const sheetRecipe = sva({
       borderTopWidth: "1px",
       borderTopStyle: "solid",
       borderTopColor: "border.default",
-      bg: "bg.subtle",
+      bg: "bg.subtle"
     },
     closeTrigger: {
       position: "absolute",
@@ -146,9 +146,9 @@ export const sheetRecipe = sva({
       bg: "transparent",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "4", h: "4" })
@@ -203,7 +203,7 @@ function SheetBase({
   showCloseButton = true,
   open,
   defaultOpen,
-  onOpenChange,
+  onOpenChange
 }: SheetProps) {
   return (
     <Root
@@ -247,5 +247,5 @@ export const Sheet = Object.assign(SheetBase, {
   Description,
   Body,
   Footer,
-  CloseTrigger,
+  CloseTrigger
 })

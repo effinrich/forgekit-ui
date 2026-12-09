@@ -12,12 +12,12 @@ export const signaturePadRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "1.5",
-      width: "100%",
+      width: "100%"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     control: {
       position: "relative",
@@ -30,14 +30,14 @@ export const signaturePadRecipe = sva({
       bg: "bg.canvas",
       overflow: "hidden",
       cursor: "crosshair",
-      touchAction: "none",
+      touchAction: "none"
     },
     segment: {
       position: "absolute",
       inset: "0",
       width: "100%",
       height: "100%",
-      fill: "fg.strong",
+      fill: "fg.strong"
     },
     guide: {
       position: "absolute",
@@ -47,7 +47,7 @@ export const signaturePadRecipe = sva({
       borderBottomWidth: "1px",
       borderBottomStyle: "dashed",
       borderBottomColor: "border.strong",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     clearTrigger: {
       position: "absolute",
@@ -67,9 +67,9 @@ export const signaturePadRecipe = sva({
       fontSize: "2xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(signaturePadRecipe)
@@ -107,7 +107,7 @@ function SignaturePadBase({
   disabled,
   readOnly,
   name,
-  onDrawEnd,
+  onDrawEnd
 }: SignaturePadProps) {
   return (
     <Root
@@ -137,5 +137,5 @@ export const SignaturePad = Object.assign(SignaturePadBase, {
   Guide,
   ClearTrigger,
   Context: ArkSignaturePad.Context,
-  HiddenInput: ArkSignaturePad.HiddenInput,
+  HiddenInput: ArkSignaturePad.HiddenInput
 })

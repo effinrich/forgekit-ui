@@ -15,7 +15,7 @@ const headerBlock = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
@@ -23,14 +23,14 @@ const titleStyle = css({
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const leadStyle = css({
   fontSize: "sm",
   color: "fg.muted",
   lineHeight: "1.6",
   maxW: "2xl",
-  margin: "0",
+  margin: "0"
 })
 const headerActions = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "3" })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3.5" })
@@ -39,7 +39,7 @@ const sectionTitle = css({
   fontSize: "md",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const prose = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", margin: "0" })
 const endpointList = css({ display: "flex", flexDirection: "column", gap: "6" })
@@ -50,7 +50,7 @@ const endpointBlock = css({
   pt: "4",
   borderTopWidth: "1px",
   borderTopStyle: "solid",
-  borderTopColor: "border.default",
+  borderTopColor: "border.default"
 })
 const endpointHeading = css({
   display: "flex",
@@ -61,13 +61,13 @@ const endpointHeading = css({
   fontFamily: "mono",
   fontSize: "sm",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const metaLine = css({
   margin: "0",
   fontSize: "sm",
   color: "fg.default",
-  lineHeight: "1.5",
+  lineHeight: "1.5"
 })
 const preBlock = css({
   p: "4",
@@ -81,7 +81,7 @@ const preBlock = css({
   color: "fg.default",
   overflowX: "auto",
   lineHeight: "1.6",
-  margin: "0",
+  margin: "0"
 })
 
 export function ApiDocsView({ onNavigate }: ApiDocsViewProps) {

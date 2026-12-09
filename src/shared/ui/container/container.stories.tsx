@@ -12,20 +12,20 @@ const frameStyles = css({
   bg: "bg.panel",
   p: "4",
   color: "fg.default",
-  fontSize: "sm",
+  fontSize: "sm"
 })
 
 const stackStyles = css({
   display: "flex",
   flexDirection: "column",
   gap: "4",
-  w: "full",
+  w: "full"
 })
 
 const labelStyles = css({
   fontFamily: "mono",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const meta: Meta<typeof Container> = {
@@ -35,21 +35,21 @@ const meta: Meta<typeof Container> = {
   argTypes: {
     size: {
       control: "select",
-      options: ["sm", "md", "lg", "xl", "2xl", "full"],
+      options: ["sm", "md", "lg", "xl", "2xl", "full"]
     },
     padding: {
       control: "select",
-      options: ["none", "sm", "md", "lg"],
+      options: ["none", "sm", "md", "lg"]
     },
     centerContent: {
-      control: "boolean",
-    },
+      control: "boolean"
+    }
   },
   args: {
     size: "xl",
     padding: "md",
-    centerContent: false,
-  },
+    centerContent: false
+  }
 }
 
 export default meta
@@ -75,7 +75,7 @@ export const Default: Story = {
     await expect(parseFloat(styles.paddingBottom)).toBeGreaterThan(0)
     await expect(parseFloat(styles.paddingLeft)).toBeGreaterThan(0)
     await expect(parseFloat(styles.paddingRight)).toBeGreaterThan(0)
-  },
+  }
 }
 
 export const SizeScale: Story = {
@@ -89,7 +89,7 @@ export const SizeScale: Story = {
         </Container>
       ))}
     </div>
-  ),
+  )
 }
 
 export const PaddingScale: Story = {
@@ -103,7 +103,7 @@ export const PaddingScale: Story = {
         </Container>
       ))}
     </div>
-  ),
+  )
 }
 
 export const CenteredAsSection: Story = {
@@ -120,5 +120,5 @@ export const CenteredAsSection: Story = {
     await expect(section.tagName).toBe("SECTION")
     await expect(section).toHaveAttribute("data-center-content", "")
     await expect(section.getAttribute("style")).toBeNull()
-  },
+  }
 }

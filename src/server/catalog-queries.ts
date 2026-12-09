@@ -9,7 +9,7 @@ import type {
   BlockCatalogItem,
   BlockCategory,
   ComponentCatalogItem,
-  ComponentCategory,
+  ComponentCategory
 } from "../shared/types/design-system"
 
 export interface RegistryPropEntry {
@@ -138,15 +138,15 @@ const KNOWN_HELPER_EXPORTS = new Set([
   "COMPONENT_REGISTRY",
   "CATALOG_CATEGORIES",
   "BLOCK_REGISTRY",
-  "BLOCK_CATEGORIES",
+  "BLOCK_CATEGORIES"
 ])
 
 const COMPONENT_NAME_SET = new Set(COMPONENT_REGISTRY.map((item) => item.name))
 const BLOCK_NAME_SET = new Set(BLOCK_REGISTRY.map((block) => block.name))
 const COMPOUND_COMPONENTS = new Map(
   COMPONENT_REGISTRY.filter((item) => item.recipeType === "sva" && item.parts.length > 1).map(
-    (item) => [item.name, item.parts],
-  ),
+    (item) => [item.name, item.parts]
+  )
 )
 
 function resolveRepoRoot(): string {
@@ -221,7 +221,7 @@ function readComponents(value: unknown): ParsedComponentSchema[] {
       callable: item.callable === true,
       props: readProps(item.props),
       variants: readVariants(item.variants),
-      defaultVariants: readStringMap(item.defaultVariants),
+      defaultVariants: readStringMap(item.defaultVariants)
     })
   }
   return components
@@ -243,7 +243,7 @@ function readRegistryFile(): ParsedRegistry | undefined {
     if (!isRecord(parsed)) return undefined
     return {
       components: readComponents(parsed.components),
-      blocks: readBlocks(parsed.blocks),
+      blocks: readBlocks(parsed.blocks)
     }
   } catch {
     return undefined
@@ -264,7 +264,7 @@ function readRegistryComponentSchema(id: string): {
     callable: found.callable,
     props: found.props,
     variants: found.variants,
-    defaultVariants: found.defaultVariants,
+    defaultVariants: found.defaultVariants
   }
 }
 
@@ -298,7 +298,7 @@ export function listComponents(options: ListComponentsOptions = {}): ComponentLi
     engine: item.engine,
     recipeType: item.recipeType,
     partsCount: item.parts.length,
-    summary: item.summary,
+    summary: item.summary
   }))
   return { total: components.length, components }
 }
@@ -306,13 +306,13 @@ export function listComponents(options: ListComponentsOptions = {}): ComponentLi
 export function getComponent(id: string): CatalogLookup<ComponentDetail> {
   const needle = id.toLowerCase()
   const entry = COMPONENT_REGISTRY.find(
-    (item) => item.id === needle || item.name.toLowerCase() === needle,
+    (item) => item.id === needle || item.name.toLowerCase() === needle
   )
   if (!entry) {
     return {
       ok: false,
       error: "not_found",
-      message: `Component "${id}" not found. Call list_components to inspect all ${COMPONENT_REGISTRY.length} available IDs.`,
+      message: `Component "${id}" not found. Call list_components to inspect all ${COMPONENT_REGISTRY.length} available IDs.`
     }
   }
 
@@ -328,9 +328,9 @@ export function getComponent(id: string): CatalogLookup<ComponentDetail> {
       defaultVariants: schema.defaultVariants,
       source: readSourceFile(
         `src/shared/ui/${entry.id}/${entry.id}.tsx`,
-        "// Source file unavailable",
-      ),
-    },
+        "// Source file unavailable"
+      )
+    }
   }
 }
 
@@ -342,13 +342,13 @@ export function searchComponents(query: string): ComponentSearchResult {
       item.name.toLowerCase().includes(q) ||
       item.engine.toLowerCase().includes(q) ||
       item.summary.toLowerCase().includes(q) ||
-      item.parts.some((part) => part.toLowerCase().includes(q)),
+      item.parts.some((part) => part.toLowerCase().includes(q))
   ).map((item) => ({
     id: item.id,
     name: item.name,
     category: item.category,
     engine: item.engine,
-    summary: item.summary,
+    summary: item.summary
   }))
   return { query, count: matches.length, matches }
 }
@@ -364,13 +364,13 @@ export function listBlocks(options: ListBlocksOptions = {}): BlockListResult {
 export function getBlock(id: string): CatalogLookup<BlockDetail> {
   const needle = id.toLowerCase()
   const entry = BLOCK_REGISTRY.find(
-    (block) => block.id === needle || block.name.toLowerCase() === needle,
+    (block) => block.id === needle || block.name.toLowerCase() === needle
   )
   if (!entry) {
     return {
       ok: false,
       error: "not_found",
-      message: `Block "${id}" not found. Call list_blocks to inspect all ${BLOCK_REGISTRY.length} available blocks.`,
+      message: `Block "${id}" not found. Call list_blocks to inspect all ${BLOCK_REGISTRY.length} available blocks.`
     }
   }
 
@@ -383,9 +383,9 @@ export function getBlock(id: string): CatalogLookup<BlockDetail> {
       props: readRegistryBlockProps(entry.id),
       source: readSourceFile(
         `src/shared/blocks/${entry.id}/${entry.id}.tsx`,
-        "// Block source file unavailable",
-      ),
-    },
+        "// Block source file unavailable"
+      )
+    }
   }
 }
 
@@ -393,7 +393,7 @@ export function getTokens(): TokenCatalog {
   return {
     themes: ["obsidian", "light"],
     semanticColors: SEMANTIC_COLOR_TOKENS,
-    typography: TYPOGRAPHY_SCALE,
+    typography: TYPOGRAPHY_SCALE
   }
 }
 
@@ -409,7 +409,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
       severity: "error",
       line: getLineNumber(code, match.index),
       message: "Inline `style={...}` props are forbidden by NoInlineStyle<P> and Oxlint.",
-      fix: "Move styles into a Panda CSS `css({ ... })` class and pass `className={...}` instead.",
+      fix: "Move styles into a Panda CSS `css({ ... })` class and pass `className={...}` instead."
     })
     match = stylePropRe.exec(code)
   }
@@ -423,7 +423,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
       severity: "error",
       line: getLineNumber(code, match.index),
       message: "Avoid dangerouslySetInnerHTML in ForgeKit UI components.",
-      fix: "Render structured JSX elements using safe React bindings.",
+      fix: "Render structured JSX elements using safe React bindings."
     })
     match = rawHtmlRe.exec(code)
   }
@@ -458,7 +458,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
           severity: "error",
           line,
           message: `"${importedName}" is not an exported component or block in "${sourceModule}".`,
-          fix: "Call list_components or search_components to find the exact ForgeKit export name.",
+          fix: "Call list_components or search_components to find the exact ForgeKit export name."
         })
       }
     }
@@ -485,7 +485,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
         severity: "error",
         line: getLineNumber(code, bareMatch.index),
         message: `<${componentName}> requires composing its slot parts.`,
-        fix: `Compose using ${hint} (available parts: ${parts.join(", ")}).`,
+        fix: `Compose using ${hint} (available parts: ${parts.join(", ")}).`
       })
       bareMatch = bareTagRe.exec(code)
     }
@@ -500,7 +500,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
       severity: "warning",
       line: getLineNumber(code, match.index),
       message: `Hardcoded hex color ${match[0]} breaks Obsidian Dark / Alabaster Light automatic theming.`,
-      fix: "Replace with a semantic token such as bg.panel, fg.strong, border.default, or accent.default (call get_tokens).",
+      fix: "Replace with a semantic token such as bg.panel, fg.strong, border.default, or accent.default (call get_tokens)."
     })
     match = hexColorRe.exec(code)
   }
@@ -515,7 +515,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
       severity: "warning",
       line: getLineNumber(code, match.index),
       message: "Detected literal Tailwind utility classes on className.",
-      fix: "Use Panda CSS v2 `css({ ... })` with ForgeKit semantic tokens instead of Tailwind utility strings.",
+      fix: "Use Panda CSS v2 `css({ ... })` with ForgeKit semantic tokens instead of Tailwind utility strings."
     })
     match = tailwindRe.exec(code)
   }
@@ -527,7 +527,7 @@ export function validateSnippet(code: string): SnippetValidationResult {
     valid: errorCount === 0,
     errorCount,
     warningCount,
-    issues,
+    issues
   }
 }
 

@@ -22,7 +22,7 @@ export const menuRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     positioner: { zIndex: 50 },
     content: {
@@ -33,7 +33,7 @@ export const menuRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       p: "1",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     item: {
       display: "flex",
@@ -46,7 +46,7 @@ export const menuRecipe = sva({
       color: "fg.default",
       cursor: "pointer",
       "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     itemGroup: { display: "flex", flexDirection: "column", gap: "0.5" },
     itemGroupLabel: {
@@ -56,16 +56,16 @@ export const menuRecipe = sva({
       fontWeight: "600",
       textTransform: "uppercase",
       letterSpacing: "0.06em",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     separator: {
       my: "1",
       borderWidth: "0",
       borderTopWidth: "1px",
       borderTopStyle: "solid",
-      borderTopColor: "border.default",
-    },
-  },
+      borderTopColor: "border.default"
+    }
+  }
 })
 
 const shortcutStyle = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.subtle" })
@@ -144,5 +144,5 @@ export const Menu = Object.assign(MenuBase, {
   Item,
   ItemGroup,
   ItemGroupLabel,
-  Separator,
+  Separator
 })

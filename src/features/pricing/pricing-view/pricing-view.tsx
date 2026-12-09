@@ -13,7 +13,7 @@ const INCLUDED = [
   "Block list and detail",
   "Design tokens",
   "POST /api/v1/validate for a TSX snippet",
-  "Public OpenAPI contract",
+  "Public OpenAPI contract"
 ] as const
 
 const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" })
@@ -24,14 +24,14 @@ const titleStyle = css({
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const leadStyle = css({
   fontSize: "sm",
   color: "fg.muted",
   lineHeight: "1.6",
   maxW: "40rem",
-  margin: "0",
+  margin: "0"
 })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3" })
 const sectionTitle = css({
@@ -39,7 +39,7 @@ const sectionTitle = css({
   fontSize: "md",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const prose = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", margin: "0" })
 const planCard = css({ maxW: "28rem" })
@@ -50,7 +50,7 @@ const priceFigure = css({
   fontWeight: "700",
   letterSpacing: "-0.03em",
   color: "fg.strong",
-  lineHeight: "1",
+  lineHeight: "1"
 })
 const priceUnit = css({ fontSize: "sm", color: "fg.muted" })
 const featureList = css({
@@ -59,7 +59,7 @@ const featureList = css({
   gap: "2",
   m: "0",
   p: "0",
-  listStyle: "none",
+  listStyle: "none"
 })
 const featureItem = css({
   display: "flex",
@@ -67,7 +67,7 @@ const featureItem = css({
   gap: "2",
   fontSize: "sm",
   color: "fg.default",
-  lineHeight: "1.5",
+  lineHeight: "1.5"
 })
 const featureIcon = css({ h: "4", w: "4", mt: "0.5", flexShrink: 0, color: "accent.hover" })
 const actionRow = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "3" })

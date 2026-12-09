@@ -10,7 +10,7 @@ export const codeRecipe = cva({
     px: "1.5",
     py: "0.5",
     borderRadius: "sm",
-    color: "accent.hover",
+    color: "accent.hover"
   },
   variants: {
     variant: {
@@ -19,13 +19,13 @@ export const codeRecipe = cva({
         bg: "bg.panel",
         borderWidth: "1px",
         borderStyle: "solid",
-        borderColor: "border.default",
-      },
-    },
+        borderColor: "border.default"
+      }
+    }
   },
   defaultVariants: {
-    variant: "subtle",
-  },
+    variant: "subtle"
+  }
 })
 
 const StyledCode = styled(ark.code, codeRecipe)

@@ -16,12 +16,12 @@ export const marqueeRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       bg: "bg.panel",
-      py: "2.5",
+      py: "2.5"
     },
     viewport: {
       display: "flex",
       overflow: "hidden",
-      width: "100%",
+      width: "100%"
     },
     content: {
       display: "flex",
@@ -30,8 +30,8 @@ export const marqueeRecipe = sva({
       flexShrink: 0,
       animation: "marqueeX var(--marquee-duration, 18s) linear infinite",
       '[data-state="paused"] &': {
-        animationPlayState: "paused",
-      },
+        animationPlayState: "paused"
+      }
     },
     item: {
       display: "inline-flex",
@@ -47,7 +47,7 @@ export const marqueeRecipe = sva({
       fontFamily: "mono",
       fontSize: "xs",
       color: "fg.default",
-      whiteSpace: "nowrap",
+      whiteSpace: "nowrap"
     },
     edge: {
       position: "absolute",
@@ -58,14 +58,14 @@ export const marqueeRecipe = sva({
       pointerEvents: "none",
       '&[data-side="start"]': {
         left: "0",
-        backgroundImage: "linear-gradient(to right, var(--colors-bg-panel), transparent)",
+        backgroundImage: "linear-gradient(to right, var(--colors-bg-panel), transparent)"
       },
       '&[data-side="end"]': {
         right: "0",
-        backgroundImage: "linear-gradient(to left, var(--colors-bg-panel), transparent)",
-      },
-    },
-  },
+        backgroundImage: "linear-gradient(to left, var(--colors-bg-panel), transparent)"
+      }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(marqueeRecipe)
@@ -93,7 +93,7 @@ function MarqueeBase({
   items,
   pauseOnInteraction = true,
   reverse = false,
-  showEdges = true,
+  showEdges = true
 }: MarqueeProps) {
   return (
     <Root pauseOnInteraction={pauseOnInteraction} reverse={reverse}>
@@ -116,5 +116,5 @@ export const Marquee = Object.assign(MarqueeBase, {
   Content,
   Item,
   Edge,
-  Context: ArkMarquee.Context,
+  Context: ArkMarquee.Context
 })

@@ -7,8 +7,8 @@ const meta: Meta<typeof App> = {
   title: "App/ForgeKitUI",
   component: App,
   parameters: {
-    layout: "fullscreen",
-  },
+    layout: "fullscreen"
+  }
 }
 
 export default meta
@@ -22,26 +22,26 @@ export const EndToEndStudioNavigation: Story = {
 
     await waitFor(async () => {
       await expect(
-        canvas.getByRole("heading", { name: /ForgeKit UI — Accessible primitives/i }),
+        canvas.getByRole("heading", { name: /ForgeKit UI — Accessible primitives/i })
       ).toBeInTheDocument()
     })
 
     const primaryNav = canvas.getByRole("navigation", { name: /Primary sections/i })
     const searchBtn = canvas.getByRole("button", { name: /Search docs/i })
     const themeBtn = canvas.getByRole("button", {
-      name: /Switch to (high-contrast light|Obsidian dark) theme/i,
+      name: /Switch to (high-contrast light|Obsidian dark) theme/i
     })
     await expect(Math.round(searchBtn.getBoundingClientRect().height)).toBe(32)
     await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(32)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Blocks" }))
     await expect(
-      canvas.getByRole("heading", { name: /Page Blocks & Sections/i }),
+      canvas.getByRole("heading", { name: /Page Blocks & Sections/i })
     ).toBeInTheDocument()
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Themes" }))
     await expect(
-      canvas.getByRole("heading", { name: /Theme Builder & Exporter/i }),
+      canvas.getByRole("heading", { name: /Theme Builder & Exporter/i })
     ).toBeInTheDocument()
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "AI & MCP" }))
@@ -56,16 +56,16 @@ export const EndToEndStudioNavigation: Story = {
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Design Tokens" }))
     await expect(
-      canvas.getByRole("heading", { name: /Design Tokens & Dual Theme/i }),
+      canvas.getByRole("heading", { name: /Design Tokens & Dual Theme/i })
     ).toBeInTheDocument()
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Preset & Recipes" }))
     await expect(
-      canvas.getByRole("heading", { name: /Preset & Recipe Architecture/i }),
+      canvas.getByRole("heading", { name: /Preset & Recipe Architecture/i })
     ).toBeInTheDocument()
 
     window.location.hash = "#/docs"
-  },
+  }
 }
 
 export const GlobalThemeToggleAdaptsComponents: Story = {
@@ -81,7 +81,7 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     const canvas = within(canvasElement)
 
     const toggleToLight = canvas.queryByRole("button", {
-      name: /Switch to high-contrast light theme/i,
+      name: /Switch to high-contrast light theme/i
     })
     if (!toggleToLight) {
       await userEvent.click(canvas.getByRole("button", { name: /Switch to Obsidian dark theme/i }))
@@ -117,7 +117,7 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     })
 
     await userEvent.click(
-      canvas.getByRole("button", { name: /Switch to high-contrast light theme/i }),
+      canvas.getByRole("button", { name: /Switch to high-contrast light theme/i })
     )
 
     await waitFor(async () => {
@@ -153,5 +153,5 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
 
     window.localStorage.removeItem(THEME_STORAGE_KEY)
     window.location.hash = "#/docs"
-  },
+  }
 }

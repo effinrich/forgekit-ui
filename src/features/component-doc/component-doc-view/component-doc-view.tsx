@@ -5,7 +5,7 @@ import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/
 import {
   getAdjacentComponents,
   getComponentA11yNotes,
-  getComponentAnatomyRows,
+  getComponentAnatomyRows
 } from "../../../shared/catalog/component-source-loader"
 import { renderComponentPreview } from "../../../shared/catalog/previews"
 import type { DocsRoute } from "../../../shared/types/design-system"
@@ -24,14 +24,14 @@ const headerBlock = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
   fontSize: "2xl",
   fontWeight: "700",
   letterSpacing: "-0.02em",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const summaryStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" })
 const metaRow = css({
@@ -42,7 +42,7 @@ const metaRow = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.subtle",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3" })
 const sectionHeaderRow = css({
@@ -50,13 +50,13 @@ const sectionHeaderRow = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 const sectionTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const sectionLead = css({ fontSize: "xs", color: "fg.muted", lineHeight: "1.5" })
 const previewStage = css({
@@ -69,7 +69,7 @@ const previewStage = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  bg: "bg.canvas",
+  bg: "bg.canvas"
 })
 const codeWrap = css({ display: "flex", flexDirection: "column", gap: "2.5" })
 const codeToolbar = css({
@@ -77,7 +77,7 @@ const codeToolbar = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 const codeFileLabel = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
 const preBlock = css({
@@ -94,7 +94,7 @@ const preBlock = css({
   maxH: "24rem",
   overflowY: "auto",
   lineHeight: "1.6",
-  margin: "0",
+  margin: "0"
 })
 const propNameCell = css({ display: "inline-flex", alignItems: "center", gap: "1.5" })
 const requiredStar = css({ color: "accent.default", fontFamily: "mono", fontSize: "xs" })
@@ -107,7 +107,7 @@ const emptyPropsBox = css({
   borderColor: "border.default",
   bg: "bg.panel",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 const a11yList = css({
   display: "flex",
@@ -116,7 +116,7 @@ const a11yList = css({
   pl: "4",
   fontSize: "sm",
   color: "fg.default",
-  lineHeight: "1.6",
+  lineHeight: "1.6"
 })
 const pagerRow = css({
   display: "flex",
@@ -126,7 +126,7 @@ const pagerRow = css({
   pt: "6",
   borderTopWidth: "1px",
   borderTopStyle: "solid",
-  borderTopColor: "border.default",
+  borderTopColor: "border.default"
 })
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })

@@ -16,7 +16,7 @@ export const tagsInputRecipe = sva({
     "itemInput",
     "itemDeleteTrigger",
     "input",
-    "clearTrigger",
+    "clearTrigger"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -34,7 +34,7 @@ export const tagsInputRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       bg: "bg.canvas",
-      _focusWithin: { borderColor: "accent.default" },
+      _focusWithin: { borderColor: "accent.default" }
     },
     item: { display: "inline-flex", alignItems: "center" },
     itemPreview: {
@@ -51,7 +51,7 @@ export const tagsInputRecipe = sva({
       fontSize: "xs",
       color: "fg.strong",
       "&[data-highlighted]": { borderColor: "accent.default", bg: "accent.subtle" },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     itemText: { fontFamily: "mono", fontSize: "2xs" },
     itemInput: {
@@ -61,7 +61,7 @@ export const tagsInputRecipe = sva({
       border: "none",
       outline: "none",
       width: "20",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     itemDeleteTrigger: {
       display: "inline-flex",
@@ -72,7 +72,7 @@ export const tagsInputRecipe = sva({
       border: "none",
       cursor: "pointer",
       p: "0.5",
-      _hover: { color: "danger.fg" },
+      _hover: { color: "danger.fg" }
     },
     input: {
       flex: "1",
@@ -83,7 +83,7 @@ export const tagsInputRecipe = sva({
       border: "none",
       px: "1",
       _focusVisible: { outline: "none" },
-      _placeholder: { color: "fg.subtle" },
+      _placeholder: { color: "fg.subtle" }
     },
     clearTrigger: {
       alignSelf: "flex-start",
@@ -92,9 +92,9 @@ export const tagsInputRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { color: "fg.strong" },
-    },
-  },
+      _hover: { color: "fg.strong" }
+    }
+  }
 })
 
 const iconXs = css({ w: "3", h: "3" })
@@ -153,7 +153,7 @@ function TagsInputBase({
   disabled,
   invalid,
   name,
-  className,
+  className
 }: TagsInputProps) {
   return (
     <Root
@@ -206,5 +206,5 @@ export const TagsInput = Object.assign(TagsInputBase, {
   Input,
   ClearTrigger,
   Context: ArkTagsInput.Context,
-  HiddenInput: ArkTagsInput.HiddenInput,
+  HiddenInput: ArkTagsInput.HiddenInput
 })

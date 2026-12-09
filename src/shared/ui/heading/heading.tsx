@@ -9,19 +9,19 @@ export const headingRecipe = cva({
     fontWeight: "700",
     color: "fg.strong",
     letterSpacing: "-0.015em",
-    lineHeight: "1.25",
+    lineHeight: "1.25"
   },
   variants: {
     size: {
       sm: { fontSize: "md" },
       md: { fontSize: "lg" },
       lg: { fontSize: "xl" },
-      xl: { fontSize: "2xl" },
-    },
+      xl: { fontSize: "2xl" }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledHeading = styled(ark.h2, headingRecipe)

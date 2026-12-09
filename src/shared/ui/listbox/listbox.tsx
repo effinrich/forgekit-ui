@@ -18,19 +18,19 @@ export const listboxRecipe = sva({
     "itemText",
     "itemIndicator",
     "empty",
-    "valueText",
+    "valueText"
   ],
   base: {
     root: {
       display: "flex",
       flexDirection: "column",
       gap: "1.5",
-      width: "100%",
+      width: "100%"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     input: {
       h: "8",
@@ -45,8 +45,8 @@ export const listboxRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
+        outlineOffset: "1px"
+      }
     },
     content: {
       display: "flex",
@@ -63,8 +63,8 @@ export const listboxRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
+        outlineOffset: "1px"
+      }
     },
     itemGroup: {
       display: "flex",
@@ -75,8 +75,8 @@ export const listboxRecipe = sva({
         pt: "1.5",
         borderTopWidth: "1px",
         borderTopStyle: "solid",
-        borderTopColor: "border.subtle",
-      },
+        borderTopColor: "border.subtle"
+      }
     },
     itemGroupLabel: {
       px: "2.5",
@@ -86,7 +86,7 @@ export const listboxRecipe = sva({
       fontWeight: "600",
       letterSpacing: "0.06em",
       textTransform: "uppercase",
-      color: "fg.subtle",
+      color: "fg.subtle"
     },
     item: {
       display: "flex",
@@ -105,31 +105,31 @@ export const listboxRecipe = sva({
       '&[data-state="checked"]': {
         bg: "accent.subtle",
         color: "accent.hover",
-        fontWeight: "600",
+        fontWeight: "600"
       },
-      _disabled: { opacity: "0.45", cursor: "not-allowed" },
+      _disabled: { opacity: "0.45", cursor: "not-allowed" }
     },
     itemText: {
-      flex: "1",
+      flex: "1"
     },
     itemIndicator: {
       display: "inline-flex",
       alignItems: "center",
       color: "accent.hover",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     empty: {
       py: "4",
       textAlign: "center",
       fontSize: "xs",
-      color: "fg.subtle",
+      color: "fg.subtle"
     },
     valueText: {
       fontSize: "xs",
       color: "fg.muted",
-      fontFamily: "mono",
-    },
-  },
+      fontFamily: "mono"
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -202,7 +202,7 @@ function ListboxBase({
   selectionMode = "single",
   emptyText = "No items available.",
   disabled,
-  className,
+  className
 }: ListboxProps) {
   const collection = useMemo(
     () =>
@@ -210,9 +210,9 @@ function ListboxBase({
         items: options,
         itemToString: (item) => item.label,
         itemToValue: (item) => item.value,
-        isItemDisabled: (item) => Boolean(item.disabled),
+        isItemDisabled: (item) => Boolean(item.disabled)
       }),
-    [options],
+    [options]
   )
 
   return (
@@ -256,7 +256,7 @@ export const Listbox = Object.assign(ListboxBase, {
   ItemIndicator,
   Empty,
   ValueText,
-  Context: ArkListbox.Context,
+  Context: ArkListbox.Context
 })
 
 export { createListCollection }

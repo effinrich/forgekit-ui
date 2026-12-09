@@ -23,52 +23,52 @@ export const buttonRecipe = cva({
       outlineWidth: "2px",
       outlineStyle: "solid",
       outlineColor: "accent.default",
-      outlineOffset: "2px",
+      outlineOffset: "2px"
     },
     _disabled: {
       opacity: 0.45,
       cursor: "not-allowed",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     "&[data-loading]": {
       opacity: 0.7,
-      cursor: "wait",
-    },
+      cursor: "wait"
+    }
   },
   variants: {
     variant: {
       solid: {
         bg: "accent.default",
         color: "accent.fg",
-        _hover: { bg: "accent.hover" },
+        _hover: { bg: "accent.hover" }
       },
       outline: {
         bg: "bg.panel",
         color: "fg.default",
         borderColor: "border.default",
-        _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+        _hover: { bg: "bg.subtle", borderColor: "border.strong" }
       },
       ghost: {
         bg: "transparent",
         color: "fg.default",
-        _hover: { bg: "bg.subtle" },
+        _hover: { bg: "bg.subtle" }
       },
       danger: {
         bg: "danger.default",
         color: "fg.strong",
-        _hover: { opacity: 0.9 },
-      },
+        _hover: { opacity: 0.9 }
+      }
     },
     size: {
       sm: { h: "8", px: "3", fontSize: "xs" },
       md: { h: "9", px: "4", fontSize: "sm" },
-      lg: { h: "10", px: "5", fontSize: "sm" },
-    },
+      lg: { h: "10", px: "5", fontSize: "sm" }
+    }
   },
   defaultVariants: {
     variant: "solid",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledButton = styled(ark.button, buttonRecipe)

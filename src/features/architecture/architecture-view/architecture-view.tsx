@@ -22,7 +22,7 @@ export default defineConfig({
 const rootStyles = css({
   display: "flex",
   flexDirection: "column",
-  gap: "6",
+  gap: "6"
 })
 
 const headerStyles = css({
@@ -32,14 +32,14 @@ const headerStyles = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  pb: "5",
+  pb: "5"
 })
 
 const splitLayout = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", lg: "280px minmax(0, 1fr)" },
   gap: "5",
-  alignItems: "start",
+  alignItems: "start"
 })
 
 const listPanel = css({
@@ -48,21 +48,21 @@ const listPanel = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  overflow: "hidden",
+  overflow: "hidden"
 })
 
 const listSearchWrap = css({
   p: "3",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 
 const listScroll = css({
   maxH: "360px",
   overflowY: "auto",
   display: "flex",
-  flexDirection: "column",
+  flexDirection: "column"
 })
 
 const listItemBase = css({
@@ -83,20 +83,20 @@ const listItemBase = css({
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "-2px",
-  },
+    outlineOffset: "-2px"
+  }
 })
 
 const listItemActive = css({
   bg: "bg.subtle",
   color: "accent.hover",
-  fontWeight: "600",
+  fontWeight: "600"
 })
 
 const listItemIdle = css({
   bg: "transparent",
   color: "fg.default",
-  _hover: { bg: "bg.subtle" },
+  _hover: { bg: "bg.subtle" }
 })
 
 const codeBlock = css({
@@ -112,21 +112,21 @@ const codeBlock = css({
   fontFamily: "mono",
   fontSize: "xs",
   color: "fg.default",
-  lineHeight: "1.6",
+  lineHeight: "1.6"
 })
 
 const partsRow = css({
   display: "flex",
   flexWrap: "wrap",
   gap: "1.5",
-  mt: "2",
+  mt: "2"
 })
 
 const headerRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 
 const iconSm = css({ h: "3.5", w: "3.5" })
@@ -145,7 +145,7 @@ export function ArchitectureView() {
       (item) =>
         item.name.toLowerCase().includes(q) ||
         item.engine.toLowerCase().includes(q) ||
-        item.recipeType.toLowerCase().includes(q),
+        item.recipeType.toLowerCase().includes(q)
     )
   }, [filter])
 

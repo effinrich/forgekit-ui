@@ -6,7 +6,7 @@ import { Popover } from "./popover"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Popover",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -34,5 +34,5 @@ export const TogglePopover: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Token Reference" }))
     await expect(await canvas.findByText("Semantic Tokens")).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Close popover" }))
-  },
+  }
 }

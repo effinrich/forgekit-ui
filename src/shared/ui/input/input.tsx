@@ -18,23 +18,23 @@ export const inputRecipe = cva({
     _placeholder: { color: "fg.subtle" },
     _focusVisible: {
       outline: "none",
-      borderColor: "accent.default",
+      borderColor: "accent.default"
     },
     "&[data-invalid]": {
-      borderColor: "danger.default",
+      borderColor: "danger.default"
     },
-    _disabled: { opacity: 0.5, cursor: "not-allowed" },
+    _disabled: { opacity: 0.5, cursor: "not-allowed" }
   },
   variants: {
     size: {
       sm: { h: "8", px: "2.5", fontSize: "xs" },
       md: { h: "9", px: "3", fontSize: "sm" },
-      lg: { h: "10", px: "3.5", fontSize: "sm" },
-    },
+      lg: { h: "10", px: "3.5", fontSize: "sm" }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledInput = styled(ark.input, inputRecipe)

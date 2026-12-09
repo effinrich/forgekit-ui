@@ -6,7 +6,7 @@ import { Checkbox } from "./checkbox"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Checkbox",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -30,5 +30,5 @@ export const ToggleCheckbox: Story = {
     await expect(checkbox).not.toBeChecked()
     await userEvent.click(canvas.getByText(/Enforce Omit/i))
     await expect(checkbox).toBeChecked()
-  },
+  }
 }

@@ -7,7 +7,7 @@ import { Drawer } from "./drawer"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Drawer",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -51,5 +51,5 @@ export const AnimatedRightDrawer: Story = {
     await waitFor(async () => {
       await expect(dialog).not.toBeVisible()
     })
-  },
+  }
 }

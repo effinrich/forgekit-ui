@@ -7,7 +7,7 @@ import { Sheet } from "./sheet"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Sheet",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -54,5 +54,5 @@ export const BottomActionSheet: Story = {
       await expect(getComputedStyle(dialog).animationName).toBe("drawerSlideInBottom")
     })
     await userEvent.click(canvas.getByRole("button", { name: "Close sheet" }))
-  },
+  }
 }

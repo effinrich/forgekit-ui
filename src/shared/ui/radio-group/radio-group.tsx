@@ -11,19 +11,19 @@ export const radioGroupRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "2.5",
-      '&[data-orientation="horizontal"]': { flexDirection: "row", gap: "4" },
+      '&[data-orientation="horizontal"]': { flexDirection: "row", gap: "4" }
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     item: {
       display: "inline-flex",
       alignItems: "center",
       gap: "2",
       cursor: "pointer",
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     itemControl: {
       w: "4",
@@ -37,14 +37,14 @@ export const radioGroupRecipe = sva({
       transitionDuration: "150ms",
       '&[data-state="checked"]': {
         borderColor: "accent.default",
-        borderWidth: "5px",
-      },
+        borderWidth: "5px"
+      }
     },
     itemText: {
       fontSize: "sm",
-      color: "fg.default",
-    },
-  },
+      color: "fg.default"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(radioGroupRecipe)
@@ -96,7 +96,7 @@ function RadioGroupBase({
   disabled,
   readOnly,
   name,
-  className,
+  className
 }: RadioGroupProps) {
   return (
     <Root
@@ -127,5 +127,5 @@ export const RadioGroup = Object.assign(RadioGroupBase, {
   Item,
   ItemText,
   ItemControl,
-  ItemHiddenInput: ArkRadioGroup.ItemHiddenInput,
+  ItemHiddenInput: ArkRadioGroup.ItemHiddenInput
 })

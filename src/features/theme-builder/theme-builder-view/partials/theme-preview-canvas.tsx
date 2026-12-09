@@ -13,7 +13,7 @@ import {
   Status,
   Switch,
   Table,
-  Tabs,
+  Tabs
 } from "../../../../shared/ui"
 
 interface ThemePreviewCanvasProps {
@@ -37,12 +37,12 @@ const canvasFrame = css({
   borderColor: "border.default",
   bg: "bg.canvas",
   color: "fg.default",
-  fontFamily: "sans",
+  fontFamily: "sans"
 })
 const topGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-  gap: "4",
+  gap: "4"
 })
 const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" })
 const stackMd = css({ display: "flex", flexDirection: "column", gap: "3" })
@@ -53,7 +53,7 @@ const previewSectionTitle = css({
   fontFamily: "heading",
   fontSize: "sm",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 export function ThemePreviewCanvas({
@@ -63,7 +63,7 @@ export function ThemePreviewCanvas({
   onReset,
   onJumpToExport,
   statusTitle,
-  statusDescription,
+  statusDescription
 }: ThemePreviewCanvasProps) {
   return (
     <div data-theme-preview="true" className={canvasFrame}>

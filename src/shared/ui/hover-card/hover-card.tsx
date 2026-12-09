@@ -15,7 +15,7 @@ export const hoverCardRecipe = sva({
       color: "accent.hover",
       textDecoration: "underline",
       textUnderlineOffset: "3px",
-      cursor: "pointer",
+      cursor: "pointer"
     },
     positioner: { zIndex: 50 },
     content: {
@@ -27,9 +27,9 @@ export const hoverCardRecipe = sva({
       borderRadius: "md",
       p: "4",
       color: "fg.default",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
-    },
-  },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
+    }
+  }
 })
 
 const { withRootProvider, withContext } = createSlotRecipeContext(hoverCardRecipe)
@@ -65,7 +65,7 @@ function HoverCardBase({
   closeDelay = 150,
   open,
   defaultOpen,
-  onOpenChange,
+  onOpenChange
 }: HoverCardProps) {
   return (
     <Root
@@ -87,5 +87,5 @@ export const HoverCard = Object.assign(HoverCardBase, {
   Root,
   Trigger,
   Positioner,
-  Content,
+  Content
 })

@@ -13,7 +13,7 @@ export const switchRecipe = sva({
       gap: "2.5",
       cursor: "pointer",
       userSelect: "none",
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     control: {
       display: "inline-flex",
@@ -30,8 +30,8 @@ export const switchRecipe = sva({
       transitionDuration: "150ms",
       '&[data-state="checked"]': {
         bg: "accent.default",
-        borderColor: "accent.default",
-      },
+        borderColor: "accent.default"
+      }
     },
     thumb: {
       w: "3.5",
@@ -42,14 +42,14 @@ export const switchRecipe = sva({
       transitionDuration: "150ms",
       '&[data-state="checked"]': {
         transform: "translateX(18px)",
-        bg: "accent.fg",
-      },
+        bg: "accent.fg"
+      }
     },
     label: {
       fontSize: "sm",
-      color: "fg.default",
-    },
-  },
+      color: "fg.default"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(switchRecipe)
@@ -106,7 +106,7 @@ function SwitchBase({
   value,
   id,
   className,
-  "aria-label": ariaLabel,
+  "aria-label": ariaLabel
 }: SwitchProps) {
   const content = label ?? children
   return (
@@ -115,7 +115,9 @@ function SwitchBase({
       checked={checked}
       defaultChecked={defaultChecked}
       onCheckedChange={
-        onCheckedChange ? (details) => onCheckedChange(details.checked satisfies boolean) : undefined
+        onCheckedChange
+          ? (details) => onCheckedChange(details.checked satisfies boolean)
+          : undefined
       }
       disabled={disabled}
       invalid={invalid}
@@ -140,5 +142,5 @@ export const Switch = Object.assign(SwitchBase, {
   Control,
   Thumb,
   Label,
-  HiddenInput: ArkSwitch.HiddenInput,
+  HiddenInput: ArkSwitch.HiddenInput
 })

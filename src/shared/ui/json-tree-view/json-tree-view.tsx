@@ -19,7 +19,7 @@ export const jsonTreeViewRecipe = sva({
       fontSize: "xs",
       lineHeight: "1.6",
       color: "fg.default",
-      overflowX: "auto",
+      overflowX: "auto"
     },
     tree: {
       display: "flex",
@@ -33,40 +33,40 @@ export const jsonTreeViewRecipe = sva({
         px: "1.5",
         borderRadius: "xs",
         cursor: "pointer",
-        _hover: { bg: "bg.subtle" },
+        _hover: { bg: "bg.subtle" }
       },
       '& [data-part="branch-content"]': {
         pl: "4",
         borderLeftWidth: "1px",
         borderLeftStyle: "solid",
         borderLeftColor: "border.subtle",
-        ml: "2",
+        ml: "2"
       },
       '& [data-part="branch-indicator"]': {
         display: "inline-flex",
         alignItems: "center",
         color: "fg.subtle",
         transition: "transform 140ms ease",
-        '&[data-state="open"]': { transform: "rotate(90deg)" },
+        '&[data-state="open"]': { transform: "rotate(90deg)" }
       },
       '& [data-kind="key"]': {
         color: "fg.strong",
-        fontWeight: "600",
+        fontWeight: "600"
       },
       '& [data-type="string"]': {
-        color: "accent.hover",
+        color: "accent.hover"
       },
       '& [data-type="number"]': {
-        color: "status.amber.fg",
+        color: "status.amber.fg"
       },
       '& [data-type="boolean"]': {
-        color: "status.emerald.fg",
+        color: "status.emerald.fg"
       },
       '& [data-type="null"]': {
-        color: "status.crimson.fg",
-      },
-    },
-  },
+        color: "status.crimson.fg"
+      }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(jsonTreeViewRecipe)
@@ -93,5 +93,5 @@ function JsonTreeViewBase({ data, defaultExpandedDepth = 2 }: JsonTreeViewProps)
 
 export const JsonTreeView = Object.assign(JsonTreeViewBase, {
   Root,
-  Tree,
+  Tree
 })

@@ -6,7 +6,7 @@ import { DownloadTrigger } from "./download-trigger"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/DownloadTrigger",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -43,5 +43,5 @@ export const ExportPresetJson: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("button", { name: "Export JSON" })).toBeInTheDocument()
     await expect(canvas.getByRole("button", { name: "Export CSS" })).toBeInTheDocument()
-  },
+  }
 }

@@ -6,7 +6,7 @@ import { QrCode } from "./qr-code"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/QrCode",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -30,5 +30,5 @@ export const SemanticThemeQrCode: Story = {
     await expect(frame).toBeInTheDocument()
     await expect(frame.querySelector("path")).not.toBeNull()
     await expect(canvas.getByRole("button", { name: "Export SVG" })).toBeInTheDocument()
-  },
+  }
 }

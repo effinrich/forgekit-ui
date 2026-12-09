@@ -5,7 +5,7 @@ import { Spinner } from "./spinner"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Spinner",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -22,5 +22,5 @@ export const Sizes: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByLabelText("Extracting CSS")).toBeVisible()
-  },
+  }
 }

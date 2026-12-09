@@ -73,9 +73,9 @@ export async function requestApiKey(email: string): Promise<void> {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Accept: "application/json",
+        Accept: "application/json"
       },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email })
     })
   } catch {
     throw new Error("The key service did not respond. Try again in a moment.")
@@ -89,7 +89,7 @@ async function claimApiKeyOnce(token: string): Promise<string> {
   let response: Response
   try {
     response = await fetch(`${CLAIM_PATH}?token=${encodeURIComponent(token)}`, {
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json" }
     })
   } catch {
     throw new Error("The key service did not respond. Try again in a moment.")

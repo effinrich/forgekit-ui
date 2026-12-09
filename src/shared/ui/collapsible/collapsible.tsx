@@ -17,7 +17,7 @@ export const collapsibleRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       bg: "bg.panel",
-      overflow: "hidden",
+      overflow: "hidden"
     },
     trigger: {
       display: "flex",
@@ -36,15 +36,15 @@ export const collapsibleRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "-2px",
-      },
+        outlineOffset: "-2px"
+      }
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
       color: "fg.muted",
       transition: "transform 180ms cubic-bezier(0.16, 1, 0.3, 1)",
-      '&[data-state="open"]': { transform: "rotate(180deg)", color: "accent.hover" },
+      '&[data-state="open"]': { transform: "rotate(180deg)", color: "accent.hover" }
     },
     content: {
       px: "4",
@@ -54,14 +54,14 @@ export const collapsibleRecipe = sva({
       lineHeight: "1.6",
       overflow: "hidden",
       '&[data-state="open"]': {
-        animation: "collapseDown 200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "collapseDown 200ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "collapseUp 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "collapseUp 160ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
-    },
-  },
+      "&[hidden]": { display: "none" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -99,7 +99,7 @@ function CollapsibleBase({
   defaultOpen,
   onOpenChange,
   disabled,
-  className,
+  className
 }: CollapsibleProps) {
   return (
     <Root
@@ -124,5 +124,5 @@ export const Collapsible = Object.assign(CollapsibleBase, {
   Root,
   Trigger,
   Indicator,
-  Content,
+  Content
 })

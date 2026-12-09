@@ -6,12 +6,12 @@ import { Steps } from "./steps"
 const phases = [
   { title: "Tokens", description: "Define obsidian & emerald semantic tokens." },
   { title: "Recipes", description: "Author 84 Ark UI v5 + Panda CSS v2 slot recipes." },
-  { title: "Verify", description: "Pass Oxlint, TypeScript, and Storybook tests." },
+  { title: "Verify", description: "Pass Oxlint, TypeScript, and Storybook tests." }
 ]
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Steps",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -50,5 +50,5 @@ export const AdvanceSteps: Story = {
     await expect(canvas.getByText("Define obsidian & emerald semantic tokens.")).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Next" }))
     await expect(canvas.getByText("Author 84 Ark UI v5 + Panda CSS v2 slot recipes.")).toBeVisible()
-  },
+  }
 }

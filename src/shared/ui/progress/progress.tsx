@@ -15,24 +15,24 @@ export const progressRecipe = sva({
       h: "2",
       bg: "bg.muted",
       borderRadius: "sm",
-      overflow: "hidden",
+      overflow: "hidden"
     },
     range: {
       h: "100%",
       bg: "accent.default",
-      transition: "width 180ms ease",
-    },
+      transition: "width 180ms ease"
+    }
   },
   variants: {
     tone: {
       accent: { range: { bg: "accent.default" } },
       warning: { range: { bg: "status.warning" } },
-      danger: { range: { bg: "status.danger" } },
-    },
+      danger: { range: { bg: "status.danger" } }
+    }
   },
   defaultVariants: {
-    tone: "accent",
-  },
+    tone: "accent"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(progressRecipe)
@@ -47,7 +47,7 @@ const headerRowClass = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 
 export type ProgressRootProps = NoInlineStyle<ComponentProps<typeof Root>>
@@ -76,7 +76,7 @@ function ProgressBase({
   max = 100,
   label,
   showValueText = true,
-  tone = "accent",
+  tone = "accent"
 }: ProgressProps) {
   return (
     <Root value={value} defaultValue={defaultValue} min={min} max={max} tone={tone}>
@@ -98,5 +98,5 @@ export const Progress = Object.assign(ProgressBase, {
   Label,
   ValueText,
   Track,
-  Range,
+  Range
 })

@@ -6,7 +6,7 @@ import { RatingGroup } from "./rating-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/RatingGroup",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -27,7 +27,7 @@ export const InteractiveStarRating: Story = {
                       className={css({
                         h: "5",
                         w: "5",
-                        fill: highlighted ? "currentColor" : "none",
+                        fill: highlighted ? "currentColor" : "none"
                       })}
                       aria-hidden="true"
                     />
@@ -48,5 +48,5 @@ export const InteractiveStarRating: Story = {
     await waitFor(async () => {
       await expect(fiveStars).toHaveAttribute("aria-checked", "true")
     })
-  },
+  }
 }

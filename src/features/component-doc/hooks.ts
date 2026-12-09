@@ -22,7 +22,7 @@ export function useComponentSource(componentId: string) {
         if (!cancelled) {
           setLoaded({
             componentId,
-            code: `// Failed to load source for "${componentId}"`,
+            code: `// Failed to load source for "${componentId}"`
           })
         }
       })
@@ -35,6 +35,6 @@ export function useComponentSource(componentId: string) {
   const isCurrent = loaded?.componentId === componentId
   return {
     source: isCurrent ? loaded.code : null,
-    loading: !isCurrent,
+    loading: !isCurrent
   }
 }

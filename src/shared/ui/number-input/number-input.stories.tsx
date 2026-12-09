@@ -6,7 +6,7 @@ import { NumberInput } from "./number-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/NumberInput",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -43,5 +43,5 @@ export const IncrementAndDecrement: Story = {
     await waitFor(async () => {
       await expect(input).toHaveValue("42")
     })
-  },
+  }
 }

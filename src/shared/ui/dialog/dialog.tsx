@@ -23,14 +23,14 @@ export const dialogRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     backdrop: {
       position: "fixed",
       inset: "0",
       bg: "bg.backdrop",
       zIndex: 50,
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     positioner: {
       position: "fixed",
@@ -40,7 +40,7 @@ export const dialogRecipe = sva({
       justifyContent: "center",
       p: "4",
       zIndex: 51,
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     content: {
       position: "relative",
@@ -53,19 +53,19 @@ export const dialogRecipe = sva({
       borderRadius: "md",
       p: "5",
       color: "fg.default",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     title: {
       fontFamily: "heading",
       fontSize: "md",
       fontWeight: "600",
       color: "fg.strong",
-      mb: "1.5",
+      mb: "1.5"
     },
     description: {
       fontSize: "sm",
       color: "fg.muted",
-      mb: "4",
+      mb: "4"
     },
     closeTrigger: {
       position: "absolute",
@@ -77,9 +77,9 @@ export const dialogRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "4", h: "4" })
@@ -88,7 +88,7 @@ const footerRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "flex-end",
-  gap: "2",
+  gap: "2"
 })
 
 const { withRootProvider, withContext } = createSlotRecipeContext(dialogRecipe)
@@ -137,7 +137,7 @@ function DialogBase({
   defaultOpen,
   onOpenChange,
   showCloseButton = true,
-  closeOnInteractOutside = true,
+  closeOnInteractOutside = true
 }: DialogProps) {
   return (
     <Root
@@ -173,5 +173,5 @@ export const Dialog = Object.assign(DialogBase, {
   Content,
   Title,
   Description,
-  CloseTrigger,
+  CloseTrigger
 })

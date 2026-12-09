@@ -6,7 +6,7 @@ import { DatePicker } from "./date-picker"
 
 const meta: Meta = {
   title: "DesignSystem/Form/DatePicker",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -78,5 +78,5 @@ export const OpenCalendarAndSelectDay: Story = {
     const dayFifteen = await canvas.findByRole("button", { name: /15/ })
     await userEvent.click(dayFifteen)
     await expect(canvas.getByRole("textbox")).not.toHaveValue("")
-  },
+  }
 }

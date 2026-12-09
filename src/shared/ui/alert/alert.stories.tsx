@@ -6,7 +6,7 @@ import { Alert } from "./alert"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Alert",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -43,5 +43,5 @@ export const Tones: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("alert")).toHaveTextContent("Zero inline styles")
     await expect(canvas.getByText("Preflight disabled")).toBeVisible()
-  },
+  }
 }

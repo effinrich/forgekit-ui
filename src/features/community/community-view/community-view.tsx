@@ -6,7 +6,7 @@ import {
   BOARD_FILTER_CATEGORIES,
   GITHUB_ISSUES_URL,
   SORT_OPTIONS,
-  getDiscordInviteUrl,
+  getDiscordInviteUrl
 } from "../consts"
 import { useSuggestions } from "../hooks"
 import type { SuggestionCategory, SuggestionItem, SuggestionSort } from "../types"
@@ -22,13 +22,13 @@ export interface CommunityViewProps {
 const pageStack = css({
   display: "flex",
   flexDirection: "column",
-  gap: "8",
+  gap: "8"
 })
 
 const headerBlock = css({
   display: "flex",
   flexDirection: "column",
-  gap: "2",
+  gap: "2"
 })
 
 const titleStyle = css({
@@ -37,7 +37,7 @@ const titleStyle = css({
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 
 const leadStyle = css({
@@ -45,13 +45,13 @@ const leadStyle = css({
   color: "fg.muted",
   lineHeight: "1.6",
   maxW: "44rem",
-  margin: "0",
+  margin: "0"
 })
 
 const sectionBlock = css({
   display: "flex",
   flexDirection: "column",
-  gap: "4",
+  gap: "4"
 })
 
 const sectionHeaderRow = css({
@@ -59,7 +59,7 @@ const sectionHeaderRow = css({
   alignItems: "center",
   justifyContent: "space-between",
   flexWrap: "wrap",
-  gap: "3",
+  gap: "3"
 })
 
 const sectionTitle = css({
@@ -67,7 +67,7 @@ const sectionTitle = css({
   fontSize: "lg",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 
 const controlsRow = css({
@@ -75,14 +75,14 @@ const controlsRow = css({
   alignItems: "center",
   justifyContent: "space-between",
   flexWrap: "wrap",
-  gap: "3",
+  gap: "3"
 })
 
 const searchWrap = css({
   position: "relative",
   display: "flex",
   alignItems: "center",
-  w: { base: "full", sm: "72" },
+  w: { base: "full", sm: "72" }
 })
 
 const searchIcon = css({
@@ -91,12 +91,12 @@ const searchIcon = css({
   h: "3.5",
   w: "3.5",
   color: "fg.subtle",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 
 const searchInput = css({
   pl: "8",
-  pr: "7",
+  pr: "7"
 })
 
 const clearBtn = css({
@@ -110,18 +110,18 @@ const clearBtn = css({
   borderRadius: "sm",
   color: "fg.muted",
   cursor: "pointer",
-  _hover: { color: "fg.strong", bg: "bg.subtle" },
+  _hover: { color: "fg.strong", bg: "bg.subtle" }
 })
 
 const cardsStack = css({
   display: "flex",
   flexDirection: "column",
-  gap: "3",
+  gap: "3"
 })
 
 const skeletonCard = css({
   h: "24",
-  w: "full",
+  w: "full"
 })
 
 const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -143,7 +143,7 @@ function isSuggestionSort(value: string): value is SuggestionSort {
 
 export function CommunityView({
   initialSuggestions,
-  discordInviteUrlOverride,
+  discordInviteUrlOverride
 }: CommunityViewProps) {
   const { items, status, errorMessage, refresh } = useSuggestions(initialSuggestions)
   const [category, setCategory] = useState<SuggestionCategory>("all")

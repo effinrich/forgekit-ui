@@ -16,51 +16,51 @@ export const alertRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       bg: "bg.panel",
-      color: "fg.default",
+      color: "fg.default"
     },
     icon: {
       flexShrink: 0,
-      mt: "0.5",
+      mt: "0.5"
     },
     content: {
       display: "flex",
       flexDirection: "column",
-      gap: "1",
+      gap: "1"
     },
     title: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
-      lineHeight: "1.5",
-    },
+      lineHeight: "1.5"
+    }
   },
   variants: {
     tone: {
       info: {
         root: { borderColor: "border.default" },
-        icon: { color: "fg.muted" },
+        icon: { color: "fg.muted" }
       },
       success: {
         root: { borderColor: "accent.default", bg: "accent.subtle" },
-        icon: { color: "accent.hover" },
+        icon: { color: "accent.hover" }
       },
       warning: {
         root: { borderColor: "status.warning" },
-        icon: { color: "status.warning" },
+        icon: { color: "status.warning" }
       },
       danger: {
         root: { borderColor: "status.danger" },
-        icon: { color: "status.danger" },
-      },
-    },
+        icon: { color: "status.danger" }
+      }
+    }
   },
   defaultVariants: {
-    tone: "info",
-  },
+    tone: "info"
+  }
 })
 
 const iconSm = css({ w: "4", h: "4" })
@@ -122,5 +122,5 @@ export const Alert = Object.assign(AlertBase, {
   Content,
   Title,
   Description,
-  Icon,
+  Icon
 })

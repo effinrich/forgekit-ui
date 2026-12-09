@@ -10,8 +10,8 @@ const meta: Meta<typeof Button> = {
     children: "Run Codemod",
     variant: "solid",
     size: "md",
-    onClick: fn(),
-  },
+    onClick: fn()
+  }
 }
 
 export default meta
@@ -24,7 +24,7 @@ export const SolidClickInteraction: Story = {
     await expect(button.getAttribute("style")).toBeNull()
     await userEvent.click(button)
     await expect(args.onClick).toHaveBeenCalledTimes(1)
-  },
+  }
 }
 
 export const LoadingState: Story = {
@@ -34,5 +34,5 @@ export const LoadingState: Story = {
     const button = canvas.getByRole("button", { name: "Extracting CSS" })
     await expect(button).toBeDisabled()
     await expect(button).toHaveAttribute("data-loading", "")
-  },
+  }
 }

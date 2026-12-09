@@ -6,7 +6,7 @@ import { Accordion } from "./accordion"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Accordion",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -61,7 +61,9 @@ export const VariantsAndAnimatedDisclosure: Story = {
     await userEvent.click(secondTrigger)
     await waitFor(async () => {
       await expect(secondTrigger).toHaveAttribute("aria-expanded", "true")
-      await expect(canvas.getByText("Blocked at both compile time and Oxlint lint time.")).toBeVisible()
+      await expect(
+        canvas.getByText("Blocked at both compile time and Oxlint lint time.")
+      ).toBeVisible()
     })
-  },
+  }
 }

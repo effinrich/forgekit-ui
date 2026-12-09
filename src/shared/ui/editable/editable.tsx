@@ -14,7 +14,7 @@ export const editableRecipe = sva({
     "control",
     "editTrigger",
     "submitTrigger",
-    "cancelTrigger",
+    "cancelTrigger"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -29,13 +29,13 @@ export const editableRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       bg: "bg.canvas",
-      _focusWithin: { borderColor: "accent.default" },
+      _focusWithin: { borderColor: "accent.default" }
     },
     preview: {
       fontSize: "sm",
       color: "fg.strong",
       width: "100%",
-      cursor: "text",
+      cursor: "text"
     },
     input: {
       fontSize: "sm",
@@ -43,12 +43,12 @@ export const editableRecipe = sva({
       bg: "transparent",
       border: "none",
       width: "100%",
-      _focusVisible: { outline: "none" },
+      _focusVisible: { outline: "none" }
     },
     control: {
       display: "flex",
       alignItems: "center",
-      gap: "2",
+      gap: "2"
     },
     editTrigger: {
       px: "2.5",
@@ -62,7 +62,7 @@ export const editableRecipe = sva({
       fontSize: "xs",
       fontWeight: "500",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle" },
+      _hover: { bg: "bg.subtle" }
     },
     submitTrigger: {
       px: "2.5",
@@ -74,7 +74,7 @@ export const editableRecipe = sva({
       fontSize: "xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "accent.hover" },
+      _hover: { bg: "accent.hover" }
     },
     cancelTrigger: {
       px: "2.5",
@@ -88,9 +88,9 @@ export const editableRecipe = sva({
       fontSize: "xs",
       fontWeight: "500",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.default" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.default" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(editableRecipe)
@@ -143,7 +143,7 @@ function EditableBase({
   submitLabel = "Save",
   cancelLabel = "Cancel",
   disabled,
-  readOnly,
+  readOnly
 }: EditableProps) {
   return (
     <Root
@@ -188,5 +188,5 @@ export const Editable = Object.assign(EditableBase, {
   EditTrigger,
   SubmitTrigger,
   CancelTrigger,
-  Context: ArkEditable.Context,
+  Context: ArkEditable.Context
 })

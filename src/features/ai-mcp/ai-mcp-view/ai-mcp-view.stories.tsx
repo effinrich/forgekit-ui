@@ -4,7 +4,7 @@ import { AiMcpView } from "./ai-mcp-view"
 
 const meta: Meta<typeof AiMcpView> = {
   title: "Features/AiMcpView",
-  component: AiMcpView,
+  component: AiMcpView
 }
 
 export default meta
@@ -30,5 +30,5 @@ export const UpstreamMcpAndGeneratedArtifacts: Story = {
 
     await userEvent.click(canvas.getByRole("tab", { name: "llms-full.txt" }))
     await expect(canvas.getByText(/Full 85-component API & token manual/i)).toBeInTheDocument()
-  },
+  }
 }

@@ -5,7 +5,7 @@ import { Field } from "./field"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Field",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -29,5 +29,5 @@ export const InvalidFieldValidation: Story = {
     await userEvent.type(input, "@obsidian/ui")
     await expect(input).toHaveValue("@obsidian/ui")
     await expect(canvas.getByText("Inline style attributes are forbidden.")).toBeInTheDocument()
-  },
+  }
 }

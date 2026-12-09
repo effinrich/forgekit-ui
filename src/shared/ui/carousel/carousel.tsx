@@ -15,14 +15,14 @@ export const carouselRecipe = sva({
     "indicator",
     "itemGroup",
     "item",
-    "progressText",
+    "progressText"
   ],
   base: {
     root: {
       display: "flex",
       flexDirection: "column",
       gap: "3",
-      width: "100%",
+      width: "100%"
     },
     itemGroup: {
       display: "flex",
@@ -31,18 +31,18 @@ export const carouselRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      bg: "bg.panel",
+      bg: "bg.panel"
     },
     item: {
       flex: "0 0 100%",
       minW: "100%",
-      p: "5",
+      p: "5"
     },
     control: {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      gap: "3",
+      gap: "3"
     },
     prevTrigger: {
       display: "inline-flex",
@@ -61,7 +61,7 @@ export const carouselRecipe = sva({
       fontWeight: "600",
       cursor: "pointer",
       _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-      _disabled: { opacity: "0.4", cursor: "not-allowed" },
+      _disabled: { opacity: "0.4", cursor: "not-allowed" }
     },
     nextTrigger: {
       display: "inline-flex",
@@ -80,12 +80,12 @@ export const carouselRecipe = sva({
       fontWeight: "600",
       cursor: "pointer",
       _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-      _disabled: { opacity: "0.4", cursor: "not-allowed" },
+      _disabled: { opacity: "0.4", cursor: "not-allowed" }
     },
     indicatorGroup: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1.5",
+      gap: "1.5"
     },
     indicator: {
       h: "2",
@@ -99,16 +99,16 @@ export const carouselRecipe = sva({
       transitionDuration: "150ms",
       "&[data-current]": {
         w: "5",
-        bg: "accent.default",
-      },
+        bg: "accent.default"
+      }
     },
     progressText: {
       fontFamily: "mono",
       fontSize: "xs",
       color: "fg.muted",
-      fontVariantNumeric: "tabular-nums",
-    },
-  },
+      fontVariantNumeric: "tabular-nums"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(carouselRecipe)
@@ -162,7 +162,7 @@ function CarouselBase({
   showIndicators = true,
   showControls = true,
   prevLabel = "Prev",
-  nextLabel = "Next",
+  nextLabel = "Next"
 }: CarouselProps) {
   return (
     <Root
@@ -224,5 +224,5 @@ export const Carousel = Object.assign(CarouselBase, {
   ItemGroup,
   Item,
   ProgressText,
-  Context: ArkCarousel.Context,
+  Context: ArkCarousel.Context
 })

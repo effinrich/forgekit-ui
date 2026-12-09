@@ -7,7 +7,7 @@ import { Listbox, createListCollection } from "./listbox"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Listbox",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -21,10 +21,10 @@ function MultiSelectListboxDemo() {
           { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
           { label: "Alabaster Light", value: "light", group: "Themes" },
           { label: "Strict Tokens", value: "strict", group: "Guards" },
-          { label: "Zero Inline Styles", value: "no-inline", group: "Guards" },
-        ],
+          { label: "Zero Inline Styles", value: "no-inline", group: "Guards" }
+        ]
       }),
-    [],
+    []
   )
 
   return (
@@ -59,5 +59,5 @@ export const MultiSelectGroupedListbox: Story = {
     await waitFor(async () => {
       await expect(strictOption).toHaveAttribute("aria-selected", "true")
     })
-  },
+  }
 }

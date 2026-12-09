@@ -6,7 +6,7 @@ import { FileUpload } from "./file-upload"
 
 const meta: Meta = {
   title: "DesignSystem/Form/FileUpload",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -49,11 +49,11 @@ export const UploadAndRemoveFile: Story = {
     await expect(input).not.toBeNull()
     if (!(input instanceof HTMLInputElement)) return
     const file = new File(['{"tokens":{}}'], "obsidian-tokens.json", {
-      type: "application/json",
+      type: "application/json"
     })
     await userEvent.upload(input, file)
     await waitFor(async () => {
       await expect(canvas.getByText("obsidian-tokens.json")).toBeInTheDocument()
     })
-  },
+  }
 }

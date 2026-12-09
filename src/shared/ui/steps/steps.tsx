@@ -15,7 +15,7 @@ export const stepsRecipe = sva({
     "content",
     "completedContent",
     "prevTrigger",
-    "nextTrigger",
+    "nextTrigger"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "4", width: "100%" },
@@ -25,7 +25,7 @@ export const stepsRecipe = sva({
       alignItems: "center",
       gap: "2",
       flex: "1",
-      _last: { flex: "0 0 auto" },
+      _last: { flex: "0 0 auto" }
     },
     trigger: {
       display: "inline-flex",
@@ -38,7 +38,7 @@ export const stepsRecipe = sva({
       border: "none",
       cursor: "pointer",
       "&[data-current]": { color: "fg.strong" },
-      "&[data-complete]": { color: "accent.hover" },
+      "&[data-complete]": { color: "accent.hover" }
     },
     indicator: {
       w: "6",
@@ -57,14 +57,14 @@ export const stepsRecipe = sva({
       "&[data-complete]": {
         bg: "accent.default",
         borderColor: "accent.default",
-        color: "accent.fg",
-      },
+        color: "accent.fg"
+      }
     },
     separator: {
       flex: "1",
       h: "1px",
       bg: "border.default",
-      "&[data-complete]": { bg: "accent.default" },
+      "&[data-complete]": { bg: "accent.default" }
     },
     content: {
       p: "3.5",
@@ -74,7 +74,7 @@ export const stepsRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       fontSize: "xs",
-      color: "fg.default",
+      color: "fg.default"
     },
     completedContent: {
       p: "3.5",
@@ -84,7 +84,7 @@ export const stepsRecipe = sva({
       borderColor: "accent.default",
       borderRadius: "md",
       fontSize: "xs",
-      color: "accent.hover",
+      color: "accent.hover"
     },
     prevTrigger: {
       px: "3",
@@ -98,7 +98,7 @@ export const stepsRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _disabled: { opacity: 0.45, cursor: "not-allowed" },
+      _disabled: { opacity: 0.45, cursor: "not-allowed" }
     },
     nextTrigger: {
       px: "3",
@@ -112,16 +112,16 @@ export const stepsRecipe = sva({
       borderStyle: "solid",
       borderColor: "accent.default",
       cursor: "pointer",
-      _disabled: { opacity: 0.45, cursor: "not-allowed" },
-    },
-  },
+      _disabled: { opacity: 0.45, cursor: "not-allowed" }
+    }
+  }
 })
 
 const controlsRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(stepsRecipe)
@@ -177,7 +177,7 @@ function StepsBase({
   prevLabel = "Back",
   nextLabel = "Next",
   linear = false,
-  className,
+  className
 }: StepsProps) {
   return (
     <Root
@@ -204,7 +204,7 @@ function StepsBase({
           <Content key={idx} index={idx}>
             {item.content}
           </Content>
-        ) : null,
+        ) : null
       )}
       {completedContent ? <CompletedContent>{completedContent}</CompletedContent> : null}
       {showControls ? (
@@ -227,5 +227,5 @@ export const Steps = Object.assign(StepsBase, {
   Content,
   CompletedContent,
   PrevTrigger,
-  NextTrigger,
+  NextTrigger
 })

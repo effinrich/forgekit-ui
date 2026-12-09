@@ -6,7 +6,7 @@ import { Collapsible } from "./collapsible"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Collapsible",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -38,5 +38,5 @@ export const ToggleDisclosurePanel: Story = {
       await expect(trigger).toHaveAttribute("aria-expanded", "true")
       await expect(canvas.getByText(/Panda CSS v2 scans recipes at build time/i)).toBeVisible()
     })
-  },
+  }
 }

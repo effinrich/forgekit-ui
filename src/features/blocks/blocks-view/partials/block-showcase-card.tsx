@@ -11,7 +11,7 @@ import {
   DownloadTrigger,
   Skeleton,
   Table,
-  Tabs,
+  Tabs
 } from "../../../../shared/ui"
 import { useBlockSource } from "../../hooks"
 
@@ -30,7 +30,7 @@ const cardShell = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const headerRow = css({
@@ -38,7 +38,7 @@ const headerRow = css({
   flexWrap: "wrap",
   alignItems: "flex-start",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 
 const titleRow = css({ display: "flex", alignItems: "center", gap: "2", flexWrap: "wrap" })
@@ -47,7 +47,7 @@ const blockTitle = css({
   fontSize: "md",
   fontWeight: "700",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const blockSummary = css({
   mt: "1",
@@ -55,21 +55,21 @@ const blockSummary = css({
   color: "fg.muted",
   lineHeight: "1.55",
   maxW: "2xl",
-  margin: "0",
+  margin: "0"
 })
 const primitivesRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: "1.5",
-  mt: "2",
+  mt: "2"
 })
 const toolbarRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2.5",
+  gap: "2.5"
 })
 const viewportGroup = css({
   display: "inline-flex",
@@ -80,7 +80,7 @@ const viewportGroup = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  bg: "bg.canvas",
+  bg: "bg.canvas"
 })
 const vpBtnBase = css({
   display: "inline-flex",
@@ -92,7 +92,7 @@ const vpBtnBase = css({
   fontSize: "2xs",
   fontWeight: "600",
   border: "none",
-  cursor: "pointer",
+  cursor: "pointer"
 })
 const vpBtnActive = css({ bg: "bg.subtle", color: "accent.hover" })
 const vpBtnIdle = css({ bg: "transparent", color: "fg.muted", _hover: { color: "fg.strong" } })
@@ -106,7 +106,7 @@ const previewBackdrop = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.canvas",
-  overflowX: "auto",
+  overflowX: "auto"
 })
 
 const viewportFrame = cva({
@@ -114,7 +114,7 @@ const viewportFrame = cva({
     mx: "auto",
     w: "full",
     containerType: "inline-size",
-    transition: "max-width 180ms ease",
+    transition: "max-width 180ms ease"
   },
   variants: {
     viewport: {
@@ -126,7 +126,7 @@ const viewportFrame = cva({
         borderWidth: "1px",
         borderStyle: "dashed",
         borderColor: "border.strong",
-        bg: "bg.panel",
+        bg: "bg.panel"
       },
       mobile: {
         maxW: "23.5rem",
@@ -135,13 +135,13 @@ const viewportFrame = cva({
         borderWidth: "1px",
         borderStyle: "dashed",
         borderColor: "border.strong",
-        bg: "bg.panel",
-      },
-    },
+        bg: "bg.panel"
+      }
+    }
   },
   defaultVariants: {
-    viewport: "desktop",
-  },
+    viewport: "desktop"
+  }
 })
 
 const preBlock = css({
@@ -158,7 +158,7 @@ const preBlock = css({
   maxH: "24rem",
   overflowY: "auto",
   lineHeight: "1.6",
-  margin: "0",
+  margin: "0"
 })
 const propsStack = css({ display: "flex", flexDirection: "column", gap: "3" })
 const tableWrap = css({ overflowX: "auto", borderRadius: "md" })
@@ -171,7 +171,7 @@ const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
 const VIEWPORT_OPTIONS: Array<{ id: ViewportSize; label: string; icon: typeof Monitor }> = [
   { id: "desktop", label: "Desktop", icon: Monitor },
   { id: "tablet", label: "Tablet", icon: Tablet },
-  { id: "mobile", label: "Mobile", icon: Smartphone },
+  { id: "mobile", label: "Mobile", icon: Smartphone }
 ]
 
 export function BlockShowcaseCard({ block }: BlockShowcaseCardProps) {

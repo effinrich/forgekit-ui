@@ -47,7 +47,7 @@ const DEFAULT_QUEUE_ITEMS: readonly MasterDetailItem[] = [
     author: "maya.chen",
     status: "ready",
     summary: "Serializes Obsidian and Alabaster semantic colors into W3C Design Tokens JSON.",
-    filesChanged: 4,
+    filesChanged: 4
   },
   {
     id: "pr-419",
@@ -55,7 +55,7 @@ const DEFAULT_QUEUE_ITEMS: readonly MasterDetailItem[] = [
     author: "rich.t",
     status: "review",
     summary: "Registers list_components, get_component, search_components, and get_tokens.",
-    filesChanged: 6,
+    filesChanged: 6
   },
   {
     id: "pr-420",
@@ -63,8 +63,8 @@ const DEFAULT_QUEUE_ITEMS: readonly MasterDetailItem[] = [
     author: "alex.r",
     status: "blocked",
     summary: "Awaiting Chromium contrast check on light-mode elevation borders.",
-    filesChanged: 2,
-  },
+    filesChanged: 2
+  }
 ]
 
 const shell = css({
@@ -72,26 +72,26 @@ const shell = css({
   flexDirection: "column",
   gap: "3",
   w: "full",
-  containerType: "inline-size",
+  containerType: "inline-size"
 })
 
 const splitterWrap = css({
   w: "full",
   "@container (max-width: 540px)": {
     '& [data-scope="splitter"][data-part="root"]': {
-      flexDirection: "column !important",
+      flexDirection: "column !important"
     },
     '& [data-scope="splitter"][data-part="panel"]': {
       flex: "none !important",
       width: "100% !important",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.subtle",
+      borderBottomColor: "border.subtle"
     },
     '& [data-scope="splitter"][data-part="resize-trigger"]': {
-      display: "none !important",
-    },
-  },
+      display: "none !important"
+    }
+  }
 })
 
 const paneStack = css({
@@ -99,7 +99,7 @@ const paneStack = css({
   flexDirection: "column",
   gap: "3",
   height: "100%",
-  minW: "0",
+  minW: "0"
 })
 
 const searchWrap = css({ position: "relative", display: "flex", alignItems: "center" })
@@ -109,7 +109,7 @@ const searchIcon = css({
   h: "3.5",
   w: "3.5",
   color: "fg.subtle",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 const searchInput = css({ pl: "8" })
 const metaRow = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" })
@@ -127,11 +127,11 @@ export function MasterDetailWorkspace({
   onSelect,
   onApprove,
   onRequestRevision,
-  renderDetail,
+  renderDetail
 }: MasterDetailWorkspaceProps = {}) {
   const [query, setQuery] = useState("")
   const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>(() =>
-    items.length > 0 ? [items[0].id] : [],
+    items.length > 0 ? [items[0].id] : []
   )
   const [approvedIds, setApprovedIds] = useState<string[]>([])
 
@@ -144,7 +144,7 @@ export function MasterDetailWorkspace({
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.author.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q),
+        item.id.toLowerCase().includes(q)
     )
   }, [items, query])
 
@@ -153,9 +153,9 @@ export function MasterDetailWorkspace({
       createListCollection({
         items: filtered,
         itemToString: (item) => item.title,
-        itemToValue: (item) => item.id,
+        itemToValue: (item) => item.id
       }),
-    [filtered],
+    [filtered]
   )
 
   const activeItem =
@@ -262,7 +262,7 @@ export function MasterDetailWorkspace({
                 size="sm"
                 onClick={() => {
                   setApprovedIds((prev) =>
-                    prev.includes(activeItem.id) ? prev : [...prev, activeItem.id],
+                    prev.includes(activeItem.id) ? prev : [...prev, activeItem.id]
                   )
                   onApprove?.(activeItem)
                 }}

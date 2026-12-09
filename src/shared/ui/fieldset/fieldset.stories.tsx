@@ -6,7 +6,7 @@ import { Fieldset } from "./fieldset"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Fieldset",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -31,5 +31,5 @@ export const GroupedFormFields: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("Preset Metadata")).toBeInTheDocument()
     await expect(canvas.getByLabelText("Preset Name")).toHaveValue("forgekit-ui")
-  },
+  }
 }

@@ -11,8 +11,8 @@ const meta: Meta<typeof IconButton> = {
   args: {
     "aria-label": "Add component recipe",
     onClick: fn(),
-    children: <Plus className={css({ h: "4", w: "4" })} aria-hidden="true" />,
-  },
+    children: <Plus className={css({ h: "4", w: "4" })} aria-hidden="true" />
+  }
 }
 
 export default meta
@@ -25,5 +25,5 @@ export const ClickAccessibleIconButton: Story = {
     await expect(btn.getAttribute("style")).toBeNull()
     await userEvent.click(btn)
     await expect(args.onClick).toHaveBeenCalledTimes(1)
-  },
+  }
 }

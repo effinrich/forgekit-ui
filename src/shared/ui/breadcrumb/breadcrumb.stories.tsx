@@ -6,7 +6,7 @@ import { Breadcrumb } from "./breadcrumb"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Breadcrumb",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -38,5 +38,5 @@ export const HierarchicalTrail: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument()
     await expect(canvas.getByText("Breadcrumb")).toHaveAttribute("aria-current", "page")
-  },
+  }
 }

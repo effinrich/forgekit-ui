@@ -6,7 +6,7 @@ import { JsonTreeView } from "./json-tree-view"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/JsonTreeView",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -18,8 +18,8 @@ const SAMPLE_TOKENS = {
   zeroInlineStyles: true,
   themes: {
     obsidian: "#090C10",
-    light: "#F8FAFC",
-  },
+    light: "#F8FAFC"
+  }
 }
 
 export const InspectTokenTree: Story = {
@@ -36,5 +36,5 @@ export const InspectTokenTree: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('"obsidianPreset"')).toBeInTheDocument()
     await expect(canvas.getByText('"#090C10"')).toBeInTheDocument()
-  },
+  }
 }

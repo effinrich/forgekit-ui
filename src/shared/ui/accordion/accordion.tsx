@@ -12,13 +12,13 @@ export const accordionRecipe = sva({
       display: "flex",
       flexDirection: "column",
       width: "100%",
-      overflow: "hidden",
+      overflow: "hidden"
     },
     item: {
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      _last: { borderBottomWidth: "0" },
+      _last: { borderBottomWidth: "0" }
     },
     itemTrigger: {
       width: "100%",
@@ -37,8 +37,8 @@ export const accordionRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "-2px",
-      },
+        outlineOffset: "-2px"
+      }
     },
     itemIndicator: {
       color: "fg.muted",
@@ -46,20 +46,20 @@ export const accordionRecipe = sva({
       alignItems: "center",
       flexShrink: 0,
       transition: "transform 180ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease",
-      '&[data-state="open"]': { transform: "rotate(180deg)", color: "accent.hover" },
+      '&[data-state="open"]': { transform: "rotate(180deg)", color: "accent.hover" }
     },
     itemContent: {
       color: "fg.muted",
       lineHeight: "1.6",
       overflow: "hidden",
       '&[data-state="open"]': {
-        animation: "collapseDown 200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "collapseDown 200ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "collapseUp 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "collapseUp 160ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
-    },
+      "&[hidden]": { display: "none" }
+    }
   },
   variants: {
     variant: {
@@ -69,12 +69,12 @@ export const accordionRecipe = sva({
           borderStyle: "solid",
           borderColor: "border.default",
           borderRadius: "md",
-          bg: "bg.panel",
-        },
+          bg: "bg.panel"
+        }
       },
       subtle: {
         root: {
-          gap: "2",
+          gap: "2"
         },
         item: {
           borderWidth: "1px",
@@ -83,38 +83,38 @@ export const accordionRecipe = sva({
           borderRadius: "md",
           bg: "bg.subtle",
           overflow: "hidden",
-          _last: { borderBottomWidth: "1px" },
-        },
+          _last: { borderBottomWidth: "1px" }
+        }
       },
       flush: {
         root: {
           bg: "transparent",
-          borderRadius: "0",
+          borderRadius: "0"
         },
         itemTrigger: {
           px: "0",
-          _hover: { bg: "transparent", color: "accent.hover" },
+          _hover: { bg: "transparent", color: "accent.hover" }
         },
         itemContent: {
-          px: "0",
-        },
-      },
+          px: "0"
+        }
+      }
     },
     size: {
       sm: {
         itemTrigger: { px: "3", py: "2.5", fontSize: "xs" },
-        itemContent: { px: "3", pb: "3", fontSize: "xs" },
+        itemContent: { px: "3", pb: "3", fontSize: "xs" }
       },
       md: {
         itemTrigger: { px: "4", py: "3", fontSize: "xs" },
-        itemContent: { px: "4", pb: "3.5", fontSize: "xs" },
-      },
-    },
+        itemContent: { px: "4", pb: "3.5", fontSize: "xs" }
+      }
+    }
   },
   defaultVariants: {
     variant: "outline",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -166,7 +166,7 @@ function AccordionBase({
   collapsible = true,
   variant = "outline",
   size = "md",
-  className,
+  className
 }: AccordionProps) {
   return (
     <Root
@@ -199,5 +199,5 @@ export const Accordion = Object.assign(AccordionBase, {
   Item,
   ItemTrigger,
   ItemIndicator,
-  ItemContent,
+  ItemContent
 })

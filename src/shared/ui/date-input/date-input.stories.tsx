@@ -5,7 +5,7 @@ import { DateInput } from "./date-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/DateInput",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -48,5 +48,5 @@ export const SegmentedKeyboardDateInput: Story = {
     await waitFor(async () => {
       await expect(monthSpin).toHaveAttribute("aria-valuenow", expectedNext)
     })
-  },
+  }
 }

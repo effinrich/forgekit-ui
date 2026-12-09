@@ -23,15 +23,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"solid" | "outline" | "ghost" | "danger"',
       required: false,
       defaultValue: '"solid"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   "icon-button": [
     { name: "aria-label", type: "string", required: true },
@@ -40,15 +40,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"outline" | "solid" | "ghost"',
       required: false,
       defaultValue: '"outline"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   badge: [
     {
@@ -56,8 +56,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"neutral" | "emerald" | "amber" | "crimson"',
       required: false,
       defaultValue: '"neutral"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   text: [
     { name: "truncate", type: "boolean", required: false },
@@ -66,15 +66,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"xs" | "sm" | "md" | "lg"',
       required: false,
       defaultValue: '"sm"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "tone",
       type: '"default" | "muted" | "subtle" | "accent"',
       required: false,
       defaultValue: '"default"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   heading: [
     {
@@ -82,8 +82,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md" | "lg" | "xl"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   icon: [
     {
@@ -91,15 +91,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"xs" | "sm" | "md" | "lg"',
       required: false,
       defaultValue: '"sm"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "tone",
       type: '"inherit" | "accent" | "muted" | "danger"',
       required: false,
       defaultValue: '"inherit"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   link: [
     { name: "current", type: "boolean", required: false },
@@ -108,8 +108,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"accent" | "default" | "muted"',
       required: false,
       defaultValue: '"accent"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   code: [
     {
@@ -117,8 +117,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"subtle" | "outline"',
       required: false,
       defaultValue: '"subtle"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   kbd: [
     {
@@ -126,8 +126,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md"',
       required: false,
       defaultValue: '"sm"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   container: [
     { name: "centerContent", type: "boolean", required: false },
@@ -136,15 +136,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md" | "lg" | "xl" | "2xl" | "full"',
       required: false,
       defaultValue: '"xl"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "padding",
       type: '"none" | "sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   input: [
     { name: "invalid", type: "boolean", required: false },
@@ -153,8 +153,8 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   textarea: [
     { name: "invalid", type: "boolean", required: false },
@@ -164,566 +164,566 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   field: [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Field label rendered above the control.",
+      description: "Field label rendered above the control."
     },
     {
       name: "helperText",
       type: "ReactNode",
       required: false,
-      description: "Supporting hint shown below the control.",
+      description: "Supporting hint shown below the control."
     },
     {
       name: "errorText",
       type: "ReactNode",
       required: false,
-      description: "Validation error message; automatically marks the field invalid when set.",
+      description: "Validation error message; automatically marks the field invalid when set."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the field invalid even without `errorText`.",
+      description: "Marks the field invalid even without `errorText`."
     },
     {
       name: "required",
       type: "boolean",
       required: false,
-      description: "Marks the field required.",
+      description: "Marks the field required."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables the field and its nested input.",
+      description: "Disables the field and its nested input."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Makes the field read-only.",
+      description: "Makes the field read-only."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
-      description: "Input placeholder when using the built-in input slot.",
+      description: "Input placeholder when using the built-in input slot."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled input value when using the built-in input slot.",
+      description: "Controlled input value when using the built-in input slot."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled default value when using the built-in input slot.",
+      description: "Uncontrolled default value when using the built-in input slot."
     },
     {
       name: "onChange",
       type: "ChangeEventHandler<HTMLInputElement>",
       required: false,
-      description: "Change handler for the built-in input slot.",
+      description: "Change handler for the built-in input slot."
     },
     {
       name: "type",
       type: "string",
       required: false,
       defaultValue: '"text"',
-      description: "Native input type (`text`, `email`, `password`, etc.).",
+      description: "Native input type (`text`, `email`, `password`, etc.)."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "id",
       type: "string",
       required: false,
-      description: "Custom DOM id linking label and input.",
+      description: "Custom DOM id linking label and input."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Custom form control rendered in place of the default `<Field.Input />`.",
+      description: "Custom form control rendered in place of the default `<Field.Input />`."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   checkbox: [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible text or element rendered beside the checkbox control.",
+      description: "Visible text or element rendered beside the checkbox control."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Alias for `label` when passing JSX children.",
+      description: "Alias for `label` when passing JSX children."
     },
     {
       name: "checked",
       type: "CheckboxCheckedState",
       required: false,
-      description: "Controlled checked state.",
+      description: "Controlled checked state."
     },
     {
       name: "defaultChecked",
       type: "CheckboxCheckedState",
       required: false,
-      description: "Initial checked state when uncontrolled.",
+      description: "Initial checked state when uncontrolled."
     },
     {
       name: "onCheckedChange",
       type: "(checked: CheckboxCheckedState) => void",
       required: false,
-      description: "Called when the checked state changes.",
+      description: "Called when the checked state changes."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the checkbox invalid.",
+      description: "Marks the checkbox invalid."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents toggling while remaining focusable.",
+      description: "Prevents toggling while remaining focusable."
     },
     {
       name: "required",
       type: "boolean",
       required: false,
-      description: "Marks the checkbox required for form validation.",
+      description: "Marks the checkbox required for form validation."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name submitted via the hidden input.",
+      description: "Form field name submitted via the hidden input."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Form field value submitted when checked.",
+      description: "Form field value submitted when checked."
     },
     {
       name: "id",
       type: "string",
       required: false,
-      description: "Custom DOM id for the checkbox root.",
+      description: "Custom DOM id for the checkbox root."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
+      description: "Additional Panda CSS class name."
     },
     {
       name: "aria-label",
       type: "string",
       required: false,
-      description: "Accessible label when no visible label is rendered.",
-    },
+      description: "Accessible label when no visible label is rendered."
+    }
   ],
   switch: [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible label displayed beside the switch track.",
+      description: "Visible label displayed beside the switch track."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Alias for `label` when passing JSX children.",
+      description: "Alias for `label` when passing JSX children."
     },
     { name: "checked", type: "boolean", required: false, description: "Controlled checked state." },
     {
       name: "defaultChecked",
       type: "boolean",
       required: false,
-      description: "Initial checked state when uncontrolled.",
+      description: "Initial checked state when uncontrolled."
     },
     {
       name: "onCheckedChange",
       type: "(checked: boolean) => void",
       required: false,
-      description: "Called with the new boolean checked state.",
+      description: "Called with the new boolean checked state."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     { name: "invalid", type: "boolean", required: false, description: "Marks the switch invalid." },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents toggling while remaining focusable.",
+      description: "Prevents toggling while remaining focusable."
     },
     {
       name: "required",
       type: "boolean",
       required: false,
-      description: "Marks the switch required for form submission.",
+      description: "Marks the switch required for form submission."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name submitted via the hidden input.",
+      description: "Form field name submitted via the hidden input."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Form field value submitted when enabled.",
+      description: "Form field value submitted when enabled."
     },
     { name: "id", type: "string", required: false, description: "Custom DOM id." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
+      description: "Additional Panda CSS class name."
     },
     {
       name: "aria-label",
       type: "string",
       required: false,
-      description: "Accessible label when no visible label is rendered.",
-    },
+      description: "Accessible label when no visible label is rendered."
+    }
   ],
   "radio-group": [
     {
       name: "options",
       type: "RadioGroupOption[]",
       required: true,
-      description: "Radio choices rendered in order.",
+      description: "Radio choices rendered in order."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Group label rendered above the radio items.",
+      description: "Group label rendered above the radio items."
     },
     { name: "value", type: "string", required: false, description: "Controlled selected value." },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial selected value.",
+      description: "Uncontrolled initial selected value."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called when the selected radio value changes.",
+      description: "Called when the selected radio value changes."
     },
     {
       name: "orientation",
       type: '"horizontal" | "vertical"',
       required: false,
       defaultValue: '"vertical"',
-      description: "Layout direction of the radio items.",
+      description: "Layout direction of the radio items."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables all items in the group.",
+      description: "Disables all items in the group."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents changes while remaining focusable.",
+      description: "Prevents changes while remaining focusable."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name shared across hidden inputs.",
+      description: "Form field name shared across hidden inputs."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   select: [
     {
       name: "options",
       type: "SelectOption[]",
       required: true,
-      description: "Selectable option list.",
+      description: "Selectable option list."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible label rendered above the trigger.",
+      description: "Visible label rendered above the trigger."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"Select an option..."',
-      description: "Placeholder text when no value is selected.",
+      description: "Placeholder text when no value is selected."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Trigger height and padding scale.",
+      description: "Trigger height and padding scale."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled selected value (single-select mode).",
+      description: "Controlled selected value (single-select mode)."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial selected value.",
+      description: "Uncontrolled initial selected value."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called with the newly selected value string.",
+      description: "Called with the newly selected value string."
     },
     {
       name: "clearable",
       type: "boolean",
       required: false,
-      description: "Shows a clear button beside the trigger.",
+      description: "Shows a clear button beside the trigger."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     { name: "invalid", type: "boolean", required: false, description: "Marks the select invalid." },
     {
       name: "required",
       type: "boolean",
       required: false,
-      description: "Marks the select required for form validation.",
+      description: "Marks the select required for form validation."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name for the hidden native select.",
+      description: "Form field name for the hidden native select."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   combobox: [
     {
       name: "options",
       type: "ComboboxOption[]",
       required: true,
-      description: "Filterable option list.",
+      description: "Filterable option list."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible label rendered above the input.",
+      description: "Visible label rendered above the input."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"Search options..."',
-      description: "Input placeholder text.",
+      description: "Input placeholder text."
     },
     {
       name: "emptyText",
       type: "string",
       required: false,
       defaultValue: '"No matching options."',
-      description: "Empty state message when no items match the query.",
+      description: "Empty state message when no items match the query."
     },
     { name: "value", type: "string", required: false, description: "Controlled selected value." },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial selected value.",
+      description: "Uncontrolled initial selected value."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called with the selected option value.",
+      description: "Called with the selected option value."
     },
     {
       name: "clearable",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Shows a clear trigger button.",
+      description: "Shows a clear trigger button."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the combobox invalid.",
+      description: "Marks the combobox invalid."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   slider: [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the slider track.",
+      description: "Label rendered above the slider track."
     },
     {
       name: "showValue",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Shows the live formatted numeric value beside the label.",
+      description: "Shows the live formatted numeric value beside the label."
     },
     {
       name: "value",
       type: "number[]",
       required: false,
-      description: "Controlled slider thumb values (pass 2 values for a range slider).",
+      description: "Controlled slider thumb values (pass 2 values for a range slider)."
     },
     {
       name: "defaultValue",
       type: "number[]",
       required: false,
       defaultValue: "[50]",
-      description: "Uncontrolled initial thumb values.",
+      description: "Uncontrolled initial thumb values."
     },
     {
       name: "onValueChange",
       type: "(value: number[]) => void",
       required: false,
-      description: "Called continuously as slider thumb(s) move.",
+      description: "Called continuously as slider thumb(s) move."
     },
     {
       name: "onValueChangeEnd",
       type: "(value: number[]) => void",
       required: false,
-      description: "Called when the user finishes dragging.",
+      description: "Called when the user finishes dragging."
     },
     {
       name: "min",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Minimum numeric value.",
+      description: "Minimum numeric value."
     },
     {
       name: "max",
       type: "number",
       required: false,
       defaultValue: "100",
-      description: "Maximum numeric value.",
+      description: "Maximum numeric value."
     },
     {
       name: "step",
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Step increment.",
+      description: "Step increment."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents changes while remaining focusable.",
+      description: "Prevents changes while remaining focusable."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "number-input": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the numeric control.",
+      description: "Label rendered above the numeric control."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled string representation of the numeric value.",
+      description: "Controlled string representation of the numeric value."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial numeric string value.",
+      description: "Uncontrolled initial numeric string value."
     },
     {
       name: "onValueChange",
       type: "(value: string, valueAsNumber: number) => void",
       required: false,
-      description: "Called with formatted string and numeric value.",
+      description: "Called with formatted string and numeric value."
     },
     { name: "min", type: "number", required: false, description: "Minimum allowed value." },
     { name: "max", type: "number", required: false, description: "Maximum allowed value." },
@@ -732,39 +732,39 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Increment/decrement step size.",
+      description: "Increment/decrement step size."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
-      description: "Input placeholder text.",
+      description: "Input placeholder text."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the control invalid.",
+      description: "Marks the control invalid."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents editing while remaining focusable.",
+      description: "Prevents editing while remaining focusable."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "pin-input": [
     {
@@ -772,255 +772,255 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "number",
       required: false,
       defaultValue: "6",
-      description: "Number of PIN/OTP character slots to render.",
+      description: "Number of PIN/OTP character slots to render."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible label rendered above the PIN slots.",
+      description: "Visible label rendered above the PIN slots."
     },
     {
       name: "value",
       type: "string[]",
       required: false,
-      description: "Controlled array of digit strings.",
+      description: "Controlled array of digit strings."
     },
     {
       name: "defaultValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial array of digit strings.",
+      description: "Uncontrolled initial array of digit strings."
     },
     {
       name: "onValueChange",
       type: "(value: string[], valueAsString: string) => void",
       required: false,
-      description: "Called on every slot change with the character array and joined string.",
+      description: "Called on every slot change with the character array and joined string."
     },
     {
       name: "onValueComplete",
       type: "(valueAsString: string) => void",
       required: false,
-      description: "Called once all slots are filled.",
+      description: "Called once all slots are filled."
     },
     {
       name: "mask",
       type: "boolean",
       required: false,
-      description: "Masks entered characters like a password field.",
+      description: "Masks entered characters like a password field."
     },
     {
       name: "otp",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Enables SMS/OTP autocomplete hints.",
+      description: "Enables SMS/OTP autocomplete hints."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"•"',
-      description: "Placeholder character inside empty slots.",
+      description: "Placeholder character inside empty slots."
     },
     { name: "disabled", type: "boolean", required: false, description: "Disables user input." },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the PIN input invalid.",
+      description: "Marks the PIN input invalid."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "date-picker": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the date input.",
+      description: "Label rendered above the date input."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"YYYY-MM-DD"',
-      description: "Placeholder shown inside the date text input.",
+      description: "Placeholder shown inside the date text input."
     },
     {
       name: "value",
       type: 'ArkDatePicker.RootProps["value"]',
       required: false,
-      description: "Controlled Ark date values.",
+      description: "Controlled Ark date values."
     },
     {
       name: "defaultValue",
       type: 'ArkDatePicker.RootProps["defaultValue"]',
       required: false,
-      description: "Uncontrolled initial Ark date values.",
+      description: "Uncontrolled initial Ark date values."
     },
     {
       name: "onValueChange",
       type: "(valueAsString: string[]) => void",
       required: false,
-      description: "Called with formatted ISO date strings when selection changes.",
+      description: "Called with formatted ISO date strings when selection changes."
     },
     {
       name: "selectionMode",
       type: '"single" | "multiple" | "range"',
       required: false,
       defaultValue: '"single"',
-      description: "Selection mode (`single`, `multiple`, or `range`).",
+      description: "Selection mode (`single`, `multiple`, or `range`)."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user input and calendar popup.",
+      description: "Disables user input and calendar popup."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Prevents editing while remaining focusable.",
+      description: "Prevents editing while remaining focusable."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   dialog: [
     {
       name: "trigger",
       type: "ReactNode",
       required: false,
-      description: "Optional trigger content rendered inside `<Dialog.Trigger>`.",
+      description: "Optional trigger content rendered inside `<Dialog.Trigger>`."
     },
     { name: "title", type: "ReactNode", required: false, description: "Modal heading text." },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Supporting subtitle rendered under the heading.",
+      description: "Supporting subtitle rendered under the heading."
     },
     { name: "children", type: "ReactNode", required: false, description: "Modal body content." },
     {
       name: "footer",
       type: "ReactNode",
       required: false,
-      description: "Optional footer actions rendered at the bottom of the dialog.",
+      description: "Optional footer actions rendered at the bottom of the dialog."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state toggles.",
+      description: "Called whenever open state toggles."
     },
     {
       name: "showCloseButton",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Renders the top-right close button.",
+      description: "Renders the top-right close button."
     },
     {
       name: "closeOnInteractOutside",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Allows closing when clicking the backdrop.",
-    },
+      description: "Allows closing when clicking the backdrop."
+    }
   ],
   drawer: [
     {
       name: "trigger",
       type: "ReactNode",
       required: false,
-      description: "Optional trigger content rendered inside `<Drawer.Trigger>`.",
+      description: "Optional trigger content rendered inside `<Drawer.Trigger>`."
     },
     { name: "title", type: "ReactNode", required: false, description: "Drawer header title." },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Drawer header subtitle.",
+      description: "Drawer header subtitle."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Scrollable drawer body content.",
+      description: "Scrollable drawer body content."
     },
     {
       name: "footer",
       type: "ReactNode",
       required: false,
-      description: "Optional footer actions pinned to the bottom.",
+      description: "Optional footer actions pinned to the bottom."
     },
     {
       name: "placement",
       type: '"right" | "left" | "top" | "bottom"',
       required: false,
       defaultValue: '"right"',
-      description: "Viewport edge the drawer slides in from.",
+      description: "Viewport edge the drawer slides in from."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Panel width preset for left/right drawers.",
+      description: "Panel width preset for left/right drawers."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
+      description: "Called whenever open state changes."
     },
     {
       name: "showCloseButton",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Renders the top-right close button.",
-    },
+      description: "Renders the top-right close button."
+    }
   ],
   popover: [
     {
       name: "trigger",
       type: "ReactNode",
       required: true,
-      description: "Trigger element or label rendered inside `<Popover.Trigger>`.",
+      description: "Trigger element or label rendered inside `<Popover.Trigger>`."
     },
     { name: "title", type: "ReactNode", required: false, description: "Optional popover title." },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Optional popover description.",
+      description: "Optional popover description."
     },
     { name: "children", type: "ReactNode", required: false, description: "Popover body content." },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
@@ -1028,75 +1028,75 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
+      description: "Called whenever open state changes."
     },
     {
       name: "showCloseButton",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Renders the top-right close button.",
-    },
+      description: "Renders the top-right close button."
+    }
   ],
   tooltip: [
     {
       name: "content",
       type: "ReactNode",
       required: true,
-      description: "Tooltip text or node shown on hover/focus.",
+      description: "Tooltip text or node shown on hover/focus."
     },
     {
       name: "children",
       type: "ReactNode",
       required: true,
-      description: "Trigger element or label that activates the tooltip.",
+      description: "Trigger element or label that activates the tooltip."
     },
     {
       name: "openDelay",
       type: "number",
       required: false,
       defaultValue: "200",
-      description: "Delay in milliseconds before opening.",
+      description: "Delay in milliseconds before opening."
     },
     {
       name: "closeDelay",
       type: "number",
       required: false,
       defaultValue: "100",
-      description: "Delay in milliseconds before closing.",
+      description: "Delay in milliseconds before closing."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
+      description: "Called whenever open state changes."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables the tooltip without unmounting children.",
-    },
+      description: "Disables the tooltip without unmounting children."
+    }
   ],
   "hover-card": [
     {
       name: "trigger",
       type: "ReactNode",
       required: true,
-      description: "Anchor element or label hovered to preview the card.",
+      description: "Anchor element or label hovered to preview the card."
     },
     { name: "children", type: "ReactNode", required: true, description: "Rich preview card body." },
     {
@@ -1104,69 +1104,69 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "number",
       required: false,
       defaultValue: "250",
-      description: "Delay in milliseconds before opening.",
+      description: "Delay in milliseconds before opening."
     },
     {
       name: "closeDelay",
       type: "number",
       required: false,
       defaultValue: "150",
-      description: "Delay in milliseconds before closing.",
+      description: "Delay in milliseconds before closing."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
-    },
+      description: "Called whenever open state changes."
+    }
   ],
   menu: [
     {
       name: "trigger",
       type: "ReactNode",
       required: true,
-      description: "Trigger button label or node.",
+      description: "Trigger button label or node."
     },
     {
       name: "items",
       type: "MenuItemOption[]",
       required: true,
-      description: "Menu items rendered inside the dropdown content.",
+      description: "Menu items rendered inside the dropdown content."
     },
     {
       name: "onSelect",
       type: "(value: string) => void",
       required: false,
-      description: "Called with the selected item's `value`.",
+      description: "Called with the selected item's `value`."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
-    },
+      description: "Called whenever open state changes."
+    }
   ],
   toast: [
     {
       name: "toaster",
       type: "CreateToasterReturn",
       required: true,
-      description: "Toaster controller created via `createToaster(...)`.",
-    },
+      description: "Toaster controller created via `createToaster(...)`."
+    }
   ],
   alert: [
     { name: "title", type: "ReactNode", required: false, description: "Alert headline." },
@@ -1174,220 +1174,220 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Detailed alert message body.",
+      description: "Detailed alert message body."
     },
     {
       name: "tone",
       type: "AlertTone",
       required: false,
       defaultValue: '"info"',
-      description: "Semantic severity tone.",
+      description: "Semantic severity tone."
     },
     {
       name: "icon",
       type: "ReactNode | null",
       required: false,
       description:
-        "Custom leading icon; defaults to a tone-appropriate Lucide icon. Pass `null` to hide.",
+        "Custom leading icon; defaults to a tone-appropriate Lucide icon. Pass `null` to hide."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Optional extra content rendered inside the alert body.",
+      description: "Optional extra content rendered inside the alert body."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   tabs: [
     {
       name: "items",
       type: "TabItemOption[]",
       required: true,
-      description: "Tab definitions containing trigger labels and panel contents.",
+      description: "Tab definitions containing trigger labels and panel contents."
     },
     { name: "value", type: "string", required: false, description: "Controlled active tab value." },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial active tab value; defaults to the first item.",
+      description: "Uncontrolled initial active tab value; defaults to the first item."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called when the active tab changes.",
+      description: "Called when the active tab changes."
     },
     {
       name: "orientation",
       type: '"horizontal" | "vertical"',
       required: false,
       defaultValue: '"horizontal"',
-      description: "Tab list orientation.",
+      description: "Tab list orientation."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   accordion: [
     {
       name: "items",
       type: "AccordionItemOption[]",
       required: true,
-      description: "Accordion sections with triggers and collapsible body content.",
+      description: "Accordion sections with triggers and collapsible body content."
     },
     {
       name: "value",
       type: "string[]",
       required: false,
-      description: "Controlled array of expanded item values.",
+      description: "Controlled array of expanded item values."
     },
     {
       name: "defaultValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial expanded item values.",
+      description: "Uncontrolled initial expanded item values."
     },
     {
       name: "onValueChange",
       type: "(value: string[]) => void",
       required: false,
-      description: "Called whenever expanded sections change.",
+      description: "Called whenever expanded sections change."
     },
     {
       name: "multiple",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Allows multiple sections to remain expanded simultaneously.",
+      description: "Allows multiple sections to remain expanded simultaneously."
     },
     {
       name: "collapsible",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Allows collapsing the currently open section.",
+      description: "Allows collapsing the currently open section."
     },
     {
       name: "variant",
       type: '"outline" | "subtle" | "flush"',
       required: false,
       defaultValue: '"outline"',
-      description: "Visual container style.",
+      description: "Visual container style."
     },
     {
       name: "size",
       type: '"sm" | "md"',
       required: false,
       defaultValue: '"md"',
-      description: "Trigger and content padding density.",
+      description: "Trigger and content padding density."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   pagination: [
     {
       name: "count",
       type: "number",
       required: true,
-      description: "Total number of records across all pages.",
+      description: "Total number of records across all pages."
     },
     {
       name: "pageSize",
       type: "number",
       required: false,
       defaultValue: "10",
-      description: "Records per page.",
+      description: "Records per page."
     },
     {
       name: "page",
       type: "number",
       required: false,
-      description: "Controlled 1-indexed active page.",
+      description: "Controlled 1-indexed active page."
     },
     {
       name: "defaultPage",
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Uncontrolled initial 1-indexed page.",
+      description: "Uncontrolled initial 1-indexed page."
     },
     {
       name: "siblingCount",
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Number of sibling pages displayed adjacent to the active page.",
+      description: "Number of sibling pages displayed adjacent to the active page."
     },
     {
       name: "onPageChange",
       type: "(page: number) => void",
       required: false,
-      description: "Called with the newly selected 1-indexed page number.",
+      description: "Called with the newly selected 1-indexed page number."
     },
     {
       name: "prevLabel",
       type: "string",
       required: false,
       defaultValue: '"Prev"',
-      description: "Previous button label.",
+      description: "Previous button label."
     },
     {
       name: "nextLabel",
       type: "string",
       required: false,
       defaultValue: '"Next"',
-      description: "Next button label.",
+      description: "Next button label."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "segment-group": [
     {
       name: "options",
       type: "SegmentGroupOption[]",
       required: true,
-      description: "Segmented control options.",
+      description: "Segmented control options."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional group label displayed before the segments.",
+      description: "Optional group label displayed before the segments."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled active segment value.",
+      description: "Controlled active segment value."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial active segment value.",
+      description: "Uncontrolled initial active segment value."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called with the newly selected segment value.",
+      description: "Called with the newly selected segment value."
     },
     { name: "disabled", type: "boolean", required: false, description: "Disables all segments." },
     { name: "name", type: "string", required: false, description: "Form field name." },
@@ -1395,222 +1395,222 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   steps: [
     {
       name: "steps",
       type: "StepItemOption[]",
       required: true,
-      description: "Ordered sequence of workflow steps.",
+      description: "Ordered sequence of workflow steps."
     },
     {
       name: "step",
       type: "number",
       required: false,
-      description: "Controlled 0-indexed active step.",
+      description: "Controlled 0-indexed active step."
     },
     {
       name: "defaultStep",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Uncontrolled initial 0-indexed step.",
+      description: "Uncontrolled initial 0-indexed step."
     },
     {
       name: "onStepChange",
       type: "(step: number) => void",
       required: false,
-      description: "Called when the active step index changes.",
+      description: "Called when the active step index changes."
     },
     {
       name: "completedContent",
       type: "ReactNode",
       required: false,
-      description: "Content shown once the final step is completed.",
+      description: "Content shown once the final step is completed."
     },
     {
       name: "showControls",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Displays Back / Next navigation buttons below step content.",
+      description: "Displays Back / Next navigation buttons below step content."
     },
     {
       name: "prevLabel",
       type: "string",
       required: false,
       defaultValue: '"Back"',
-      description: "Previous step button label.",
+      description: "Previous step button label."
     },
     {
       name: "nextLabel",
       type: "string",
       required: false,
       defaultValue: '"Next"',
-      description: "Next step button label.",
+      description: "Next step button label."
     },
     {
       name: "linear",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Restricts jumping ahead to unvisited steps.",
+      description: "Restricts jumping ahead to unvisited steps."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "tree-view": [
     {
       name: "nodes",
       type: "TreeViewNode[]",
       required: true,
-      description: "Hierarchical tree nodes rendered inside the file/outline view.",
+      description: "Hierarchical tree nodes rendered inside the file/outline view."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional heading rendered above the tree.",
+      description: "Optional heading rendered above the tree."
     },
     {
       name: "expandedValue",
       type: "string[]",
       required: false,
-      description: "Controlled array of expanded branch node IDs.",
+      description: "Controlled array of expanded branch node IDs."
     },
     {
       name: "defaultExpandedValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial expanded branch node IDs.",
+      description: "Uncontrolled initial expanded branch node IDs."
     },
     {
       name: "selectedValue",
       type: "string[]",
       required: false,
-      description: "Controlled array of selected leaf/branch IDs.",
+      description: "Controlled array of selected leaf/branch IDs."
     },
     {
       name: "defaultSelectedValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial selected node IDs.",
+      description: "Uncontrolled initial selected node IDs."
     },
     {
       name: "onExpandedChange",
       type: "(expandedValue: string[]) => void",
       required: false,
-      description: "Called whenever expanded branches change.",
+      description: "Called whenever expanded branches change."
     },
     {
       name: "onSelectionChange",
       type: "(selectedValue: string[]) => void",
       required: false,
-      description: "Called whenever selection changes.",
+      description: "Called whenever selection changes."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   card: [
     {
       name: "title",
       type: "ReactNode",
       required: false,
-      description: "Heading rendered inside the card header.",
+      description: "Heading rendered inside the card header."
     },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Supporting subtitle rendered below the card title.",
+      description: "Supporting subtitle rendered below the card title."
     },
     {
       name: "media",
       type: "ReactNode",
       required: false,
-      description: "Optional top media banner slot.",
+      description: "Optional top media banner slot."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Main card body content.",
+      description: "Main card body content."
     },
     {
       name: "footer",
       type: "ReactNode",
       required: false,
-      description: "Optional footer slot for actions or metadata.",
+      description: "Optional footer slot for actions or metadata."
     },
     {
       name: "variant",
       type: '"outline" | "subtle" | "elevated" | "interactive"',
       required: false,
       defaultValue: '"outline"',
-      description: "Surface emphasis style.",
+      description: "Surface emphasis style."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Internal spacing scale.",
+      description: "Internal spacing scale."
     },
     {
       name: "onClick",
       type: "() => void",
       required: false,
-      description: "Optional click handler for interactive cards.",
-    },
+      description: "Optional click handler for interactive cards."
+    }
   ],
   table: [
     {
       name: "columns",
       type: "readonly TableColumn<T>[]",
       required: true,
-      description: "Column definitions describing headers and cell rendering.",
+      description: "Column definitions describing headers and cell rendering."
     },
     {
       name: "rows",
       type: "readonly T[]",
       required: true,
-      description: "Row data rendered into the table body.",
+      description: "Row data rendered into the table body."
     },
     {
       name: "getRowKey",
       type: "(row: T, index: number) => string",
       required: false,
-      description: "Optional key extractor for each row.",
+      description: "Optional key extractor for each row."
     },
     {
       name: "caption",
       type: "ReactNode",
       required: false,
-      description: "Optional table caption rendered below the grid.",
+      description: "Optional table caption rendered below the grid."
     },
     {
       name: "emptyText",
       type: "ReactNode",
       required: false,
       defaultValue: '"No rows to display."',
-      description: "Content displayed when `rows` is empty.",
+      description: "Content displayed when `rows` is empty."
     },
     {
       name: "onRowClick",
       type: "(row: T, index: number) => void",
       required: false,
-      description: "Callback fired when a body row is clicked.",
-    },
+      description: "Callback fired when a body row is clicked."
+    }
   ],
   avatar: [
     { name: "src", type: "string", required: false, description: "Image source URL." },
@@ -1618,81 +1618,81 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "alt",
       type: "string",
       required: false,
-      description: "Accessible alt text for the avatar image.",
+      description: "Accessible alt text for the avatar image."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Person or workspace name used to auto-generate fallback initials.",
+      description: "Person or workspace name used to auto-generate fallback initials."
     },
     {
       name: "fallback",
       type: "ReactNode",
       required: false,
-      description: "Explicit fallback node or initials displayed when image is unavailable.",
+      description: "Explicit fallback node or initials displayed when image is unavailable."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Avatar dimensions scale.",
+      description: "Avatar dimensions scale."
     },
     {
       name: "onStatusChange",
       type: '(status: "loaded" | "error") => void',
       required: false,
-      description: "Callback fired when image load status changes.",
-    },
+      description: "Callback fired when image load status changes."
+    }
   ],
   progress: [
     {
       name: "value",
       type: "number | null",
       required: false,
-      description: "Controlled progress value (pass `null` for indeterminate state).",
+      description: "Controlled progress value (pass `null` for indeterminate state)."
     },
     {
       name: "defaultValue",
       type: "number | null",
       required: false,
-      description: "Initial progress value for uncontrolled usage.",
+      description: "Initial progress value for uncontrolled usage."
     },
     {
       name: "min",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Minimum value of the range.",
+      description: "Minimum value of the range."
     },
     {
       name: "max",
       type: "number",
       required: false,
       defaultValue: "100",
-      description: "Maximum value of the range.",
+      description: "Maximum value of the range."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label displayed above the progress bar.",
+      description: "Optional label displayed above the progress bar."
     },
     {
       name: "showValueText",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Whether to display the formatted percentage beside the label.",
+      description: "Whether to display the formatted percentage beside the label."
     },
     {
       name: "tone",
       type: '"accent" | "warning" | "danger"',
       required: false,
       defaultValue: '"accent"',
-      description: "Fill tone for the progress indicator.",
-    },
+      description: "Fill tone for the progress indicator."
+    }
   ],
   skeleton: [
     {
@@ -1700,15 +1700,15 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"xs" | "sm" | "md" | "lg"',
       required: false,
       defaultValue: '"sm"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "width",
       type: '"full" | "half" | "quarter"',
       required: false,
       defaultValue: '"full"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   spinner: [
     { name: "label", type: "string", required: false },
@@ -1717,95 +1717,95 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   splitter: [
     {
       name: "panels",
       type: "readonly SplitterPanelItem[]",
       required: true,
-      description: "Ordered panels separated by draggable resize handles.",
+      description: "Ordered panels separated by draggable resize handles."
     },
     {
       name: "size",
       type: "number[]",
       required: false,
-      description: "Controlled panel percentage sizes.",
+      description: "Controlled panel percentage sizes."
     },
     {
       name: "defaultSize",
       type: "number[]",
       required: false,
-      description: "Initial panel percentage sizes.",
+      description: "Initial panel percentage sizes."
     },
     {
       name: "onSizeChange",
       type: "(size: number[]) => void",
       required: false,
-      description: "Callback fired as panels resize.",
+      description: "Callback fired as panels resize."
     },
     {
       name: "orientation",
       type: '"horizontal" | "vertical"',
       required: false,
       defaultValue: '"horizontal"',
-      description: "Split axis direction.",
-    },
+      description: "Split axis direction."
+    }
   ],
   clipboard: [
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled text value to copy to the clipboard.",
+      description: "Controlled text value to copy to the clipboard."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled initial value to copy.",
+      description: "Uncontrolled initial value to copy."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label rendered above the control.",
+      description: "Optional label rendered above the control."
     },
     {
       name: "copyLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Copy"',
-      description: "Button label before copying.",
+      description: "Button label before copying."
     },
     {
       name: "copiedLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Copied"',
-      description: "Button label shown while copied state is active.",
+      description: "Button label shown while copied state is active."
     },
     {
       name: "timeout",
       type: "number",
       required: false,
       defaultValue: "3000",
-      description: "Duration in milliseconds before the copied state resets.",
+      description: "Duration in milliseconds before the copied state resets."
     },
     {
       name: "showInput",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Whether to show the read-only input field alongside the trigger button.",
+      description: "Whether to show the read-only input field alongside the trigger button."
     },
     {
       name: "onStatusChange",
       type: "(copied: boolean) => void",
       required: false,
-      description: "Callback fired when copy status changes.",
-    },
+      description: "Callback fired when copy status changes."
+    }
   ],
   "search-select": [
     { name: "label", type: "string", required: true },
@@ -1815,111 +1815,111 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
     { name: "onValueChange", type: "(value: string | undefined) => void", required: false },
     { name: "placeholder", type: "string", required: false },
     { name: "searchPlaceholder", type: "string", required: false },
-    { name: "emptyText", type: "string", required: false },
+    { name: "emptyText", type: "string", required: false }
   ],
   "tags-input": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the tag list.",
+      description: "Label rendered above the tag list."
     },
     {
       name: "value",
       type: "string[]",
       required: false,
-      description: "Controlled array of tag values.",
+      description: "Controlled array of tag values."
     },
     {
       name: "defaultValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial tag values.",
+      description: "Uncontrolled initial tag values."
     },
     {
       name: "onValueChange",
       type: "(value: string[]) => void",
       required: false,
-      description: "Called whenever tags are added, edited, or removed.",
+      description: "Called whenever tags are added, edited, or removed."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"Add tag..."',
-      description: "Input placeholder text.",
+      description: "Input placeholder text."
     },
     {
       name: "max",
       type: "number",
       required: false,
-      description: "Maximum number of tags allowed.",
+      description: "Maximum number of tags allowed."
     },
     {
       name: "editable",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Allows inline editing of existing tags on double-click.",
+      description: "Allows inline editing of existing tags on double-click."
     },
     {
       name: "clearable",
       type: "boolean",
       required: false,
-      description: "Shows a Clear All trigger below the control.",
+      description: "Shows a Clear All trigger below the control."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks the control invalid.",
+      description: "Marks the control invalid."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "password-input": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the password field.",
+      description: "Label rendered above the password field."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
       defaultValue: '"Enter password"',
-      description: "Input placeholder text.",
+      description: "Input placeholder text."
     },
     { name: "value", type: "string", required: false, description: "Controlled input value." },
     {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Uncontrolled default value.",
+      description: "Uncontrolled default value."
     },
     {
       name: "onChange",
       type: "ChangeEventHandler<HTMLInputElement>",
       required: false,
-      description: "Input change handler.",
+      description: "Input change handler."
     },
     {
       name: "autoComplete",
       type: '"current-password" | "new-password"',
       required: false,
-      description: "Native autocomplete hint (`current-password` | `new-password`).",
+      description: "Native autocomplete hint (`current-password` | `new-password`)."
     },
     { name: "disabled", type: "boolean", required: false, description: "Disables user input." },
     { name: "invalid", type: "boolean", required: false, description: "Marks the field invalid." },
@@ -1927,7 +1927,7 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "required",
       type: "boolean",
       required: false,
-      description: "Marks the field required.",
+      description: "Marks the field required."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     { name: "id", type: "string", required: false, description: "Custom DOM id." },
@@ -1935,165 +1935,165 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "file-upload": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the dropzone.",
+      description: "Label rendered above the dropzone."
     },
     {
       name: "description",
       type: "ReactNode",
       required: false,
       defaultValue: '"Drag files here or click to browse"',
-      description: "Helper copy displayed inside the dropzone.",
+      description: "Helper copy displayed inside the dropzone."
     },
     {
       name: "triggerLabel",
       type: "string",
       required: false,
       defaultValue: '"Browse files"',
-      description: "Label for the file picker button.",
+      description: "Label for the file picker button."
     },
     {
       name: "accept",
       type: "string | Record<string, string[]>",
       required: false,
-      description: 'Accepted MIME types or extensions (e.g. `"image/*,.pdf"`).',
+      description: 'Accepted MIME types or extensions (e.g. `"image/*,.pdf"`).'
     },
     {
       name: "maxFiles",
       type: "number",
       required: false,
       defaultValue: "5",
-      description: "Maximum number of files accepted.",
+      description: "Maximum number of files accepted."
     },
     {
       name: "maxFileSize",
       type: "number",
       required: false,
-      description: "Maximum file size in bytes.",
+      description: "Maximum file size in bytes."
     },
     {
       name: "onFilesChange",
       type: "(acceptedFiles: File[]) => void",
       required: false,
-      description: "Called with accepted files whenever selection changes.",
+      description: "Called with accepted files whenever selection changes."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables dropping and file selection.",
+      description: "Disables dropping and file selection."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "toggle-group": [
     {
       name: "items",
       type: "ToggleGroupItemOption[]",
       required: true,
-      description: "Toggle items rendered inside the group.",
+      description: "Toggle items rendered inside the group."
     },
     {
       name: "value",
       type: "string[]",
       required: false,
-      description: "Controlled array of active toggle values.",
+      description: "Controlled array of active toggle values."
     },
     {
       name: "defaultValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial active toggle values.",
+      description: "Uncontrolled initial active toggle values."
     },
     {
       name: "onValueChange",
       type: "(value: string[]) => void",
       required: false,
-      description: "Called with the updated array of pressed values.",
+      description: "Called with the updated array of pressed values."
     },
     {
       name: "multiple",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Allows pressing more than one item simultaneously.",
+      description: "Allows pressing more than one item simultaneously."
     },
     {
       name: "deselectable",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Allows unpressing the last active item.",
+      description: "Allows unpressing the last active item."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables all items in the group.",
+      description: "Disables all items in the group."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
+      description: "Additional Panda CSS class name."
     },
-    { name: "aria-label", type: "string", required: false, description: "Accessible group label." },
+    { name: "aria-label", type: "string", required: false, description: "Accessible group label." }
   ],
   fieldset: [
     {
       name: "legend",
       type: "ReactNode",
       required: false,
-      description: "Group legend heading rendered inside the fieldset border.",
+      description: "Group legend heading rendered inside the fieldset border."
     },
     {
       name: "helperText",
       type: "ReactNode",
       required: false,
-      description: "Supporting description shown below the legend.",
+      description: "Supporting description shown below the legend."
     },
     {
       name: "errorText",
       type: "ReactNode",
       required: false,
-      description: "Validation error displayed when the fieldset is invalid.",
+      description: "Validation error displayed when the fieldset is invalid."
     },
     {
       name: "invalid",
       type: "boolean",
       required: false,
-      description: "Marks all grouped controls invalid.",
+      description: "Marks all grouped controls invalid."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables all grouped controls.",
+      description: "Disables all grouped controls."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Nested form fields and controls.",
+      description: "Nested form fields and controls."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   editable: [
     { name: "value", type: "string", required: false, description: "Controlled text value." },
@@ -2101,239 +2101,239 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "defaultValue",
       type: "string",
       required: false,
-      description: "Initial text value for uncontrolled usage.",
+      description: "Initial text value for uncontrolled usage."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Callback fired as the user types.",
+      description: "Callback fired as the user types."
     },
     {
       name: "onValueCommit",
       type: "(value: string) => void",
       required: false,
-      description: "Callback fired when edits are submitted.",
+      description: "Callback fired when edits are submitted."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label above the inline-editable field.",
+      description: "Optional label above the inline-editable field."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
-      description: "Placeholder text when value is empty.",
+      description: "Placeholder text when value is empty."
     },
     {
       name: "editLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Edit"',
-      description: "Edit button label.",
+      description: "Edit button label."
     },
     {
       name: "submitLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Save"',
-      description: "Save button label.",
+      description: "Save button label."
     },
     {
       name: "cancelLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Cancel"',
-      description: "Cancel button label.",
+      description: "Cancel button label."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables editing when true.",
+      description: "Disables editing when true."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Prevents changes when true.",
-    },
+      description: "Prevents changes when true."
+    }
   ],
   "alert-dialog": [
     {
       name: "trigger",
       type: "ReactNode",
       required: false,
-      description: "Optional trigger label rendered inside `<AlertDialog.Trigger>`.",
+      description: "Optional trigger label rendered inside `<AlertDialog.Trigger>`."
     },
     {
       name: "title",
       type: "ReactNode",
       required: true,
-      description: "Alert confirmation heading.",
+      description: "Alert confirmation heading."
     },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Explanation of the irreversible or destructive action.",
+      description: "Explanation of the irreversible or destructive action."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Optional additional body content.",
+      description: "Optional additional body content."
     },
     {
       name: "cancelLabel",
       type: "string",
       required: false,
       defaultValue: '"Cancel"',
-      description: "Cancel button label.",
+      description: "Cancel button label."
     },
     {
       name: "confirmLabel",
       type: "string",
       required: false,
       defaultValue: '"Confirm"',
-      description: "Destructive confirm button label.",
+      description: "Destructive confirm button label."
     },
     {
       name: "onConfirm",
       type: "() => void",
       required: false,
-      description: "Called when the user clicks the confirm action.",
+      description: "Called when the user clicks the confirm action."
     },
     {
       name: "onCancel",
       type: "() => void",
       required: false,
-      description: "Called when the user clicks cancel.",
+      description: "Called when the user clicks cancel."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
-    },
+      description: "Called whenever open state changes."
+    }
   ],
   "command-palette": [
     { name: "actions", type: "CommandPaletteAction[]", required: true },
     { name: "onSelectAction", type: "(action: CommandPaletteAction) => void", required: true },
     { name: "triggerLabel", type: "string", required: false },
     { name: "open", type: "boolean", required: false },
-    { name: "onOpenChange", type: "(open: boolean) => void", required: false },
+    { name: "onOpenChange", type: "(open: boolean) => void", required: false }
   ],
   "context-menu": [
     {
       name: "children",
       type: "ReactNode",
       required: true,
-      description: "Right-click target surface content.",
+      description: "Right-click target surface content."
     },
     {
       name: "items",
       type: "ContextMenuItemOption[]",
       required: true,
-      description: "Menu items displayed at the pointer coordinates on right-click.",
+      description: "Menu items displayed at the pointer coordinates on right-click."
     },
     {
       name: "onSelect",
       type: "(value: string) => void",
       required: false,
-      description: "Called with the selected item's `value`.",
-    },
+      description: "Called with the selected item's `value`."
+    }
   ],
   collapsible: [
     {
       name: "trigger",
       type: "ReactNode",
       required: true,
-      description: "Header button label or node that toggles the collapsible panel.",
+      description: "Header button label or node that toggles the collapsible panel."
     },
     {
       name: "children",
       type: "ReactNode",
       required: true,
-      description: "Collapsible panel body content.",
+      description: "Collapsible panel body content."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled expanded state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial expanded state.",
+      description: "Uncontrolled initial expanded state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever expanded state toggles.",
+      description: "Called whenever expanded state toggles."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables expanding/collapsing.",
+      description: "Disables expanding/collapsing."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "navigation-menu": [
     {
       name: "items",
       type: "NavigationMenuItemOption[]",
       required: true,
-      description: "Top-level navigation items (direct links or dropdown link panels).",
+      description: "Top-level navigation items (direct links or dropdown link panels)."
     },
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled active menu item value.",
+      description: "Controlled active menu item value."
     },
     {
       name: "onValueChange",
       type: "(value: string) => void",
       required: false,
-      description: "Called when active dropdown item changes.",
+      description: "Called when active dropdown item changes."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "scroll-area": [
     {
       name: "children",
       type: "ReactNode",
       required: true,
-      description: "Scrollable body content.",
+      description: "Scrollable body content."
     },
     {
       name: "orientation",
       type: '"vertical" | "horizontal" | "both"',
       required: false,
       defaultValue: '"vertical"',
-      description: "Which scrollbars to render.",
-    },
+      description: "Which scrollbars to render."
+    }
   ],
   separator: [
     {
@@ -2341,27 +2341,27 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"horizontal" | "vertical"',
       required: false,
       defaultValue: '"horizontal"',
-      description: "Axis orientation of the divider line.",
+      description: "Axis orientation of the divider line."
     },
     {
       name: "tone",
       type: '"subtle" | "default" | "strong"',
       required: false,
       defaultValue: '"default"',
-      description: "Border emphasis tone.",
+      description: "Border emphasis tone."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional centered label rendered between two divider lines.",
+      description: "Optional centered label rendered between two divider lines."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Alternative centered label content.",
-    },
+      description: "Alternative centered label content."
+    }
   ],
   toggle: [
     { name: "pressed", type: "boolean", required: false, description: "Controlled pressed state." },
@@ -2370,273 +2370,273 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Initial pressed state for uncontrolled usage.",
+      description: "Initial pressed state for uncontrolled usage."
     },
     {
       name: "onPressedChange",
       type: "(pressed: boolean) => void",
       required: false,
-      description: "Callback fired when the pressed state changes.",
+      description: "Callback fired when the pressed state changes."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables interaction when true.",
+      description: "Disables interaction when true."
     },
     {
       name: "variant",
       type: '"outline" | "subtle" | "ghost"',
       required: false,
       defaultValue: '"outline"',
-      description: "Visual style variant.",
+      description: "Visual style variant."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Toggle height and padding scale.",
+      description: "Toggle height and padding scale."
     },
     {
       name: "pressedIndicator",
       type: "ReactNode",
       required: false,
-      description: "Optional indicator content rendered when pressed.",
+      description: "Optional indicator content rendered when pressed."
     },
     {
       name: "fallbackIndicator",
       type: "ReactNode",
       required: false,
-      description: "Optional indicator content rendered when unpressed.",
+      description: "Optional indicator content rendered when unpressed."
     },
     {
       name: "ariaLabel",
       type: "string",
       required: false,
-      description: "Accessible label for icon-only toggles.",
+      description: "Accessible label for icon-only toggles."
     },
-    { name: "children", type: "ReactNode", required: false, description: "Button content." },
+    { name: "children", type: "ReactNode", required: false, description: "Button content." }
   ],
   "qr-code": [
     {
       name: "value",
       type: "string",
       required: true,
-      description: "String or URL encoded into the QR code matrix.",
+      description: "String or URL encoded into the QR code matrix."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Rendered QR frame dimensions.",
+      description: "Rendered QR frame dimensions."
     },
     {
       name: "encoding",
       type: 'ArkQrCode.RootProps["encoding"]',
       required: false,
-      description: "Optional QR error-correction encoding options.",
+      description: "Optional QR error-correction encoding options."
     },
     {
       name: "overlay",
       type: "ReactNode",
       required: false,
-      description: "Optional centered overlay badge or brand mark.",
+      description: "Optional centered overlay badge or brand mark."
     },
     {
       name: "downloadFileName",
       type: "string",
       required: false,
       description:
-        "When set, renders a download trigger saving the QR code as a PNG with this filename.",
+        "When set, renders a download trigger saving the QR code as a PNG with this filename."
     },
     {
       name: "downloadLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Download PNG"',
-      description: "Label for the optional download button.",
-    },
+      description: "Label for the optional download button."
+    }
   ],
   listbox: [
     {
       name: "options",
       type: "ListboxOption[]",
       required: true,
-      description: "Selectable listbox options.",
+      description: "Selectable listbox options."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Visible label rendered above the listbox panel.",
+      description: "Visible label rendered above the listbox panel."
     },
     {
       name: "value",
       type: "string[]",
       required: false,
-      description: "Controlled selected option values.",
+      description: "Controlled selected option values."
     },
     {
       name: "defaultValue",
       type: "string[]",
       required: false,
-      description: "Uncontrolled initial selected option values.",
+      description: "Uncontrolled initial selected option values."
     },
     {
       name: "onValueChange",
       type: "(value: string[]) => void",
       required: false,
-      description: "Called with the updated selected values array.",
+      description: "Called with the updated selected values array."
     },
     {
       name: "selectionMode",
       type: '"single" | "multiple"',
       required: false,
       defaultValue: '"single"',
-      description: "Selection mode (`single` or `multiple`).",
+      description: "Selection mode (`single` or `multiple`)."
     },
     {
       name: "emptyText",
       type: "string",
       required: false,
       defaultValue: '"No items available."',
-      description: "Message displayed when `options` is empty.",
+      description: "Message displayed when `options` is empty."
     },
     { name: "disabled", type: "boolean", required: false, description: "Disables user selection." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "color-picker": [
     {
       name: "value",
       type: "string",
       required: false,
-      description: "Controlled CSS/hex color string.",
+      description: "Controlled CSS/hex color string."
     },
     {
       name: "defaultValue",
       type: "string",
       required: false,
       defaultValue: '"#10B981"',
-      description: "Initial CSS/hex color string for uncontrolled usage.",
+      description: "Initial CSS/hex color string for uncontrolled usage."
     },
     {
       name: "onValueChange",
       type: "(hex: string) => void",
       required: false,
-      description: "Callback fired when the selected color changes.",
+      description: "Callback fired when the selected color changes."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label displayed above the control.",
+      description: "Optional label displayed above the control."
     },
     {
       name: "swatches",
       type: "readonly string[]",
       required: false,
-      description: "Preset swatch hex colors displayed in the picker popover.",
+      description: "Preset swatch hex colors displayed in the picker popover."
     },
     {
       name: "showInput",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render the editable hex input alongside the swatch trigger.",
+      description: "Render the editable hex input alongside the swatch trigger."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables interaction when true.",
+      description: "Disables interaction when true."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name for the hidden input.",
-    },
+      description: "Form field name for the hidden input."
+    }
   ],
   "rating-group": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Label rendered above the star rating row.",
+      description: "Label rendered above the star rating row."
     },
     {
       name: "count",
       type: "number",
       required: false,
       defaultValue: "5",
-      description: "Total number of rating stars.",
+      description: "Total number of rating stars."
     },
     {
       name: "value",
       type: "number",
       required: false,
-      description: "Controlled numeric rating value.",
+      description: "Controlled numeric rating value."
     },
     {
       name: "defaultValue",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Uncontrolled initial rating value.",
+      description: "Uncontrolled initial rating value."
     },
     {
       name: "onValueChange",
       type: "(value: number) => void",
       required: false,
-      description: "Called when the rating value changes.",
+      description: "Called when the rating value changes."
     },
     {
       name: "allowHalf",
       type: "boolean",
       required: false,
-      description: "Enables half-star increments.",
+      description: "Enables half-star increments."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
-      description: "Disables user interaction.",
+      description: "Disables user interaction."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
-      description: "Displays the rating without allowing edits.",
+      description: "Displays the rating without allowing edits."
     },
     { name: "name", type: "string", required: false, description: "Form field name." },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "floating-panel": [
     {
       name: "trigger",
       type: "ReactNode",
       required: false,
-      description: "Trigger label or element to open the floating panel.",
+      description: "Trigger label or element to open the floating panel."
     },
     {
       name: "title",
       type: "ReactNode",
       required: true,
-      description: "Panel title rendered in the draggable header bar.",
+      description: "Panel title rendered in the draggable header bar."
     },
     { name: "children", type: "ReactNode", required: false, description: "Panel body content." },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
@@ -2644,28 +2644,28 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state changes.",
+      description: "Called whenever open state changes."
     },
     {
       name: "draggable",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Enables dragging via the header handle.",
+      description: "Enables dragging via the header handle."
     },
     {
       name: "resizable",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Enables corner and edge resize handles.",
-    },
+      description: "Enables corner and edge resize handles."
+    }
   ],
   banner: [
     { name: "title", type: "ReactNode", required: false, description: "Short banner headline." },
@@ -2673,244 +2673,244 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Supporting inline description.",
+      description: "Supporting inline description."
     },
     {
       name: "tone",
       type: "BannerTone",
       required: false,
       defaultValue: '"info"',
-      description: "Visual severity tone.",
+      description: "Visual severity tone."
     },
     {
       name: "icon",
       type: "ReactNode | null",
       required: false,
-      description: "Custom leading icon; pass `null` to omit.",
+      description: "Custom leading icon; pass `null` to omit."
     },
     {
       name: "actions",
       type: "ReactNode",
       required: false,
-      description: "Action buttons or links pinned to the trailing edge.",
+      description: "Action buttons or links pinned to the trailing edge."
     },
     {
       name: "onDismiss",
       type: "() => void",
       required: false,
-      description: "When provided, renders a dismiss button that invokes this callback.",
+      description: "When provided, renders a dismiss button that invokes this callback."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   breadcrumb: [
     {
       name: "items",
       type: "BreadcrumbItemOption[]",
       required: true,
-      description: 'Ordered breadcrumb trail; the last item renders as `aria-current="page"`.',
+      description: 'Ordered breadcrumb trail; the last item renders as `aria-current="page"`.'
     },
     {
       name: "separator",
       type: "ReactNode",
       required: false,
-      description: "Custom separator node between items; defaults to a chevron icon.",
+      description: "Custom separator node between items; defaults to a chevron icon."
     },
     {
       name: "aria-label",
       type: "string",
       required: false,
       defaultValue: '"Breadcrumb"',
-      description: "Accessible landmark label.",
+      description: "Accessible landmark label."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   toc: [
     {
       name: "items",
       type: "TocItemOption[]",
       required: true,
-      description: "Heading anchors tracked by scrollspy.",
+      description: "Heading anchors tracked by scrollspy."
     },
     {
       name: "title",
       type: "ReactNode",
       required: false,
       defaultValue: '"On this page"',
-      description: "Section heading rendered above the outline.",
+      description: "Section heading rendered above the outline."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   stat: [
     {
       name: "label",
       type: "ReactNode",
       required: true,
-      description: "Metric label shown above the value.",
+      description: "Metric label shown above the value."
     },
     { name: "value", type: "ReactNode", required: true, description: "Primary metric value." },
     {
       name: "unit",
       type: "ReactNode",
       required: false,
-      description: 'Optional unit suffix beside the value (e.g. "ms", "%").',
+      description: 'Optional unit suffix beside the value (e.g. "ms", "%").'
     },
     {
       name: "trend",
       type: "ReactNode",
       required: false,
-      description: 'Optional trend badge text (e.g. "+12.4%").',
+      description: 'Optional trend badge text (e.g. "+12.4%").'
     },
     {
       name: "trendDirection",
       type: '"up" | "down" | "neutral"',
       required: false,
       defaultValue: '"neutral"',
-      description: "Semantic direction styling for the trend badge.",
+      description: "Semantic direction styling for the trend badge."
     },
     {
       name: "helpText",
       type: "ReactNode",
       required: false,
-      description: "Optional supporting footnote below the value.",
+      description: "Optional supporting footnote below the value."
     },
     {
       name: "variant",
       type: '"outline" | "subtle"',
       required: false,
       defaultValue: '"outline"',
-      description: "Surface style variant.",
-    },
+      description: "Surface style variant."
+    }
   ],
   "empty-state": [
     {
       name: "title",
       type: "ReactNode",
       required: true,
-      description: "Primary empty-state heading.",
+      description: "Primary empty-state heading."
     },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Optional supporting explanation text.",
+      description: "Optional supporting explanation text."
     },
     {
       name: "icon",
       type: "ReactNode",
       required: false,
-      description: "Optional leading icon rendered inside the bordered badge.",
+      description: "Optional leading icon rendered inside the bordered badge."
     },
     {
       name: "actions",
       type: "ReactNode",
       required: false,
-      description: "Optional action buttons rendered below the description.",
+      description: "Optional action buttons rendered below the description."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Alternative action children when `actions` is omitted.",
+      description: "Alternative action children when `actions` is omitted."
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Padding and heading size scale.",
-    },
+      description: "Padding and heading size scale."
+    }
   ],
   carousel: [
     {
       name: "slides",
       type: "readonly CarouselSlide[]",
       required: true,
-      description: "Slides rendered inside the carousel track.",
+      description: "Slides rendered inside the carousel track."
     },
     {
       name: "page",
       type: "number",
       required: false,
-      description: "Controlled active slide index.",
+      description: "Controlled active slide index."
     },
     {
       name: "defaultPage",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Initial active slide index.",
+      description: "Initial active slide index."
     },
     {
       name: "onPageChange",
       type: "(page: number) => void",
       required: false,
-      description: "Callback fired when the active slide changes.",
+      description: "Callback fired when the active slide changes."
     },
     {
       name: "loop",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Loop continuously past first and last slides.",
+      description: "Loop continuously past first and last slides."
     },
     {
       name: "showIndicators",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render dot indicators between controls.",
+      description: "Render dot indicators between controls."
     },
     {
       name: "showControls",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render previous/next navigation controls.",
+      description: "Render previous/next navigation controls."
     },
     {
       name: "prevLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Prev"',
-      description: "Previous button label.",
+      description: "Previous button label."
     },
     {
       name: "nextLabel",
       type: "ReactNode",
       required: false,
       defaultValue: '"Next"',
-      description: "Next button label.",
-    },
+      description: "Next button label."
+    }
   ],
   "json-tree-view": [
     {
       name: "data",
       type: "unknown",
       required: true,
-      description: "JSON-serializable object, array, or primitive to inspect.",
+      description: "JSON-serializable object, array, or primitive to inspect."
     },
     {
       name: "defaultExpandedDepth",
       type: "number",
       required: false,
       defaultValue: "2",
-      description: "Initial branch expansion depth.",
-    },
+      description: "Initial branch expansion depth."
+    }
   ],
   "download-trigger": [
     {
@@ -2918,246 +2918,246 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: '"solid" | "outline" | "ghost"',
       required: false,
       defaultValue: '"outline"',
-      description: "Visual style variant",
+      description: "Visual style variant"
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg"',
       required: false,
       defaultValue: '"md"',
-      description: "Visual style variant",
-    },
+      description: "Visual style variant"
+    }
   ],
   swap: [
     {
       name: "swap",
       type: "boolean",
       required: true,
-      description: "Controls whether `onContent` (true) or `offContent` (false) is active.",
+      description: "Controls whether `onContent` (true) or `offContent` (false) is active."
     },
     {
       name: "onContent",
       type: "ReactNode",
       required: true,
-      description: "Content displayed when `swap` is true.",
+      description: "Content displayed when `swap` is true."
     },
     {
       name: "offContent",
       type: "ReactNode",
       required: true,
-      description: "Content displayed when `swap` is false.",
+      description: "Content displayed when `swap` is false."
     },
     {
       name: "lazyMount",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Defer mounting inactive content until first shown.",
+      description: "Defer mounting inactive content until first shown."
     },
     {
       name: "unmountOnExit",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Unmount inactive content after transition completes.",
-    },
+      description: "Unmount inactive content after transition completes."
+    }
   ],
   status: [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Status text displayed beside the indicator dot.",
+      description: "Status text displayed beside the indicator dot."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Alternative label children.",
+      description: "Alternative label children."
     },
     {
       name: "tone",
       type: '"neutral" | "emerald" | "amber" | "crimson"',
       required: false,
       defaultValue: '"emerald"',
-      description: "Semantic status color tone.",
+      description: "Semantic status color tone."
     },
     {
       name: "size",
       type: '"sm" | "md"',
       required: false,
       defaultValue: '"md"',
-      description: "Indicator dot and label size scale.",
+      description: "Indicator dot and label size scale."
     },
     {
       name: "pulse",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Enables a pulsing outer ring on the status dot.",
-    },
+      description: "Enables a pulsing outer ring on the status dot."
+    }
   ],
   "angle-slider": [
     {
       name: "value",
       type: "number",
       required: false,
-      description: "Controlled angle value in degrees (0-360).",
+      description: "Controlled angle value in degrees (0-360)."
     },
     {
       name: "defaultValue",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Initial angle in degrees for uncontrolled usage.",
+      description: "Initial angle in degrees for uncontrolled usage."
     },
     {
       name: "onValueChange",
       type: "(value: number) => void",
       required: false,
-      description: "Callback fired when the angle changes.",
+      description: "Callback fired when the angle changes."
     },
     {
       name: "step",
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Increment step in degrees.",
+      description: "Increment step in degrees."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label displayed above the dial.",
+      description: "Optional label displayed above the dial."
     },
     {
       name: "markers",
       type: "readonly number[]",
       required: false,
       defaultValue: "[0, 45, 90, 135, 180, 225, 270, 315]",
-      description: "Tick marker degree positions rendered around the dial.",
+      description: "Tick marker degree positions rendered around the dial."
     },
     {
       name: "showValueText",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render the degree value text below the dial.",
+      description: "Render the degree value text below the dial."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables interaction when true.",
+      description: "Disables interaction when true."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name for the hidden input.",
-    },
+      description: "Form field name for the hidden input."
+    }
   ],
   "date-input": [
     {
       name: "value",
       type: 'ArkDateInput.RootProps["value"]',
       required: false,
-      description: "Controlled date value array (Ark UI DateValue[]).",
+      description: "Controlled date value array (Ark UI DateValue[])."
     },
     {
       name: "defaultValue",
       type: 'ArkDateInput.RootProps["defaultValue"]',
       required: false,
-      description: "Initial date value array for uncontrolled usage.",
+      description: "Initial date value array for uncontrolled usage."
     },
     {
       name: "onValueChange",
       type: '(value: ArkDateInput.RootProps["value"]) => void',
       required: false,
-      description: "Callback fired when the segmented date value changes.",
+      description: "Callback fired when the segmented date value changes."
     },
     {
       name: "locale",
       type: "string",
       required: false,
       defaultValue: '"en-US"',
-      description: "BCP 47 locale controlling segment ordering and formatting.",
+      description: "BCP 47 locale controlling segment ordering and formatting."
     },
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label displayed above the segmented date input.",
+      description: "Optional label displayed above the segmented date input."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables editing when true.",
+      description: "Disables editing when true."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Marks the date input read-only when true.",
+      description: "Marks the date input read-only when true."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name for the hidden input.",
-    },
+      description: "Form field name for the hidden input."
+    }
   ],
   "signature-pad": [
     {
       name: "label",
       type: "ReactNode",
       required: false,
-      description: "Optional label above the drawing pad.",
+      description: "Optional label above the drawing pad."
     },
     {
       name: "clearLabel",
       type: "string",
       required: false,
       defaultValue: '"Clear"',
-      description: "Label for the clear button.",
+      description: "Label for the clear button."
     },
     {
       name: "showGuide",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Show the horizontal dashed signature guide line.",
+      description: "Show the horizontal dashed signature guide line."
     },
     {
       name: "disabled",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables drawing when true.",
+      description: "Disables drawing when true."
     },
     {
       name: "readOnly",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Prevents drawing edits when true.",
+      description: "Prevents drawing edits when true."
     },
     {
       name: "name",
       type: "string",
       required: false,
-      description: "Form field name for the hidden input.",
+      description: "Form field name for the hidden input."
     },
     {
       name: "onDrawEnd",
       type: "(paths: string[]) => void",
       required: false,
-      description: "Callback fired after a stroke completes with SVG path data.",
-    },
+      description: "Callback fired after a stroke completes with SVG path data."
+    }
   ],
   "image-cropper": [
     { name: "src", type: "string", required: true, description: "Image source URL to crop." },
@@ -3166,13 +3166,13 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '""',
-      description: "Accessible alt description for the image.",
+      description: "Accessible alt description for the image."
     },
     {
       name: "aspectRatio",
       type: "number",
       required: false,
-      description: "Optional locked aspect ratio (width / height).",
+      description: "Optional locked aspect ratio (width / height)."
     },
     { name: "zoom", type: "number", required: false, description: "Controlled zoom multiplier." },
     {
@@ -3180,151 +3180,151 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "number",
       required: false,
       defaultValue: "1",
-      description: "Initial zoom multiplier.",
+      description: "Initial zoom multiplier."
     },
     {
       name: "onZoomChange",
       type: "(zoom: number) => void",
       required: false,
-      description: "Callback fired when zoom level changes.",
+      description: "Callback fired when zoom level changes."
     },
     {
       name: "cropShape",
       type: '"rectangle" | "circle"',
       required: false,
       defaultValue: '"rectangle"',
-      description: "Shape of the crop selection window.",
+      description: "Shape of the crop selection window."
     },
     {
       name: "showGrid",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render rule-of-thirds overlay grid lines.",
-    },
+      description: "Render rule-of-thirds overlay grid lines."
+    }
   ],
   tour: [
     {
       name: "tour",
       type: "UseTourReturn",
       required: true,
-      description: "Tour controller returned by `useTour({ steps })`.",
-    },
+      description: "Tour controller returned by `useTour({ steps })`."
+    }
   ],
   sheet: [
     {
       name: "trigger",
       type: "ReactNode",
       required: false,
-      description: "Optional trigger content rendered inside `<Sheet.Trigger>`.",
+      description: "Optional trigger content rendered inside `<Sheet.Trigger>`."
     },
     { name: "title", type: "ReactNode", required: false, description: "Bottom sheet heading." },
     {
       name: "description",
       type: "ReactNode",
       required: false,
-      description: "Bottom sheet subtitle.",
+      description: "Bottom sheet subtitle."
     },
     { name: "children", type: "ReactNode", required: false, description: "Sheet body content." },
     {
       name: "footer",
       type: "ReactNode",
       required: false,
-      description: "Optional footer bar actions.",
+      description: "Optional footer bar actions."
     },
     {
       name: "showHandle",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Renders the top grabber pill handle.",
+      description: "Renders the top grabber pill handle."
     },
     {
       name: "showCloseButton",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Renders the close button in the top-right corner.",
+      description: "Renders the close button in the top-right corner."
     },
     { name: "open", type: "boolean", required: false, description: "Controlled open state." },
     {
       name: "defaultOpen",
       type: "boolean",
       required: false,
-      description: "Uncontrolled initial open state.",
+      description: "Uncontrolled initial open state."
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
       required: false,
-      description: "Called whenever open state toggles.",
-    },
+      description: "Called whenever open state toggles."
+    }
   ],
   "action-bar": [
     {
       name: "selectionLabel",
       type: "ReactNode",
       required: true,
-      description: "Number of selected records (or custom selection label).",
+      description: "Number of selected records (or custom selection label)."
     },
     {
       name: "children",
       type: "ReactNode",
       required: true,
-      description: "Bulk action buttons rendered inside the action bar.",
+      description: "Bulk action buttons rendered inside the action bar."
     },
     {
       name: "open",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Controls visibility; returns `null` when `false`.",
+      description: "Controls visibility; returns `null` when `false`."
     },
     {
       name: "onClose",
       type: "() => void",
       required: false,
-      description: "Callback invoked when the clear-selection close button is clicked.",
+      description: "Callback invoked when the clear-selection close button is clicked."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   "sidebar-nav": [
     {
       name: "groups",
       type: "SidebarNavGroupOption[]",
       required: true,
-      description: "Grouped sidebar navigation sections.",
+      description: "Grouped sidebar navigation sections."
     },
     {
       name: "activeId",
       type: "string",
       required: false,
-      description: 'Active item id; sets `aria-current="page"` on the matching link.',
+      description: 'Active item id; sets `aria-current="page"` on the matching link.'
     },
     {
       name: "onSelect",
       type: "(id: string, event: MouseEvent<HTMLAnchorElement>) => void",
       required: false,
-      description: "Called with the item id when any link is clicked.",
+      description: "Called with the item id when any link is clicked."
     },
     {
       name: "aria-label",
       type: "string",
       required: false,
       defaultValue: '"Sidebar navigation"',
-      description: "Accessible navigation label.",
+      description: "Accessible navigation label."
     },
     {
       name: "className",
       type: "string",
       required: false,
-      description: "Additional Panda CSS class name.",
-    },
+      description: "Additional Panda CSS class name."
+    }
   ],
   timer: [
     {
@@ -3332,86 +3332,86 @@ export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Count down instead of up.",
+      description: "Count down instead of up."
     },
     {
       name: "startMs",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Starting time in milliseconds.",
+      description: "Starting time in milliseconds."
     },
     {
       name: "targetMs",
       type: "number",
       required: false,
-      description: "Optional target completion time in milliseconds.",
+      description: "Optional target completion time in milliseconds."
     },
     {
       name: "autoStart",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Start ticking immediately on mount.",
+      description: "Start ticking immediately on mount."
     },
     {
       name: "showHours",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Include hours segment before minutes and seconds.",
+      description: "Include hours segment before minutes and seconds."
     },
     {
       name: "showControls",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render Start/Pause/Resume/Reset action controls.",
+      description: "Render Start/Pause/Resume/Reset action controls."
     },
     {
       name: "onComplete",
       type: "() => void",
       required: false,
-      description: "Callback fired when timer reaches its target.",
-    },
+      description: "Callback fired when timer reaches its target."
+    }
   ],
   marquee: [
     {
       name: "items",
       type: "readonly ReactNode[]",
       required: true,
-      description: "Items scrolled continuously across the marquee viewport.",
+      description: "Items scrolled continuously across the marquee viewport."
     },
     {
       name: "pauseOnInteraction",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Pause scrolling while hovered or focused.",
+      description: "Pause scrolling while hovered or focused."
     },
     {
       name: "reverse",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Reverse scroll direction.",
+      description: "Reverse scroll direction."
     },
     {
       name: "showEdges",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Render gradient fade edges on both ends.",
-    },
+      description: "Render gradient fade edges on both ends."
+    }
   ],
   timeline: [
     {
       name: "items",
       type: "readonly TimelineItemData[]",
       required: true,
-      description: "Chronological timeline entries.",
-    },
-  ],
+      description: "Chronological timeline entries."
+    }
+  ]
 }
 export const COMPONENT_CALLABLE_MAP: Record<string, boolean> = {
   button: true,
@@ -3498,7 +3498,7 @@ export const COMPONENT_CALLABLE_MAP: Record<string, boolean> = {
   "sidebar-nav": true,
   timer: true,
   marquee: true,
-  timeline: true,
+  timeline: true
 }
 export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
   "dashboard-shell": [
@@ -3507,135 +3507,135 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"ForgeOps"',
-      description: "Workspace or product name in the sidebar header.",
+      description: "Workspace or product name in the sidebar header."
     },
     {
       name: "navGroupLabel",
       type: "string",
       required: false,
       defaultValue: '"Operations"',
-      description: "Heading for the primary sidebar navigation group.",
+      description: "Heading for the primary sidebar navigation group."
     },
     {
       name: "navItems",
       type: "readonly DashboardNavItem[]",
       required: false,
-      description: "Sidebar navigation sections.",
+      description: "Sidebar navigation sections."
     },
     {
       name: "activeSection",
       type: "string",
       required: false,
-      description: "Controlled active section id.",
+      description: "Controlled active section id."
     },
     {
       name: "defaultSection",
       type: "string",
       required: false,
       defaultValue: '"overview"',
-      description: "Initial section id for uncontrolled usage.",
+      description: "Initial section id for uncontrolled usage."
     },
     {
       name: "onSectionChange",
       type: "(sectionId: string) => void",
       required: false,
-      description: "Callback fired when a navigation section is selected.",
+      description: "Callback fired when a navigation section is selected."
     },
     {
       name: "user",
       type: "DashboardUser",
       required: false,
-      description: "Signed-in user info rendered in the top bar menu.",
+      description: "Signed-in user info rendered in the top bar menu."
     },
     {
       name: "accountActions",
       type: "readonly DashboardAccountAction[]",
       required: false,
-      description: "Items rendered inside the top-right account menu.",
+      description: "Items rendered inside the top-right account menu."
     },
     {
       name: "onAccountAction",
       type: "(actionValue: string) => void",
       required: false,
-      description: "Callback fired when an account menu item is selected.",
+      description: "Callback fired when an account menu item is selected."
     },
     {
       name: "metrics",
       type: "readonly DashboardMetric[]",
       required: false,
-      description: "Optional custom KPI metrics replacing the default overview stats.",
+      description: "Optional custom KPI metrics replacing the default overview stats."
     },
     {
       name: "rows",
       type: "readonly DashboardDeploymentRow[]",
       required: false,
-      description: "Deployment rows displayed in the activity table.",
+      description: "Deployment rows displayed in the activity table."
     },
     {
       name: "children",
       type: "ReactNode",
       required: false,
-      description: "Optional custom main workspace body overriding the default metrics and table.",
-    },
+      description: "Optional custom main workspace body overriding the default metrics and table."
+    }
   ],
   "master-detail-workspace": [
     {
       name: "items",
       type: "readonly MasterDetailItem[]",
       required: false,
-      description: "Queue items displayed in the split list/detail workspace.",
+      description: "Queue items displayed in the split list/detail workspace."
     },
     {
       name: "queueLabel",
       type: "string",
       required: false,
       defaultValue: '"Review Queue"',
-      description: "Heading label above the queue listbox.",
+      description: "Heading label above the queue listbox."
     },
     {
       name: "searchPlaceholder",
       type: "string",
       required: false,
       defaultValue: '"Filter review queue..."',
-      description: "Search input placeholder text.",
+      description: "Search input placeholder text."
     },
     {
       name: "footerNote",
       type: "string",
       required: false,
       defaultValue: '"Zero inline styles · Panda CSS v2"',
-      description: "Footer metadata line rendered in the default detail card.",
+      description: "Footer metadata line rendered in the default detail card."
     },
     {
       name: "selectedId",
       type: "string",
       required: false,
-      description: "Controlled active item ID.",
+      description: "Controlled active item ID."
     },
     {
       name: "onSelect",
       type: "(item: MasterDetailItem) => void",
       required: false,
-      description: "Callback fired when a queue item is selected.",
+      description: "Callback fired when a queue item is selected."
     },
     {
       name: "onApprove",
       type: "(item: MasterDetailItem) => void",
       required: false,
-      description: 'Callback fired when "Approve Change" is clicked.',
+      description: 'Callback fired when "Approve Change" is clicked.'
     },
     {
       name: "onRequestRevision",
       type: "(item: MasterDetailItem) => void",
       required: false,
-      description: 'Callback fired when "Request Revision" is clicked.',
+      description: 'Callback fired when "Request Revision" is clicked.'
     },
     {
       name: "renderDetail",
       type: "(item: MasterDetailItem, approved: boolean) => ReactNode",
       required: false,
-      description: "Optional custom renderer for the right-hand detail pane.",
-    },
+      description: "Optional custom renderer for the right-hand detail pane."
+    }
   ],
   "auth-sign-in": [
     {
@@ -3643,67 +3643,67 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"ForgeKit Workspace Access"',
-      description: "Card header title.",
+      description: "Card header title."
     },
     {
       name: "description",
       type: "string",
       required: false,
       defaultValue: '"Sign in or create an account to sync custom presets and team tokens."',
-      description: "Supporting subtitle under the header.",
+      description: "Supporting subtitle under the header."
     },
     {
       name: "defaultMode",
       type: '"signin" | "signup"',
       required: false,
       defaultValue: '"signin"',
-      description: "Initial authentication tab.",
+      description: "Initial authentication tab."
     },
     {
       name: "defaultEmail",
       type: "string",
       required: false,
       defaultValue: '"rich@forgekit.dev"',
-      description: "Initial email field value.",
+      description: "Initial email field value."
     },
     {
       name: "defaultRemember",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: 'Initial state for the "Remember this device" checkbox.',
+      description: 'Initial state for the "Remember this device" checkbox.'
     },
     {
       name: "providers",
       type: "readonly AuthSignInProvider[]",
       required: false,
-      description: "Third-party or passwordless SSO provider buttons.",
+      description: "Third-party or passwordless SSO provider buttons."
     },
     {
       name: "loading",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables submit button and shows loading state.",
+      description: "Disables submit button and shows loading state."
     },
     {
       name: "error",
       type: "string | null",
       required: false,
-      description: "External server-side validation or auth error message.",
+      description: "External server-side validation or auth error message."
     },
     {
       name: "onSubmit",
       type: "(payload: AuthSignInSubmitPayload) => void",
       required: false,
-      description: "Callback fired on valid form submission.",
+      description: "Callback fired on valid form submission."
     },
     {
       name: "onProviderClick",
       type: "(providerId: string) => void",
       required: false,
-      description: "Callback fired when an SSO provider button is clicked.",
-    },
+      description: "Callback fired when an SSO provider button is clicked."
+    }
   ],
   "two-factor-verify": [
     {
@@ -3711,7 +3711,7 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"Two-Factor Verification"',
-      description: "Card header title.",
+      description: "Card header title."
     },
     {
       name: "description",
@@ -3719,47 +3719,47 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       required: false,
       defaultValue:
         '"Enter the 6-digit code from your authenticator app to confirm this deployment."',
-      description: "Explanatory copy below the title.",
+      description: "Explanatory copy below the title."
     },
     {
       name: "length",
       type: "number",
       required: false,
       defaultValue: "6",
-      description: "Number of PIN/OTP digits.",
+      description: "Number of PIN/OTP digits."
     },
     {
       name: "resendCooldownMs",
       type: "number",
       required: false,
       defaultValue: "30000",
-      description: "Rotation/resend countdown duration in milliseconds.",
+      description: "Rotation/resend countdown duration in milliseconds."
     },
     {
       name: "loading",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Disables verification button and shows loading state.",
+      description: "Disables verification button and shows loading state."
     },
     {
       name: "error",
       type: "string | null",
       required: false,
-      description: "Optional external verification error message.",
+      description: "Optional external verification error message."
     },
     {
       name: "onVerify",
       type: "(code: string) => void",
       required: false,
-      description: "Callback fired when the full code is verified or completed.",
+      description: "Callback fired when the full code is verified or completed."
     },
     {
       name: "onResend",
       type: "() => void",
       required: false,
-      description: "Callback fired when the user requests a backup/resend code.",
-    },
+      description: "Callback fired when the user requests a backup/resend code."
+    }
   ],
   "onboarding-wizard": [
     {
@@ -3767,60 +3767,60 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"Create Team Workspace"',
-      description: "Card header title.",
+      description: "Card header title."
     },
     {
       name: "description",
       type: "string",
       required: false,
       defaultValue: '"Three-step onboarding wizard backed by Ark UI Steps, Select, and TagsInput."',
-      description: "Supporting subtitle below the title.",
+      description: "Supporting subtitle below the title."
     },
     {
       name: "defaultWorkspaceName",
       type: "string",
       required: false,
       defaultValue: '"ForgeKit Design Ops"',
-      description: "Initial workspace name value.",
+      description: "Initial workspace name value."
     },
     {
       name: "regions",
       type: "readonly OnboardingRegionOption[]",
       required: false,
-      description: "Selectable deployment region options.",
+      description: "Selectable deployment region options."
     },
     {
       name: "defaultRegion",
       type: "string",
       required: false,
       defaultValue: '"us-east-1"',
-      description: "Initial selected region value.",
+      description: "Initial selected region value."
     },
     {
       name: "defaultInvites",
       type: "readonly string[]",
       required: false,
-      description: "Initial teammate invite email chips.",
+      description: "Initial teammate invite email chips."
     },
     {
       name: "initialStep",
       type: "number",
       required: false,
       defaultValue: "0",
-      description: "Initial zero-based step index.",
+      description: "Initial zero-based step index."
     },
     {
       name: "onStepChange",
       type: "(step: number) => void",
       required: false,
-      description: "Callback fired when the active step index changes.",
+      description: "Callback fired when the active step index changes."
     },
     {
       name: "onComplete",
       type: "(result: OnboardingResult) => void",
       required: false,
-      description: "Callback fired when the final step completes.",
-    },
+      description: "Callback fired when the final step completes."
+    }
   ],
   "settings-page-section": [
     {
@@ -3828,7 +3828,7 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"Profile & Workspace Settings"',
-      description: "Card header title.",
+      description: "Card header title."
     },
     {
       name: "description",
@@ -3836,62 +3836,62 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       required: false,
       defaultValue:
         '"Manage maintainer profile, workspace brand mark, and notification preferences."',
-      description: "Supporting subtitle.",
+      description: "Supporting subtitle."
     },
     {
       name: "defaultDisplayName",
       type: "string",
       required: false,
       defaultValue: '"Rich Tillman"',
-      description: "Initial display name value.",
+      description: "Initial display name value."
     },
     {
       name: "defaultHandle",
       type: "string",
       required: false,
       defaultValue: '"@richtillman"',
-      description: "Initial registry handle value.",
+      description: "Initial registry handle value."
     },
     {
       name: "defaultReleaseAlerts",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Initial state of the contrast alerts switch.",
+      description: "Initial state of the contrast alerts switch."
     },
     {
       name: "defaultWeeklyDigest",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Initial state of the weekly digest switch.",
+      description: "Initial state of the weekly digest switch."
     },
     {
       name: "saving",
       type: "boolean",
       required: false,
       defaultValue: "false",
-      description: "Shows loading indicator on the Save button.",
+      description: "Shows loading indicator on the Save button."
     },
     {
       name: "showDangerZone",
       type: "boolean",
       required: false,
       defaultValue: "true",
-      description: "Toggle visibility of the archive danger-zone card.",
+      description: "Toggle visibility of the archive danger-zone card."
     },
     {
       name: "onSave",
       type: "(values: SettingsProfileValues) => void",
       required: false,
-      description: 'Callback fired when "Save Changes" is clicked.',
+      description: 'Callback fired when "Save Changes" is clicked.'
     },
     {
       name: "onArchive",
       type: "() => void",
       required: false,
-      description: "Callback fired when the user confirms archiving the workspace.",
-    },
+      description: "Callback fired when the user confirms archiving the workspace."
+    }
   ],
   "pricing-section": [
     {
@@ -3899,76 +3899,76 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"Predictable Design System Plans"',
-      description: "Section heading.",
+      description: "Section heading."
     },
     {
       name: "description",
       type: "string",
       required: false,
       defaultValue: '"Switch billing cadence to compare annual savings."',
-      description: "Supporting subtitle under the heading.",
+      description: "Supporting subtitle under the heading."
     },
     {
       name: "tiers",
       type: "readonly PricingTier[]",
       required: false,
-      description: "Plan tier definitions displayed in the pricing grid.",
+      description: "Plan tier definitions displayed in the pricing grid."
     },
     {
       name: "defaultBilling",
       type: "BillingPeriod",
       required: false,
       defaultValue: '"annual"',
-      description: "Initial billing cadence selection.",
+      description: "Initial billing cadence selection."
     },
     {
       name: "currencySymbol",
       type: "string",
       required: false,
       defaultValue: '"$"',
-      description: "Currency symbol prefix rendered before prices.",
+      description: "Currency symbol prefix rendered before prices."
     },
     {
       name: "unitLabel",
       type: "string",
       required: false,
       defaultValue: '"/ seat / mo"',
-      description: "Price suffix unit label.",
+      description: "Price suffix unit label."
     },
     {
       name: "onSelectPlan",
       type: "(tier: PricingTier, period: BillingPeriod, price: number) => void",
       required: false,
-      description: "Callback fired when a plan CTA button is clicked.",
-    },
+      description: "Callback fired when a plan CTA button is clicked."
+    }
   ],
   "data-table-inspector": [
     {
       name: "records",
       type: "readonly AuditRecord[]",
       required: false,
-      description: "Audit log records displayed in the table.",
+      description: "Audit log records displayed in the table."
     },
     {
       name: "pageSize",
       type: "number",
       required: false,
       defaultValue: "3",
-      description: "Number of rows shown per page.",
+      description: "Number of rows shown per page."
     },
     {
       name: "searchPlaceholder",
       type: "string",
       required: false,
       defaultValue: '"Search events or actors..."',
-      description: "Search input placeholder text.",
+      description: "Search input placeholder text."
     },
     {
       name: "onInspect",
       type: "(record: AuditRecord) => void",
       required: false,
-      description: "Callback fired when a row's Inspect button is clicked.",
-    },
+      description: "Callback fired when a row's Inspect button is clicked."
+    }
   ],
   "ai-chat-workspace": [
     {
@@ -3976,72 +3976,72 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"AI Design System Copilot"',
-      description: "Top bar heading.",
+      description: "Top bar heading."
     },
     {
       name: "models",
       type: "readonly AiModelOption[]",
       required: false,
-      description: "Selectable model options rendered in the header dropdown.",
+      description: "Selectable model options rendered in the header dropdown."
     },
     {
       name: "defaultModel",
       type: "string",
       required: false,
       defaultValue: '"gemini-2.5-pro"',
-      description: "Initial selected model value.",
+      description: "Initial selected model value."
     },
     {
       name: "initialMessages",
       type: "readonly ChatMessage[]",
       required: false,
-      description: "Initial conversation turns.",
+      description: "Initial conversation turns."
     },
     {
       name: "starterPrompts",
       type: "readonly string[]",
       required: false,
-      description: "Quick-insert starter prompt chips above the composer.",
+      description: "Quick-insert starter prompt chips above the composer."
     },
     {
       name: "placeholder",
       type: "string",
       required: false,
-      description: "Composer textarea placeholder text.",
+      description: "Composer textarea placeholder text."
     },
     {
       name: "userAuthor",
       type: "string",
       required: false,
       defaultValue: '"Rich"',
-      description: "Author name assigned to submitted user turns.",
+      description: "Author name assigned to submitted user turns."
     },
     {
       name: "userInitials",
       type: "string",
       required: false,
       defaultValue: '"RT"',
-      description: "Avatar initials assigned to submitted user turns.",
+      description: "Avatar initials assigned to submitted user turns."
     },
     {
       name: "onSendMessage",
       type: "( prompt: string, model: string, ) => Promise<ChatMessage | void> | ChatMessage | void",
       required: false,
       description:
-        "Optional async/sync handler returning an assistant ChatMessage for submitted prompts.",
+        "Optional async/sync handler returning an assistant ChatMessage for submitted prompts."
     },
     {
       name: "onFeedback",
       type: '(messageId: string, feedback: "up" | "down" | null) => void',
       required: false,
-      description: "Callback fired when thumbs-up or thumbs-down feedback toggles on a message.",
+      description: "Callback fired when thumbs-up or thumbs-down feedback toggles on a message."
     },
     {
       name: "onReset",
       type: "() => void",
       required: false,
-      description: "Callback fired when the Reset button is clicked.",
-    },
+      description: "Callback fired when the Reset button is clicked."
+    }
   ],
   "ai-agent-run-inspector": [
     {
@@ -4049,40 +4049,40 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = {
       type: "string",
       required: false,
       defaultValue: '"Agent Run Inspector"',
-      description: "Inspector header heading.",
+      description: "Inspector header heading."
     },
     {
       name: "runId",
       type: "string",
       required: false,
       defaultValue: '"run_9f4c2a"',
-      description: "Base run identifier prefix.",
+      description: "Base run identifier prefix."
     },
     {
       name: "model",
       type: "string",
       required: false,
       defaultValue: '"claude-sonnet-4"',
-      description: "Model identifier shown in run metadata.",
+      description: "Model identifier shown in run metadata."
     },
     {
       name: "contextBudgetLimit",
       type: "number",
       required: false,
       defaultValue: "32000",
-      description: "Context window token budget limit used for the progress meter.",
+      description: "Context window token budget limit used for the progress meter."
     },
     {
       name: "initialSteps",
       type: "readonly AgentTraceStep[]",
       required: false,
-      description: "Ordered agent execution steps to inspect.",
+      description: "Ordered agent execution steps to inspect."
     },
     {
       name: "onReplay",
       type: "(revision: number) => void",
       required: false,
-      description: "Callback fired when the Replay button is clicked.",
-    },
-  ],
+      description: "Callback fired when the Replay button is clicked."
+    }
+  ]
 }

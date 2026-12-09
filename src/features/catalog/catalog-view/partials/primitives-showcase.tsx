@@ -10,7 +10,7 @@ import {
   Sparkles,
   Sun,
   Volume2,
-  VolumeX,
+  VolumeX
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -30,7 +30,7 @@ import {
   Status,
   Swap,
   Text,
-  Toggle,
+  Toggle
 } from "../../../../shared/ui"
 
 const gridStyles = css({
@@ -38,9 +38,9 @@ const gridStyles = css({
   gridTemplateColumns: {
     base: "1fr",
     md: "repeat(2, minmax(0, 1fr))",
-    lg: "repeat(3, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))"
   },
-  gap: "4",
+  gap: "4"
 })
 
 const tileStyles = css({
@@ -49,40 +49,40 @@ const tileStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  mb: "3",
+  mb: "3"
 })
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const rowWrapStyles = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
-  gap: "2",
+  gap: "2"
 })
 
 const stackStyles = css({
   display: "flex",
   flexDirection: "column",
-  gap: "2.5",
+  gap: "2.5"
 })
 
 const verticalSepRow = css({
@@ -91,7 +91,7 @@ const verticalSepRow = css({
   gap: "3",
   h: "6",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const iconSizeStyles = css({ h: "4", w: "4" })
@@ -104,7 +104,7 @@ const containerPreviewShell = css({
   borderWidth: "1px",
   borderStyle: "dashed",
   borderColor: "border.strong",
-  bg: "bg.subtle",
+  bg: "bg.subtle"
 })
 
 const containerPreviewBody = css({
@@ -115,13 +115,13 @@ const containerPreviewBody = css({
   bg: "bg.panel",
   p: "2.5",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const presetExportPayload = JSON.stringify(
   { preset: "forgekit-ui", components: 85, inlineStyles: 0 },
   null,
-  2,
+  2
 )
 
 export function PrimitivesShowcase() {

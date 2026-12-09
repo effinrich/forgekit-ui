@@ -30,7 +30,7 @@ const timerRow = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 const hintCopy = css({ fontSize: "xs", color: "fg.muted", margin: "0" })
 const iconMd = css({ h: "4", w: "4" })
@@ -44,7 +44,7 @@ export function TwoFactorVerify({
   loading = false,
   error = null,
   onVerify,
-  onResend,
+  onResend
 }: TwoFactorVerifyProps = {}) {
   const [code, setCode] = useState<string[]>(() => Array.from({ length }, () => ""))
   const [status, setStatus] = useState<"idle" | "verified" | "resent">("idle")

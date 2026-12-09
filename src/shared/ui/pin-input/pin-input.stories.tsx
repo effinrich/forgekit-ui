@@ -4,7 +4,7 @@ import { PinInput } from "./pin-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/PinInput",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -29,5 +29,5 @@ export const TypePinCode: Story = {
     await userEvent.type(inputs[0], "2026")
     await expect(inputs[0]).toHaveValue("2")
     await expect(inputs[3]).toHaveValue("6")
-  },
+  }
 }

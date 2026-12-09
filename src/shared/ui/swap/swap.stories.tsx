@@ -8,7 +8,7 @@ import { Swap } from "./swap"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Swap",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -46,8 +46,8 @@ export const AnimatedIconSwap: Story = {
     await waitFor(async () => {
       await expect(canvas.getByRole("button", { name: "Alabaster Light" })).toHaveAttribute(
         "aria-pressed",
-        "true",
+        "true"
       )
     })
-  },
+  }
 }

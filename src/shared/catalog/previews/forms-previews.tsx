@@ -15,7 +15,7 @@ import {
   Star,
   Trash2,
   Upload,
-  X,
+  X
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -49,7 +49,7 @@ import {
   createComboboxCollection,
   createListboxCollection,
   createSelectCollection,
-  parseColor,
+  parseColor
 } from "../../ui"
 
 const boxSm = css({ w: "full", maxW: "sm" })
@@ -65,14 +65,14 @@ const selectItems = [
   { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
   { label: "Alabaster Light", value: "light", group: "Themes" },
   { label: "Panda CSS v2", value: "panda", group: "Engine" },
-  { label: "Ark UI v5", value: "ark", group: "Engine" },
+  { label: "Ark UI v5", value: "ark", group: "Engine" }
 ]
 const selectCollection = createSelectCollection({ items: selectItems })
 
 const searchOptions = [
   { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
   { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
-  { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 84 recipes" },
+  { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 84 recipes" }
 ]
 
 const comboItems = [
@@ -80,15 +80,15 @@ const comboItems = [
   { label: "CommandPalette", value: "command-palette" },
   { label: "DatePicker", value: "date-picker" },
   { label: "SearchSelect", value: "search-select" },
-  { label: "SignaturePad", value: "signature-pad" },
+  { label: "SignaturePad", value: "signature-pad" }
 ]
 
 const listboxCollection = createListboxCollection({
   items: [
     { label: "Obsidian Dark", value: "obsidian" },
     { label: "Alabaster Light", value: "light" },
-    { label: "Zero Inline Styles", value: "no-inline" },
-  ],
+    { label: "Zero Inline Styles", value: "no-inline" }
+  ]
 })
 
 const swatches = ["#10B981", "#2563EB", "#D97706", "#E11D48", "#7C3AED"]
@@ -107,13 +107,13 @@ const cropSvg =
       <rect width="600" height="360" fill="url(#fg)"/>
       <circle cx="300" cy="180" r="90" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-opacity="0.45"/>
       <rect x="200" y="105" width="200" height="150" rx="8" fill="none" stroke="#34D399" stroke-width="3"/>
-    </svg>`,
+    </svg>`
   )
 
 function ComboboxPreview() {
   const [query, setQuery] = useState("")
   const filtered = comboItems.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+    item.label.toLowerCase().includes(query.trim().toLowerCase())
   )
   const collection = createComboboxCollection({ items: filtered })
   return (
@@ -208,7 +208,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
       <RadioGroup.Label>Recipe Strategy</RadioGroup.Label>
       {[
         { value: "cva", label: "Atomic cva primitive" },
-        { value: "sva", label: "Multi-slot sva compound" },
+        { value: "sva", label: "Multi-slot sva compound" }
       ].map((option) => (
         <RadioGroup.Item key={option.value} value={option.value}>
           <RadioGroup.ItemControl />
@@ -548,7 +548,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
                       className={css({
                         h: "4",
                         w: "4",
-                        fill: highlighted ? "currentColor" : "none",
+                        fill: highlighted ? "currentColor" : "none"
                       })}
                       aria-hidden="true"
                     />
@@ -626,5 +626,5 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
         </ImageCropper.Viewport>
       </ImageCropper.Root>
     </div>
-  ),
+  )
 }

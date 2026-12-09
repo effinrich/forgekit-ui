@@ -8,8 +8,8 @@ const meta: Meta<typeof Kbd> = {
   tags: ["autodocs"],
   args: {
     children: "Cmd + K",
-    size: "md",
-  },
+    size: "md"
+  }
 }
 
 export default meta
@@ -21,5 +21,5 @@ export const ShortcutKey: Story = {
     const el = canvas.getByText("Cmd + K")
     await expect(el).toBeInTheDocument()
     await expect(el.getAttribute("style")).toBeNull()
-  },
+  }
 }

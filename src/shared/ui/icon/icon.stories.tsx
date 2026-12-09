@@ -10,8 +10,8 @@ const meta: Meta<typeof Icon> = {
   args: {
     size: "md",
     tone: "accent",
-    children: <Terminal />,
-  },
+    children: <Terminal />
+  }
 }
 
 export default meta
@@ -21,5 +21,5 @@ export const AccentIcon: Story = {
   play: async ({ canvasElement }) => {
     const svg = canvasElement.querySelector("svg")
     await expect(svg).not.toBeNull()
-  },
+  }
 }

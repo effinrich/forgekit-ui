@@ -7,7 +7,7 @@ import { Banner } from "./banner"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Banner",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -57,5 +57,5 @@ export const DismissibleSystemBanner: Story = {
     await expect(canvas.getByText("ForgeKit UI v0.1")).toBeInTheDocument()
     await userEvent.click(canvas.getByRole("button", { name: "Dismiss announcement" }))
     await expect(canvas.getByText("Banner dismissed")).toBeInTheDocument()
-  },
+  }
 }

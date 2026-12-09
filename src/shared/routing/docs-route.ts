@@ -7,7 +7,7 @@ const VALID_CATEGORIES = new Set<ComponentCategory>([
   "forms",
   "overlays",
   "navigation",
-  "data-display",
+  "data-display"
 ])
 
 function isComponentCategory(value: string): value is ComponentCategory {
@@ -120,7 +120,7 @@ export function serializeDocsRoute(route: DocsRoute): string {
 const PUBLIC_PATH_ROUTES: ReadonlyArray<{ path: string; route: DocsRoute }> = [
   { path: "/pricing", route: { kind: "pricing" } },
   { path: "/docs/api", route: { kind: "docs-api" } },
-  { path: "/keys", route: { kind: "keys" } },
+  { path: "/keys", route: { kind: "keys" } }
 ]
 
 export function normalizePathname(pathname: string): string {

@@ -22,7 +22,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
       'Probe. A valid key returns 200 { "plan": "free", "email" }. A missing or invalid key returns 401.',
     params: "None",
     curl: `curl -s ${API_BASE}/account \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "keys-request",
@@ -34,7 +34,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     params: "JSON body: email (string)",
     curl: `curl -s ${API_BASE}/keys/request \\
   -H "Content-Type: application/json" \\
-  -d '{"email":"you@example.com"}'`,
+  -d '{"email":"you@example.com"}'`
   },
   {
     id: "keys-claim",
@@ -45,7 +45,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
       'Exchange the magic-link token for a key. JSON success is { "key": "fk_live_…" }. The key is revealed once.',
     params: "Query: token (string)",
     curl: `curl -s "${API_BASE}/keys/claim?token=TOKEN" \\
-  -H "Accept: application/json"`,
+  -H "Accept: application/json"`
   },
   {
     id: "components",
@@ -56,7 +56,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     params:
       "Query: category (primitives | forms | overlays | navigation | data-display), recipeType (cva | sva)",
     curl: `curl -s "${API_BASE}/components?category=forms&recipeType=sva" \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "components-search",
@@ -66,7 +66,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "Search components by name, engine, part, or summary.",
     params: "Query: q (string)",
     curl: `curl -s "${API_BASE}/components/search?q=button" \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "component",
@@ -76,7 +76,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "One component: parts, variants, usage, and source.",
     params: "Path: id (string)",
     curl: `curl -s ${API_BASE}/components/button \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "blocks",
@@ -86,7 +86,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "List page blocks.",
     params: "Query: category (shells | auth | forms | saas | ai)",
     curl: `curl -s "${API_BASE}/blocks?category=auth" \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "block",
@@ -96,7 +96,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "One page block: primitives, CLI command, and source.",
     params: "Path: id (string)",
     curl: `curl -s ${API_BASE}/blocks/auth-sign-in \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "tokens",
@@ -106,7 +106,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "Obsidian and light semantic color tokens and the typography scale.",
     params: "None",
     curl: `curl -s ${API_BASE}/tokens \\
-  -H "Authorization: Bearer $FORGEKIT_API_KEY"`,
+  -H "Authorization: Bearer $FORGEKIT_API_KEY"`
   },
   {
     id: "validate",
@@ -119,7 +119,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     curl: `curl -s ${API_BASE}/validate \\
   -H "Authorization: Bearer $FORGEKIT_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"code":"export function Example() { return null }"}'`,
+  -d '{"code":"export function Example() { return null }"}'`
   },
   {
     id: "openapi",
@@ -128,6 +128,6 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     auth: "None",
     summary: "OpenAPI contract for this API. Public, no key.",
     params: "None",
-    curl: `curl -s ${API_ORIGIN}${OPENAPI_PATH}`,
-  },
+    curl: `curl -s ${API_ORIGIN}${OPENAPI_PATH}`
+  }
 ]

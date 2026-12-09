@@ -16,7 +16,7 @@ export const drawerRecipe = sva({
     "footer",
     "title",
     "description",
-    "closeTrigger",
+    "closeTrigger"
   ],
   base: {
     trigger: {
@@ -35,7 +35,7 @@ export const drawerRecipe = sva({
       borderColor: "border.default",
       cursor: "pointer",
       transition: "background-color 140ms ease, border-color 140ms ease",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     backdrop: {
       position: "fixed",
@@ -43,12 +43,12 @@ export const drawerRecipe = sva({
       bg: "bg.backdrop",
       zIndex: 50,
       '&[data-state="open"]': {
-        animation: "overlayFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "overlayFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "overlayFadeOut 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "overlayFadeOut 160ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     positioner: {
       position: "fixed",
@@ -56,7 +56,7 @@ export const drawerRecipe = sva({
       display: "flex",
       zIndex: 51,
       pointerEvents: "none",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     content: {
       position: "relative",
@@ -69,20 +69,20 @@ export const drawerRecipe = sva({
       boxShadow: "elevated",
       p: "5",
       willChange: "transform",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     header: {
       mb: "4",
       pb: "3",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.default",
+      borderBottomColor: "border.default"
     },
     body: {
       flex: "1",
       overflowY: "auto",
       fontSize: "sm",
-      color: "fg.default",
+      color: "fg.default"
     },
     footer: {
       mt: "4",
@@ -93,18 +93,18 @@ export const drawerRecipe = sva({
       display: "flex",
       alignItems: "center",
       justifyContent: "flex-end",
-      gap: "2",
+      gap: "2"
     },
     title: {
       fontFamily: "heading",
       fontSize: "md",
       fontWeight: "600",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
-      mt: "1",
+      mt: "1"
     },
     closeTrigger: {
       position: "absolute",
@@ -116,8 +116,8 @@ export const drawerRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
   },
   variants: {
     placement: {
@@ -129,12 +129,12 @@ export const drawerRecipe = sva({
           borderLeftWidth: "1px",
           borderLeftStyle: "solid",
           '&[data-state="open"]': {
-            animation: "drawerSlideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+            animation: "drawerSlideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1)"
           },
           '&[data-state="closed"]': {
-            animation: "drawerSlideOutRight 180ms cubic-bezier(0.4, 0, 1, 1) forwards",
-          },
-        },
+            animation: "drawerSlideOutRight 180ms cubic-bezier(0.4, 0, 1, 1) forwards"
+          }
+        }
       },
       left: {
         positioner: { justifyContent: "flex-start", alignItems: "stretch" },
@@ -144,12 +144,12 @@ export const drawerRecipe = sva({
           borderRightWidth: "1px",
           borderRightStyle: "solid",
           '&[data-state="open"]': {
-            animation: "drawerSlideInLeft 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+            animation: "drawerSlideInLeft 220ms cubic-bezier(0.16, 1, 0.3, 1)"
           },
           '&[data-state="closed"]': {
-            animation: "drawerSlideOutLeft 180ms cubic-bezier(0.4, 0, 1, 1) forwards",
-          },
-        },
+            animation: "drawerSlideOutLeft 180ms cubic-bezier(0.4, 0, 1, 1) forwards"
+          }
+        }
       },
       top: {
         positioner: { alignItems: "flex-start", justifyContent: "stretch" },
@@ -159,12 +159,12 @@ export const drawerRecipe = sva({
           borderBottomWidth: "1px",
           borderBottomStyle: "solid",
           '&[data-state="open"]': {
-            animation: "drawerSlideInTop 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+            animation: "drawerSlideInTop 220ms cubic-bezier(0.16, 1, 0.3, 1)"
           },
           '&[data-state="closed"]': {
-            animation: "drawerSlideOutTop 180ms cubic-bezier(0.4, 0, 1, 1) forwards",
-          },
-        },
+            animation: "drawerSlideOutTop 180ms cubic-bezier(0.4, 0, 1, 1) forwards"
+          }
+        }
       },
       bottom: {
         positioner: { alignItems: "flex-end", justifyContent: "stretch" },
@@ -174,31 +174,31 @@ export const drawerRecipe = sva({
           borderTopWidth: "1px",
           borderTopStyle: "solid",
           '&[data-state="open"]': {
-            animation: "drawerSlideInBottom 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+            animation: "drawerSlideInBottom 220ms cubic-bezier(0.16, 1, 0.3, 1)"
           },
           '&[data-state="closed"]': {
-            animation: "drawerSlideOutBottom 180ms cubic-bezier(0.4, 0, 1, 1) forwards",
-          },
-        },
-      },
+            animation: "drawerSlideOutBottom 180ms cubic-bezier(0.4, 0, 1, 1) forwards"
+          }
+        }
+      }
     },
     size: {
       sm: { content: { maxW: "xs" } },
       md: { content: { maxW: "sm" } },
-      lg: { content: { maxW: "lg" } },
-    },
+      lg: { content: { maxW: "lg" } }
+    }
   },
   compoundVariants: [
     {
       placement: ["top", "bottom"],
       size: ["sm", "md", "lg"],
-      css: { content: { maxW: "100%" } },
-    },
+      css: { content: { maxW: "100%" } }
+    }
   ],
   defaultVariants: {
     placement: "right",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const iconSm = css({ w: "4", h: "4" })
@@ -255,7 +255,7 @@ function DrawerBase({
   open,
   defaultOpen,
   onOpenChange,
-  showCloseButton = true,
+  showCloseButton = true
 }: DrawerProps) {
   return (
     <Root
@@ -299,5 +299,5 @@ export const Drawer = Object.assign(DrawerBase, {
   Footer,
   Title,
   Description,
-  CloseTrigger,
+  CloseTrigger
 })

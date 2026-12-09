@@ -10,7 +10,7 @@ import {
   Sparkles,
   Sun,
   Volume2,
-  VolumeX,
+  VolumeX
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -30,7 +30,7 @@ import {
   Status,
   Swap,
   Text,
-  Toggle,
+  Toggle
 } from "../../ui"
 
 const rowWrap = css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2.5" })
@@ -41,7 +41,7 @@ const vSepRow = css({
   gap: "3",
   h: "6",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconMd = css({ h: "4", w: "4" })
@@ -52,7 +52,7 @@ const containerShell = css({
   borderWidth: "1px",
   borderStyle: "dashed",
   borderColor: "border.strong",
-  bg: "bg.subtle",
+  bg: "bg.subtle"
 })
 const containerInner = css({
   borderRadius: "sm",
@@ -62,7 +62,7 @@ const containerInner = css({
   bg: "bg.panel",
   p: "3",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 function SwapPreview() {
@@ -309,5 +309,5 @@ export const PRIMITIVES_PREVIEWS: Record<string, () => ReactNode> = {
         <Status.Label>Idle</Status.Label>
       </Status.Root>
     </div>
-  ),
+  )
 }

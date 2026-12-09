@@ -2,7 +2,7 @@ export {
   createForgekitPreset,
   forgekitPreset,
   obsidianPreset,
-  type ForgekitPresetOptions,
+  type ForgekitPresetOptions
 } from "../preset"
 export {
   PALETTE_GROUPS,
@@ -10,11 +10,11 @@ export {
   TYPOGRAPHY_SCALE,
   type PaletteGroup,
   type PaletteSwatch,
-  type SemanticTokenEntry,
+  type SemanticTokenEntry
 } from "../preset/tokens-metadata"
 export type {
   AccentPresetId,
   NeutralPresetId,
   RadiusScaleId,
-  TypographyPresetId,
+  TypographyPresetId
 } from "../shared/types/design-system"

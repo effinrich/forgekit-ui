@@ -2,7 +2,7 @@ import {
   Toast as ArkToast,
   Toaster,
   createToaster,
-  type CreateToasterReturn,
+  type CreateToasterReturn
 } from "@ark-ui/react/toast"
 import { X } from "lucide-react"
 import { css, sva } from "styled-system/css"
@@ -26,17 +26,17 @@ export const toastRecipe = sva({
       color: "fg.default",
       '&[data-type="success"]': { borderColor: "accent.default" },
       '&[data-type="error"]': { borderColor: "status.danger" },
-      '&[data-type="warning"]': { borderColor: "status.warning" },
+      '&[data-type="warning"]': { borderColor: "status.warning" }
     },
     title: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
-      mt: "1",
+      mt: "1"
     },
     actionTrigger: {
       mt: "2",
@@ -50,7 +50,7 @@ export const toastRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      cursor: "pointer",
+      cursor: "pointer"
     },
     closeTrigger: {
       position: "absolute",
@@ -62,9 +62,9 @@ export const toastRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -108,5 +108,5 @@ export const Toast = Object.assign(ToastBase, {
   Title,
   Description,
   ActionTrigger,
-  CloseTrigger,
+  CloseTrigger
 })

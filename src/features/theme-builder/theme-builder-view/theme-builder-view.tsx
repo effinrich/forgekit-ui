@@ -10,14 +10,14 @@ import {
   exportCssVariables,
   exportDtcgJson,
   exportPandaPresetTs,
-  getPresetSlug,
+  getPresetSlug
 } from "../../../shared/theme/theme-presets"
 import type {
   AccentPresetId,
   NeutralPresetId,
   RadiusScaleId,
   ThemeBuilderConfig,
-  TypographyPresetId,
+  TypographyPresetId
 } from "../../../shared/types/design-system"
 import {
   Button,
@@ -27,7 +27,7 @@ import {
   SegmentGroup,
   Switch,
   Tabs,
-  parseColor,
+  parseColor
 } from "../../../shared/ui"
 import { ThemePreviewCanvas } from "./partials/theme-preview-canvas"
 
@@ -50,27 +50,27 @@ const headerRow = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
   fontSize: "2xl",
   fontWeight: "700",
   letterSpacing: "-0.02em",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const leadStyle = css({
   mt: "1.5",
   fontSize: "sm",
   color: "fg.muted",
   maxW: "2xl",
-  lineHeight: "1.6",
+  lineHeight: "1.6"
 })
 const workspaceGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", xl: "320px minmax(0, 1fr)" },
   gap: "6",
-  alignItems: "start",
+  alignItems: "start"
 })
 const controlsPanel = css({
   display: "flex",
@@ -81,7 +81,7 @@ const controlsPanel = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 const controlGroup = css({ display: "flex", flexDirection: "column", gap: "2" })
 const controlLabel = css({
@@ -90,12 +90,12 @@ const controlLabel = css({
   fontWeight: "600",
   color: "fg.muted",
   letterSpacing: "0.06em",
-  textTransform: "uppercase",
+  textTransform: "uppercase"
 })
 const optionGrid2 = css({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-  gap: "2",
+  gap: "2"
 })
 const optionButtonBase = css({
   display: "flex",
@@ -111,19 +111,19 @@ const optionButtonBase = css({
   fontWeight: "500",
   cursor: "pointer",
   textAlign: "left",
-  transition: "border-color 140ms ease, background-color 140ms ease",
+  transition: "border-color 140ms ease, background-color 140ms ease"
 })
 const optionButtonActive = css({
   borderColor: "accent.default",
   bg: "accent.subtle",
   color: "fg.strong",
-  fontWeight: "600",
+  fontWeight: "600"
 })
 const optionButtonIdle = css({
   borderColor: "border.default",
   bg: "bg.canvas",
   color: "fg.muted",
-  _hover: { borderColor: "border.strong", color: "fg.strong" },
+  _hover: { borderColor: "border.strong", color: "fg.strong" }
 })
 const typographyList = css({ display: "flex", flexDirection: "column", gap: "2" })
 const typeSub = css({ display: "block", fontFamily: "mono", fontSize: "2xs", color: "fg.subtle" })
@@ -133,13 +133,13 @@ const exportHeader = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 const exportTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const toolbarActions = css({ display: "flex", alignItems: "center", gap: "2" })
 const preBlock = css({
@@ -156,7 +156,7 @@ const preBlock = css({
   maxH: "20rem",
   overflowY: "auto",
   lineHeight: "1.6",
-  margin: "0",
+  margin: "0"
 })
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
@@ -168,7 +168,7 @@ function jumpToExport() {
 export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
   const [status, setStatus] = useState({
     title: "Tokens synchronized",
-    description: "Zero inline styles injected into component markup.",
+    description: "Zero inline styles injected into component markup."
   })
 
   const pandaCode = exportPandaPresetTs(config)
@@ -185,7 +185,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
     onChange(DEFAULT_THEME_CONFIG)
     setStatus({
       title: "Reset to Obsidian defaults",
-      description: "Restored forgekit-ui, Obsidian neutral ramp, Emerald accent, and dual themes.",
+      description: "Restored forgekit-ui, Obsidian neutral ramp, Emerald accent, and dual themes."
     })
   }
 
@@ -194,7 +194,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
     onChange({ ...config, packageName: pkg })
     setStatus({
       title: `Preset saved for ${pkg}`,
-      description: `${presetSlug}-${config.neutral}-${config.accent} persisted locally and ready to export.`,
+      description: `${presetSlug}-${config.neutral}-${config.accent} persisted locally and ready to export.`
     })
   }
 
@@ -265,7 +265,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
                 onChange({
                   ...config,
                   accent: "custom",
-                  customAccentHex: details.valueAsString,
+                  customAccentHex: details.valueAsString
                 })
               }
             >
@@ -350,9 +350,7 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
           <div className={controlGroup}>
             <Switch.Root
               checked={config.applyGlobally}
-              onCheckedChange={(details) =>
-                onChange({ ...config, applyGlobally: details.checked })
-              }
+              onCheckedChange={(details) => onChange({ ...config, applyGlobally: details.checked })}
             >
               <Switch.Control>
                 <Switch.Thumb />
@@ -390,20 +388,20 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
               id: "panda",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}-preset.ts`,
               mimeType: "text/plain",
-              content: pandaCode,
+              content: pandaCode
             },
             {
               id: "css",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}.css`,
               mimeType: "text/css",
-              content: cssCode,
+              content: cssCode
             },
             {
               id: "json",
               fileName: `${presetSlug}-${config.neutral}-${config.accent}.tokens.json`,
               mimeType: "application/json",
-              content: jsonCode,
-            },
+              content: jsonCode
+            }
           ].map((artifact) => (
             <Tabs.Content key={artifact.id} value={artifact.id}>
               <div className={exportSection}>

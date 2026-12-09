@@ -4,7 +4,7 @@ import { Tabs } from "./tabs"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Tabs",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -28,5 +28,5 @@ export const SwitchTabs: Story = {
     await expect(canvas.getByText("Slot recipes extracted via Panda CSS v2.")).toBeVisible()
     await userEvent.click(canvas.getByRole("tab", { name: "Tokens" }))
     await expect(canvas.getByText("Obsidian & emerald semantic token contract.")).toBeVisible()
-  },
+  }
 }

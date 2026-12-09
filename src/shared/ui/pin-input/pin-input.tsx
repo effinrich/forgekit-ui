@@ -23,9 +23,9 @@ export const pinInputRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       borderRadius: "md",
-      _focusVisible: { outline: "none", borderColor: "accent.default" },
-    },
-  },
+      _focusVisible: { outline: "none", borderColor: "accent.default" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(pinInputRecipe)
@@ -79,7 +79,7 @@ function PinInputBase({
   disabled,
   invalid,
   name,
-  className,
+  className
 }: PinInputProps) {
   return (
     <Root
@@ -115,5 +115,5 @@ export const PinInput = Object.assign(PinInputBase, {
   Label,
   Control,
   Input,
-  HiddenInput: ArkPinInput.HiddenInput,
+  HiddenInput: ArkPinInput.HiddenInput
 })

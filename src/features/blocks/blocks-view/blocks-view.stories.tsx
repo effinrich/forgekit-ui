@@ -6,8 +6,8 @@ const meta: Meta<typeof BlocksView> = {
   title: "Features/BlocksView",
   component: BlocksView,
   args: {
-    onNavigate: fn(),
-  },
+    onNavigate: fn()
+  }
 }
 
 export default meta
@@ -18,7 +18,7 @@ export const FilterInteractAndInspectSource: Story = {
     const canvas = within(canvasElement)
 
     await expect(
-      canvas.getByRole("heading", { name: /Page Blocks & Sections/i }),
+      canvas.getByRole("heading", { name: /Page Blocks & Sections/i })
     ).toBeInTheDocument()
     await expect(canvas.getByRole("heading", { name: "DashboardShell" })).toBeInTheDocument()
 
@@ -32,7 +32,7 @@ export const FilterInteractAndInspectSource: Story = {
       await expect(tabletFrame).not.toBeNull()
       await expect(Math.round(tabletFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(610)
       await expect(
-        within(dashboardCard).getByRole("button", { name: "Open shell navigation" }),
+        within(dashboardCard).getByRole("button", { name: "Open shell navigation" })
       ).toBeVisible()
     })
 
@@ -42,7 +42,7 @@ export const FilterInteractAndInspectSource: Story = {
       await expect(mobileFrame).not.toBeNull()
       await expect(Math.round(mobileFrame!.getBoundingClientRect().width)).toBeLessThanOrEqual(380)
       await expect(
-        within(dashboardCard).getByRole("button", { name: "Open shell navigation" }),
+        within(dashboardCard).getByRole("button", { name: "Open shell navigation" })
       ).toBeVisible()
     })
 
@@ -55,7 +55,7 @@ export const FilterInteractAndInspectSource: Story = {
     await userEvent.click(within(masterDetailCard).getByRole("button", { name: "Mobile" }))
     await waitFor(async () => {
       const splitterRoot = masterDetailCard.querySelector(
-        '[data-scope="splitter"][data-part="root"]',
+        '[data-scope="splitter"][data-part="root"]'
       )
       await expect(splitterRoot).not.toBeNull()
       await expect(getComputedStyle(splitterRoot!).flexDirection).toBe("column")
@@ -79,7 +79,9 @@ export const FilterInteractAndInspectSource: Story = {
 
     await userEvent.click(within(pricingCard).getByRole("tab", { name: "Source Code" }))
     await waitFor(async () => {
-      await expect(within(pricingCard).getByText(/export function PricingSection/i)).toBeInTheDocument()
+      await expect(
+        within(pricingCard).getByText(/export function PricingSection/i)
+      ).toBeInTheDocument()
     })
 
     await userEvent.click(within(categoryTabs).getByRole("tab", { name: /Flows & Settings/i }))
@@ -109,8 +111,8 @@ export const FilterInteractAndInspectSource: Story = {
 
     await userEvent.click(
       within(chatPreview).getByRole("button", {
-        name: /Map semantic tokens for an Alabaster Light alert card/i,
-      }),
+        name: /Map semantic tokens for an Alabaster Light alert card/i
+      })
     )
     await waitFor(async () => {
       await expect(within(chatPreview).getByText(/4 turns/i)).toBeInTheDocument()
@@ -132,12 +134,12 @@ export const FilterInteractAndInspectSource: Story = {
 
     await userEvent.click(within(inspectorPreview).getByRole("tab", { name: /Flagged \(1\)/i }))
     await expect(
-      within(inspectorPreview).getByText(/Caught bare <Separator \/> anatomy/i),
+      within(inspectorPreview).getByText(/Caught bare <Separator \/> anatomy/i)
     ).toBeVisible()
 
     await userEvent.click(
-      within(inspectorPreview).getByRole("button", { name: /Replay Verified Run/i }),
+      within(inspectorPreview).getByRole("button", { name: /Replay Verified Run/i })
     )
     await expect(within(inspectorPreview).getByText(/All checks clean/i)).toBeInTheDocument()
-  },
+  }
 }

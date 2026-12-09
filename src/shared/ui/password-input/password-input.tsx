@@ -19,7 +19,7 @@ export const passwordInputRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       bg: "bg.canvas",
-      _focusWithin: { borderColor: "accent.default" },
+      _focusWithin: { borderColor: "accent.default" }
     },
     input: {
       flex: "1",
@@ -31,7 +31,7 @@ export const passwordInputRecipe = sva({
       bg: "transparent",
       border: "none",
       _focusVisible: { outline: "none" },
-      _placeholder: { color: "fg.subtle" },
+      _placeholder: { color: "fg.subtle" }
     },
     visibilityTrigger: {
       position: "absolute",
@@ -46,14 +46,14 @@ export const passwordInputRecipe = sva({
       border: "none",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
-      justifyContent: "center",
-    },
-  },
+      justifyContent: "center"
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -108,7 +108,7 @@ function PasswordInputBase({
   required,
   name,
   id,
-  className,
+  className
 }: PasswordInputProps) {
   return (
     <Root
@@ -144,5 +144,5 @@ export const PasswordInput = Object.assign(PasswordInputBase, {
   Control,
   Input,
   VisibilityTrigger,
-  Indicator,
+  Indicator
 })

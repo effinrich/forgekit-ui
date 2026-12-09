@@ -8,8 +8,8 @@ const meta: Meta<typeof Code> = {
   tags: ["autodocs"],
   args: {
     children: "panda codegen --clean",
-    variant: "outline",
-  },
+    variant: "outline"
+  }
 }
 
 export default meta
@@ -21,5 +21,5 @@ export const InlineCommand: Story = {
     const el = canvas.getByText("panda codegen --clean")
     await expect(el).toBeInTheDocument()
     await expect(el.getAttribute("style")).toBeNull()
-  },
+  }
 }

@@ -4,7 +4,7 @@ import {
   FORGEKIT_LLMS_FULL_TXT,
   FORGEKIT_LLMS_TXT,
   FORGEKIT_REGISTRY_JSON,
-  FORGEKIT_SKILL_MD,
+  FORGEKIT_SKILL_MD
 } from "../../../shared/ai/generated-artifacts"
 import { Card, Clipboard, Code, DownloadTrigger, Table, Tabs } from "../../../shared/ui"
 import { FORGEKIT_MCP_TOOLS, IDE_MCP_CONFIGS, UPSTREAM_LINKS } from "../consts"
@@ -17,14 +17,14 @@ const headerBlock = css({
   pb: "6",
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
+  borderBottomColor: "border.default"
 })
 const titleStyle = css({
   fontFamily: "display",
   fontSize: "2xl",
   fontWeight: "700",
   letterSpacing: "-0.02em",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const leadStyle = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", maxW: "2xl" })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3.5" })
@@ -32,20 +32,20 @@ const sectionTitle = css({
   fontFamily: "display",
   fontSize: "md",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 const prose = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6" })
 const upstreamGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-  gap: "3",
+  gap: "3"
 })
 const toolbarRow = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 const toolbarActions = css({ display: "flex", alignItems: "center", gap: "2" })
 const fileHint = css({ fontFamily: "mono", fontSize: "2xs", color: "fg.muted" })
@@ -63,7 +63,7 @@ const preBlock = css({
   maxH: "24rem",
   overflowY: "auto",
   lineHeight: "1.6",
-  margin: "0",
+  margin: "0"
 })
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
@@ -75,7 +75,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "registry.json",
     pathHint: "/registry.json · forgekit://registry · Machine-readable schemas & variants",
     mimeType: "application/json",
-    content: FORGEKIT_REGISTRY_JSON,
+    content: FORGEKIT_REGISTRY_JSON
   },
   {
     id: "skill",
@@ -83,7 +83,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "SKILL.md",
     pathHint: "/SKILL.md · forgekit://skill",
     mimeType: "text/markdown",
-    content: FORGEKIT_SKILL_MD,
+    content: FORGEKIT_SKILL_MD
   },
   {
     id: "llms",
@@ -91,7 +91,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "llms.txt",
     pathHint: "/llms.txt · forgekit://llms",
     mimeType: "text/plain",
-    content: FORGEKIT_LLMS_TXT,
+    content: FORGEKIT_LLMS_TXT
   },
   {
     id: "llms-full",
@@ -99,8 +99,8 @@ const GENERATED_ARTIFACTS = [
     fileName: "llms-full.txt",
     pathHint: "/llms-full.txt · Full 85-component API & token manual",
     mimeType: "text/plain",
-    content: FORGEKIT_LLMS_FULL_TXT,
-  },
+    content: FORGEKIT_LLMS_FULL_TXT
+  }
 ] as const
 
 export function AiMcpView() {

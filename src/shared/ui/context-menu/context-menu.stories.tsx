@@ -7,7 +7,7 @@ import { ContextMenu } from "./context-menu"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/ContextMenu",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -58,5 +58,5 @@ export const RightClickAndSelectItem: Story = {
     await waitFor(async () => {
       await expect(canvas.getByText("Action: copy-token")).toBeInTheDocument()
     })
-  },
+  }
 }

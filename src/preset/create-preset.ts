@@ -4,7 +4,7 @@ import type {
   AccentPresetId,
   NeutralPresetId,
   RadiusScaleId,
-  TypographyPresetId,
+  TypographyPresetId
 } from "../shared/types/design-system"
 
 export interface ForgekitPresetOptions {
@@ -46,7 +46,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
     customAccentHex,
     radius: radiusId,
     typography: typographyId,
-    includeLightTheme,
+    includeLightTheme
   })
 
   const presetName =
@@ -61,11 +61,11 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
       extend: includeLightTheme
         ? {
             light: '[data-theme="light"] &, .light &',
-            dark: '[data-theme="obsidian"] &, .dark &',
+            dark: '[data-theme="obsidian"] &, .dark &'
           }
         : {
-            dark: '[data-theme="obsidian"] &, .dark &',
-          },
+            dark: '[data-theme="obsidian"] &, .dark &'
+          }
     },
     theme: {
       extend: {
@@ -74,7 +74,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
           md: "768px",
           lg: "1024px",
           xl: "1280px",
-          "2xl": "1536px",
+          "2xl": "1536px"
         },
         tokens: {
           colors: {
@@ -90,7 +90,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
               300: { value: "#9CA7B5" },
               200: { value: "#C9D1D9" },
               100: { value: "#E6EDF3" },
-              50: { value: "#F0F6FC" },
+              50: { value: "#F0F6FC" }
             },
             alabaster: {
               0: { value: "#FFFFFF" },
@@ -102,7 +102,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
               600: { value: "#475569" },
               700: { value: "#334155" },
               900: { value: "#0F172A" },
-              950: { value: "#090C10" },
+              950: { value: "#090C10" }
             },
             emerald: {
               400: { value: "#34D399" },
@@ -110,37 +110,37 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
               600: { value: "#059669" },
               700: { value: "#047857" },
               800: { value: "#065F46" },
-              950: { value: "#06130E" },
+              950: { value: "#06130E" }
             },
             amber: {
               400: { value: "#F59E0B" },
               500: { value: "#D97706" },
               700: { value: "#B45309" },
-              800: { value: "#92400E" },
+              800: { value: "#92400E" }
             },
             crimson: {
               400: { value: "#F87171" },
               500: { value: "#DC2626" },
               700: { value: "#B91C1C" },
-              800: { value: "#991B1B" },
+              800: { value: "#991B1B" }
             },
             sky: {
               300: { value: "#93C5FD" },
-              700: { value: "#1D4ED8" },
-            },
+              700: { value: "#1D4ED8" }
+            }
           },
           fonts: {
             display: { value: typography.display },
             heading: { value: typography.display },
             sans: { value: typography.sans },
-            mono: { value: typography.mono },
+            mono: { value: typography.mono }
           },
           radii: {
             xs: { value: radius.values.xs },
             sm: { value: radius.values.sm },
             md: { value: radius.values.md },
             lg: { value: radius.values.lg },
-            full: { value: "9999px" },
+            full: { value: "9999px" }
           },
           spacing: {
             0: { value: "0rem" },
@@ -164,7 +164,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
             20: { value: "5rem" },
             24: { value: "6rem" },
             32: { value: "8rem" },
-            64: { value: "16rem" },
+            64: { value: "16rem" }
           },
           sizes: {
             1: { value: "0.25rem" },
@@ -194,7 +194,7 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
             "5xl": { value: "64rem" },
             "6xl": { value: "72rem" },
             "7xl": { value: "80rem" },
-            full: { value: "100%" },
+            full: { value: "100%" }
           },
           fontSizes: {
             "2xs": { value: "0.6875rem" },
@@ -204,8 +204,8 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
             lg: { value: "1.125rem" },
             xl: { value: "1.25rem" },
             "2xl": { value: "1.5rem" },
-            "3xl": { value: "1.875rem" },
-          },
+            "3xl": { value: "1.875rem" }
+          }
         },
         semanticTokens: {
           colors: {
@@ -217,210 +217,210 @@ export function createForgekitPreset(options: ForgekitPresetOptions = {}) {
               backdrop: semanticColor(
                 "rgba(9, 12, 16, 0.78)",
                 "rgba(15, 23, 42, 0.48)",
-                includeLightTheme,
-              ),
+                includeLightTheme
+              )
             },
             fg: {
               default: semanticColor(
                 neutral.dark.fgDefault,
                 neutral.light.fgDefault,
-                includeLightTheme,
+                includeLightTheme
               ),
               strong: semanticColor(
                 neutral.dark.fgStrong,
                 neutral.light.fgStrong,
-                includeLightTheme,
+                includeLightTheme
               ),
               muted: semanticColor(neutral.dark.fgMuted, neutral.light.fgMuted, includeLightTheme),
               subtle: semanticColor(
                 neutral.dark.fgSubtle,
                 neutral.light.fgSubtle,
-                includeLightTheme,
-              ),
+                includeLightTheme
+              )
             },
             border: {
               subtle: semanticColor(
                 neutral.dark.borderSubtle,
                 neutral.light.borderSubtle,
-                includeLightTheme,
+                includeLightTheme
               ),
               default: semanticColor(
                 neutral.dark.borderDefault,
                 neutral.light.borderDefault,
-                includeLightTheme,
+                includeLightTheme
               ),
               strong: semanticColor(
                 neutral.dark.borderStrong,
                 neutral.light.borderStrong,
-                includeLightTheme,
-              ),
+                includeLightTheme
+              )
             },
             accent: {
               default: semanticColor(accent.dark.default, accent.light.default, includeLightTheme),
               hover: semanticColor(accent.dark.hover, accent.light.hover, includeLightTheme),
               subtle: semanticColor(accent.dark.subtle, accent.light.subtle, includeLightTheme),
-              fg: semanticColor(accent.dark.fg, accent.light.fg, includeLightTheme),
+              fg: semanticColor(accent.dark.fg, accent.light.fg, includeLightTheme)
             },
             status: {
               warning: semanticColor("{colors.amber.500}", "{colors.amber.700}", includeLightTheme),
               danger: semanticColor(
                 "{colors.crimson.500}",
                 "{colors.crimson.700}",
-                includeLightTheme,
+                includeLightTheme
               ),
               emerald: {
                 bg: semanticColor(
                   "rgba(16, 185, 129, 0.14)",
                   "rgba(4, 120, 87, 0.10)",
-                  includeLightTheme,
+                  includeLightTheme
                 ),
                 fg: semanticColor(
                   "{colors.emerald.400}",
                   "{colors.emerald.700}",
-                  includeLightTheme,
+                  includeLightTheme
                 ),
                 border: semanticColor(
                   "rgba(16, 185, 129, 0.35)",
                   "rgba(4, 120, 87, 0.30)",
-                  includeLightTheme,
-                ),
+                  includeLightTheme
+                )
               },
               amber: {
                 bg: semanticColor(
                   "rgba(245, 158, 11, 0.14)",
                   "rgba(180, 83, 9, 0.10)",
-                  includeLightTheme,
+                  includeLightTheme
                 ),
                 fg: semanticColor("{colors.amber.400}", "{colors.amber.800}", includeLightTheme),
                 border: semanticColor(
                   "rgba(245, 158, 11, 0.35)",
                   "rgba(180, 83, 9, 0.30)",
-                  includeLightTheme,
-                ),
+                  includeLightTheme
+                )
               },
               crimson: {
                 bg: semanticColor(
                   "rgba(239, 68, 68, 0.14)",
                   "rgba(185, 28, 28, 0.10)",
-                  includeLightTheme,
+                  includeLightTheme
                 ),
                 fg: semanticColor(
                   "{colors.crimson.400}",
                   "{colors.crimson.700}",
-                  includeLightTheme,
+                  includeLightTheme
                 ),
                 border: semanticColor(
                   "rgba(239, 68, 68, 0.35)",
                   "rgba(185, 28, 28, 0.30)",
-                  includeLightTheme,
-                ),
-              },
+                  includeLightTheme
+                )
+              }
             },
             warning: {
               default: semanticColor("{colors.amber.500}", "{colors.amber.700}", includeLightTheme),
-              fg: semanticColor("{colors.amber.400}", "{colors.amber.800}", includeLightTheme),
+              fg: semanticColor("{colors.amber.400}", "{colors.amber.800}", includeLightTheme)
             },
             danger: {
               default: semanticColor(
                 "{colors.crimson.500}",
                 "{colors.crimson.700}",
-                includeLightTheme,
+                includeLightTheme
               ),
-              fg: semanticColor("{colors.crimson.400}", "{colors.crimson.800}", includeLightTheme),
+              fg: semanticColor("{colors.crimson.400}", "{colors.crimson.800}", includeLightTheme)
             },
             info: {
-              fg: semanticColor("{colors.sky.300}", "{colors.sky.700}", includeLightTheme),
-            },
+              fg: semanticColor("{colors.sky.300}", "{colors.sky.700}", includeLightTheme)
+            }
           },
           shadows: {
             elevated: semanticColor(
               "0 10px 28px -6px rgba(0, 0, 0, 0.55)",
               "0 10px 28px -6px rgba(15, 23, 42, 0.14)",
-              includeLightTheme,
-            ),
-          },
+              includeLightTheme
+            )
+          }
         },
         keyframes: {
           spin: {
             from: { transform: "rotate(0deg)" },
-            to: { transform: "rotate(360deg)" },
+            to: { transform: "rotate(360deg)" }
           },
           shimmer: {
             "0%": { opacity: "0.45" },
             "50%": { opacity: "0.85" },
-            "100%": { opacity: "0.45" },
+            "100%": { opacity: "0.45" }
           },
           overlayFadeIn: {
             from: { opacity: "0" },
-            to: { opacity: "1" },
+            to: { opacity: "1" }
           },
           overlayFadeOut: {
             from: { opacity: "1" },
-            to: { opacity: "0" },
+            to: { opacity: "0" }
           },
           drawerSlideInRight: {
             from: { transform: "translate3d(100%, 0, 0)" },
-            to: { transform: "translate3d(0, 0, 0)" },
+            to: { transform: "translate3d(0, 0, 0)" }
           },
           drawerSlideOutRight: {
             from: { transform: "translate3d(0, 0, 0)" },
-            to: { transform: "translate3d(100%, 0, 0)" },
+            to: { transform: "translate3d(100%, 0, 0)" }
           },
           drawerSlideInLeft: {
             from: { transform: "translate3d(-100%, 0, 0)" },
-            to: { transform: "translate3d(0, 0, 0)" },
+            to: { transform: "translate3d(0, 0, 0)" }
           },
           drawerSlideOutLeft: {
             from: { transform: "translate3d(0, 0, 0)" },
-            to: { transform: "translate3d(-100%, 0, 0)" },
+            to: { transform: "translate3d(-100%, 0, 0)" }
           },
           drawerSlideInTop: {
             from: { transform: "translate3d(0, -100%, 0)" },
-            to: { transform: "translate3d(0, 0, 0)" },
+            to: { transform: "translate3d(0, 0, 0)" }
           },
           drawerSlideOutTop: {
             from: { transform: "translate3d(0, 0, 0)" },
-            to: { transform: "translate3d(0, -100%, 0)" },
+            to: { transform: "translate3d(0, -100%, 0)" }
           },
           drawerSlideInBottom: {
             from: { transform: "translate3d(0, 100%, 0)" },
-            to: { transform: "translate3d(0, 0, 0)" },
+            to: { transform: "translate3d(0, 0, 0)" }
           },
           drawerSlideOutBottom: {
             from: { transform: "translate3d(0, 0, 0)" },
-            to: { transform: "translate3d(0, 100%, 0)" },
+            to: { transform: "translate3d(0, 100%, 0)" }
           },
           dialogPopIn: {
             from: { opacity: "0", transform: "scale(0.96)" },
-            to: { opacity: "1", transform: "scale(1)" },
+            to: { opacity: "1", transform: "scale(1)" }
           },
           dialogPopOut: {
             from: { opacity: "1", transform: "scale(1)" },
-            to: { opacity: "0", transform: "scale(0.96)" },
+            to: { opacity: "0", transform: "scale(0.96)" }
           },
           collapseDown: {
             from: { opacity: "0", height: "0" },
-            to: { opacity: "1", height: "var(--height)" },
+            to: { opacity: "1", height: "var(--height)" }
           },
           collapseUp: {
             from: { opacity: "1", height: "var(--height)" },
-            to: { opacity: "0", height: "0" },
+            to: { opacity: "0", height: "0" }
           },
           statusPulse: {
             "0%": { transform: "scale(1)", opacity: "0.75" },
             "75%": { transform: "scale(2)", opacity: "0" },
-            "100%": { transform: "scale(2)", opacity: "0" },
+            "100%": { transform: "scale(2)", opacity: "0" }
           },
           marqueeX: {
             from: { transform: "translateX(0%)" },
-            to: { transform: "translateX(var(--marquee-translate, -100%))" },
+            to: { transform: "translateX(var(--marquee-translate, -100%))" }
           },
           swapIn: {
             from: { opacity: "0", transform: "scale(0.8) rotate(-25deg)" },
-            to: { opacity: "1", transform: "scale(1) rotate(0deg)" },
-          },
-        },
-      },
-    },
+            to: { opacity: "1", transform: "scale(1) rotate(0deg)" }
+          }
+        }
+      }
+    }
   })
 }

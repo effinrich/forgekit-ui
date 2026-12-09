@@ -15,7 +15,7 @@ export const tabsRecipe = sva({
       gap: "1",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.default",
+      borderBottomColor: "border.default"
     },
     trigger: {
       px: "3",
@@ -32,9 +32,9 @@ export const tabsRecipe = sva({
       _hover: { color: "fg.default" },
       "&[data-selected]": {
         color: "accent.hover",
-        borderBottomColor: "accent.default",
+        borderBottomColor: "accent.default"
       },
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     content: {
       fontSize: "sm",
@@ -44,14 +44,14 @@ export const tabsRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      borderRadius: "md",
+      borderRadius: "md"
     },
     indicator: {
       bg: "accent.default",
       height: "2px",
-      bottom: "0",
-    },
-  },
+      bottom: "0"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(tabsRecipe)
@@ -92,7 +92,7 @@ function TabsBase({
   defaultValue,
   onValueChange,
   orientation = "horizontal",
-  className,
+  className
 }: TabsProps) {
   const initial = defaultValue ?? items[0]?.value
   return (
@@ -125,5 +125,5 @@ export const Tabs = Object.assign(TabsBase, {
   List,
   Trigger,
   Content,
-  Indicator,
+  Indicator
 })
