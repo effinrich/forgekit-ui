@@ -1,7 +1,7 @@
 {
   "name": "forgekit-ui",
   "version": "0.1.5",
-  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (84 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
+  "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (85 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
   "homepage": "https://github.com/effinrich/forgekit-ui#readme",
   "bugs": {
     "url": "https://github.com/effinrich/forgekit-ui/issues"
