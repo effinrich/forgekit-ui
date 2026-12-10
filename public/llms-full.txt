@@ -201,7 +201,7 @@ Base URL: https://ui.forgekit.cloud/api/v1. Auth: `Authorization: Bearer fk_live
   - `placeholder`: `string` — Composer textarea placeholder text.
   - `userAuthor`: `string` = `"Rich"` — Author name assigned to submitted user turns.
   - `userInitials`: `string` = `"RT"` — Avatar initials assigned to submitted user turns.
-  - `onSendMessage`: `( prompt: string, model: string, ) => Promise<ChatMessage | void> | ChatMessage | void` — Optional async/sync handler returning an assistant ChatMessage for submitted prompts.
+  - `onSendMessage`: `( prompt: string, model: string ) => Promise<ChatMessage | void> | ChatMessage | void` — Optional async/sync handler returning an assistant ChatMessage for submitted prompts.
   - `onFeedback`: `(messageId: string, feedback: "up" | "down" | null) => void` — Callback fired when thumbs-up or thumbs-down feedback toggles on a message.
   - `onReset`: `() => void` — Callback fired when the Reset button is clicked.
 - **Summary**: Interactive AI chat workspace with model Select, expandable Collapsible reasoning traces, HoverCard citations, Clipboard copy, feedback actions, and prompt starters.
@@ -1344,7 +1344,7 @@ import { Splitter } from 'forgekit-ui';
 ```tsx
 import { Clipboard } from 'forgekit-ui';
 
-<Clipboard label="Install" value="npm i forgekit-ui @ark-ui/react" />
+<Clipboard label="Install" value="npm install forgekit-ui" />
 ```
 
 ### SearchSelect

@@ -73,8 +73,8 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
       <header className={headerBlock}>
         <h1 className={titleStyle}>Getting Started</h1>
         <p className={leadStyle}>
-          Install Ark UI v5 and Panda CSS v2, register the ForgeKit preset, extract static CSS
-          layers, and import any of the 85 zero-inline-style components.
+          Install one package, import the prebuilt stylesheet (or extend the Panda CSS v2 preset),
+          and use any of the 85 zero-inline-style components and 10 Page Blocks.
         </p>
       </header>
 
@@ -104,6 +104,13 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
             </Clipboard.Trigger>
           </Clipboard.Control>
         </Clipboard.Root>
+        <p className={prose}>
+          Using <Code>pnpm</Code>? Importing from <Code>forgekit-ui</Code> or{" "}
+          <Code>forgekit-ui/blocks</Code> works with just <Code>pnpm add forgekit-ui</Code>. If you
+          copy raw block source via <Code>npx forgekit-ui add</Code>, strict hoisting requires{" "}
+          <Code>lucide-react</Code> (and <Code>@ark-ui/react</Code> for blocks calling{" "}
+          <Code>createListCollection</Code>) in your app&apos;s <Code>package.json</Code>.
+        </p>
       </section>
 
       <section id="preset" className={stepSection}>

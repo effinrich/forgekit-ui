@@ -1,0 +1,111 @@
+name: Nightly Design Token Sync
+
+on:
+  schedule:
+    # Run nightly at 06:00 UTC
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nightly-token-sync
+  cancel-in-progress: true
+
+jobs:
+  token-diff-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export canonical tokens and regenerate CSS & AI registry
+        run: |
+          npm run tokens:export
+          npm run panda:css
+          npm run generate:ai
+
+      - name: Diff tokens against tokens.lock.json
+        id: diff
+        run: |
+          npm run tokens:diff -- --markdown tokens-diff-report.md
+          cat tokens-diff-report.md >> "$GITHUB_STEP_SUMMARY"
+          HAS_TOKEN_CHANGES=$(node -e 'const fs = require("node:fs"); const d = JSON.parse(fs.readFileSync("public/tokens-diff.json", "utf8")); console.log(d.hasChanges ? "true" : "false");')
+          echo "has_token_changes=${HAS_TOKEN_CHANGES}" >> "$GITHUB_OUTPUT"
+
+      - name: Update tokens.lock.json when token diff is non-empty
+        if: steps.diff.outputs.has_token_changes == 'true'
+        run: npm run tokens:lock
+
+      - name: Check for modified source-of-truth artifacts
+        id: status
+        run: |
+          if [ -n "$(git status --porcelain tokens.lock.json public/tokens.dtcg.json public/tokens.css public/tokens-diff.json public/registry.json public/llms.txt public/llms-full.txt public/SKILL.md SKILL.md src/styles/panda.css src/shared/ai/generated-artifacts.ts)" ]; then
+            echo "dirty=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dirty=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify lint and typecheck before opening PR
+        if: steps.status.outputs.dirty == 'true'
+        run: npm run lint
+
+      - name: Upload token sync artifacts (Paper / FigCraft / Figma plugin)
+        uses: actions/upload-artifact@v4
+        with:
+          name: forgekit-design-tokens
+          path: |
+            public/tokens.dtcg.json
+            public/tokens.css
+            public/tokens-diff.json
+            tokens.lock.json
+            tokens-diff-report.md
+          retention-days: 30
+
+      - name: Open or update nightly token sync PR
+        if: steps.status.outputs.dirty == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/nightly-token-sync"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add \
+            tokens.lock.json \
+            public/tokens.dtcg.json \
+            public/tokens.css \
+            public/tokens-diff.json \
+            public/registry.json \
+            public/llms.txt \
+            public/llms-full.txt \
+            public/SKILL.md \
+            SKILL.md \
+            src/styles/panda.css \
+            src/shared/ai/generated-artifacts.ts
+          git commit -m "chore(tokens): sync nightly design tokens and diff artifacts"
+          git push --force-with-lease origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file tokens-diff-report.md
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(tokens): nightly design token sync" \
+              --body-file tokens-diff-report.md
+          fi

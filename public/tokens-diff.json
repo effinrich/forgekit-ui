@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": "forgekit-ui",
+  "hasChanges": false,
+  "baselinePresent": true,
+  "summary": {
+    "totalTokens": 143,
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "impactedComponents": 0,
+    "impactedBlocks": 0
+  },
+  "added": [],
+  "changed": [],
+  "removed": [],
+  "impactedComponents": [],
+  "impactedBlocks": []
+}

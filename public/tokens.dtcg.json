@@ -1,0 +1,1344 @@
+{
+  "$description": "ForgeKit UI canonical W3C Design Tokens (Obsidian Dark default + Alabaster High-Contrast Light mode). Auto-generated from src/preset/create-preset.ts.",
+  "$extensions": {
+    "com.forgekit.meta": {
+      "schemaVersion": "1.0.0",
+      "preset": "forgekit-ui",
+      "modes": [
+        "obsidian",
+        "light"
+      ],
+      "tokenCount": 143
+    }
+  },
+  "breakpoints": {
+    "2xl": {
+      "$type": "dimension",
+      "$value": "1536px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--breakpoints-2xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "1024px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--breakpoints-lg",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "768px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--breakpoints-md",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "640px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--breakpoints-sm",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1280px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--breakpoints-xl",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  },
+  "colors": {
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "#10B981",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-accent-default",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#10B981",
+            "light": "#047857"
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#06130E",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-accent-fg",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#06130E",
+            "light": "#FFFFFF"
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "#34D399",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-accent-hover",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#34D399",
+            "light": "#065F46"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "rgba(16, 185, 129, 0.14)",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-accent-subtle",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "rgba(16, 185, 129, 0.14)",
+            "light": "rgba(4, 120, 87, 0.10)"
+          }
+        }
+      }
+    },
+    "alabaster": {
+      "0": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-0",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#F8FAFC",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-50",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F1F5F9",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-100",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#E2E8F0",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-200",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#CBD5E1",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-300",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#94A3B8",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-400",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#475569",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-600",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#334155",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-700",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0F172A",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-900",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#090C10",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-alabaster-950",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "amber": {
+      "400": {
+        "$type": "color",
+        "$value": "#F59E0B",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-amber-400",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D97706",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-amber-500",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#B45309",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-amber-700",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#92400E",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-amber-800",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "bg": {
+      "backdrop": {
+        "$type": "color",
+        "$value": "rgba(9, 12, 16, 0.78)",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-bg-backdrop",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "rgba(9, 12, 16, 0.78)",
+            "light": "rgba(15, 23, 42, 0.48)"
+          }
+        }
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "#090C10",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-bg-canvas",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#090C10",
+            "light": "#F8FAFC"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#1C2430",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-bg-muted",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#1C2430",
+            "light": "#E2E8F0"
+          }
+        }
+      },
+      "panel": {
+        "$type": "color",
+        "$value": "#11161D",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-bg-panel",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#11161D",
+            "light": "#FFFFFF"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#161D26",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-bg-subtle",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#161D26",
+            "light": "#F1F5F9"
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "#222B36",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-border-default",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#222B36",
+            "light": "#CBD5E1"
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "#303C4B",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-border-strong",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#303C4B",
+            "light": "#94A3B8"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#1C2430",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-border-subtle",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#1C2430",
+            "light": "#E2E8F0"
+          }
+        }
+      }
+    },
+    "crimson": {
+      "400": {
+        "$type": "color",
+        "$value": "#F87171",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-crimson-400",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#DC2626",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-crimson-500",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#B91C1C",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-crimson-700",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#991B1B",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-crimson-800",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "danger": {
+      "default": {
+        "$type": "color",
+        "$value": "#DC2626",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-danger-default",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#DC2626",
+            "light": "#B91C1C"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.crimson.500}",
+            "light": "{colors.crimson.700}"
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#F87171",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-danger-fg",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#F87171",
+            "light": "#991B1B"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.crimson.400}",
+            "light": "{colors.crimson.800}"
+          }
+        }
+      }
+    },
+    "emerald": {
+      "400": {
+        "$type": "color",
+        "$value": "#34D399",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-400",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#10B981",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-500",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#059669",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-600",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#047857",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-700",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#065F46",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-800",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#06130E",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-emerald-950",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "fg": {
+      "default": {
+        "$type": "color",
+        "$value": "#E6EDF3",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-fg-default",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#E6EDF3",
+            "light": "#0F172A"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#8B949E",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-fg-muted",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#8B949E",
+            "light": "#334155"
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "#F0F6FC",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-fg-strong",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#F0F6FC",
+            "light": "#090C10"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#526071",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-fg-subtle",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#526071",
+            "light": "#475569"
+          }
+        }
+      }
+    },
+    "info": {
+      "fg": {
+        "$type": "color",
+        "$value": "#93C5FD",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-info-fg",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#93C5FD",
+            "light": "#1D4ED8"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.sky.300}",
+            "light": "{colors.sky.700}"
+          }
+        }
+      }
+    },
+    "obsidian": {
+      "50": {
+        "$type": "color",
+        "$value": "#F0F6FC",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-50",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#E6EDF3",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-100",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#C9D1D9",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-200",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9CA7B5",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-300",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#8B949E",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-400",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#526071",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-500",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#303C4B",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-600",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#222B36",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-700",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1C2430",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-800",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#161D26",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-850",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#11161D",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-900",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#090C10",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-obsidian-950",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "sky": {
+      "300": {
+        "$type": "color",
+        "$value": "#93C5FD",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-sky-300",
+          "com.forgekit.kind": "primitive"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#1D4ED8",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-sky-700",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "status": {
+      "amber": {
+        "bg": {
+          "$type": "color",
+          "$value": "rgba(245, 158, 11, 0.14)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-amber-bg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(245, 158, 11, 0.14)",
+              "light": "rgba(180, 83, 9, 0.10)"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "rgba(245, 158, 11, 0.35)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-amber-border",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(245, 158, 11, 0.35)",
+              "light": "rgba(180, 83, 9, 0.30)"
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "#F59E0B",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-amber-fg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "#F59E0B",
+              "light": "#92400E"
+            },
+            "com.forgekit.alias": {
+              "obsidian": "{colors.amber.400}",
+              "light": "{colors.amber.800}"
+            }
+          }
+        }
+      },
+      "crimson": {
+        "bg": {
+          "$type": "color",
+          "$value": "rgba(239, 68, 68, 0.14)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-crimson-bg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(239, 68, 68, 0.14)",
+              "light": "rgba(185, 28, 28, 0.10)"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "rgba(239, 68, 68, 0.35)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-crimson-border",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(239, 68, 68, 0.35)",
+              "light": "rgba(185, 28, 28, 0.30)"
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "#F87171",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-crimson-fg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "#F87171",
+              "light": "#B91C1C"
+            },
+            "com.forgekit.alias": {
+              "obsidian": "{colors.crimson.400}",
+              "light": "{colors.crimson.700}"
+            }
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#DC2626",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-status-danger",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#DC2626",
+            "light": "#B91C1C"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.crimson.500}",
+            "light": "{colors.crimson.700}"
+          }
+        }
+      },
+      "emerald": {
+        "bg": {
+          "$type": "color",
+          "$value": "rgba(16, 185, 129, 0.14)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-emerald-bg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(16, 185, 129, 0.14)",
+              "light": "rgba(4, 120, 87, 0.10)"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "rgba(16, 185, 129, 0.35)",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-emerald-border",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "rgba(16, 185, 129, 0.35)",
+              "light": "rgba(4, 120, 87, 0.30)"
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "#34D399",
+          "$extensions": {
+            "com.forgekit.cssVar": "--colors-status-emerald-fg",
+            "com.forgekit.kind": "semantic",
+            "com.forgekit.modes": {
+              "obsidian": "#34D399",
+              "light": "#047857"
+            },
+            "com.forgekit.alias": {
+              "obsidian": "{colors.emerald.400}",
+              "light": "{colors.emerald.700}"
+            }
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#D97706",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-status-warning",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#D97706",
+            "light": "#B45309"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.amber.500}",
+            "light": "{colors.amber.700}"
+          }
+        }
+      }
+    },
+    "warning": {
+      "default": {
+        "$type": "color",
+        "$value": "#D97706",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-warning-default",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#D97706",
+            "light": "#B45309"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.amber.500}",
+            "light": "{colors.amber.700}"
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#F59E0B",
+        "$extensions": {
+          "com.forgekit.cssVar": "--colors-warning-fg",
+          "com.forgekit.kind": "semantic",
+          "com.forgekit.modes": {
+            "obsidian": "#F59E0B",
+            "light": "#92400E"
+          },
+          "com.forgekit.alias": {
+            "obsidian": "{colors.amber.400}",
+            "light": "{colors.amber.800}"
+          }
+        }
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+      "$extensions": {
+        "com.forgekit.cssVar": "--fonts-display",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "heading": {
+      "$type": "fontFamily",
+      "$value": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+      "$extensions": {
+        "com.forgekit.cssVar": "--fonts-heading",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+      "$extensions": {
+        "com.forgekit.cssVar": "--fonts-mono",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "'Public Sans', ui-sans-serif, system-ui, sans-serif",
+      "$extensions": {
+        "com.forgekit.cssVar": "--fonts-sans",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  },
+  "fontSizes": {
+    "2xl": {
+      "$type": "dimension",
+      "$value": "1.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-2xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "0.6875rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-2xs",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "1.875rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-3xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "1.125rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-lg",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-md",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0.875rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-sm",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1.25rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "0.75rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--font-sizes-xs",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  },
+  "radii": {
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--radii-full",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--radii-lg",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--radii-md",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--radii-sm",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.forgekit.cssVar": "--radii-xs",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  },
+  "shadows": {
+    "elevated": {
+      "$type": "shadow",
+      "$value": "0 10px 28px -6px rgba(0, 0, 0, 0.55)",
+      "$extensions": {
+        "com.forgekit.cssVar": "--shadows-elevated",
+        "com.forgekit.kind": "semantic",
+        "com.forgekit.modes": {
+          "obsidian": "0 10px 28px -6px rgba(0, 0, 0, 0.55)",
+          "light": "0 10px 28px -6px rgba(15, 23, 42, 0.14)"
+        }
+      }
+    }
+  },
+  "sizes": {
+    "1": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.375rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--sizes-1\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "0.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-2",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "3": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.875rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--sizes-3\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-4",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "1.25rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-5",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "1.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-6",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "1.75rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-7",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "2rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-8",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "2.25rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-9",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "2.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-10",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "3rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-12",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "3.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-14",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "4rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-16",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-20",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "8rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-32",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-64",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "42rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-2xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": "64rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-5xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "6xl": {
+      "$type": "dimension",
+      "$value": "72rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-6xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "7xl": {
+      "$type": "dimension",
+      "$value": "80rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-7xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "100%",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-full",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "32rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-lg",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "28rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-md",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-sm",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "36rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-xl",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "20rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--sizes-xs",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  },
+  "spacing": {
+    "0": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.125rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--spacing-0\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "1": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.375rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--spacing-1\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "2": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.625rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--spacing-2\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "3": {
+      "5": {
+        "$type": "dimension",
+        "$value": "0.875rem",
+        "$extensions": {
+          "com.forgekit.cssVar": "--spacing-3\\.5",
+          "com.forgekit.kind": "primitive"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-4",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "1.25rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-5",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "1.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-6",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "1.75rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-7",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "2rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-8",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "2.25rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-9",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "2.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-10",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "3rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-12",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": "3.5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-14",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "4rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-16",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "5rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-20",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "6rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-24",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "8rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-32",
+        "com.forgekit.kind": "primitive"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "16rem",
+      "$extensions": {
+        "com.forgekit.cssVar": "--spacing-64",
+        "com.forgekit.kind": "primitive"
+      }
+    }
+  }
+}

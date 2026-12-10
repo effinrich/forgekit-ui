@@ -28,7 +28,7 @@ function printHelp() {
   console.log(`ForgeKit UI CLI (forgekit-ui)
 
 Usage:
-  forgekit-ui list [--components]               List all 10 Page Blocks (or 84 components)
+  forgekit-ui list [--components]               List all 10 Page Blocks (or 85 components)
   forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into your project
   forgekit-ui init-skill [--dir <path>]         Install SKILL.md for AI coding agents
   forgekit-ui mcp                               Launch the local ForgeKit stdio MCP server
@@ -91,6 +91,11 @@ function cmdAdd(args) {
   const relOut = path.relative(process.cwd(), outFile) || outFile;
   console.log(`Added ${entry.name} -> ${relOut}`);
   console.log(`Ensure \`forgekit-ui\` and \`forgekit-ui/styles.css\` are installed in your app.`);
+  const usesArkDirect = entry.source.includes('@ark-ui/react');
+  const directDeps = usesArkDirect ? 'lucide-react @ark-ui/react' : 'lucide-react';
+  console.log(
+    `If using pnpm with strict hoisting, also add direct block imports to your app: pnpm add ${directDeps}`
+  );
 }
 
 function cmdInitSkill(args) {

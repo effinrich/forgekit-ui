@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": "forgekit-ui",
+  "modes": [
+    "obsidian",
+    "light"
+  ],
+  "tokenCount": 143,
+  "tokens": {
+    "breakpoints.2xl": {
+      "path": "breakpoints.2xl",
+      "category": "breakpoints",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--breakpoints-2xl",
+      "obsidian": "1536px",
+      "light": "1536px"
+    },
+    "breakpoints.lg": {
+      "path": "breakpoints.lg",
+      "category": "breakpoints",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--breakpoints-lg",
+      "obsidian": "1024px",
+      "light": "1024px"
+    },
+    "breakpoints.md": {
+      "path": "breakpoints.md",
+      "category": "breakpoints",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--breakpoints-md",
+      "obsidian": "768px",
+      "light": "768px"
+    },
+    "breakpoints.sm": {
+      "path": "breakpoints.sm",
+      "category": "breakpoints",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--breakpoints-sm",
+      "obsidian": "640px",
+      "light": "640px"
+    },
+    "breakpoints.xl": {
+      "path": "breakpoints.xl",
+      "category": "breakpoints",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--breakpoints-xl",
+      "obsidian": "1280px",
+      "light": "1280px"
+    },
+    "colors.accent.default": {
+      "path": "colors.accent.default",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-accent-default",
+      "obsidian": "#10B981",
+      "light": "#047857"
+    },
+    "colors.accent.fg": {
+      "path": "colors.accent.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-accent-fg",
+      "obsidian": "#06130E",
+      "light": "#FFFFFF"
+    },
+    "colors.accent.hover": {
+      "path": "colors.accent.hover",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-accent-hover",
+      "obsidian": "#34D399",
+      "light": "#065F46"
+    },
+    "colors.accent.subtle": {
+      "path": "colors.accent.subtle",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-accent-subtle",
+      "obsidian": "rgba(16, 185, 129, 0.14)",
+      "light": "rgba(4, 120, 87, 0.10)"
+    },
+    "colors.alabaster.0": {
+      "path": "colors.alabaster.0",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-0",
+      "obsidian": "#FFFFFF",
+      "light": "#FFFFFF"
+    },
+    "colors.alabaster.100": {
+      "path": "colors.alabaster.100",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-100",
+      "obsidian": "#F1F5F9",
+      "light": "#F1F5F9"
+    },
+    "colors.alabaster.200": {
+      "path": "colors.alabaster.200",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-200",
+      "obsidian": "#E2E8F0",
+      "light": "#E2E8F0"
+    },
+    "colors.alabaster.300": {
+      "path": "colors.alabaster.300",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-300",
+      "obsidian": "#CBD5E1",
+      "light": "#CBD5E1"
+    },
+    "colors.alabaster.400": {
+      "path": "colors.alabaster.400",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-400",
+      "obsidian": "#94A3B8",
+      "light": "#94A3B8"
+    },
+    "colors.alabaster.50": {
+      "path": "colors.alabaster.50",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-50",
+      "obsidian": "#F8FAFC",
+      "light": "#F8FAFC"
+    },
+    "colors.alabaster.600": {
+      "path": "colors.alabaster.600",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-600",
+      "obsidian": "#475569",
+      "light": "#475569"
+    },
+    "colors.alabaster.700": {
+      "path": "colors.alabaster.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-700",
+      "obsidian": "#334155",
+      "light": "#334155"
+    },
+    "colors.alabaster.900": {
+      "path": "colors.alabaster.900",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-900",
+      "obsidian": "#0F172A",
+      "light": "#0F172A"
+    },
+    "colors.alabaster.950": {
+      "path": "colors.alabaster.950",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-alabaster-950",
+      "obsidian": "#090C10",
+      "light": "#090C10"
+    },
+    "colors.amber.400": {
+      "path": "colors.amber.400",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-amber-400",
+      "obsidian": "#F59E0B",
+      "light": "#F59E0B"
+    },
+    "colors.amber.500": {
+      "path": "colors.amber.500",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-amber-500",
+      "obsidian": "#D97706",
+      "light": "#D97706"
+    },
+    "colors.amber.700": {
+      "path": "colors.amber.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-amber-700",
+      "obsidian": "#B45309",
+      "light": "#B45309"
+    },
+    "colors.amber.800": {
+      "path": "colors.amber.800",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-amber-800",
+      "obsidian": "#92400E",
+      "light": "#92400E"
+    },
+    "colors.bg.backdrop": {
+      "path": "colors.bg.backdrop",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-bg-backdrop",
+      "obsidian": "rgba(9, 12, 16, 0.78)",
+      "light": "rgba(15, 23, 42, 0.48)"
+    },
+    "colors.bg.canvas": {
+      "path": "colors.bg.canvas",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-bg-canvas",
+      "obsidian": "#090C10",
+      "light": "#F8FAFC"
+    },
+    "colors.bg.muted": {
+      "path": "colors.bg.muted",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-bg-muted",
+      "obsidian": "#1C2430",
+      "light": "#E2E8F0"
+    },
+    "colors.bg.panel": {
+      "path": "colors.bg.panel",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-bg-panel",
+      "obsidian": "#11161D",
+      "light": "#FFFFFF"
+    },
+    "colors.bg.subtle": {
+      "path": "colors.bg.subtle",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-bg-subtle",
+      "obsidian": "#161D26",
+      "light": "#F1F5F9"
+    },
+    "colors.border.default": {
+      "path": "colors.border.default",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-border-default",
+      "obsidian": "#222B36",
+      "light": "#CBD5E1"
+    },
+    "colors.border.strong": {
+      "path": "colors.border.strong",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-border-strong",
+      "obsidian": "#303C4B",
+      "light": "#94A3B8"
+    },
+    "colors.border.subtle": {
+      "path": "colors.border.subtle",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-border-subtle",
+      "obsidian": "#1C2430",
+      "light": "#E2E8F0"
+    },
+    "colors.crimson.400": {
+      "path": "colors.crimson.400",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-crimson-400",
+      "obsidian": "#F87171",
+      "light": "#F87171"
+    },
+    "colors.crimson.500": {
+      "path": "colors.crimson.500",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-crimson-500",
+      "obsidian": "#DC2626",
+      "light": "#DC2626"
+    },
+    "colors.crimson.700": {
+      "path": "colors.crimson.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-crimson-700",
+      "obsidian": "#B91C1C",
+      "light": "#B91C1C"
+    },
+    "colors.crimson.800": {
+      "path": "colors.crimson.800",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-crimson-800",
+      "obsidian": "#991B1B",
+      "light": "#991B1B"
+    },
+    "colors.danger.default": {
+      "path": "colors.danger.default",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-danger-default",
+      "obsidian": "#DC2626",
+      "light": "#B91C1C",
+      "obsidianAlias": "colors.crimson.500",
+      "lightAlias": "colors.crimson.700"
+    },
+    "colors.danger.fg": {
+      "path": "colors.danger.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-danger-fg",
+      "obsidian": "#F87171",
+      "light": "#991B1B",
+      "obsidianAlias": "colors.crimson.400",
+      "lightAlias": "colors.crimson.800"
+    },
+    "colors.emerald.400": {
+      "path": "colors.emerald.400",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-400",
+      "obsidian": "#34D399",
+      "light": "#34D399"
+    },
+    "colors.emerald.500": {
+      "path": "colors.emerald.500",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-500",
+      "obsidian": "#10B981",
+      "light": "#10B981"
+    },
+    "colors.emerald.600": {
+      "path": "colors.emerald.600",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-600",
+      "obsidian": "#059669",
+      "light": "#059669"
+    },
+    "colors.emerald.700": {
+      "path": "colors.emerald.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-700",
+      "obsidian": "#047857",
+      "light": "#047857"
+    },
+    "colors.emerald.800": {
+      "path": "colors.emerald.800",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-800",
+      "obsidian": "#065F46",
+      "light": "#065F46"
+    },
+    "colors.emerald.950": {
+      "path": "colors.emerald.950",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-emerald-950",
+      "obsidian": "#06130E",
+      "light": "#06130E"
+    },
+    "colors.fg.default": {
+      "path": "colors.fg.default",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-fg-default",
+      "obsidian": "#E6EDF3",
+      "light": "#0F172A"
+    },
+    "colors.fg.muted": {
+      "path": "colors.fg.muted",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-fg-muted",
+      "obsidian": "#8B949E",
+      "light": "#334155"
+    },
+    "colors.fg.strong": {
+      "path": "colors.fg.strong",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-fg-strong",
+      "obsidian": "#F0F6FC",
+      "light": "#090C10"
+    },
+    "colors.fg.subtle": {
+      "path": "colors.fg.subtle",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-fg-subtle",
+      "obsidian": "#526071",
+      "light": "#475569"
+    },
+    "colors.info.fg": {
+      "path": "colors.info.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-info-fg",
+      "obsidian": "#93C5FD",
+      "light": "#1D4ED8",
+      "obsidianAlias": "colors.sky.300",
+      "lightAlias": "colors.sky.700"
+    },
+    "colors.obsidian.100": {
+      "path": "colors.obsidian.100",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-100",
+      "obsidian": "#E6EDF3",
+      "light": "#E6EDF3"
+    },
+    "colors.obsidian.200": {
+      "path": "colors.obsidian.200",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-200",
+      "obsidian": "#C9D1D9",
+      "light": "#C9D1D9"
+    },
+    "colors.obsidian.300": {
+      "path": "colors.obsidian.300",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-300",
+      "obsidian": "#9CA7B5",
+      "light": "#9CA7B5"
+    },
+    "colors.obsidian.400": {
+      "path": "colors.obsidian.400",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-400",
+      "obsidian": "#8B949E",
+      "light": "#8B949E"
+    },
+    "colors.obsidian.50": {
+      "path": "colors.obsidian.50",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-50",
+      "obsidian": "#F0F6FC",
+      "light": "#F0F6FC"
+    },
+    "colors.obsidian.500": {
+      "path": "colors.obsidian.500",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-500",
+      "obsidian": "#526071",
+      "light": "#526071"
+    },
+    "colors.obsidian.600": {
+      "path": "colors.obsidian.600",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-600",
+      "obsidian": "#303C4B",
+      "light": "#303C4B"
+    },
+    "colors.obsidian.700": {
+      "path": "colors.obsidian.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-700",
+      "obsidian": "#222B36",
+      "light": "#222B36"
+    },
+    "colors.obsidian.800": {
+      "path": "colors.obsidian.800",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-800",
+      "obsidian": "#1C2430",
+      "light": "#1C2430"
+    },
+    "colors.obsidian.850": {
+      "path": "colors.obsidian.850",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-850",
+      "obsidian": "#161D26",
+      "light": "#161D26"
+    },
+    "colors.obsidian.900": {
+      "path": "colors.obsidian.900",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-900",
+      "obsidian": "#11161D",
+      "light": "#11161D"
+    },
+    "colors.obsidian.950": {
+      "path": "colors.obsidian.950",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-obsidian-950",
+      "obsidian": "#090C10",
+      "light": "#090C10"
+    },
+    "colors.sky.300": {
+      "path": "colors.sky.300",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-sky-300",
+      "obsidian": "#93C5FD",
+      "light": "#93C5FD"
+    },
+    "colors.sky.700": {
+      "path": "colors.sky.700",
+      "category": "colors",
+      "kind": "primitive",
+      "type": "color",
+      "cssVar": "--colors-sky-700",
+      "obsidian": "#1D4ED8",
+      "light": "#1D4ED8"
+    },
+    "colors.status.amber.bg": {
+      "path": "colors.status.amber.bg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-amber-bg",
+      "obsidian": "rgba(245, 158, 11, 0.14)",
+      "light": "rgba(180, 83, 9, 0.10)"
+    },
+    "colors.status.amber.border": {
+      "path": "colors.status.amber.border",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-amber-border",
+      "obsidian": "rgba(245, 158, 11, 0.35)",
+      "light": "rgba(180, 83, 9, 0.30)"
+    },
+    "colors.status.amber.fg": {
+      "path": "colors.status.amber.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-amber-fg",
+      "obsidian": "#F59E0B",
+      "light": "#92400E",
+      "obsidianAlias": "colors.amber.400",
+      "lightAlias": "colors.amber.800"
+    },
+    "colors.status.crimson.bg": {
+      "path": "colors.status.crimson.bg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-crimson-bg",
+      "obsidian": "rgba(239, 68, 68, 0.14)",
+      "light": "rgba(185, 28, 28, 0.10)"
+    },
+    "colors.status.crimson.border": {
+      "path": "colors.status.crimson.border",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-crimson-border",
+      "obsidian": "rgba(239, 68, 68, 0.35)",
+      "light": "rgba(185, 28, 28, 0.30)"
+    },
+    "colors.status.crimson.fg": {
+      "path": "colors.status.crimson.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-crimson-fg",
+      "obsidian": "#F87171",
+      "light": "#B91C1C",
+      "obsidianAlias": "colors.crimson.400",
+      "lightAlias": "colors.crimson.700"
+    },
+    "colors.status.danger": {
+      "path": "colors.status.danger",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-danger",
+      "obsidian": "#DC2626",
+      "light": "#B91C1C",
+      "obsidianAlias": "colors.crimson.500",
+      "lightAlias": "colors.crimson.700"
+    },
+    "colors.status.emerald.bg": {
+      "path": "colors.status.emerald.bg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-emerald-bg",
+      "obsidian": "rgba(16, 185, 129, 0.14)",
+      "light": "rgba(4, 120, 87, 0.10)"
+    },
+    "colors.status.emerald.border": {
+      "path": "colors.status.emerald.border",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-emerald-border",
+      "obsidian": "rgba(16, 185, 129, 0.35)",
+      "light": "rgba(4, 120, 87, 0.30)"
+    },
+    "colors.status.emerald.fg": {
+      "path": "colors.status.emerald.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-emerald-fg",
+      "obsidian": "#34D399",
+      "light": "#047857",
+      "obsidianAlias": "colors.emerald.400",
+      "lightAlias": "colors.emerald.700"
+    },
+    "colors.status.warning": {
+      "path": "colors.status.warning",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-status-warning",
+      "obsidian": "#D97706",
+      "light": "#B45309",
+      "obsidianAlias": "colors.amber.500",
+      "lightAlias": "colors.amber.700"
+    },
+    "colors.warning.default": {
+      "path": "colors.warning.default",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-warning-default",
+      "obsidian": "#D97706",
+      "light": "#B45309",
+      "obsidianAlias": "colors.amber.500",
+      "lightAlias": "colors.amber.700"
+    },
+    "colors.warning.fg": {
+      "path": "colors.warning.fg",
+      "category": "colors",
+      "kind": "semantic",
+      "type": "color",
+      "cssVar": "--colors-warning-fg",
+      "obsidian": "#F59E0B",
+      "light": "#92400E",
+      "obsidianAlias": "colors.amber.400",
+      "lightAlias": "colors.amber.800"
+    },
+    "fonts.display": {
+      "path": "fonts.display",
+      "category": "fonts",
+      "kind": "primitive",
+      "type": "fontFamily",
+      "cssVar": "--fonts-display",
+      "obsidian": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+      "light": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif"
+    },
+    "fonts.heading": {
+      "path": "fonts.heading",
+      "category": "fonts",
+      "kind": "primitive",
+      "type": "fontFamily",
+      "cssVar": "--fonts-heading",
+      "obsidian": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+      "light": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif"
+    },
+    "fonts.mono": {
+      "path": "fonts.mono",
+      "category": "fonts",
+      "kind": "primitive",
+      "type": "fontFamily",
+      "cssVar": "--fonts-mono",
+      "obsidian": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+      "light": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "fonts.sans": {
+      "path": "fonts.sans",
+      "category": "fonts",
+      "kind": "primitive",
+      "type": "fontFamily",
+      "cssVar": "--fonts-sans",
+      "obsidian": "'Public Sans', ui-sans-serif, system-ui, sans-serif",
+      "light": "'Public Sans', ui-sans-serif, system-ui, sans-serif"
+    },
+    "fontSizes.2xl": {
+      "path": "fontSizes.2xl",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-2xl",
+      "obsidian": "1.5rem",
+      "light": "1.5rem"
+    },
+    "fontSizes.2xs": {
+      "path": "fontSizes.2xs",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-2xs",
+      "obsidian": "0.6875rem",
+      "light": "0.6875rem"
+    },
+    "fontSizes.3xl": {
+      "path": "fontSizes.3xl",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-3xl",
+      "obsidian": "1.875rem",
+      "light": "1.875rem"
+    },
+    "fontSizes.lg": {
+      "path": "fontSizes.lg",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-lg",
+      "obsidian": "1.125rem",
+      "light": "1.125rem"
+    },
+    "fontSizes.md": {
+      "path": "fontSizes.md",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-md",
+      "obsidian": "1rem",
+      "light": "1rem"
+    },
+    "fontSizes.sm": {
+      "path": "fontSizes.sm",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-sm",
+      "obsidian": "0.875rem",
+      "light": "0.875rem"
+    },
+    "fontSizes.xl": {
+      "path": "fontSizes.xl",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-xl",
+      "obsidian": "1.25rem",
+      "light": "1.25rem"
+    },
+    "fontSizes.xs": {
+      "path": "fontSizes.xs",
+      "category": "fontSizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--font-sizes-xs",
+      "obsidian": "0.75rem",
+      "light": "0.75rem"
+    },
+    "radii.full": {
+      "path": "radii.full",
+      "category": "radii",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--radii-full",
+      "obsidian": "9999px",
+      "light": "9999px"
+    },
+    "radii.lg": {
+      "path": "radii.lg",
+      "category": "radii",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--radii-lg",
+      "obsidian": "8px",
+      "light": "8px"
+    },
+    "radii.md": {
+      "path": "radii.md",
+      "category": "radii",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--radii-md",
+      "obsidian": "6px",
+      "light": "6px"
+    },
+    "radii.sm": {
+      "path": "radii.sm",
+      "category": "radii",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--radii-sm",
+      "obsidian": "4px",
+      "light": "4px"
+    },
+    "radii.xs": {
+      "path": "radii.xs",
+      "category": "radii",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--radii-xs",
+      "obsidian": "2px",
+      "light": "2px"
+    },
+    "shadows.elevated": {
+      "path": "shadows.elevated",
+      "category": "shadows",
+      "kind": "semantic",
+      "type": "shadow",
+      "cssVar": "--shadows-elevated",
+      "obsidian": "0 10px 28px -6px rgba(0, 0, 0, 0.55)",
+      "light": "0 10px 28px -6px rgba(15, 23, 42, 0.14)"
+    },
+    "sizes.1": {
+      "path": "sizes.1",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-1",
+      "obsidian": "0.25rem",
+      "light": "0.25rem"
+    },
+    "sizes.1.5": {
+      "path": "sizes.1.5",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-1\\.5",
+      "obsidian": "0.375rem",
+      "light": "0.375rem"
+    },
+    "sizes.10": {
+      "path": "sizes.10",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-10",
+      "obsidian": "2.5rem",
+      "light": "2.5rem"
+    },
+    "sizes.12": {
+      "path": "sizes.12",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-12",
+      "obsidian": "3rem",
+      "light": "3rem"
+    },
+    "sizes.14": {
+      "path": "sizes.14",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-14",
+      "obsidian": "3.5rem",
+      "light": "3.5rem"
+    },
+    "sizes.16": {
+      "path": "sizes.16",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-16",
+      "obsidian": "4rem",
+      "light": "4rem"
+    },
+    "sizes.2": {
+      "path": "sizes.2",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-2",
+      "obsidian": "0.5rem",
+      "light": "0.5rem"
+    },
+    "sizes.20": {
+      "path": "sizes.20",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-20",
+      "obsidian": "5rem",
+      "light": "5rem"
+    },
+    "sizes.2xl": {
+      "path": "sizes.2xl",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-2xl",
+      "obsidian": "42rem",
+      "light": "42rem"
+    },
+    "sizes.3": {
+      "path": "sizes.3",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-3",
+      "obsidian": "0.75rem",
+      "light": "0.75rem"
+    },
+    "sizes.3.5": {
+      "path": "sizes.3.5",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-3\\.5",
+      "obsidian": "0.875rem",
+      "light": "0.875rem"
+    },
+    "sizes.32": {
+      "path": "sizes.32",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-32",
+      "obsidian": "8rem",
+      "light": "8rem"
+    },
+    "sizes.4": {
+      "path": "sizes.4",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-4",
+      "obsidian": "1rem",
+      "light": "1rem"
+    },
+    "sizes.5": {
+      "path": "sizes.5",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-5",
+      "obsidian": "1.25rem",
+      "light": "1.25rem"
+    },
+    "sizes.5xl": {
+      "path": "sizes.5xl",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-5xl",
+      "obsidian": "64rem",
+      "light": "64rem"
+    },
+    "sizes.6": {
+      "path": "sizes.6",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-6",
+      "obsidian": "1.5rem",
+      "light": "1.5rem"
+    },
+    "sizes.64": {
+      "path": "sizes.64",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-64",
+      "obsidian": "16rem",
+      "light": "16rem"
+    },
+    "sizes.6xl": {
+      "path": "sizes.6xl",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-6xl",
+      "obsidian": "72rem",
+      "light": "72rem"
+    },
+    "sizes.7": {
+      "path": "sizes.7",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-7",
+      "obsidian": "1.75rem",
+      "light": "1.75rem"
+    },
+    "sizes.7xl": {
+      "path": "sizes.7xl",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-7xl",
+      "obsidian": "80rem",
+      "light": "80rem"
+    },
+    "sizes.8": {
+      "path": "sizes.8",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-8",
+      "obsidian": "2rem",
+      "light": "2rem"
+    },
+    "sizes.9": {
+      "path": "sizes.9",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-9",
+      "obsidian": "2.25rem",
+      "light": "2.25rem"
+    },
+    "sizes.full": {
+      "path": "sizes.full",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-full",
+      "obsidian": "100%",
+      "light": "100%"
+    },
+    "sizes.lg": {
+      "path": "sizes.lg",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-lg",
+      "obsidian": "32rem",
+      "light": "32rem"
+    },
+    "sizes.md": {
+      "path": "sizes.md",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-md",
+      "obsidian": "28rem",
+      "light": "28rem"
+    },
+    "sizes.sm": {
+      "path": "sizes.sm",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-sm",
+      "obsidian": "24rem",
+      "light": "24rem"
+    },
+    "sizes.xl": {
+      "path": "sizes.xl",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-xl",
+      "obsidian": "36rem",
+      "light": "36rem"
+    },
+    "sizes.xs": {
+      "path": "sizes.xs",
+      "category": "sizes",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--sizes-xs",
+      "obsidian": "20rem",
+      "light": "20rem"
+    },
+    "spacing.0": {
+      "path": "spacing.0",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-0",
+      "obsidian": "0rem",
+      "light": "0rem"
+    },
+    "spacing.0.5": {
+      "path": "spacing.0.5",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-0\\.5",
+      "obsidian": "0.125rem",
+      "light": "0.125rem"
+    },
+    "spacing.1": {
+      "path": "spacing.1",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-1",
+      "obsidian": "0.25rem",
+      "light": "0.25rem"
+    },
+    "spacing.1.5": {
+      "path": "spacing.1.5",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-1\\.5",
+      "obsidian": "0.375rem",
+      "light": "0.375rem"
+    },
+    "spacing.10": {
+      "path": "spacing.10",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-10",
+      "obsidian": "2.5rem",
+      "light": "2.5rem"
+    },
+    "spacing.12": {
+      "path": "spacing.12",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-12",
+      "obsidian": "3rem",
+      "light": "3rem"
+    },
+    "spacing.14": {
+      "path": "spacing.14",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-14",
+      "obsidian": "3.5rem",
+      "light": "3.5rem"
+    },
+    "spacing.16": {
+      "path": "spacing.16",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-16",
+      "obsidian": "4rem",
+      "light": "4rem"
+    },
+    "spacing.2": {
+      "path": "spacing.2",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-2",
+      "obsidian": "0.5rem",
+      "light": "0.5rem"
+    },
+    "spacing.2.5": {
+      "path": "spacing.2.5",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-2\\.5",
+      "obsidian": "0.625rem",
+      "light": "0.625rem"
+    },
+    "spacing.20": {
+      "path": "spacing.20",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-20",
+      "obsidian": "5rem",
+      "light": "5rem"
+    },
+    "spacing.24": {
+      "path": "spacing.24",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-24",
+      "obsidian": "6rem",
+      "light": "6rem"
+    },
+    "spacing.3": {
+      "path": "spacing.3",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-3",
+      "obsidian": "0.75rem",
+      "light": "0.75rem"
+    },
+    "spacing.3.5": {
+      "path": "spacing.3.5",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-3\\.5",
+      "obsidian": "0.875rem",
+      "light": "0.875rem"
+    },
+    "spacing.32": {
+      "path": "spacing.32",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-32",
+      "obsidian": "8rem",
+      "light": "8rem"
+    },
+    "spacing.4": {
+      "path": "spacing.4",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-4",
+      "obsidian": "1rem",
+      "light": "1rem"
+    },
+    "spacing.5": {
+      "path": "spacing.5",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-5",
+      "obsidian": "1.25rem",
+      "light": "1.25rem"
+    },
+    "spacing.6": {
+      "path": "spacing.6",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-6",
+      "obsidian": "1.5rem",
+      "light": "1.5rem"
+    },
+    "spacing.64": {
+      "path": "spacing.64",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-64",
+      "obsidian": "16rem",
+      "light": "16rem"
+    },
+    "spacing.7": {
+      "path": "spacing.7",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-7",
+      "obsidian": "1.75rem",
+      "light": "1.75rem"
+    },
+    "spacing.8": {
+      "path": "spacing.8",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-8",
+      "obsidian": "2rem",
+      "light": "2rem"
+    },
+    "spacing.9": {
+      "path": "spacing.9",
+      "category": "spacing",
+      "kind": "primitive",
+      "type": "dimension",
+      "cssVar": "--spacing-9",
+      "obsidian": "2.25rem",
+      "light": "2.25rem"
+    }
+  }
+}

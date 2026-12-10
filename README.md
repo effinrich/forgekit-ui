@@ -39,10 +39,10 @@ This is beta. It's usable now. Try it, then [open a GitHub issue](https://github
 ### In your own app
 
 ```bash
-npm install forgekit-ui @ark-ui/react lucide-react
+npm install forgekit-ui
 ```
 
-> Peer dependencies: `react >= 19`, `react-dom >= 19`, `@ark-ui/react >= 5.40.0`, `lucide-react >= 0.546.0` (and optional `@pandacss/dev >= 2.0.0` only if your app extends `forgekitPreset` or `createForgekitPreset`).
+> Peer dependencies: `react >= 19`, `react-dom >= 19` (and optional `@pandacss/dev >= 2.0.0` only if your app extends `forgekitPreset` or `createForgekitPreset`). `@ark-ui/react` and `lucide-react` are installed automatically as direct dependencies and remain external in the ESM bundle for tree-shaking.
 
 Import the prebuilt stylesheet once in your app entry, set `data-theme="obsidian"` (or `"light"`) on `<html>`, and use prop-driven components and Page Blocks directly:
 
@@ -152,6 +152,8 @@ npx skills add effinrich/forgekit-ui
 # or via CLI:
 npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
+
+> **Note for `pnpm` users:** Importing blocks from `forgekit-ui/blocks` works with just `pnpm add forgekit-ui`. If you copy raw block source into your repo with `npx forgekit-ui add`, strict `pnpm` hoisting requires `lucide-react` (and `@ark-ui/react` for blocks that call `createListCollection`) to be listed in your app's own `package.json`.
 
 ### Included Page Blocks (10)
 
