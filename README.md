@@ -259,5 +259,6 @@ Yes. Import `forgekit-ui/styles.css` and the components or blocks directly. `@pa
 MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
 
 <!-- atlas:begin -->
-**85 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 493 downloads since 30 Nov.**
+**85 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 1,291 downloads since 30 Nov.**
 <!-- atlas:end -->
+
