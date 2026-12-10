@@ -37,7 +37,7 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "ci-runner",
     status: "passed",
     timestamp: "2026-11-30 08:12:04",
-    payload: '{"files":215,"bytes":71569,"diagnostics":0}',
+    payload: '{"files":215,"bytes":71569,"diagnostics":0}'
   },
   {
     id: "evt-102",
@@ -45,7 +45,7 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "rich@forgekit.dev",
     status: "passed",
     timestamp: "2026-11-30 08:18:22",
-    payload: '{"package":"forgekit-ui","neutral":"obsidian","accent":"emerald"}',
+    payload: '{"package":"forgekit-ui","neutral":"obsidian","accent":"emerald"}'
   },
   {
     id: "evt-103",
@@ -53,7 +53,7 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "maya@forgekit.dev",
     status: "warning",
     timestamp: "2026-11-30 08:21:09",
-    payload: '{"pair":"amber.400/bg.canvas","ratio":4.3,"threshold":4.5}',
+    payload: '{"pair":"amber.400/bg.canvas","ratio":4.3,"threshold":4.5}'
   },
   {
     id: "evt-104",
@@ -61,7 +61,7 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "ci-runner",
     status: "passed",
     timestamp: "2026-11-30 08:25:41",
-    payload: '{"components":85,"blocks":10,"resources":4}',
+    payload: '{"components":85,"blocks":10,"resources":4}'
   },
   {
     id: "evt-105",
@@ -69,7 +69,7 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "ci-runner",
     status: "passed",
     timestamp: "2026-11-30 08:30:11",
-    payload: '{"files":92,"passed":94,"failed":0}',
+    payload: '{"files":92,"passed":94,"failed":0}'
   },
   {
     id: "evt-106",
@@ -77,16 +77,16 @@ const DEFAULT_AUDIT_RECORDS: readonly AuditRecord[] = [
     actor: "ci-runner",
     status: "passed",
     timestamp: "2026-11-30 08:34:55",
-    payload: '{"warnings":0,"errors":0,"inlineStyleViolations":0}',
-  },
+    payload: '{"warnings":0,"errors":0,"inlineStyleViolations":0}'
+  }
 ]
 
 const STATUS_FILTER = createListCollection({
   items: [
     { label: "All statuses", value: "all" },
     { label: "Passed only", value: "passed" },
-    { label: "Warnings only", value: "warning" },
-  ],
+    { label: "Warnings only", value: "warning" }
+  ]
 })
 
 const stack = css({
@@ -94,14 +94,14 @@ const stack = css({
   flexDirection: "column",
   gap: "3.5",
   w: "full",
-  containerType: "inline-size",
+  containerType: "inline-size"
 })
 const toolbar = css({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 const searchWrap = css({
   position: "relative",
@@ -112,8 +112,8 @@ const searchWrap = css({
   "@container (min-width: 480px)": {
     flex: "1",
     w: "auto",
-    minW: "14rem",
-  },
+    minW: "14rem"
+  }
 })
 const searchIcon = css({
   position: "absolute",
@@ -121,15 +121,15 @@ const searchIcon = css({
   h: "3.5",
   w: "3.5",
   color: "fg.subtle",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 const searchInput = css({ pl: "8" })
 const filterWrap = css({
   w: "full",
   "@container (min-width: 480px)": {
     w: "12rem",
-    flexShrink: 0,
-  },
+    flexShrink: 0
+  }
 })
 const tableScrollWrap = css({ w: "full", overflowX: "auto", borderRadius: "md" })
 const mono = css({ fontFamily: "mono", fontSize: "xs", fontVariantNumeric: "tabular-nums" })
@@ -138,7 +138,7 @@ const footerBar = css({
   flexWrap: "wrap",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "3",
+  gap: "3"
 })
 const countText = css({ fontFamily: "mono", fontSize: "xs", color: "fg.muted" })
 const prePayload = css({
@@ -152,7 +152,7 @@ const prePayload = css({
   fontSize: "xs",
   color: "fg.default",
   overflowX: "auto",
-  margin: "0",
+  margin: "0"
 })
 const drawerMeta = css({ display: "flex", flexDirection: "column", gap: "3" })
 const iconXs = css({ h: "3", w: "3" })
@@ -162,7 +162,7 @@ export function DataTableInspector({
   records = DEFAULT_AUDIT_RECORDS,
   pageSize = 3,
   searchPlaceholder = "Search events or actors...",
-  onInspect,
+  onInspect
 }: DataTableInspectorProps = {}) {
   const [query, setQuery] = useState("")
   const [statusFilter, setStatusFilter] = useState<string[]>(["all"])
@@ -305,7 +305,7 @@ export function DataTableInspector({
                   <Pagination.Ellipsis key={`e-${index}`} index={index}>
                     …
                   </Pagination.Ellipsis>
-                ),
+                )
               )
             }
           </Pagination.Context>

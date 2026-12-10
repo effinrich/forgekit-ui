@@ -19,21 +19,21 @@ export const textareaRecipe = cva({
     _placeholder: { color: "fg.subtle" },
     _focusVisible: {
       outline: "none",
-      borderColor: "accent.default",
+      borderColor: "accent.default"
     },
     "&[data-invalid]": { borderColor: "danger.default" },
     '&[data-resize="none"]': { resize: "none" },
-    '&[data-resize="vertical"]': { resize: "vertical" },
+    '&[data-resize="vertical"]': { resize: "vertical" }
   },
   variants: {
     size: {
       sm: { fontSize: "xs", p: "2.5" },
-      md: { fontSize: "sm", p: "3" },
-    },
+      md: { fontSize: "sm", p: "3" }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledTextarea = styled(ark.textarea, textareaRecipe)

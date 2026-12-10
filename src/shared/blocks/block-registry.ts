@@ -13,36 +13,36 @@ export const BLOCK_CATEGORIES: BlockCategoryMeta[] = [
     label: "App Shells",
     count: 2,
     summary:
-      "Production workspace frames with sidebar navigation, account menus, KPI rows, and resizable master-detail panes.",
+      "Production workspace frames with sidebar navigation, account menus, KPI rows, and resizable master-detail panes."
   },
   {
     id: "auth",
     label: "Authentication",
     count: 2,
     summary:
-      "Accessible sign-in/sign-up forms, password visibility toggles, and 6-digit MFA verification flows with resend timers.",
+      "Accessible sign-in/sign-up forms, password visibility toggles, and 6-digit MFA verification flows with resend timers."
   },
   {
     id: "forms",
     label: "Flows & Settings",
     count: 2,
     summary:
-      "Multi-step onboarding wizards and structured account settings pages with file uploads and destructive confirmation dialogs.",
+      "Multi-step onboarding wizards and structured account settings pages with file uploads and destructive confirmation dialogs."
   },
   {
     id: "saas",
     label: "SaaS & Data",
     count: 2,
     summary:
-      "Billing tier selectors with period switching and filterable data tables paired with slide-over detail drawers.",
+      "Billing tier selectors with period switching and filterable data tables paired with slide-over detail drawers."
   },
   {
     id: "ai",
     label: "AI Interfaces",
     count: 2,
     summary:
-      "Conversational AI workspaces with reasoning traces and citations, plus multi-step MCP agent run and tool-call inspectors.",
-  },
+      "Conversational AI workspaces with reasoning traces and citations, plus multi-step MCP agent run and tool-call inspectors."
+  }
 ]
 
 export const BLOCK_REGISTRY: BlockCatalogItem[] = [
@@ -52,7 +52,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "shells",
     summary:
       "Full application shell with SidebarNav, top bar Avatar menu, mobile Drawer, KPI Stat cards, and interactive activity table.",
-    primitives: ["SidebarNav", "Drawer", "Avatar", "Menu", "Stat", "Table", "Badge", "Button"],
+    primitives: ["SidebarNav", "Drawer", "Avatar", "Menu", "Stat", "Table", "Badge", "Button"]
   },
   {
     id: "master-detail-workspace",
@@ -60,7 +60,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "shells",
     summary:
       "Resizable Splitter inbox/review queue with live search filtering, Listbox selection, detail pane, and floating ActionBar.",
-    primitives: ["Splitter", "Input", "Listbox", "Card", "Badge", "Status", "ActionBar", "Button"],
+    primitives: ["Splitter", "Input", "Listbox", "Card", "Badge", "Status", "ActionBar", "Button"]
   },
   {
     id: "auth-sign-in",
@@ -76,8 +76,8 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
       "Checkbox",
       "Separator",
       "Alert",
-      "Button",
-    ],
+      "Button"
+    ]
   },
   {
     id: "two-factor-verify",
@@ -85,7 +85,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "auth",
     summary:
       "Six-digit MFA verification card composing PinInput, live resend countdown Timer, backup-code toggle, and status Alert.",
-    primitives: ["Card", "PinInput", "Timer", "Alert", "Button", "Separator"],
+    primitives: ["Card", "PinInput", "Timer", "Alert", "Button", "Separator"]
   },
   {
     id: "onboarding-wizard",
@@ -93,7 +93,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "forms",
     summary:
       "Interactive 3-step workspace onboarding flow using Steps, Field, Select, TagsInput team invites, and review confirmation.",
-    primitives: ["Steps", "Field", "Select", "TagsInput", "Card", "Badge", "Alert", "Button"],
+    primitives: ["Steps", "Field", "Select", "TagsInput", "Card", "Badge", "Alert", "Button"]
   },
   {
     id: "settings-page-section",
@@ -109,8 +109,8 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
       "AlertDialog",
       "Card",
       "Alert",
-      "Button",
-    ],
+      "Button"
+    ]
   },
   {
     id: "pricing-section",
@@ -118,7 +118,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "saas",
     summary:
       "Three-tier SaaS pricing matrix with Monthly/Annual SegmentGroup toggle, tabular-num pricing, Badges, and plan selection feedback.",
-    primitives: ["SegmentGroup", "Card", "Badge", "Separator", "Alert", "Button"],
+    primitives: ["SegmentGroup", "Card", "Badge", "Separator", "Alert", "Button"]
   },
   {
     id: "data-table-inspector",
@@ -126,7 +126,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
     category: "saas",
     summary:
       "Searchable and status-filterable audit log table with Pagination and an animated slide-over Drawer inspecting each record.",
-    primitives: ["Input", "Select", "Table", "Pagination", "Drawer", "Badge", "Status", "Button"],
+    primitives: ["Input", "Select", "Table", "Pagination", "Drawer", "Badge", "Status", "Button"]
   },
   {
     id: "ai-chat-workspace",
@@ -145,8 +145,8 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
       "Separator",
       "Status",
       "Badge",
-      "Button",
-    ],
+      "Button"
+    ]
   },
   {
     id: "ai-agent-run-inspector",
@@ -164,7 +164,7 @@ export const BLOCK_REGISTRY: BlockCatalogItem[] = [
       "Clipboard",
       "Separator",
       "Badge",
-      "Button",
-    ],
-  },
+      "Button"
+    ]
+  }
 ]

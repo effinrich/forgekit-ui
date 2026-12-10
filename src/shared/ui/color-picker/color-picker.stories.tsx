@@ -5,7 +5,7 @@ import { ColorPicker, parseColor } from "./color-picker"
 
 const meta: Meta = {
   title: "DesignSystem/Form/ColorPicker",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -57,5 +57,5 @@ export const AccentTokenColorPicker: Story = {
     await waitFor(async () => {
       await expect(canvas.getByRole("textbox", { name: "Hex color value" })).toHaveValue("#F59E0B")
     })
-  },
+  }
 }

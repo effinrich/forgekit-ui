@@ -46,32 +46,32 @@ export interface AuthSignInProps {
 
 const DEFAULT_PROVIDERS: readonly AuthSignInProvider[] = [
   { id: "passkey", label: "Passkey" },
-  { id: "github", label: "GitHub SSO" },
+  { id: "github", label: "GitHub SSO" }
 ]
 
 const centerWrap = css({
   w: "full",
   maxW: "md",
-  mx: "auto",
+  mx: "auto"
 })
 
 const formStack = css({
   display: "flex",
   flexDirection: "column",
-  gap: "3.5",
+  gap: "3.5"
 })
 
 const rowBetween = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 
 const ssoGrid = css({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-  gap: "2",
+  gap: "2"
 })
 
 const iconXs = css({ h: "3", w: "3" })
@@ -88,7 +88,7 @@ export function AuthSignIn({
   loading = false,
   error: externalError = null,
   onSubmit,
-  onProviderClick,
+  onProviderClick
 }: AuthSignInProps = {}) {
   const [mode, setMode] = useState<"signin" | "signup">(defaultMode)
   const [email, setEmail] = useState(defaultEmail)
@@ -116,7 +116,7 @@ export function AuthSignIn({
     setSubmittedMessage(
       mode === "signin"
         ? `Authenticated ${email}${remember ? " (session remembered)" : ""}.`
-        : `Workspace account provisioned for ${email}.`,
+        : `Workspace account provisioned for ${email}.`
     )
   }
 

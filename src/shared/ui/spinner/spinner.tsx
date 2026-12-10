@@ -10,18 +10,18 @@ export const spinnerRecipe = cva({
     borderStyle: "solid",
     borderColor: "border.default",
     borderTopColor: "accent.default",
-    animation: "spin 0.8s linear infinite",
+    animation: "spin 0.8s linear infinite"
   },
   variants: {
     size: {
       sm: { w: "4", h: "4" },
       md: { w: "6", h: "6" },
-      lg: { w: "8", h: "8" },
-    },
+      lg: { w: "8", h: "8" }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledSpinner = styled("output", spinnerRecipe)

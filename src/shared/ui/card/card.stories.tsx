@@ -6,7 +6,7 @@ import { Card } from "./card"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Card",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -16,7 +16,7 @@ const gridCss = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
   gap: "4",
-  maxW: "2xl",
+  maxW: "2xl"
 })
 
 export const VariantsAndSizes: Story = {
@@ -66,5 +66,5 @@ export const VariantsAndSizes: Story = {
     await expect(canvas.getByRole("heading", { name: "Subtle Card" })).toBeInTheDocument()
     await expect(canvas.getByRole("heading", { name: "Elevated Card" })).toBeInTheDocument()
     await expect(canvas.getByRole("heading", { name: "Interactive Card" })).toBeInTheDocument()
-  },
+  }
 }

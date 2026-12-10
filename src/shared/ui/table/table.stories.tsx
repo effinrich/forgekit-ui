@@ -5,12 +5,12 @@ import { Table } from "./table"
 const rows = [
   { name: "Button", engine: "Panda cva", status: "Ready" },
   { name: "Dialog", engine: "Ark UI + sva", status: "Ready" },
-  { name: "DatePicker", engine: "Ark UI + sva", status: "Ready" },
+  { name: "DatePicker", engine: "Ark UI + sva", status: "Ready" }
 ]
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Table",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -42,5 +42,5 @@ export const AuditTable: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("table")).toBeVisible()
     await expect(canvas.getAllByRole("row")).toHaveLength(4)
-  },
+  }
 }

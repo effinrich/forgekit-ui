@@ -8,8 +8,8 @@ const meta: Meta<typeof Input> = {
   tags: ["autodocs"],
   args: {
     placeholder: "Search design tokens...",
-    "aria-label": "Token search",
-  },
+    "aria-label": "Token search"
+  }
 }
 
 export default meta
@@ -22,5 +22,5 @@ export const TypeIntoInput: Story = {
     await expect(input.getAttribute("style")).toBeNull()
     await userEvent.type(input, "accent.default")
     await expect(input).toHaveValue("accent.default")
-  },
+  }
 }

@@ -6,7 +6,7 @@ import { Timer } from "./timer"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Timer",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -49,5 +49,5 @@ export const DeploymentCountdownTimer: Story = {
       await expect(canvas.getByRole("button", { name: "Pause" })).toBeVisible()
     })
     await userEvent.click(canvas.getByRole("button", { name: "Pause" }))
-  },
+  }
 }

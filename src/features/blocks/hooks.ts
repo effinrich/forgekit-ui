@@ -22,7 +22,7 @@ export function useBlockSource(blockId: string) {
         if (!cancelled) {
           setLoaded({
             blockId,
-            code: `// Failed to load source for block "${blockId}"`,
+            code: `// Failed to load source for block "${blockId}"`
           })
         }
       })
@@ -35,6 +35,6 @@ export function useBlockSource(blockId: string) {
   const isCurrent = loaded?.blockId === blockId
   return {
     source: isCurrent ? loaded.code : null,
-    loading: !isCurrent,
+    loading: !isCurrent
   }
 }

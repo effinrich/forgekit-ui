@@ -6,7 +6,7 @@ import { Carousel } from "./carousel"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Carousel",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -15,16 +15,16 @@ type Story = StoryObj
 const SLIDES = [
   {
     title: "Zero-Runtime Extraction",
-    detail: "Panda CSS v2 compiles recipes into atomic CSS layers ahead of time.",
+    detail: "Panda CSS v2 compiles recipes into atomic CSS layers ahead of time."
   },
   {
     title: "Zag.js State Machines",
-    detail: "Ark UI v5 handles keyboard navigation, focus traps, and ARIA contracts.",
+    detail: "Ark UI v5 handles keyboard navigation, focus traps, and ARIA contracts."
   },
   {
     title: "Dual-Theme Semantics",
-    detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS custom properties.",
-  },
+    detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS custom properties."
+  }
 ]
 
 export const SlideDeckNavigation: Story = {
@@ -77,5 +77,5 @@ export const SlideDeckNavigation: Story = {
     await waitFor(async () => {
       await expect(secondIndicator).toHaveAttribute("data-current", "")
     })
-  },
+  }
 }

@@ -5,7 +5,7 @@ import { HoverCard } from "./hover-card"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/HoverCard",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -33,5 +33,5 @@ export const PreviewOnHover: Story = {
     const canvas = within(canvasElement)
     await userEvent.hover(canvas.getByRole("link", { name: "@ark-ui/react" }))
     await expect(await canvas.findByText("Ark UI v5")).toBeVisible()
-  },
+  }
 }

@@ -18,30 +18,30 @@ export const avatarRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      flexShrink: 0,
+      flexShrink: 0
     },
     fallback: {
       fontFamily: "mono",
       fontWeight: "600",
       color: "accent.hover",
-      userSelect: "none",
+      userSelect: "none"
     },
     image: {
       width: "100%",
       height: "100%",
-      objectFit: "cover",
-    },
+      objectFit: "cover"
+    }
   },
   variants: {
     size: {
       sm: { root: { w: "7", h: "7" }, fallback: { fontSize: "2xs" } },
       md: { root: { w: "9", h: "9" }, fallback: { fontSize: "xs" } },
-      lg: { root: { w: "12", h: "12" }, fallback: { fontSize: "sm" } },
-    },
+      lg: { root: { w: "12", h: "12" }, fallback: { fontSize: "sm" } }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(avatarRecipe)
@@ -90,5 +90,5 @@ function AvatarBase({ src, alt, name, fallback, size = "md", onStatusChange }: A
 export const Avatar = Object.assign(AvatarBase, {
   Root,
   Fallback,
-  Image,
+  Image
 })

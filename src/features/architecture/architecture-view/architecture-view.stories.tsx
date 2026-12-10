@@ -4,7 +4,7 @@ import { ArchitectureView } from "./architecture-view"
 
 const meta: Meta<typeof ArchitectureView> = {
   title: "Studio/ArchitectureView",
-  component: ArchitectureView,
+  component: ArchitectureView
 }
 
 export default meta
@@ -19,10 +19,10 @@ export const InspectRecipeAndCopySnippet: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: /^Table\b/ }))
     await expect(
-      canvas.getByText(/High-density data table with tabular numerals/i),
+      canvas.getByText(/High-density data table with tabular numerals/i)
     ).toBeInTheDocument()
 
     await userEvent.click(canvas.getByRole("button", { name: /Copy TSX/i }))
     await expect(canvas.getByRole("button", { name: /Copied/i })).toBeInTheDocument()
-  },
+  }
 }

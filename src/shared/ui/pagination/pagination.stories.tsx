@@ -4,7 +4,7 @@ import { Pagination } from "./pagination"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Pagination",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -25,7 +25,7 @@ export const NavigatePages: Story = {
               <Pagination.Ellipsis key={index} index={index}>
                 &#8230;
               </Pagination.Ellipsis>
-            ),
+            )
           )
         }
       </Pagination.Context>
@@ -37,5 +37,5 @@ export const NavigatePages: Story = {
     const page2 = canvas.getByRole("button", { name: "page 2" })
     await userEvent.click(page2)
     await expect(page2).toHaveAttribute("aria-current", "page")
-  },
+  }
 }

@@ -14,20 +14,20 @@ export const tableRecipe = sva({
       bg: "bg.panel",
       borderWidth: "1px",
       borderStyle: "solid",
-      borderColor: "border.default",
+      borderColor: "border.default"
     },
     caption: {
       captionSide: "bottom",
       mt: "2",
       fontSize: "xs",
       color: "fg.muted",
-      textAlign: "left",
+      textAlign: "left"
     },
     head: {
       bg: "bg.canvas",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.default",
+      borderBottomColor: "border.default"
     },
     body: {},
     row: {
@@ -35,7 +35,7 @@ export const tableRecipe = sva({
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
       _hover: { bg: "bg.subtle" },
-      _last: { borderBottomWidth: "0" },
+      _last: { borderBottomWidth: "0" }
     },
     header: {
       px: "3",
@@ -45,14 +45,14 @@ export const tableRecipe = sva({
       fontWeight: "600",
       textTransform: "uppercase",
       letterSpacing: "0.06em",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     cell: {
       px: "3",
       py: "2.5",
-      fontVariantNumeric: "tabular-nums",
-    },
-  },
+      fontVariantNumeric: "tabular-nums"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(tableRecipe)
@@ -108,7 +108,7 @@ function TableBase<T = Record<string, ReactNode>>({
   getRowKey,
   caption,
   emptyText = "No rows to display.",
-  onRowClick,
+  onRowClick
 }: TableProps<T>) {
   return (
     <Root>
@@ -153,5 +153,5 @@ export const Table = Object.assign(TableBase, {
   Body,
   Row,
   Header,
-  Cell,
+  Cell
 })

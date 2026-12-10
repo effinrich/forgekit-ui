@@ -19,7 +19,7 @@ export const emptyStateRecipe = sva({
       borderWidth: "1px",
       borderStyle: "dashed",
       borderColor: "border.default",
-      bg: "bg.panel",
+      bg: "bg.panel"
     },
     icon: {
       display: "inline-flex",
@@ -32,20 +32,20 @@ export const emptyStateRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       bg: "bg.subtle",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     title: {
       fontFamily: "heading",
       fontWeight: "600",
       color: "fg.strong",
-      margin: "0",
+      margin: "0"
     },
     description: {
       maxW: "sm",
       fontSize: "xs",
       color: "fg.muted",
       lineHeight: "1.5",
-      margin: "0",
+      margin: "0"
     },
     actions: {
       display: "flex",
@@ -53,28 +53,28 @@ export const emptyStateRecipe = sva({
       justifyContent: "center",
       flexWrap: "wrap",
       gap: "2",
-      mt: "1.5",
-    },
+      mt: "1.5"
+    }
   },
   variants: {
     size: {
       sm: {
         root: { p: "5" },
-        title: { fontSize: "sm" },
+        title: { fontSize: "sm" }
       },
       md: {
         root: { p: "8" },
-        title: { fontSize: "md" },
+        title: { fontSize: "md" }
       },
       lg: {
         root: { p: "12" },
-        title: { fontSize: "lg" },
-      },
-    },
+        title: { fontSize: "lg" }
+      }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(emptyStateRecipe)
@@ -108,7 +108,7 @@ function EmptyStateBase({
   icon,
   actions,
   children,
-  size = "md",
+  size = "md"
 }: EmptyStateProps) {
   const actionContent = actions ?? children
   return (
@@ -126,5 +126,5 @@ export const EmptyState = Object.assign(EmptyStateBase, {
   Icon,
   Title,
   Description,
-  Actions,
+  Actions
 })

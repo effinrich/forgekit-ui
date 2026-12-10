@@ -4,7 +4,7 @@ import { CatalogView } from "./catalog-view"
 
 const meta: Meta<typeof CatalogView> = {
   title: "Studio/CatalogView",
-  component: CatalogView,
+  component: CatalogView
 }
 
 export default meta
@@ -28,5 +28,5 @@ export const BrowseAndFilterCategories: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: /Clear component filter/i }))
     await expect(canvas.getByText("Panda CSS v2 Extraction")).toBeInTheDocument()
-  },
+  }
 }

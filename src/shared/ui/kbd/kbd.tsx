@@ -14,17 +14,17 @@ export const kbdRecipe = cva({
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: "border.strong",
-    borderRadius: "sm",
+    borderRadius: "sm"
   },
   variants: {
     size: {
       sm: { fontSize: "2xs", px: "1.5", py: "0.5" },
-      md: { fontSize: "xs", px: "2", py: "0.5" },
-    },
+      md: { fontSize: "xs", px: "2", py: "0.5" }
+    }
   },
   defaultVariants: {
-    size: "sm",
-  },
+    size: "sm"
+  }
 })
 
 const StyledKbd = styled(ark.kbd, kbdRecipe)

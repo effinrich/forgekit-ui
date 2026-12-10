@@ -1,0 +1,6 @@
+[project]
+name = "forgekit-api"
+version = "0.1.5"
+description = "Keyed HTTP API for ForgeKit UI, deployed as Vercel Python functions."
+requires-python = ">=3.12"
+dependencies = []

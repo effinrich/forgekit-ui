@@ -6,7 +6,7 @@ import { Stat } from "./stat"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Stat",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -19,7 +19,7 @@ export const MetricGridWithTrends: Story = {
         display: "grid",
         gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
         gap: "3",
-        maxW: "md",
+        maxW: "md"
       })}
     >
       <Stat.Root>
@@ -48,5 +48,5 @@ export const MetricGridWithTrends: Story = {
     await expect(canvas.getByText("Components")).toBeInTheDocument()
     await expect(canvas.getByText("70")).toBeInTheDocument()
     await expect(canvas.getByText("+14")).toBeInTheDocument()
-  },
+  }
 }

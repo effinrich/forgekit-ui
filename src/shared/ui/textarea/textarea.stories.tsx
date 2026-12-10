@@ -9,8 +9,8 @@ const meta: Meta<typeof Textarea> = {
   args: {
     placeholder: "Paste recipe notes...",
     "aria-label": "Recipe notes",
-    resizeMode: "vertical",
-  },
+    resizeMode: "vertical"
+  }
 }
 
 export default meta
@@ -23,5 +23,5 @@ export const TypeNotes: Story = {
     await expect(area).toHaveAttribute("data-resize", "vertical")
     await userEvent.type(area, "Migrated defineParts to slots.")
     await expect(area).toHaveValue("Migrated defineParts to slots.")
-  },
+  }
 }

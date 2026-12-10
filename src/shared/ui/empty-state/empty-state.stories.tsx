@@ -7,7 +7,7 @@ import { EmptyState } from "./empty-state"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/EmptyState",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -38,8 +38,8 @@ export const DefaultEmptySurface: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.getByRole("heading", { name: "No custom themes saved" }),
+      canvas.getByRole("heading", { name: "No custom themes saved" })
     ).toBeInTheDocument()
     await expect(canvas.getByRole("button", { name: "Create Preset" })).toBeInTheDocument()
-  },
+  }
 }

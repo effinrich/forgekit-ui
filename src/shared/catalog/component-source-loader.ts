@@ -3,7 +3,7 @@ import type { ComponentCatalogItem } from "../types/design-system"
 
 const rawComponentModules = import.meta.glob<string>(["../ui/*/*.tsx", "!../ui/*/*.stories.tsx"], {
   query: "?raw",
-  import: "default",
+  import: "default"
 })
 
 export interface ComponentAnatomyRow {
@@ -54,7 +54,7 @@ const PART_ROLE_MAP: Record<string, string> = {
   ActionTrigger: "Command button dispatching a state machine transition",
   PrevTrigger: "Control stepping backward through pages, slides, or months",
   NextTrigger: "Control stepping forward through pages, slides, or months",
-  CancelTrigger: "Secondary dismiss control for destructive confirmations",
+  CancelTrigger: "Secondary dismiss control for destructive confirmations"
 }
 
 export async function loadComponentSource(componentId: string): Promise<string> {
@@ -88,16 +88,16 @@ export function getComponentA11yNotes(item: ComponentCatalogItem): string[] {
   const notes: string[] = [
     "Strict zero-inline-style contract enforced via NoInlineStyle<P> and Oxlint react/forbid-dom-props.",
     "Dual-theme WCAG AA contrast verified across Obsidian dark and Alabaster high-contrast light modes.",
-    "Visible keyboard focus ring (:focus-visible) using the semantic accent.default token.",
+    "Visible keyboard focus ring (:focus-visible) using the semantic accent.default token."
   ]
 
   if (item.engine.startsWith("Ark UI")) {
     notes.unshift(
-      `Powered by ${item.engine} (Zag.js state machine) with WAI-ARIA attributes, keyboard navigation, and focus management.`,
+      `Powered by ${item.engine} (Zag.js state machine) with WAI-ARIA attributes, keyboard navigation, and focus management.`
     )
   } else {
     notes.unshift(
-      "Semantic HTML elements paired with Panda CSS v2 slot recipes and explicit ARIA landmarks where applicable.",
+      "Semantic HTML elements paired with Panda CSS v2 slot recipes and explicit ARIA landmarks where applicable."
     )
   }
 
@@ -114,6 +114,6 @@ export function getAdjacentComponents(componentId: string): {
   }
   return {
     prev: index > 0 ? COMPONENT_REGISTRY[index - 1] : null,
-    next: index < COMPONENT_REGISTRY.length - 1 ? COMPONENT_REGISTRY[index + 1] : null,
+    next: index < COMPONENT_REGISTRY.length - 1 ? COMPONENT_REGISTRY[index + 1] : null
   }
 }

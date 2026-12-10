@@ -33,7 +33,7 @@ const shellStyles = css({
   flexDirection: "column",
   minH: "100vh",
   bg: "bg.canvas",
-  color: "fg.default",
+  color: "fg.default"
 })
 
 const topBarStyles = css({
@@ -49,14 +49,14 @@ const topBarStyles = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  bg: "bg.canvas",
+  bg: "bg.canvas"
 })
 
 const topBarLeftStyles = css({
   display: "flex",
   alignItems: "center",
   gap: "3",
-  flexShrink: 0,
+  flexShrink: 0
 })
 
 const brandButtonStyles = css({
@@ -72,8 +72,8 @@ const brandButtonStyles = css({
     outline: "2px solid",
     outlineColor: "accent.default",
     outlineOffset: "3px",
-    borderRadius: "sm",
-  },
+    borderRadius: "sm"
+  }
 })
 
 const brandMarkStyles = css({
@@ -87,20 +87,20 @@ const brandMarkStyles = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  flexShrink: 0,
+  flexShrink: 0
 })
 
 const brandLogoImgStyles = css({
   display: "block",
   h: "full",
   w: "full",
-  objectFit: "cover",
+  objectFit: "cover"
 })
 
 const drawerBrandRowStyles = css({
   display: "inline-flex",
   alignItems: "center",
-  gap: "2",
+  gap: "2"
 })
 
 const drawerBrandMarkStyles = css({
@@ -114,7 +114,7 @@ const drawerBrandMarkStyles = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  flexShrink: 0,
+  flexShrink: 0
 })
 
 const brandTitleStyles = css({
@@ -123,13 +123,13 @@ const brandTitleStyles = css({
   fontWeight: "700",
   color: "fg.strong",
   letterSpacing: "-0.02em",
-  whiteSpace: "nowrap",
+  whiteSpace: "nowrap"
 })
 
 const topNavStyles = css({
   display: { base: "none", md: "flex" },
   alignItems: "center",
-  gap: "1",
+  gap: "1"
 })
 
 const topNavLinkBase = css({
@@ -148,26 +148,26 @@ const topNavLinkBase = css({
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "2px",
-  },
+    outlineOffset: "2px"
+  }
 })
 
 const topNavLinkActive = css({
   bg: "bg.subtle",
   color: "fg.strong",
-  fontWeight: "600",
+  fontWeight: "600"
 })
 
 const topNavLinkIdle = css({
   color: "fg.muted",
-  _hover: { bg: "bg.subtle", color: "fg.strong" },
+  _hover: { bg: "bg.subtle", color: "fg.strong" }
 })
 
 const topBarRightStyles = css({
   display: "flex",
   alignItems: "center",
   gap: "2",
-  flexShrink: 0,
+  flexShrink: 0
 })
 
 const mobileMenuButtonStyles = css({
@@ -180,7 +180,7 @@ const mobileMenuButtonStyles = css({
   bg: "transparent",
   border: "none",
   cursor: "pointer",
-  _hover: { bg: "bg.subtle", color: "fg.strong" },
+  _hover: { bg: "bg.subtle", color: "fg.strong" }
 })
 
 const themeToggleStyles = css({
@@ -204,13 +204,13 @@ const themeToggleStyles = css({
   transition: "background-color 140ms ease, border-color 140ms ease",
   _hover: {
     borderColor: "border.strong",
-    bg: "bg.subtle",
+    bg: "bg.subtle"
   },
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "2px",
-  },
+    outlineOffset: "2px"
+  }
 })
 
 const bodyFrameStyles = css({
@@ -219,7 +219,7 @@ const bodyFrameStyles = css({
   w: "full",
   maxW: "96rem",
   mx: "auto",
-  minH: "calc(100vh - 3.5rem)",
+  minH: "calc(100vh - 3.5rem)"
 })
 
 const desktopSidebarStyles = css({
@@ -229,33 +229,33 @@ const desktopSidebarStyles = css({
   borderRightWidth: "1px",
   borderRightStyle: "solid",
   borderRightColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const sidebarStickyScrollStyles = css({
   position: "sticky",
   top: "14",
   h: "calc(100vh - 3.5rem)",
-  overflowY: "auto",
+  overflowY: "auto"
 })
 
 const mainContentStyles = css({
   flex: "1",
   minW: "0",
   px: { base: "4", sm: "6", lg: "10" },
-  py: { base: "6", lg: "8" },
+  py: { base: "6", lg: "8" }
 })
 
 const mainInnerNarrowStyles = css({
   w: "full",
   maxW: "5xl",
-  mx: "auto",
+  mx: "auto"
 })
 
 const mainInnerWideStyles = css({
   w: "full",
   maxW: "7xl",
-  mx: "auto",
+  mx: "auto"
 })
 
 const rightTocRailStyles = css({
@@ -264,13 +264,13 @@ const rightTocRailStyles = css({
   flexShrink: 0,
   borderLeftWidth: "1px",
   borderLeftStyle: "solid",
-  borderLeftColor: "border.default",
+  borderLeftColor: "border.default"
 })
 
 const tocStickyStyles = css({
   position: "sticky",
   top: "14",
-  p: "5",
+  p: "5"
 })
 
 const iconMd = css({ h: "4", w: "4", flexShrink: 0 })
@@ -281,7 +281,7 @@ export default function App() {
   const { route, navigate } = useDocsRoute()
   const { theme, toggleTheme } = useTheme()
   const { config: themeConfig, setConfig: setThemeConfig } = useThemeBuilderConfig(
-    route.kind === "themes",
+    route.kind === "themes"
   )
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
@@ -304,23 +304,23 @@ export default function App() {
     const guideActions: CommandPaletteAction[] = SIDEBAR_GUIDE_ITEMS.map((guide) => ({
       id: `guide:${guide.id}`,
       label: guide.label,
-      group: "Docs",
+      group: "Docs"
     }))
     const blockActions: CommandPaletteAction[] = BLOCK_REGISTRY.map((block) => ({
       id: `block:${block.id}`,
       label: block.name,
-      group: "Blocks",
+      group: "Blocks"
     }))
     const componentActions: CommandPaletteAction[] = COMPONENT_REGISTRY.map((item) => ({
       id: `component:${item.id}`,
       label: item.name,
-      group: item.category,
+      group: item.category
     }))
     return [
       ...guideActions,
       { id: "action:toggle-theme", label: "Toggle Obsidian / Light Theme", group: "Theme" },
       ...blockActions,
-      ...componentActions,
+      ...componentActions
     ]
   }, [])
 
@@ -329,7 +329,7 @@ export default function App() {
       navigate(next)
       setMobileNavOpen(false)
     },
-    [navigate],
+    [navigate]
   )
 
   const handleCommandSelect = useCallback(
@@ -356,7 +356,7 @@ export default function App() {
         }
       }
     },
-    [handleNavigate, toggleTheme],
+    [handleNavigate, toggleTheme]
   )
 
   return (

@@ -11,7 +11,7 @@ interface SuggestionCardProps {
 const cardLayout = css({
   display: "flex",
   alignItems: "flex-start",
-  gap: "4",
+  gap: "4"
 })
 
 const voteLink = css({
@@ -34,20 +34,20 @@ const voteLink = css({
   transition: "border-color 140ms ease, background-color 140ms ease",
   _hover: {
     borderColor: "accent.default",
-    bg: "accent.subtle",
+    bg: "accent.subtle"
   },
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "2px",
-  },
+    outlineOffset: "2px"
+  }
 })
 
 const voteCount = css({
   fontFamily: "mono",
   fontSize: "xs",
   fontWeight: "600",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const contentCol = css({
@@ -55,7 +55,7 @@ const contentCol = css({
   flexDirection: "column",
   gap: "2",
   minW: "0",
-  flex: "1",
+  flex: "1"
 })
 
 const titleRow = css({
@@ -63,7 +63,7 @@ const titleRow = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "3",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const issueTitleLink = css({
@@ -75,7 +75,7 @@ const issueTitleLink = css({
   fontWeight: "600",
   color: "fg.strong",
   textDecoration: "none",
-  _hover: { color: "accent.hover", textDecoration: "underline" },
+  _hover: { color: "accent.hover", textDecoration: "underline" }
 })
 
 const bodyExcerpt = css({
@@ -84,7 +84,7 @@ const bodyExcerpt = css({
   color: "fg.muted",
   lineHeight: "1.6",
   overflow: "hidden",
-  textOverflow: "ellipsis",
+  textOverflow: "ellipsis"
 })
 
 const metaRow = css({
@@ -93,7 +93,7 @@ const metaRow = css({
   flexWrap: "wrap",
   gap: "2",
   fontSize: "xs",
-  color: "fg.subtle",
+  color: "fg.subtle"
 })
 
 const metaInline = css({
@@ -101,7 +101,7 @@ const metaInline = css({
   alignItems: "center",
   gap: "1",
   fontFamily: "mono",
-  fontSize: "2xs",
+  fontSize: "2xs"
 })
 
 const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -111,14 +111,14 @@ const CATEGORY_TONES: Record<ComposerCategory, "emerald" | "amber" | "crimson" |
   component: "emerald",
   block: "neutral",
   "ai-mcp": "amber",
-  bug: "crimson",
+  bug: "crimson"
 }
 
 const CATEGORY_LABELS: Record<ComposerCategory, string> = {
   component: "Component",
   block: "Page Block",
   "ai-mcp": "AI & MCP",
-  bug: "Bug & Polish",
+  bug: "Bug & Polish"
 }
 
 function summarizeBody(body: string): string {

@@ -8,8 +8,8 @@ const meta: Meta<typeof Badge> = {
   tags: ["autodocs"],
   args: {
     children: "Panda v2.6",
-    tone: "emerald",
-  },
+    tone: "emerald"
+  }
 }
 
 export default meta
@@ -21,5 +21,5 @@ export const EmeraldTone: Story = {
     const badge = canvas.getByText("Panda v2.6")
     await expect(badge).toBeInTheDocument()
     await expect(badge.getAttribute("style")).toBeNull()
-  },
+  }
 }

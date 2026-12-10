@@ -10,7 +10,7 @@ export const timerRecipe = sva({
     root: {
       display: "inline-flex",
       flexDirection: "column",
-      gap: "3",
+      gap: "3"
     },
     area: {
       display: "inline-flex",
@@ -24,7 +24,7 @@ export const timerRecipe = sva({
       borderColor: "border.default",
       bg: "bg.canvas",
       fontFamily: "mono",
-      fontVariantNumeric: "tabular-nums",
+      fontVariantNumeric: "tabular-nums"
     },
     item: {
       minW: "8",
@@ -32,18 +32,18 @@ export const timerRecipe = sva({
       fontSize: "xl",
       fontWeight: "700",
       color: "fg.strong",
-      lineHeight: "1",
+      lineHeight: "1"
     },
     separator: {
       fontSize: "lg",
       fontWeight: "600",
       color: "fg.subtle",
-      lineHeight: "1",
+      lineHeight: "1"
     },
     control: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "2",
+      gap: "2"
     },
     actionTrigger: {
       display: "inline-flex",
@@ -65,11 +65,11 @@ export const timerRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
+        outlineOffset: "2px"
       },
-      "&[hidden]": { display: "none" },
-    },
-  },
+      "&[hidden]": { display: "none" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(timerRecipe)
@@ -107,7 +107,7 @@ function TimerBase({
   autoStart = false,
   showHours = false,
   showControls = true,
-  onComplete,
+  onComplete
 }: TimerProps) {
   return (
     <Root
@@ -159,5 +159,5 @@ export const Timer = Object.assign(TimerBase, {
   Separator,
   Control,
   ActionTrigger,
-  Context: ArkTimer.Context,
+  Context: ArkTimer.Context
 })

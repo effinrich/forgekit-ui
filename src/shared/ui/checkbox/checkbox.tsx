@@ -14,7 +14,7 @@ export const checkboxRecipe = sva({
       gap: "2.5",
       cursor: "pointer",
       userSelect: "none",
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     control: {
       display: "inline-flex",
@@ -32,25 +32,25 @@ export const checkboxRecipe = sva({
       transitionDuration: "150ms",
       '&[data-state="checked"], &[data-state="indeterminate"]': {
         bg: "accent.default",
-        borderColor: "accent.default",
+        borderColor: "accent.default"
       },
       "&[data-focus]": {
         outlineWidth: "2px",
         outlineStyle: "solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
+        outlineOffset: "2px"
+      }
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
-      justifyContent: "center",
+      justifyContent: "center"
     },
     label: {
       fontSize: "sm",
-      color: "fg.default",
-    },
-  },
+      color: "fg.default"
+    }
+  }
 })
 
 const iconSize = css({ w: "3", h: "3" })
@@ -110,7 +110,7 @@ function CheckboxBase({
   value,
   id,
   className,
-  "aria-label": ariaLabel,
+  "aria-label": ariaLabel
 }: CheckboxProps) {
   const content = label ?? children
   return (
@@ -147,5 +147,5 @@ export const Checkbox = Object.assign(CheckboxBase, {
   Control,
   Indicator,
   Label,
-  HiddenInput: ArkCheckbox.HiddenInput,
+  HiddenInput: ArkCheckbox.HiddenInput
 })

@@ -28,7 +28,7 @@ export const searchSelectRecipe = sva({
     "itemLabel",
     "itemDesc",
     "empty",
-    "footer",
+    "footer"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -51,12 +51,12 @@ export const searchSelectRecipe = sva({
       cursor: "pointer",
       transition: "border-color 140ms ease",
       _hover: { borderColor: "border.strong" },
-      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" },
+      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" }
     },
     triggerValue: {
       overflow: "hidden",
       textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
+      whiteSpace: "nowrap"
     },
     positioner: { zIndex: 55 },
     content: {
@@ -69,7 +69,7 @@ export const searchSelectRecipe = sva({
       borderRadius: "md",
       boxShadow: "elevated",
       overflow: "hidden",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     searchRow: {
       position: "relative",
@@ -79,7 +79,7 @@ export const searchSelectRecipe = sva({
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
       px: "2.5",
-      bg: "bg.canvas",
+      bg: "bg.canvas"
     },
     searchInput: {
       width: "100%",
@@ -91,7 +91,7 @@ export const searchSelectRecipe = sva({
       bg: "transparent",
       border: "none",
       _focusVisible: { outline: "none" },
-      _placeholder: { color: "fg.subtle" },
+      _placeholder: { color: "fg.subtle" }
     },
     list: {
       maxH: "220px",
@@ -99,7 +99,7 @@ export const searchSelectRecipe = sva({
       p: "1",
       display: "flex",
       flexDirection: "column",
-      gap: "0.5",
+      gap: "0.5"
     },
     item: {
       display: "flex",
@@ -112,13 +112,13 @@ export const searchSelectRecipe = sva({
       cursor: "pointer",
       color: "fg.default",
       "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
-      '&[data-state="checked"]': { bg: "accent.subtle" },
+      '&[data-state="checked"]': { bg: "accent.subtle" }
     },
     itemMeta: {
       display: "flex",
       flexDirection: "column",
       gap: "0.5",
-      minW: "0",
+      minW: "0"
     },
     itemLabel: {
       fontSize: "xs",
@@ -127,19 +127,19 @@ export const searchSelectRecipe = sva({
         bg: "accent.subtle",
         color: "accent.hover",
         borderRadius: "xs",
-        px: "0.5",
-      },
+        px: "0.5"
+      }
     },
     itemDesc: {
       fontSize: "2xs",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     empty: {
       px: "3",
       py: "5",
       fontSize: "xs",
       color: "fg.muted",
-      textAlign: "center",
+      textAlign: "center"
     },
     footer: {
       display: "flex",
@@ -152,9 +152,9 @@ export const searchSelectRecipe = sva({
       borderTopColor: "border.default",
       bg: "bg.subtle",
       fontSize: "2xs",
-      color: "fg.muted",
-    },
-  },
+      color: "fg.muted"
+    }
+  }
 })
 
 const searchIconCss = css({
@@ -163,7 +163,7 @@ const searchIconCss = css({
   h: "3.5",
   w: "3.5",
   color: "fg.muted",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 
 const clearSearchBtnCss = css({
@@ -179,7 +179,7 @@ const clearSearchBtnCss = css({
   bg: "transparent",
   border: "none",
   cursor: "pointer",
-  _hover: { color: "fg.strong", bg: "bg.subtle" },
+  _hover: { color: "fg.strong", bg: "bg.subtle" }
 })
 
 const clearSelectionBtnCss = css({
@@ -189,7 +189,7 @@ const clearSelectionBtnCss = css({
   bg: "transparent",
   border: "none",
   cursor: "pointer",
-  _hover: { textDecoration: "underline" },
+  _hover: { textDecoration: "underline" }
 })
 
 const iconSm = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -216,7 +216,7 @@ export function SearchSelect({
   onValueChange,
   placeholder = "Select an option...",
   searchPlaceholder = "Search options...",
-  emptyText = "No matching options found.",
+  emptyText = "No matching options found."
 }: SearchSelectProps) {
   const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue)
   const [open, setOpen] = useState(false)
@@ -231,7 +231,7 @@ export function SearchSelect({
     return options.filter(
       (opt) =>
         opt.label.toLowerCase().includes(q) ||
-        (opt.description && opt.description.toLowerCase().includes(q)),
+        (opt.description && opt.description.toLowerCase().includes(q))
     )
   }, [options, query])
 

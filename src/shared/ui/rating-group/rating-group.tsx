@@ -11,17 +11,17 @@ export const ratingGroupRecipe = sva({
     root: {
       display: "flex",
       flexDirection: "column",
-      gap: "1.5",
+      gap: "1.5"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     control: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1",
+      gap: "1"
     },
     item: {
       display: "inline-flex",
@@ -33,18 +33,18 @@ export const ratingGroupRecipe = sva({
       transitionProperty: "color, transform",
       transitionDuration: "120ms",
       "&[data-highlighted]": {
-        color: "status.amber.fg",
+        color: "status.amber.fg"
       },
       _hover: {
-        transform: "scale(1.1)",
+        transform: "scale(1.1)"
       },
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
-    },
-  },
+        outlineOffset: "2px"
+      }
+    }
+  }
 })
 
 const starFilled = css({ w: "4", h: "4", fill: "currentColor" })
@@ -92,7 +92,7 @@ function RatingGroupBase({
   disabled,
   readOnly,
   name,
-  className,
+  className
 }: RatingGroupProps) {
   return (
     <Root
@@ -134,5 +134,5 @@ export const RatingGroup = Object.assign(RatingGroupBase, {
   Item,
   Context: ArkRatingGroup.Context,
   ItemContext: ArkRatingGroup.ItemContext,
-  HiddenInput: ArkRatingGroup.HiddenInput,
+  HiddenInput: ArkRatingGroup.HiddenInput
 })

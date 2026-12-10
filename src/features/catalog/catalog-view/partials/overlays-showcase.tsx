@@ -21,19 +21,19 @@ import {
   Tour,
   createToaster,
   useTour,
-  type TourStepDetails,
+  type TourStepDetails
 } from "../../../../shared/ui"
 
 const catalogToaster = createToaster({
   placement: "bottom-end",
   overlap: true,
-  gap: 12,
+  gap: 12
 })
 
 const commandActions = [
   { id: "theme", label: "Toggle Obsidian / Light Theme", group: "Theme", shortcut: "T" },
   { id: "tokens", label: "Inspect Semantic Tokens", group: "Studio", shortcut: "G T" },
-  { id: "cssgen", label: "Extract Static Panda CSS", group: "CLI", shortcut: "⌘B" },
+  { id: "cssgen", label: "Extract Static Panda CSS", group: "CLI", shortcut: "⌘B" }
 ]
 
 const gridStyles = css({
@@ -41,9 +41,9 @@ const gridStyles = css({
   gridTemplateColumns: {
     base: "1fr",
     md: "repeat(2, minmax(0, 1fr))",
-    lg: "repeat(3, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))"
   },
-  gap: "4",
+  gap: "4"
 })
 
 const tileStyles = css({
@@ -52,27 +52,27 @@ const tileStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  mb: "3",
+  mb: "3"
 })
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const stackStyles = css({ display: "flex", flexDirection: "column", gap: "2" })
@@ -83,7 +83,7 @@ const outputStyles = css({
   display: "block",
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 const iconSmStyles = css({ h: "3.5", w: "3.5" })
 const iconMdStyles = css({ h: "4", w: "4" })
@@ -94,7 +94,7 @@ const tourSteps: TourStepDetails[] = [
     type: "dialog",
     title: "ForgeKit UI Tour",
     description: "Explore 84 pure Ark UI v5 + Panda CSS v2 components with zero inline styles.",
-    actions: [{ label: "Next", action: "next" }],
+    actions: [{ label: "Next", action: "next" }]
   },
   {
     id: "step-finish",
@@ -103,9 +103,9 @@ const tourSteps: TourStepDetails[] = [
     description: "Every recipe compiles into atomic Panda layers verified by Oxlint and Chromium.",
     actions: [
       { label: "Back", action: "prev" },
-      { label: "Done", action: "dismiss" },
-    ],
-  },
+      { label: "Done", action: "dismiss" }
+    ]
+  }
 ]
 
 export function OverlaysShowcase() {
@@ -315,7 +315,7 @@ export function OverlaysShowcase() {
             catalogToaster.create({
               title: "Recipe verified",
               description: "Zero inline styles detected across 84 components.",
-              type: "success",
+              type: "success"
             })
           }
         >

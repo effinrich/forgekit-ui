@@ -5,7 +5,7 @@ import { Slider } from "./slider"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Slider",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -19,7 +19,7 @@ export const KeyboardAdjust: Story = {
           className={css({
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            justifyContent: "space-between"
           })}
         >
           <Slider.Label>Component Count</Slider.Label>
@@ -43,5 +43,5 @@ export const KeyboardAdjust: Story = {
     thumb.focus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(thumb).toHaveAttribute("aria-valuenow", "50")
-  },
+  }
 }

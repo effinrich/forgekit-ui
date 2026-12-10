@@ -22,12 +22,12 @@ const fileCollection = createTreeCollection<FileNode>({
         name: "src/shared/ui",
         children: [
           { id: "button", name: "button/button.tsx" },
-          { id: "dialog", name: "dialog/dialog.tsx" },
-        ],
+          { id: "dialog", name: "dialog/dialog.tsx" }
+        ]
       },
-      { id: "panda-config", name: "panda.config.ts" },
-    ],
-  },
+      { id: "panda-config", name: "panda.config.ts" }
+    ]
+  }
 })
 
 function FileTreeNode({ node, indexPath }: { node: FileNode; indexPath: number[] }) {
@@ -66,7 +66,7 @@ function FileTreeNode({ node, indexPath }: { node: FileNode; indexPath: number[]
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/TreeView",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -89,5 +89,5 @@ export const ExpandDirectoryBranch: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByText("src/shared/ui"))
     await expect(await canvas.findByText("button/button.tsx")).toBeVisible()
-  },
+  }
 }

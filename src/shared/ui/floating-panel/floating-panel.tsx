@@ -17,7 +17,7 @@ export const floatingPanelRecipe = sva({
     "stageTrigger",
     "closeTrigger",
     "body",
-    "resizeTrigger",
+    "resizeTrigger"
   ],
   base: {
     trigger: {
@@ -39,11 +39,11 @@ export const floatingPanelRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
+        outlineOffset: "2px"
+      }
     },
     positioner: {
-      zIndex: "45",
+      zIndex: "45"
     },
     content: {
       display: "flex",
@@ -57,7 +57,7 @@ export const floatingPanelRecipe = sva({
       borderRadius: "md",
       boxShadow: "elevated",
       overflow: "hidden",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     header: {
       display: "flex",
@@ -70,7 +70,7 @@ export const floatingPanelRecipe = sva({
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      userSelect: "none",
+      userSelect: "none"
     },
     dragTrigger: {
       display: "flex",
@@ -78,18 +78,18 @@ export const floatingPanelRecipe = sva({
       gap: "2",
       flex: "1",
       cursor: "grab",
-      _active: { cursor: "grabbing" },
+      _active: { cursor: "grabbing" }
     },
     title: {
       fontSize: "xs",
       fontWeight: "600",
       color: "fg.strong",
-      margin: "0",
+      margin: "0"
     },
     control: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1",
+      gap: "1"
     },
     stageTrigger: {
       display: "inline-flex",
@@ -102,7 +102,7 @@ export const floatingPanelRecipe = sva({
       bg: "transparent",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "bg.panel", color: "fg.strong" },
+      _hover: { bg: "bg.panel", color: "fg.strong" }
     },
     closeTrigger: {
       display: "inline-flex",
@@ -115,7 +115,7 @@ export const floatingPanelRecipe = sva({
       bg: "transparent",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "status.crimson.bg", color: "status.crimson.fg" },
+      _hover: { bg: "status.crimson.bg", color: "status.crimson.fg" }
     },
     body: {
       flex: "1",
@@ -123,7 +123,7 @@ export const floatingPanelRecipe = sva({
       fontSize: "xs",
       color: "fg.muted",
       lineHeight: "1.5",
-      overflowY: "auto",
+      overflowY: "auto"
     },
     resizeTrigger: {
       position: "absolute",
@@ -132,24 +132,24 @@ export const floatingPanelRecipe = sva({
         bottom: "0",
         w: "3",
         h: "3",
-        cursor: "nwse-resize",
+        cursor: "nwse-resize"
       },
       '&[data-axis="e"]': {
         right: "0",
         top: "2",
         bottom: "2",
         w: "1.5",
-        cursor: "ew-resize",
+        cursor: "ew-resize"
       },
       '&[data-axis="s"]': {
         bottom: "0",
         left: "2",
         right: "2",
         h: "1.5",
-        cursor: "ns-resize",
-      },
-    },
-  },
+        cursor: "ns-resize"
+      }
+    }
+  }
 })
 
 const iconXs = css({ w: "3.5", h: "3.5" })
@@ -198,7 +198,7 @@ function FloatingPanelBase({
   defaultOpen,
   onOpenChange,
   draggable = true,
-  resizable = true,
+  resizable = true
 }: FloatingPanelProps) {
   return (
     <Root
@@ -258,5 +258,5 @@ export const FloatingPanel = Object.assign(FloatingPanelBase, {
   CloseTrigger,
   Body,
   ResizeTrigger,
-  Context: ArkFloatingPanel.Context,
+  Context: ArkFloatingPanel.Context
 })

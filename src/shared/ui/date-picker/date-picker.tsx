@@ -21,7 +21,7 @@ export const datePickerRecipe = sva({
     "table",
     "tableHeader",
     "tableCell",
-    "tableCellTrigger",
+    "tableCellTrigger"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -38,7 +38,7 @@ export const datePickerRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      borderRadius: "md",
+      borderRadius: "md"
     },
     trigger: {
       display: "inline-flex",
@@ -53,7 +53,7 @@ export const datePickerRecipe = sva({
       bg: "bg.panel",
       color: "fg.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle" },
+      _hover: { bg: "bg.subtle" }
     },
     positioner: { zIndex: 50 },
     content: {
@@ -63,13 +63,13 @@ export const datePickerRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       p: "3",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     viewControl: {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      mb: "2",
+      mb: "2"
     },
     prevTrigger: { px: "2", py: "1", color: "fg.muted", cursor: "pointer" },
     nextTrigger: { px: "2", py: "1", color: "fg.muted", cursor: "pointer" },
@@ -87,9 +87,9 @@ export const datePickerRecipe = sva({
       cursor: "pointer",
       _hover: { bg: "bg.subtle" },
       "&[data-selected]": { bg: "accent.default", color: "accent.fg", fontWeight: "600" },
-      "&[data-today]": { borderWidth: "1px", borderStyle: "solid", borderColor: "accent.default" },
-    },
-  },
+      "&[data-today]": { borderWidth: "1px", borderStyle: "solid", borderColor: "accent.default" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -147,7 +147,7 @@ function DatePickerBase({
   disabled,
   readOnly,
   name,
-  className,
+  className
 }: DatePickerProps) {
   return (
     <Root
@@ -235,5 +235,5 @@ export const DatePicker = Object.assign(DatePickerBase, {
   TableHeader,
   TableBody: ArkDatePicker.TableBody,
   TableCell,
-  TableCellTrigger,
+  TableCellTrigger
 })

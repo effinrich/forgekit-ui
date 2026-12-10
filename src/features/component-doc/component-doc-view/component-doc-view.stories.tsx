@@ -7,8 +7,8 @@ const meta: Meta<typeof ComponentDocView> = {
   component: ComponentDocView,
   args: {
     componentId: "accordion",
-    onNavigate: fn(),
-  },
+    onNavigate: fn()
+  }
 }
 
 export default meta
@@ -26,7 +26,7 @@ export const PreviewUsagePropsAndAnatomy: Story = {
     await userEvent.click(canvas.getByRole("tab", { name: "Usage" }))
     const usagePanel = canvas.getByRole("tabpanel", { name: "Usage" })
     await expect(
-      within(usagePanel).getAllByText(/import \{ Accordion \} from 'forgekit-ui'/i).length,
+      within(usagePanel).getAllByText(/import \{ Accordion \} from 'forgekit-ui'/i).length
     ).toBeGreaterThan(0)
     await expect(within(usagePanel).getByText(/export function Example\(\)/)).toBeInTheDocument()
 
@@ -34,5 +34,5 @@ export const PreviewUsagePropsAndAnatomy: Story = {
     const nextButtons = within(pager).getAllByRole("button")
     await userEvent.click(nextButtons[nextButtons.length - 1])
     await expect(args.onNavigate).toHaveBeenCalled()
-  },
+  }
 }

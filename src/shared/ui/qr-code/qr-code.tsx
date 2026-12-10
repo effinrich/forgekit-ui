@@ -12,7 +12,7 @@ export const qrCodeRecipe = sva({
       display: "inline-flex",
       flexDirection: "column",
       alignItems: "center",
-      gap: "2.5",
+      gap: "2.5"
     },
     frame: {
       position: "relative",
@@ -22,10 +22,10 @@ export const qrCodeRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       borderRadius: "md",
-      p: "2.5",
+      p: "2.5"
     },
     pattern: {
-      fill: "fg.strong",
+      fill: "fg.strong"
     },
     overlay: {
       position: "absolute",
@@ -33,7 +33,7 @@ export const qrCodeRecipe = sva({
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     downloadTrigger: {
       display: "inline-flex",
@@ -50,19 +50,19 @@ export const qrCodeRecipe = sva({
       fontSize: "xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-    },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
+    }
   },
   variants: {
     size: {
       sm: { frame: { w: "24", h: "24" } },
       md: { frame: { w: "32", h: "32" } },
-      lg: { frame: { w: "44", h: "44" } },
-    },
+      lg: { frame: { w: "44", h: "44" } }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(qrCodeRecipe)
@@ -96,7 +96,7 @@ function QrCodeBase({
   encoding,
   overlay,
   downloadFileName,
-  downloadLabel = "Download PNG",
+  downloadLabel = "Download PNG"
 }: QrCodeProps) {
   return (
     <Root value={value} encoding={encoding} size={size}>
@@ -120,5 +120,5 @@ export const QrCode = Object.assign(QrCodeBase, {
   Pattern,
   Overlay,
   DownloadTrigger,
-  Context: ArkQrCode.Context,
+  Context: ArkQrCode.Context
 })

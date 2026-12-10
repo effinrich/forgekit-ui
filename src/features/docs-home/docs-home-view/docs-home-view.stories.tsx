@@ -6,8 +6,8 @@ const meta: Meta<typeof DocsHomeView> = {
   title: "Features/DocsHomeView",
   component: DocsHomeView,
   args: {
-    onNavigate: fn(),
-  },
+    onNavigate: fn()
+  }
 }
 
 export default meta
@@ -18,7 +18,7 @@ export const OverviewAndNavigation: Story = {
     const canvas = within(canvasElement)
 
     await expect(
-      canvas.getByRole("heading", { name: /ForgeKit UI — Accessible primitives/i }),
+      canvas.getByRole("heading", { name: /ForgeKit UI — Accessible primitives/i })
     ).toBeInTheDocument()
     await expect(canvas.getByText("Platform Pillars")).toBeInTheDocument()
     await expect(canvas.getByText("Primitives")).toBeInTheDocument()
@@ -29,5 +29,5 @@ export const OverviewAndNavigation: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: /AI & MCP Setup/i }))
     await expect(args.onNavigate).toHaveBeenCalledWith({ kind: "ai-mcp" })
-  },
+  }
 }

@@ -22,7 +22,7 @@ export const comboboxRecipe = sva({
     "empty",
     "item",
     "itemText",
-    "itemIndicator",
+    "itemIndicator"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -39,7 +39,7 @@ export const comboboxRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       borderRadius: "md",
-      _focusVisible: { outline: "none", borderColor: "accent.default" },
+      _focusVisible: { outline: "none", borderColor: "accent.default" }
     },
     trigger: {
       display: "inline-flex",
@@ -54,7 +54,7 @@ export const comboboxRecipe = sva({
       bg: "bg.panel",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { color: "fg.default", borderColor: "border.strong" },
+      _hover: { color: "fg.default", borderColor: "border.strong" }
     },
     clearTrigger: {
       display: "inline-flex",
@@ -70,7 +70,7 @@ export const comboboxRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       cursor: "pointer",
-      _hover: { color: "fg.strong" },
+      _hover: { color: "fg.strong" }
     },
     positioner: { zIndex: 50 },
     content: {
@@ -84,14 +84,14 @@ export const comboboxRecipe = sva({
       minW: "var(--reference-width)",
       maxH: "260px",
       overflowY: "auto",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     itemGroup: {
       py: "1",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      _last: { borderBottomWidth: "0" },
+      _last: { borderBottomWidth: "0" }
     },
     itemGroupLabel: {
       px: "2.5",
@@ -101,14 +101,14 @@ export const comboboxRecipe = sva({
       fontWeight: "600",
       color: "fg.muted",
       textTransform: "uppercase",
-      letterSpacing: "0.06em",
+      letterSpacing: "0.06em"
     },
     empty: {
       px: "3",
       py: "4",
       fontSize: "xs",
       color: "fg.muted",
-      textAlign: "center",
+      textAlign: "center"
     },
     item: {
       display: "flex",
@@ -120,7 +120,7 @@ export const comboboxRecipe = sva({
       fontSize: "xs",
       color: "fg.default",
       cursor: "pointer",
-      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
+      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" }
     },
     itemText: {
       fontWeight: "500",
@@ -128,11 +128,11 @@ export const comboboxRecipe = sva({
         bg: "accent.subtle",
         color: "accent.hover",
         borderRadius: "xs",
-        px: "0.5",
-      },
+        px: "0.5"
+      }
     },
-    itemIndicator: { color: "accent.default" },
-  },
+    itemIndicator: { color: "accent.default" }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -217,7 +217,7 @@ function ComboboxBase({
   disabled,
   invalid,
   name,
-  className,
+  className
 }: ComboboxProps) {
   const [query, setQuery] = useState("")
 
@@ -228,7 +228,7 @@ function ComboboxBase({
       items: filtered,
       itemToString: (item) => item.label,
       itemToValue: (item) => item.value,
-      isItemDisabled: (item) => Boolean(item.disabled),
+      isItemDisabled: (item) => Boolean(item.disabled)
     })
   }, [options, query])
 
@@ -294,5 +294,5 @@ export const Combobox = Object.assign(ComboboxBase, {
   Empty,
   Item,
   ItemText,
-  ItemIndicator,
+  ItemIndicator
 })

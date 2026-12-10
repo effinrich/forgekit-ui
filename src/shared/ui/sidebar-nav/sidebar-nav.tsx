@@ -11,12 +11,12 @@ export const sidebarNavRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "4",
-      width: "100%",
+      width: "100%"
     },
     group: {
       display: "flex",
       flexDirection: "column",
-      gap: "1",
+      gap: "1"
     },
     groupLabel: {
       px: "2.5",
@@ -27,7 +27,7 @@ export const sidebarNavRecipe = sva({
       letterSpacing: "0.08em",
       textTransform: "uppercase",
       color: "fg.subtle",
-      margin: "0",
+      margin: "0"
     },
     list: {
       display: "flex",
@@ -35,10 +35,10 @@ export const sidebarNavRecipe = sva({
       gap: "0.5",
       listStyle: "none",
       margin: "0",
-      padding: "0",
+      padding: "0"
     },
     item: {
-      display: "block",
+      display: "block"
     },
     link: {
       position: "relative",
@@ -70,22 +70,22 @@ export const sidebarNavRecipe = sva({
           bottom: "1.5",
           w: "0.5",
           borderRadius: "full",
-          bg: "accent.default",
-        },
+          bg: "accent.default"
+        }
       },
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "-2px",
-      },
+        outlineOffset: "-2px"
+      }
     },
     badge: {
       fontFamily: "mono",
       fontSize: "2xs",
       color: "fg.subtle",
-      fontVariantNumeric: "tabular-nums",
-    },
-  },
+      fontVariantNumeric: "tabular-nums"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(sidebarNavRecipe)
@@ -132,7 +132,7 @@ function SidebarNavBase({
   activeId,
   onSelect,
   "aria-label": ariaLabel = "Sidebar navigation",
-  className,
+  className
 }: SidebarNavProps) {
   return (
     <Root aria-label={ariaLabel} className={className}>
@@ -172,5 +172,5 @@ export const SidebarNav = Object.assign(SidebarNavBase, {
   List,
   Item,
   Link,
-  Badge,
+  Badge
 })

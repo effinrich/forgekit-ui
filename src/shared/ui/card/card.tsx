@@ -11,7 +11,7 @@ export const cardRecipe = sva({
       flexDirection: "column",
       borderRadius: "md",
       overflow: "hidden",
-      transition: "border-color 150ms ease, background-color 150ms ease, transform 150ms ease",
+      transition: "border-color 150ms ease, background-color 150ms ease, transform 150ms ease"
     },
     media: {
       width: "100%",
@@ -19,28 +19,28 @@ export const cardRecipe = sva({
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      bg: "bg.subtle",
+      bg: "bg.subtle"
     },
     header: {
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
-      borderBottomColor: "border.default",
+      borderBottomColor: "border.default"
     },
     title: {
       fontFamily: "heading",
       fontSize: "sm",
       fontWeight: "600",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
-      mt: "1",
+      mt: "1"
     },
     body: {
       fontSize: "sm",
       color: "fg.default",
-      flex: "1",
+      flex: "1"
     },
     footer: {
       borderTopWidth: "1px",
@@ -49,8 +49,8 @@ export const cardRecipe = sva({
       display: "flex",
       alignItems: "center",
       justifyContent: "flex-end",
-      gap: "2",
-    },
+      gap: "2"
+    }
   },
   variants: {
     variant: {
@@ -59,16 +59,16 @@ export const cardRecipe = sva({
           bg: "bg.panel",
           borderWidth: "1px",
           borderStyle: "solid",
-          borderColor: "border.default",
-        },
+          borderColor: "border.default"
+        }
       },
       subtle: {
         root: {
           bg: "bg.subtle",
           borderWidth: "1px",
           borderStyle: "solid",
-          borderColor: "transparent",
-        },
+          borderColor: "transparent"
+        }
       },
       elevated: {
         root: {
@@ -76,8 +76,8 @@ export const cardRecipe = sva({
           borderWidth: "1px",
           borderStyle: "solid",
           borderColor: "border.default",
-          boxShadow: "elevated",
-        },
+          boxShadow: "elevated"
+        }
       },
       interactive: {
         root: {
@@ -88,38 +88,38 @@ export const cardRecipe = sva({
           cursor: "pointer",
           _hover: {
             borderColor: "accent.default",
-            bg: "bg.subtle",
+            bg: "bg.subtle"
           },
           _focusWithin: {
             outline: "2px solid",
             outlineColor: "accent.default",
-            outlineOffset: "2px",
-          },
-        },
-      },
+            outlineOffset: "2px"
+          }
+        }
+      }
     },
     size: {
       sm: {
         header: { p: "3" },
         body: { p: "3" },
-        footer: { px: "3", py: "2.5" },
+        footer: { px: "3", py: "2.5" }
       },
       md: {
         header: { p: "4" },
         body: { p: "4" },
-        footer: { px: "4", py: "3" },
+        footer: { px: "4", py: "3" }
       },
       lg: {
         header: { p: "5" },
         body: { p: "5" },
-        footer: { px: "5", py: "3.5" },
-      },
-    },
+        footer: { px: "5", py: "3.5" }
+      }
+    }
   },
   defaultVariants: {
     variant: "outline",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(cardRecipe)
@@ -161,7 +161,7 @@ function CardBase({
   footer,
   variant = "outline",
   size = "md",
-  onClick,
+  onClick
 }: CardProps) {
   return (
     <Root variant={variant} size={size} onClick={onClick}>
@@ -185,5 +185,5 @@ export const Card = Object.assign(CardBase, {
   Title,
   Description,
   Body,
-  Footer,
+  Footer
 })

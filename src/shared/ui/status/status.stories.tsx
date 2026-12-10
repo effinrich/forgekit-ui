@@ -5,7 +5,7 @@ import { Status } from "./status"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Status",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -38,5 +38,5 @@ export const LiveSystemStatuses: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("CSSgen Operational")).toBeInTheDocument()
     await expect(canvas.getByText("Lint Violation")).toBeInTheDocument()
-  },
+  }
 }

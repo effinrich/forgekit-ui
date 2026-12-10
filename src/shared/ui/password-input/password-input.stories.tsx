@@ -6,7 +6,7 @@ import { PasswordInput } from "./password-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/PasswordInput",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -38,5 +38,5 @@ export const TogglePasswordVisibility: Story = {
     await waitFor(async () => {
       await expect(input).toHaveAttribute("type", "text")
     })
-  },
+  }
 }

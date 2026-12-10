@@ -21,9 +21,9 @@ export const downloadTriggerRecipe = cva({
     _focusVisible: {
       outline: "2px solid",
       outlineColor: "accent.default",
-      outlineOffset: "2px",
+      outlineOffset: "2px"
     },
-    _disabled: { opacity: "0.45", cursor: "not-allowed", pointerEvents: "none" },
+    _disabled: { opacity: "0.45", cursor: "not-allowed", pointerEvents: "none" }
   },
   variants: {
     variant: {
@@ -31,31 +31,31 @@ export const downloadTriggerRecipe = cva({
         bg: "accent.default",
         borderColor: "accent.default",
         color: "accent.fg",
-        _hover: { bg: "accent.hover", borderColor: "accent.hover" },
+        _hover: { bg: "accent.hover", borderColor: "accent.hover" }
       },
       outline: {
         bg: "bg.panel",
         borderColor: "border.default",
         color: "fg.default",
-        _hover: { bg: "bg.subtle", borderColor: "border.strong", color: "fg.strong" },
+        _hover: { bg: "bg.subtle", borderColor: "border.strong", color: "fg.strong" }
       },
       ghost: {
         bg: "transparent",
         borderColor: "transparent",
         color: "fg.muted",
-        _hover: { bg: "bg.subtle", color: "fg.strong" },
-      },
+        _hover: { bg: "bg.subtle", color: "fg.strong" }
+      }
     },
     size: {
       sm: { h: "8", px: "3", fontSize: "xs" },
       md: { h: "9", px: "3.5", fontSize: "sm" },
-      lg: { h: "10", px: "4", fontSize: "sm" },
-    },
+      lg: { h: "10", px: "4", fontSize: "sm" }
+    }
   },
   defaultVariants: {
     variant: "outline",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const StyledDownloadTrigger = styled(ArkDownloadTrigger, downloadTriggerRecipe)

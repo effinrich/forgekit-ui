@@ -11,12 +11,12 @@ export const fieldRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "1.5",
-      width: "100%",
+      width: "100%"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     input: {
       width: "100%",
@@ -30,7 +30,7 @@ export const fieldRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       _focusVisible: { outline: "none", borderColor: "accent.default" },
-      "&[data-invalid]": { borderColor: "danger.default" },
+      "&[data-invalid]": { borderColor: "danger.default" }
     },
     textarea: {
       width: "100%",
@@ -45,17 +45,17 @@ export const fieldRecipe = sva({
       borderRadius: "md",
       resize: "vertical",
       _focusVisible: { outline: "none", borderColor: "accent.default" },
-      "&[data-invalid]": { borderColor: "danger.default" },
+      "&[data-invalid]": { borderColor: "danger.default" }
     },
     helperText: {
       fontSize: "xs",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     errorText: {
       fontSize: "xs",
-      color: "danger.fg",
-    },
-  },
+      color: "danger.fg"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(fieldRecipe)
@@ -120,7 +120,7 @@ function FieldBase({
   name,
   id,
   children,
-  className,
+  className
 }: FieldProps) {
   const isInvalid = Boolean(invalid || errorText)
   return (
@@ -155,5 +155,5 @@ export const Field = Object.assign(FieldBase, {
   Input: FieldInput,
   Textarea: FieldTextarea,
   HelperText,
-  ErrorText,
+  ErrorText
 })

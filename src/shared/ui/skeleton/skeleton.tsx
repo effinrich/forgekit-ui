@@ -7,25 +7,25 @@ export const skeletonRecipe = cva({
     display: "block",
     bg: "bg.muted",
     borderRadius: "sm",
-    opacity: 0.7,
+    opacity: 0.7
   },
   variants: {
     height: {
       xs: { h: "3" },
       sm: { h: "4" },
       md: { h: "8" },
-      lg: { h: "20" },
+      lg: { h: "20" }
     },
     width: {
       full: { w: "100%" },
       half: { w: "50%" },
-      quarter: { w: "25%" },
-    },
+      quarter: { w: "25%" }
+    }
   },
   defaultVariants: {
     height: "sm",
-    width: "full",
-  },
+    width: "full"
+  }
 })
 
 const StyledSkeleton = styled("div", skeletonRecipe)

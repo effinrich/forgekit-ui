@@ -7,7 +7,7 @@ import { Combobox, Highlight, createListCollection } from "./combobox"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Combobox",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -18,13 +18,13 @@ const allItems = [
   { label: "AlertDialog", value: "alert-dialog" },
   { label: "CommandPalette", value: "command-palette" },
   { label: "DatePicker", value: "date-picker" },
-  { label: "SearchSelect", value: "search-select" },
+  { label: "SearchSelect", value: "search-select" }
 ]
 
 function AutocompleteDemo() {
   const [query, setQuery] = useState("")
   const filtered = allItems.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+    item.label.toLowerCase().includes(query.trim().toLowerCase())
   )
   const collection = createListCollection({ items: filtered })
 
@@ -76,5 +76,5 @@ export const AutocompleteWithHighlighting: Story = {
     await waitFor(async () => {
       await expect(input).toHaveValue("CommandPalette")
     })
-  },
+  }
 }

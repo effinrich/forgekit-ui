@@ -16,7 +16,7 @@ export const statRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      bg: "bg.panel",
+      bg: "bg.panel"
     },
     label: {
       fontFamily: "mono",
@@ -25,13 +25,13 @@ export const statRecipe = sva({
       letterSpacing: "0.06em",
       textTransform: "uppercase",
       color: "fg.subtle",
-      margin: "0",
+      margin: "0"
     },
     valueRow: {
       display: "flex",
       alignItems: "baseline",
       gap: "2",
-      flexWrap: "wrap",
+      flexWrap: "wrap"
     },
     valueText: {
       fontFamily: "mono",
@@ -40,17 +40,17 @@ export const statRecipe = sva({
       lineHeight: "1.1",
       color: "fg.strong",
       fontVariantNumeric: "tabular-nums",
-      margin: "0",
+      margin: "0"
     },
     unit: {
       fontFamily: "mono",
       fontSize: "xs",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     helpText: {
       fontSize: "xs",
       color: "fg.muted",
-      margin: "0",
+      margin: "0"
     },
     trend: {
       display: "inline-flex",
@@ -65,31 +65,31 @@ export const statRecipe = sva({
       fontVariantNumeric: "tabular-nums",
       '&[data-trend="up"]': {
         bg: "status.emerald.bg",
-        color: "status.emerald.fg",
+        color: "status.emerald.fg"
       },
       '&[data-trend="down"]': {
         bg: "status.crimson.bg",
-        color: "status.crimson.fg",
+        color: "status.crimson.fg"
       },
       '&[data-trend="neutral"]': {
         bg: "bg.subtle",
-        color: "fg.muted",
-      },
-    },
+        color: "fg.muted"
+      }
+    }
   },
   variants: {
     variant: {
       outline: {
-        root: { bg: "bg.panel", borderColor: "border.default" },
+        root: { bg: "bg.panel", borderColor: "border.default" }
       },
       subtle: {
-        root: { bg: "bg.subtle", borderColor: "border.subtle" },
-      },
-    },
+        root: { bg: "bg.subtle", borderColor: "border.subtle" }
+      }
+    }
   },
   defaultVariants: {
-    variant: "outline",
-  },
+    variant: "outline"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(statRecipe)
@@ -128,7 +128,7 @@ function StatBase({
   trend,
   trendDirection = "neutral",
   helpText,
-  variant = "outline",
+  variant = "outline"
 }: StatProps) {
   return (
     <Root variant={variant}>
@@ -150,5 +150,5 @@ export const Stat = Object.assign(StatBase, {
   ValueText,
   Unit,
   HelpText,
-  Trend,
+  Trend
 })

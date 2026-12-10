@@ -7,7 +7,7 @@ import { Tour, useTour, type TourStepDetails } from "./tour"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Tour",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -19,7 +19,7 @@ const STEPS: TourStepDetails[] = [
     type: "dialog",
     title: "Welcome to ForgeKit UI",
     description: "84 pure Ark UI v5 + Panda CSS v2 components with zero inline styles.",
-    actions: [{ label: "Next", action: "next" }],
+    actions: [{ label: "Next", action: "next" }]
   },
   {
     id: "finish",
@@ -28,9 +28,9 @@ const STEPS: TourStepDetails[] = [
     description: "Import forgekitPreset into any Panda CSS v2 project.",
     actions: [
       { label: "Back", action: "prev" },
-      { label: "Done", action: "dismiss" },
-    ],
-  },
+      { label: "Done", action: "dismiss" }
+    ]
+  }
 ]
 
 function GuidedTourDemo() {
@@ -86,5 +86,5 @@ export const GuidedWalkthroughTour: Story = {
     await waitFor(async () => {
       await expect(canvas.queryByText("Ready to Ship")).not.toBeVisible()
     })
-  },
+  }
 }

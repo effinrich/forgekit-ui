@@ -2,7 +2,7 @@ import {
   Tour as ArkTour,
   useTour,
   type TourStepDetails,
-  type UseTourReturn,
+  type UseTourReturn
 } from "@ark-ui/react/tour"
 import { X } from "lucide-react"
 import { css, sva } from "styled-system/css"
@@ -22,7 +22,7 @@ export const tourRecipe = sva({
     "progressText",
     "control",
     "actionTrigger",
-    "closeTrigger",
+    "closeTrigger"
   ],
   base: {
     backdrop: {
@@ -30,17 +30,17 @@ export const tourRecipe = sva({
       inset: "0",
       zIndex: "50",
       bg: "bg.backdrop",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     spotlight: {
       borderRadius: "md",
       borderWidth: "2px",
       borderStyle: "solid",
       borderColor: "accent.default",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     positioner: {
-      zIndex: "60",
+      zIndex: "60"
     },
     content: {
       position: "relative",
@@ -58,18 +58,18 @@ export const tourRecipe = sva({
       color: "fg.default",
       boxShadow: "elevated",
       '&[data-state="open"]': {
-        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     arrow: {
       "--arrow-size": "10px",
-      "--arrow-background": "var(--colors-bg-panel)",
+      "--arrow-background": "var(--colors-bg-panel)"
     },
     arrowTip: {
       borderTopWidth: "1px",
       borderLeftWidth: "1px",
-      borderColor: "border.strong",
+      borderColor: "border.strong"
     },
     title: {
       fontFamily: "heading",
@@ -77,19 +77,19 @@ export const tourRecipe = sva({
       fontWeight: "600",
       color: "fg.strong",
       pr: "6",
-      margin: "0",
+      margin: "0"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
       lineHeight: "1.5",
-      margin: "0",
+      margin: "0"
     },
     progressText: {
       fontFamily: "mono",
       fontSize: "2xs",
       color: "fg.subtle",
-      fontVariantNumeric: "tabular-nums",
+      fontVariantNumeric: "tabular-nums"
     },
     control: {
       display: "flex",
@@ -100,7 +100,7 @@ export const tourRecipe = sva({
       mt: "1",
       borderTopWidth: "1px",
       borderTopStyle: "solid",
-      borderTopColor: "border.subtle",
+      borderTopColor: "border.subtle"
     },
     actionTrigger: {
       display: "inline-flex",
@@ -117,7 +117,7 @@ export const tourRecipe = sva({
       fontSize: "xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "accent.default", borderColor: "accent.default", color: "accent.fg" },
+      _hover: { bg: "accent.default", borderColor: "accent.default", color: "accent.fg" }
     },
     closeTrigger: {
       position: "absolute",
@@ -133,9 +133,9 @@ export const tourRecipe = sva({
       bg: "transparent",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -216,5 +216,5 @@ export const Tour = Object.assign(TourBase, {
   Actions: ArkTour.Actions,
   ActionTrigger,
   CloseTrigger,
-  Context: ArkTour.Context,
+  Context: ArkTour.Context
 })

@@ -6,7 +6,7 @@ import { SignaturePad } from "./signature-pad"
 
 const meta: Meta = {
   title: "DesignSystem/Form/SignaturePad",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -32,5 +32,5 @@ export const VectorApprovalSignature: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("Design Sign-Off")).toBeInTheDocument()
     await expect(canvas.getByRole("application", { name: "signature pad" })).toBeInTheDocument()
-  },
+  }
 }

@@ -6,7 +6,7 @@ import { FloatingPanel } from "./floating-panel"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/FloatingPanel",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -55,5 +55,5 @@ export const DraggableInspectorPanel: Story = {
     await waitFor(async () => {
       await expect(canvas.queryByText(/Inspect live CSS custom properties/i)).not.toBeVisible()
     })
-  },
+  }
 }

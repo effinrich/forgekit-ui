@@ -17,7 +17,7 @@ const SAMPLE_SUGGESTIONS: SuggestionItem[] = [
     votes: 18,
     comments: 4,
     labels: ["enhancement", "component-request"],
-    category: "component",
+    category: "component"
   },
   {
     id: 102,
@@ -32,13 +32,13 @@ const SAMPLE_SUGGESTIONS: SuggestionItem[] = [
     votes: 9,
     comments: 7,
     labels: ["enhancement", "block-request"],
-    category: "block",
-  },
+    category: "block"
+  }
 ]
 
 const meta: Meta<typeof CommunityView> = {
   title: "Features/CommunityView",
-  component: CommunityView,
+  component: CommunityView
 }
 
 export default meta
@@ -47,13 +47,13 @@ type Story = StoryObj<typeof CommunityView>
 export const SuggestionBoardAndDiscord: Story = {
   args: {
     initialSuggestions: SAMPLE_SUGGESTIONS,
-    discordInviteUrlOverride: "https://discord.gg/forgekit-preview",
+    discordInviteUrlOverride: "https://discord.gg/forgekit-preview"
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
     await expect(
-      canvas.getByRole("heading", { name: /Public Suggestion Board & Community/i }),
+      canvas.getByRole("heading", { name: /Public Suggestion Board & Community/i })
     ).toBeInTheDocument()
 
     await expect(canvas.getByText(/Virtualized DataGrid/i)).toBeInTheDocument()
@@ -76,17 +76,17 @@ export const SuggestionBoardAndDiscord: Story = {
     // Verify Discord CTA renders when invite URL is configured
     const discordLink = canvas.getByRole("link", { name: /Join Discord Server/i })
     await expect(discordLink).toHaveAttribute("href", "https://discord.gg/forgekit-preview")
-  },
+  }
 }
 
 export const EmptyBoardAndDiscordPending: Story = {
   args: {
     initialSuggestions: [],
-    discordInviteUrlOverride: null,
+    discordInviteUrlOverride: null
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(/No open suggestions yet/i)).toBeInTheDocument()
     await expect(canvas.getByText(/Opening Soon/i)).toBeInTheDocument()
-  },
+  }
 }

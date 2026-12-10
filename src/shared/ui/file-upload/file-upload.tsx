@@ -16,7 +16,7 @@ export const fileUploadRecipe = sva({
     "itemName",
     "itemSizeText",
     "itemDeleteTrigger",
-    "clearTrigger",
+    "clearTrigger"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "2.5", width: "100%" },
@@ -38,7 +38,7 @@ export const fileUploadRecipe = sva({
       textAlign: "center",
       cursor: "pointer",
       transition: "border-color 140ms ease, background-color 140ms ease",
-      "&[data-dragging]": { borderColor: "accent.default", bg: "accent.subtle" },
+      "&[data-dragging]": { borderColor: "accent.default", bg: "accent.subtle" }
     },
     trigger: {
       display: "inline-flex",
@@ -55,12 +55,12 @@ export const fileUploadRecipe = sva({
       fontSize: "xs",
       fontWeight: "600",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     itemGroup: {
       display: "flex",
       flexDirection: "column",
-      gap: "1.5",
+      gap: "1.5"
     },
     item: {
       display: "flex",
@@ -73,7 +73,7 @@ export const fileUploadRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      bg: "bg.panel",
+      bg: "bg.panel"
     },
     itemName: {
       fontSize: "xs",
@@ -81,13 +81,13 @@ export const fileUploadRecipe = sva({
       color: "fg.strong",
       overflow: "hidden",
       textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
+      whiteSpace: "nowrap"
     },
     itemSizeText: {
       fontFamily: "mono",
       fontSize: "2xs",
       color: "fg.muted",
-      fontVariantNumeric: "tabular-nums",
+      fontVariantNumeric: "tabular-nums"
     },
     itemDeleteTrigger: {
       display: "inline-flex",
@@ -99,7 +99,7 @@ export const fileUploadRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "danger.fg" },
+      _hover: { bg: "bg.subtle", color: "danger.fg" }
     },
     clearTrigger: {
       alignSelf: "flex-start",
@@ -108,9 +108,9 @@ export const fileUploadRecipe = sva({
       bg: "transparent",
       border: "none",
       cursor: "pointer",
-      _hover: { color: "fg.strong" },
-    },
-  },
+      _hover: { color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -165,7 +165,7 @@ function FileUploadBase({
   onFilesChange,
   disabled,
   name,
-  className,
+  className
 }: FileUploadProps) {
   return (
     <Root
@@ -222,5 +222,5 @@ export const FileUpload = Object.assign(FileUploadBase, {
   ItemDeleteTrigger,
   ClearTrigger,
   Context: ArkFileUpload.Context,
-  HiddenInput: ArkFileUpload.HiddenInput,
+  HiddenInput: ArkFileUpload.HiddenInput
 })

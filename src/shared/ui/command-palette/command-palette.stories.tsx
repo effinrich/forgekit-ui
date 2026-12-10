@@ -6,7 +6,7 @@ import { CommandPalette, type CommandPaletteAction } from "./command-palette"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/CommandPalette",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -15,7 +15,7 @@ type Story = StoryObj
 const actions: CommandPaletteAction[] = [
   { id: "theme", label: "Toggle Light / Obsidian Theme", group: "Theme", shortcut: "T" },
   { id: "tokens", label: "Open Design Tokens", group: "Studio", shortcut: "G T" },
-  { id: "cssgen", label: "Run Panda CSS Extraction", group: "CLI", shortcut: "⌘B" },
+  { id: "cssgen", label: "Run Panda CSS Extraction", group: "CLI", shortcut: "⌘B" }
 ]
 
 function CommandPaletteDemo() {
@@ -42,5 +42,5 @@ export const SearchAndExecuteCommand: Story = {
     await waitFor(async () => {
       await expect(canvas.getByText("Ran: Run Panda CSS Extraction")).toBeInTheDocument()
     })
-  },
+  }
 }

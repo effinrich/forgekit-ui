@@ -4,7 +4,7 @@ import { Splitter } from "./splitter"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Splitter",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -23,5 +23,5 @@ export const HorizontalSplit: Story = {
     await expect(canvas.getByText("Semantic Token Config")).toBeVisible()
     await expect(canvas.getByText("Extracted Recipe Output")).toBeVisible()
     await expect(canvas.getByRole("separator", { name: "Resize panels" })).toBeVisible()
-  },
+  }
 }

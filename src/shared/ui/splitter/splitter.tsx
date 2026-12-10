@@ -16,13 +16,13 @@ export const splitterRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       overflow: "hidden",
-      bg: "bg.panel",
+      bg: "bg.panel"
     },
     panel: {
       p: "4",
       fontSize: "xs",
       color: "fg.default",
-      overflow: "auto",
+      overflow: "auto"
     },
     resizeTrigger: {
       w: "1.5",
@@ -30,9 +30,9 @@ export const splitterRecipe = sva({
       cursor: "col-resize",
       transition: "background-color 150ms ease",
       _hover: { bg: "accent.default" },
-      "&[data-dragging]": { bg: "accent.hover" },
-    },
-  },
+      "&[data-dragging]": { bg: "accent.hover" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(splitterRecipe)
@@ -72,7 +72,7 @@ function SplitterBase({
   size,
   defaultSize,
   onSizeChange,
-  orientation = "horizontal",
+  orientation = "horizontal"
 }: SplitterProps) {
   const panelConfig = panels.map(({ id, minSize, maxSize }) => ({ id, minSize, maxSize }))
 
@@ -102,5 +102,5 @@ function SplitterBase({
 export const Splitter = Object.assign(SplitterBase, {
   Root,
   Panel,
-  ResizeTrigger,
+  ResizeTrigger
 })

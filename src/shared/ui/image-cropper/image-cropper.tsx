@@ -10,7 +10,7 @@ export const imageCropperRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "2",
-      width: "100%",
+      width: "100%"
     },
     viewport: {
       position: "relative",
@@ -23,14 +23,14 @@ export const imageCropperRecipe = sva({
       bg: "bg.canvas",
       overflow: "hidden",
       userSelect: "none",
-      touchAction: "none",
+      touchAction: "none"
     },
     image: {
       width: "100%",
       height: "100%",
       objectFit: "cover",
       pointerEvents: "none",
-      userSelect: "none",
+      userSelect: "none"
     },
     selection: {
       position: "absolute",
@@ -41,14 +41,14 @@ export const imageCropperRecipe = sva({
       cursor: "move",
       outline: "none",
       _focusVisible: {
-        borderColor: "accent.hover",
-      },
+        borderColor: "accent.hover"
+      }
     },
     grid: {
       position: "absolute",
       inset: "0",
       borderColor: "rgba(255, 255, 255, 0.35)",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     handle: {
       w: "3",
@@ -57,9 +57,9 @@ export const imageCropperRecipe = sva({
       bg: "accent.default",
       borderWidth: "1.5px",
       borderStyle: "solid",
-      borderColor: "#FFFFFF",
-    },
-  },
+      borderColor: "#FFFFFF"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(imageCropperRecipe)
@@ -100,7 +100,7 @@ function ImageCropperBase({
   defaultZoom = 1,
   onZoomChange,
   cropShape = "rectangle",
-  showGrid = true,
+  showGrid = true
 }: ImageCropperProps) {
   return (
     <Root
@@ -136,5 +136,5 @@ export const ImageCropper = Object.assign(ImageCropperBase, {
   Grid,
   Handle,
   Context: ArkImageCropper.Context,
-  handles: ArkImageCropper.handles,
+  handles: ArkImageCropper.handles
 })

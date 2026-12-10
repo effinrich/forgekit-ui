@@ -17,13 +17,13 @@ const sidebarContainer = css({
   display: "flex",
   flexDirection: "column",
   gap: "4",
-  p: "3.5",
+  p: "3.5"
 })
 
 const filterWrap = css({
   position: "relative",
   display: "flex",
-  alignItems: "center",
+  alignItems: "center"
 })
 
 const filterIcon = css({
@@ -32,12 +32,12 @@ const filterIcon = css({
   h: "3.5",
   w: "3.5",
   color: "fg.subtle",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 
 const filterInput = css({
   pl: "8",
-  pr: "7",
+  pr: "7"
 })
 
 const clearButton = css({
@@ -51,7 +51,7 @@ const clearButton = css({
   borderRadius: "sm",
   color: "fg.muted",
   cursor: "pointer",
-  _hover: { color: "fg.strong", bg: "bg.subtle" },
+  _hover: { color: "fg.strong", bg: "bg.subtle" }
 })
 
 const clearIcon = css({ h: "3", w: "3" })
@@ -60,7 +60,7 @@ const emptyNote = css({
   px: "2.5",
   py: "3",
   fontSize: "xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
@@ -74,7 +74,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
           item.category === category.id &&
           (!normalizedFilter ||
             item.name.toLowerCase().includes(normalizedFilter) ||
-            item.id.toLowerCase().includes(normalizedFilter)),
+            item.id.toLowerCase().includes(normalizedFilter))
       )
       return { category, items }
     }).filter((group) => group.items.length > 0)
@@ -83,7 +83,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
   const filteredGuides = useMemo(() => {
     if (!normalizedFilter) return SIDEBAR_GUIDE_ITEMS
     return SIDEBAR_GUIDE_ITEMS.filter((guide) =>
-      guide.label.toLowerCase().includes(normalizedFilter),
+      guide.label.toLowerCase().includes(normalizedFilter)
     )
   }, [normalizedFilter])
 
@@ -93,7 +93,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
       (block) =>
         block.name.toLowerCase().includes(normalizedFilter) ||
         block.id.toLowerCase().includes(normalizedFilter) ||
-        block.category.toLowerCase().includes(normalizedFilter),
+        block.category.toLowerCase().includes(normalizedFilter)
     )
   }, [normalizedFilter])
 

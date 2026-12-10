@@ -7,7 +7,7 @@ import {
   Play,
   RotateCcw,
   Sparkles,
-  TrendingUp,
+  TrendingUp
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -26,13 +26,13 @@ import {
   Stat,
   Table,
   Timeline,
-  Timer,
+  Timer
 } from "../../../../shared/ui"
 
 const gridStyles = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", lg: "repeat(2, minmax(0, 1fr))" },
-  gap: "4",
+  gap: "4"
 })
 
 const tileStyles = css({
@@ -41,33 +41,33 @@ const tileStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  mb: "3",
+  mb: "3"
 })
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const cardVariantGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
-  gap: "3",
+  gap: "3"
 })
 
 const stackLgStyles = css({ display: "flex", flexDirection: "column", gap: "4" })
@@ -76,7 +76,7 @@ const avatarRowStyles = css({ display: "flex", alignItems: "center", gap: "3" })
 const betweenStyles = css({
   display: "flex",
   alignItems: "center",
-  justifyContent: "space-between",
+  justifyContent: "space-between"
 })
 const codeLabelStyles = css({ fontFamily: "mono", fontSize: "2xs", color: "accent.hover" })
 const copyMutedStyles = css({ mt: "1", fontSize: "xs", color: "fg.muted" })
@@ -88,7 +88,7 @@ const scrollItemStyles = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  _last: { borderBottomWidth: "0" },
+  _last: { borderBottomWidth: "0" }
 })
 
 const scrollTokens = [
@@ -102,29 +102,29 @@ const scrollTokens = [
   "border.default",
   "border.strong",
   "accent.default",
-  "shadows.elevated",
+  "shadows.elevated"
 ]
 
 const carouselSlides = [
   {
     title: "Zero-Runtime Extraction",
-    detail: "Panda CSS v2 compiles recipes into atomic layers at build time.",
+    detail: "Panda CSS v2 compiles recipes into atomic layers at build time."
   },
   {
     title: "Ark UI v5 Machines",
-    detail: "Accessible keyboard navigation and focus trapping powered by Zag.js.",
+    detail: "Accessible keyboard navigation and focus trapping powered by Zag.js."
   },
   {
     title: "Dual-Theme Semantics",
-    detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS vars.",
-  },
+    detail: "Obsidian dark and Alabaster high-contrast light resolve via CSS vars."
+  }
 ]
 
 const sampleTokenJson = {
   preset: "obsidianPreset",
   components: 84,
   inlineStyles: 0,
-  themes: { obsidian: "#090C10", light: "#F8FAFC" },
+  themes: { obsidian: "#090C10", light: "#F8FAFC" }
 }
 
 const marqueeTokens = [
@@ -134,7 +134,7 @@ const marqueeTokens = [
   "accent.default",
   "status.emerald.fg",
   "border.subtle",
-  "shadows.elevated",
+  "shadows.elevated"
 ]
 
 const iconXsStyles = css({ h: "3", w: "3" })

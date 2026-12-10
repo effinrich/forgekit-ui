@@ -23,7 +23,7 @@ export const actionBarRecipe = sva({
       borderColor: "border.strong",
       bg: "bg.panel",
       boxShadow: "elevated",
-      color: "fg.default",
+      color: "fg.default"
     },
     selectionBadge: {
       display: "inline-flex",
@@ -37,19 +37,19 @@ export const actionBarRecipe = sva({
       fontFamily: "mono",
       fontSize: "xs",
       fontWeight: "600",
-      fontVariantNumeric: "tabular-nums",
+      fontVariantNumeric: "tabular-nums"
     },
     separator: {
       w: "1px",
       h: "5",
       bg: "border.default",
-      flexShrink: 0,
+      flexShrink: 0
     },
     actions: {
       display: "inline-flex",
       alignItems: "center",
       flexWrap: "wrap",
-      gap: "1.5",
+      gap: "1.5"
     },
     closeTrigger: {
       display: "inline-flex",
@@ -62,9 +62,9 @@ export const actionBarRecipe = sva({
       bg: "transparent",
       color: "fg.muted",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "fg.strong" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "fg.strong" }
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -97,7 +97,7 @@ function ActionBarBase({
   children,
   open = true,
   onClose,
-  className,
+  className
 }: ActionBarProps) {
   if (!open) return null
   return (
@@ -119,5 +119,5 @@ export const ActionBar = Object.assign(ActionBarBase, {
   SelectionBadge,
   Separator,
   Actions,
-  CloseTrigger,
+  CloseTrigger
 })

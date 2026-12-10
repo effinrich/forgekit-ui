@@ -13,7 +13,7 @@ import { PrimitivesShowcase } from "./partials/primitives-showcase"
 const rootStyles = css({
   display: "flex",
   flexDirection: "column",
-  gap: "6",
+  gap: "6"
 })
 
 const heroHeaderStyles = css({
@@ -25,7 +25,7 @@ const heroHeaderStyles = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  pb: "5",
+  pb: "5"
 })
 
 const metaRowStyles = css({
@@ -36,7 +36,7 @@ const metaRowStyles = css({
   fontFamily: "mono",
   fontSize: "xs",
   color: "fg.muted",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const toolbarStyles = css({
@@ -48,13 +48,13 @@ const toolbarStyles = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  pb: "3",
+  pb: "3"
 })
 
 const tabListStyles = css({
   display: "flex",
   flexWrap: "wrap",
-  gap: "2",
+  gap: "2"
 })
 
 const tabButtonBase = css({
@@ -75,14 +75,14 @@ const tabButtonBase = css({
   _focusVisible: {
     outline: "2px solid",
     outlineColor: "accent.default",
-    outlineOffset: "2px",
-  },
+    outlineOffset: "2px"
+  }
 })
 
 const tabButtonActive = css({
   borderColor: "accent.default",
   bg: "bg.subtle",
-  color: "accent.hover",
+  color: "accent.hover"
 })
 
 const tabButtonIdle = css({
@@ -91,15 +91,15 @@ const tabButtonIdle = css({
   color: "fg.muted",
   _hover: {
     borderColor: "border.strong",
-    color: "fg.default",
-  },
+    color: "fg.default"
+  }
 })
 
 const searchBoxStyles = css({
   position: "relative",
   display: "flex",
   alignItems: "center",
-  w: { base: "full", lg: "xs" },
+  w: { base: "full", lg: "xs" }
 })
 
 const searchIconStyles = css({
@@ -108,12 +108,12 @@ const searchIconStyles = css({
   h: "3.5",
   w: "3.5",
   color: "fg.muted",
-  pointerEvents: "none",
+  pointerEvents: "none"
 })
 
 const searchInputStyles = css({
   pl: "8",
-  pr: "8",
+  pr: "8"
 })
 
 const clearButtonStyles = css({
@@ -127,7 +127,7 @@ const clearButtonStyles = css({
   borderRadius: "sm",
   color: "fg.muted",
   cursor: "pointer",
-  _hover: { color: "fg.strong", bg: "bg.subtle" },
+  _hover: { color: "fg.strong", bg: "bg.subtle" }
 })
 
 const searchGridStyles = css({
@@ -135,9 +135,9 @@ const searchGridStyles = css({
   gridTemplateColumns: {
     base: "1fr",
     md: "repeat(2, minmax(0, 1fr))",
-    lg: "repeat(3, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))"
   },
-  gap: "4",
+  gap: "4"
 })
 
 const resultCardStyles = css({
@@ -149,7 +149,7 @@ const resultCardStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const emptyStateStyles = css({
@@ -165,14 +165,14 @@ const emptyStateStyles = css({
   bg: "bg.panel",
   py: "12",
   px: "6",
-  textAlign: "center",
+  textAlign: "center"
 })
 
 const countTextStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   fontVariantNumeric: "tabular-nums",
-  opacity: "0.8",
+  opacity: "0.8"
 })
 
 const codePreviewStyles = css({
@@ -188,14 +188,14 @@ const codePreviewStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.default",
-  lineHeight: "1.5",
+  lineHeight: "1.5"
 })
 
 const betweenStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 
 interface CatalogViewProps {
@@ -205,7 +205,7 @@ interface CatalogViewProps {
 
 export function CatalogView({
   initialCategory = "primitives",
-  onSelectComponent,
+  onSelectComponent
 }: CatalogViewProps) {
   const [activeCategory, setActiveCategory] = useState<ComponentCategory>(initialCategory)
   const [searchQuery, setSearchQuery] = useState("")
@@ -222,7 +222,7 @@ export function CatalogView({
         item.name.toLowerCase().includes(trimmedQuery) ||
         item.engine.toLowerCase().includes(trimmedQuery) ||
         item.recipeType.toLowerCase().includes(trimmedQuery) ||
-        item.summary.toLowerCase().includes(trimmedQuery),
+        item.summary.toLowerCase().includes(trimmedQuery)
     )
   }, [trimmedQuery])
 

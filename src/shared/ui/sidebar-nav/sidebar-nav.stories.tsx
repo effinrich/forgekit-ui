@@ -5,7 +5,7 @@ import { SidebarNav } from "./sidebar-nav"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/SidebarNav",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -49,11 +49,11 @@ export const GroupedSectionNavigation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
-      canvas.getByRole("navigation", { name: "Documentation sections" }),
+      canvas.getByRole("navigation", { name: "Documentation sections" })
     ).toBeInTheDocument()
     await expect(canvas.getByRole("link", { name: /Design Tokens/i })).toHaveAttribute(
       "aria-current",
-      "page",
+      "page"
     )
-  },
+  }
 }

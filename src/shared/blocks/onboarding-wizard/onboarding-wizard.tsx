@@ -44,7 +44,7 @@ export interface OnboardingWizardProps {
 const DEFAULT_REGIONS: readonly OnboardingRegionOption[] = [
   { label: "US East (Virginia)", value: "us-east-1" },
   { label: "EU Central (Frankfurt)", value: "eu-central-1" },
-  { label: "AP Northeast (Tokyo)", value: "ap-northeast-1" },
+  { label: "AP Northeast (Tokyo)", value: "ap-northeast-1" }
 ]
 
 const DEFAULT_INVITES: readonly string[] = ["maya@forgekit.dev", "alex@forgekit.dev"]
@@ -52,7 +52,7 @@ const DEFAULT_INVITES: readonly string[] = ["maya@forgekit.dev", "alex@forgekit.
 const WIZARD_STEPS = [
   { title: "Workspace", description: "Identity & region" },
   { title: "Team Invites", description: "Collaborators" },
-  { title: "Review", description: "Confirm & launch" },
+  { title: "Review", description: "Confirm & launch" }
 ]
 
 const wrap = css({ w: "full", maxW: "2xl", mx: "auto" })
@@ -65,7 +65,7 @@ const summaryRow = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.subtle",
-  fontSize: "xs",
+  fontSize: "xs"
 })
 const summaryKey = css({ color: "fg.muted" })
 const summaryVal = css({ fontFamily: "mono", fontWeight: "600", color: "fg.strong" })
@@ -73,7 +73,7 @@ const footerNav = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  pt: "2",
+  pt: "2"
 })
 const completeRow = css({ display: "flex", alignItems: "center", gap: "2", fontWeight: "600" })
 const iconXs = css({ h: "3", w: "3" })
@@ -89,7 +89,7 @@ export function OnboardingWizard({
   defaultInvites = DEFAULT_INVITES,
   initialStep = 0,
   onStepChange,
-  onComplete,
+  onComplete
 }: OnboardingWizardProps = {}) {
   const [workspaceName, setWorkspaceName] = useState(defaultWorkspaceName)
   const [region, setRegion] = useState<string[]>([defaultRegion])
@@ -118,7 +118,7 @@ export function OnboardingWizard({
                     onComplete({
                       workspaceName,
                       region: region[0] ?? defaultRegion,
-                      invites,
+                      invites
                     })
                 : undefined
             }

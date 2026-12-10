@@ -5,7 +5,7 @@ import { ScrollArea } from "./scroll-area"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/ScrollArea",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -22,7 +22,7 @@ const tokens = [
   "border.default",
   "border.strong",
   "accent.default",
-  "accent.hover",
+  "accent.hover"
 ]
 
 export const ScrollableTokenList: Story = {
@@ -42,7 +42,7 @@ export const ScrollableTokenList: Story = {
                     py: "1",
                     borderBottomWidth: "1px",
                     borderBottomStyle: "solid",
-                    borderBottomColor: "border.default",
+                    borderBottomColor: "border.default"
                   })}
                 >
                   {token}
@@ -62,5 +62,5 @@ export const ScrollableTokenList: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("bg.canvas")).toBeInTheDocument()
     await expect(canvas.getByText("accent.hover")).toBeInTheDocument()
-  },
+  }
 }

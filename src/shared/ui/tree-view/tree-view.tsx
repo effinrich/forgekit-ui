@@ -17,7 +17,7 @@ export const treeViewRecipe = sva({
     "branchText",
     "branchContent",
     "item",
-    "itemText",
+    "itemText"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "2", width: "100%" },
@@ -30,7 +30,7 @@ export const treeViewRecipe = sva({
       borderRadius: "md",
       p: "2",
       fontFamily: "mono",
-      fontSize: "xs",
+      fontSize: "xs"
     },
     branch: { display: "flex", flexDirection: "column" },
     branchControl: {
@@ -42,13 +42,13 @@ export const treeViewRecipe = sva({
       borderRadius: "sm",
       color: "fg.strong",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle" },
+      _hover: { bg: "bg.subtle" }
     },
     branchIndicator: {
       color: "fg.muted",
       display: "inline-flex",
       transition: "transform 150ms ease",
-      '&[data-state="open"]': { transform: "rotate(90deg)", color: "accent.hover" },
+      '&[data-state="open"]': { transform: "rotate(90deg)", color: "accent.hover" }
     },
     branchText: { display: "inline-flex", alignItems: "center", gap: "1.5", fontWeight: "600" },
     branchContent: {
@@ -56,7 +56,7 @@ export const treeViewRecipe = sva({
       borderLeftWidth: "1px",
       borderLeftStyle: "solid",
       borderLeftColor: "border.default",
-      ml: "2.5",
+      ml: "2.5"
     },
     item: {
       display: "flex",
@@ -68,10 +68,10 @@ export const treeViewRecipe = sva({
       color: "fg.default",
       cursor: "pointer",
       _hover: { bg: "bg.subtle" },
-      "&[data-selected]": { bg: "accent.subtle", color: "accent.hover" },
+      "&[data-selected]": { bg: "accent.subtle", color: "accent.hover" }
     },
-    itemText: { display: "inline-flex", alignItems: "center", gap: "1.5", fontWeight: "400" },
-  },
+    itemText: { display: "inline-flex", alignItems: "center", gap: "1.5", fontWeight: "400" }
+  }
 })
 
 const iconXs = css({ w: "3.5", h: "3.5", flexShrink: 0 })
@@ -173,16 +173,16 @@ function TreeViewBase({
   defaultSelectedValue,
   onExpandedChange,
   onSelectionChange,
-  className,
+  className
 }: TreeViewProps) {
   const collection = useMemo(
     () =>
       createTreeCollection<TreeViewNode>({
         nodeToValue: (node) => node.id,
         nodeToString: (node) => node.name,
-        rootNode: { id: "ROOT", name: "", children: nodes },
+        rootNode: { id: "ROOT", name: "", children: nodes }
       }),
-    [nodes],
+    [nodes]
   )
 
   return (
@@ -219,5 +219,5 @@ export const TreeView = Object.assign(TreeViewBase, {
   BranchText,
   BranchContent,
   Item,
-  ItemText,
+  ItemText
 })

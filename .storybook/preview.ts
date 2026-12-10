@@ -26,14 +26,14 @@ const preview: Preview = {
         icon: "mirror",
         items: [
           { value: "obsidian", title: "Obsidian Dark" },
-          { value: "light", title: "Alabaster Light" },
+          { value: "light", title: "Alabaster Light" }
         ],
-        dynamicTitle: true,
-      },
-    },
+        dynamicTitle: true
+      }
+    }
   },
   initialGlobals: {
-    theme: "obsidian",
+    theme: "obsidian"
   },
   decorators: [
     (Story, context) => {
@@ -43,17 +43,17 @@ const preview: Preview = {
         lastAppliedGlobalTheme = requested
       }
       return Story()
-    },
+    }
   ],
   parameters: {
     controls: {
       matchers: {
         color: /(background|color)$/i,
-        date: /Date$/i,
-      },
+        date: /Date$/i
+      }
     },
-    layout: "padded",
-  },
+    layout: "padded"
+  }
 }
 
 export default preview

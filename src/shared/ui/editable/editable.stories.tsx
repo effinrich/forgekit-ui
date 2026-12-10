@@ -5,7 +5,7 @@ import { Editable } from "./editable"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Editable",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -47,5 +47,5 @@ export const InlineEditAndSave: Story = {
     await waitFor(async () => {
       await expect(canvas.getByText("ForgeKit v2")).toBeInTheDocument()
     })
-  },
+  }
 }

@@ -14,7 +14,7 @@ export const timelineRecipe = sva({
     "content",
     "title",
     "description",
-    "meta",
+    "meta"
   ],
   base: {
     root: {
@@ -23,7 +23,7 @@ export const timelineRecipe = sva({
       listStyle: "none",
       margin: "0",
       padding: "0",
-      width: "100%",
+      width: "100%"
     },
     item: {
       position: "relative",
@@ -33,21 +33,21 @@ export const timelineRecipe = sva({
       pb: "5",
       _last: {
         pb: "0",
-        '& [data-slot="line"]': { display: "none" },
-      },
+        '& [data-slot="line"]': { display: "none" }
+      }
     },
     connector: {
       position: "relative",
       display: "flex",
       flexDirection: "column",
-      alignItems: "center",
+      alignItems: "center"
     },
     line: {
       position: "absolute",
       top: "6",
       bottom: "-5",
       w: "1px",
-      bg: "border.default",
+      bg: "border.default"
     },
     indicator: {
       position: "relative",
@@ -67,44 +67,44 @@ export const timelineRecipe = sva({
       '&[data-tone="emerald"]': {
         bg: "status.emerald.bg",
         borderColor: "status.emerald.border",
-        color: "status.emerald.fg",
+        color: "status.emerald.fg"
       },
       '&[data-tone="amber"]': {
         bg: "status.amber.bg",
         borderColor: "status.amber.border",
-        color: "status.amber.fg",
+        color: "status.amber.fg"
       },
       '&[data-tone="crimson"]': {
         bg: "status.crimson.bg",
         borderColor: "status.crimson.border",
-        color: "status.crimson.fg",
-      },
+        color: "status.crimson.fg"
+      }
     },
     content: {
       display: "flex",
       flexDirection: "column",
       gap: "1",
-      pt: "0.5",
+      pt: "0.5"
     },
     title: {
       fontSize: "xs",
       fontWeight: "600",
       color: "fg.strong",
-      margin: "0",
+      margin: "0"
     },
     description: {
       fontSize: "xs",
       color: "fg.muted",
       lineHeight: "1.5",
-      margin: "0",
+      margin: "0"
     },
     meta: {
       fontFamily: "mono",
       fontSize: "2xs",
       color: "fg.subtle",
-      fontVariantNumeric: "tabular-nums",
-    },
-  },
+      fontVariantNumeric: "tabular-nums"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(timelineRecipe)
@@ -172,5 +172,5 @@ export const Timeline = Object.assign(TimelineBase, {
   Content,
   Title,
   Description,
-  Meta,
+  Meta
 })

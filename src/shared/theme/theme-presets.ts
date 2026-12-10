@@ -3,7 +3,7 @@ import type {
   NeutralPresetId,
   RadiusScaleId,
   ThemeBuilderConfig,
-  TypographyPresetId,
+  TypographyPresetId
 } from "../types/design-system"
 
 export interface NeutralRamp {
@@ -70,7 +70,7 @@ export const DEFAULT_THEME_CONFIG: ThemeBuilderConfig = {
   applyGlobally: false,
   packageName: "forgekit-ui",
   includeLightTheme: true,
-  enforceZeroInlineStyles: true,
+  enforceZeroInlineStyles: true
 }
 
 export const NEUTRAL_PRESETS: NeutralRamp[] = [
@@ -89,7 +89,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#F0F6FC",
       fgDefault: "#E6EDF3",
       fgMuted: "#8B949E",
-      fgSubtle: "#738190",
+      fgSubtle: "#738190"
     },
     light: {
       canvas: "#F8FAFC",
@@ -102,8 +102,8 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#090C10",
       fgDefault: "#0F172A",
       fgMuted: "#334155",
-      fgSubtle: "#475569",
-    },
+      fgSubtle: "#475569"
+    }
   },
   {
     id: "slate",
@@ -120,7 +120,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#F8FAFC",
       fgDefault: "#E2E8F0",
       fgMuted: "#94A3B8",
-      fgSubtle: "#64748B",
+      fgSubtle: "#64748B"
     },
     light: {
       canvas: "#F8FAFC",
@@ -133,8 +133,8 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#020617",
       fgDefault: "#0F172A",
       fgMuted: "#334155",
-      fgSubtle: "#64748B",
-    },
+      fgSubtle: "#64748B"
+    }
   },
   {
     id: "zinc",
@@ -151,7 +151,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#FAFAFA",
       fgDefault: "#E4E4E7",
       fgMuted: "#A1A1AA",
-      fgSubtle: "#71717A",
+      fgSubtle: "#71717A"
     },
     light: {
       canvas: "#FAFAFA",
@@ -164,8 +164,8 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#09090B",
       fgDefault: "#18181B",
       fgMuted: "#3F3F46",
-      fgSubtle: "#52525B",
-    },
+      fgSubtle: "#52525B"
+    }
   },
   {
     id: "stone",
@@ -182,7 +182,7 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#FAFAF9",
       fgDefault: "#E7E5E4",
       fgMuted: "#A8A29E",
-      fgSubtle: "#78716C",
+      fgSubtle: "#78716C"
     },
     light: {
       canvas: "#FAFAF9",
@@ -195,9 +195,9 @@ export const NEUTRAL_PRESETS: NeutralRamp[] = [
       fgStrong: "#0C0A09",
       fgDefault: "#1C1917",
       fgMuted: "#44403C",
-      fgSubtle: "#57534E",
-    },
-  },
+      fgSubtle: "#57534E"
+    }
+  }
 ]
 
 export const ACCENT_PRESETS: AccentPreset[] = [
@@ -209,14 +209,14 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       default: "#10B981",
       hover: "#34D399",
       subtle: "rgba(16, 185, 129, 0.14)",
-      fg: "#06130E",
+      fg: "#06130E"
     },
     light: {
       default: "#047857",
       hover: "#065F46",
       subtle: "rgba(4, 120, 87, 0.10)",
-      fg: "#FFFFFF",
-    },
+      fg: "#FFFFFF"
+    }
   },
   {
     id: "cobalt",
@@ -226,14 +226,14 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       default: "#3B82F6",
       hover: "#60A5FA",
       subtle: "rgba(59, 130, 246, 0.15)",
-      fg: "#040B1A",
+      fg: "#040B1A"
     },
     light: {
       default: "#1D4ED8",
       hover: "#1E40AF",
       subtle: "rgba(29, 78, 216, 0.10)",
-      fg: "#FFFFFF",
-    },
+      fg: "#FFFFFF"
+    }
   },
   {
     id: "amber",
@@ -243,14 +243,14 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       default: "#F59E0B",
       hover: "#FBBF24",
       subtle: "rgba(245, 158, 11, 0.15)",
-      fg: "#170E02",
+      fg: "#170E02"
     },
     light: {
       default: "#B45309",
       hover: "#92400E",
       subtle: "rgba(180, 83, 9, 0.10)",
-      fg: "#FFFFFF",
-    },
+      fg: "#FFFFFF"
+    }
   },
   {
     id: "rose",
@@ -260,14 +260,14 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       default: "#F43F5E",
       hover: "#FB7185",
       subtle: "rgba(244, 63, 94, 0.15)",
-      fg: "#1A040A",
+      fg: "#1A040A"
     },
     light: {
       default: "#BE123C",
       hover: "#9F1239",
       subtle: "rgba(190, 18, 60, 0.10)",
-      fg: "#FFFFFF",
-    },
+      fg: "#FFFFFF"
+    }
   },
   {
     id: "violet",
@@ -277,22 +277,22 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       default: "#8B5CF6",
       hover: "#A78BFA",
       subtle: "rgba(139, 92, 246, 0.16)",
-      fg: "#0E051F",
+      fg: "#0E051F"
     },
     light: {
       default: "#6D28D9",
       hover: "#5B21B6",
       subtle: "rgba(109, 40, 217, 0.10)",
-      fg: "#FFFFFF",
-    },
-  },
+      fg: "#FFFFFF"
+    }
+  }
 ]
 
 export const RADIUS_PRESETS: RadiusScalePreset[] = [
   { id: "none", label: "Sharp (0px)", values: { xs: "0px", sm: "0px", md: "0px", lg: "0px" } },
   { id: "sm", label: "Compact (4px)", values: { xs: "2px", sm: "3px", md: "4px", lg: "6px" } },
   { id: "md", label: "Balanced (6px)", values: { xs: "2px", sm: "4px", md: "6px", lg: "8px" } },
-  { id: "lg", label: "Soft (10px)", values: { xs: "4px", sm: "6px", md: "10px", lg: "14px" } },
+  { id: "lg", label: "Soft (10px)", values: { xs: "4px", sm: "6px", md: "10px", lg: "14px" } }
 ]
 
 export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
@@ -302,7 +302,7 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
     pairLabel: "Plus Jakarta Sans + Public Sans",
     display: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
     sans: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
-    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   },
   {
     id: "editorial",
@@ -310,7 +310,7 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
     pairLabel: "Bricolage Grotesque + DM Sans",
     display: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif",
     sans: "'DM Sans', ui-sans-serif, system-ui, sans-serif",
-    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   },
   {
     id: "technical",
@@ -318,8 +318,8 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
     pairLabel: "Manrope + Public Sans",
     display: "'Manrope', ui-sans-serif, system-ui, sans-serif",
     sans: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
-    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-  },
+    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
 ]
 
 function parseHexToRgb(hex: string): [number, number, number] {
@@ -382,8 +382,8 @@ function deriveCustomAccent(hex: string): AccentPreset["dark"] & {
       default: lightDefault,
       hover: lightHover,
       subtle: `rgba(${lr}, ${lg}, ${lb}, 0.10)`,
-      fg: lightFg,
-    },
+      fg: lightFg
+    }
   }
 }
 
@@ -403,9 +403,9 @@ export function resolveThemeTokens(config: ThemeBuilderConfig) {
               default: derived.default,
               hover: derived.hover,
               subtle: derived.subtle,
-              fg: derived.fg,
+              fg: derived.fg
             },
-            light: derived.light,
+            light: derived.light
           }
         })()
       : (() => {
@@ -419,7 +419,7 @@ export function resolveThemeTokens(config: ThemeBuilderConfig) {
 
 export function buildThemeOverrideCss(
   config: ThemeBuilderConfig,
-  scope: "preview" | "global",
+  scope: "preview" | "global"
 ): string {
   const { neutral, accent, radius, typography } = resolveThemeTokens(config)
   const darkSelector =
@@ -515,7 +515,7 @@ export { forgekitPreset };
   const lines: string[] = [
     `  name: '${slug}-${config.neutral}-${config.accent}',`,
     `  neutral: '${config.neutral}',`,
-    `  accent: '${config.accent}',`,
+    `  accent: '${config.accent}',`
   ]
   if (config.accent === "custom") {
     lines.push(`  customAccentHex: '${config.customAccentHex}',`)
@@ -523,7 +523,7 @@ export { forgekitPreset };
   lines.push(
     `  radius: '${config.radius}',`,
     `  typography: '${config.typography}',`,
-    `  includeLightTheme: ${String(config.includeLightTheme)},`,
+    `  includeLightTheme: ${String(config.includeLightTheme)},`
   )
 
   return `// Package: ${pkg}${contractNote}
@@ -553,50 +553,50 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
       canvas: { $type: "color", $value: neutral.dark.canvas },
       panel: { $type: "color", $value: neutral.dark.panel },
       subtle: { $type: "color", $value: neutral.dark.subtle },
-      muted: { $type: "color", $value: neutral.dark.muted },
+      muted: { $type: "color", $value: neutral.dark.muted }
     },
     fg: {
       strong: { $type: "color", $value: neutral.dark.fgStrong },
       default: { $type: "color", $value: neutral.dark.fgDefault },
       muted: { $type: "color", $value: neutral.dark.fgMuted },
-      subtle: { $type: "color", $value: neutral.dark.fgSubtle },
+      subtle: { $type: "color", $value: neutral.dark.fgSubtle }
     },
     border: {
       subtle: { $type: "color", $value: neutral.dark.borderSubtle },
       default: { $type: "color", $value: neutral.dark.borderDefault },
-      strong: { $type: "color", $value: neutral.dark.borderStrong },
+      strong: { $type: "color", $value: neutral.dark.borderStrong }
     },
     accent: {
       default: { $type: "color", $value: accent.dark.default },
       hover: { $type: "color", $value: accent.dark.hover },
       subtle: { $type: "color", $value: accent.dark.subtle },
-      fg: { $type: "color", $value: accent.dark.fg },
-    },
+      fg: { $type: "color", $value: accent.dark.fg }
+    }
   }
   const lightColors = {
     bg: {
       canvas: { $type: "color", $value: neutral.light.canvas },
       panel: { $type: "color", $value: neutral.light.panel },
       subtle: { $type: "color", $value: neutral.light.subtle },
-      muted: { $type: "color", $value: neutral.light.muted },
+      muted: { $type: "color", $value: neutral.light.muted }
     },
     fg: {
       strong: { $type: "color", $value: neutral.light.fgStrong },
       default: { $type: "color", $value: neutral.light.fgDefault },
       muted: { $type: "color", $value: neutral.light.fgMuted },
-      subtle: { $type: "color", $value: neutral.light.fgSubtle },
+      subtle: { $type: "color", $value: neutral.light.fgSubtle }
     },
     border: {
       subtle: { $type: "color", $value: neutral.light.borderSubtle },
       default: { $type: "color", $value: neutral.light.borderDefault },
-      strong: { $type: "color", $value: neutral.light.borderStrong },
+      strong: { $type: "color", $value: neutral.light.borderStrong }
     },
     accent: {
       default: { $type: "color", $value: accent.light.default },
       hover: { $type: "color", $value: accent.light.hover },
       subtle: { $type: "color", $value: accent.light.subtle },
-      fg: { $type: "color", $value: accent.light.fg },
-    },
+      fg: { $type: "color", $value: accent.light.fg }
+    }
   }
   const dtcg = {
     $schema: "https://design-tokens.github.io/community-group/format/",
@@ -608,7 +608,7 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
         radius: radius.id,
         typography: typography.id,
         includeLightTheme: config.includeLightTheme,
-        enforceZeroInlineStyles: config.enforceZeroInlineStyles,
+        enforceZeroInlineStyles: config.enforceZeroInlineStyles
       },
       color: config.includeLightTheme
         ? { obsidian: obsidianColors, light: lightColors }
@@ -617,14 +617,14 @@ export function exportDtcgJson(config: ThemeBuilderConfig): string {
         xs: { $type: "dimension", $value: radius.values.xs },
         sm: { $type: "dimension", $value: radius.values.sm },
         md: { $type: "dimension", $value: radius.values.md },
-        lg: { $type: "dimension", $value: radius.values.lg },
+        lg: { $type: "dimension", $value: radius.values.lg }
       },
       fontFamily: {
         display: { $type: "fontFamily", $value: typography.display },
         sans: { $type: "fontFamily", $value: typography.sans },
-        mono: { $type: "fontFamily", $value: typography.mono },
-      },
-    },
+        mono: { $type: "fontFamily", $value: typography.mono }
+      }
+    }
   }
   return `${JSON.stringify(dtcg, null, 2)}\n`
 }

@@ -6,7 +6,7 @@ import { Timeline } from "./timeline"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Timeline",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -70,5 +70,5 @@ export const ReleaseMilestoneTimeline: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("Tier 1 — Core Interactive Primitives")).toBeInTheDocument()
     await expect(canvas.getByText("v3.0 · 84 components")).toBeInTheDocument()
-  },
+  }
 }

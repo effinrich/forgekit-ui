@@ -11,7 +11,7 @@ export const navigationMenuRecipe = sva({
     root: {
       position: "relative",
       display: "flex",
-      alignItems: "center",
+      alignItems: "center"
     },
     list: {
       display: "flex",
@@ -19,10 +19,10 @@ export const navigationMenuRecipe = sva({
       gap: "1",
       listStyle: "none",
       m: "0",
-      p: "0",
+      p: "0"
     },
     item: {
-      position: "relative",
+      position: "relative"
     },
     trigger: {
       display: "inline-flex",
@@ -45,8 +45,8 @@ export const navigationMenuRecipe = sva({
       '&[data-state="open"]': {
         bg: "bg.subtle",
         borderColor: "border.default",
-        color: "accent.hover",
-      },
+        color: "accent.hover"
+      }
     },
     content: {
       position: "absolute",
@@ -64,7 +64,7 @@ export const navigationMenuRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "1",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     link: {
       display: "flex",
@@ -77,9 +77,9 @@ export const navigationMenuRecipe = sva({
       fontWeight: "500",
       color: "fg.default",
       textDecoration: "none",
-      _hover: { bg: "bg.subtle", color: "accent.hover" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "accent.hover" }
+    }
+  }
 })
 
 const iconXs = css({ w: "3.5", h: "3.5" })
@@ -165,5 +165,5 @@ export const NavigationMenu = Object.assign(NavigationMenuBase, {
   Item,
   Trigger,
   Content,
-  Link,
+  Link
 })

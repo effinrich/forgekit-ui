@@ -10,27 +10,27 @@ export const textRecipe = cva({
     "&[data-truncate]": {
       overflow: "hidden",
       textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
+      whiteSpace: "nowrap"
+    }
   },
   variants: {
     size: {
       xs: { fontSize: "xs" },
       sm: { fontSize: "sm" },
       md: { fontSize: "md" },
-      lg: { fontSize: "lg" },
+      lg: { fontSize: "lg" }
     },
     tone: {
       default: { color: "fg.default" },
       muted: { color: "fg.muted" },
       subtle: { color: "fg.subtle" },
-      accent: { color: "accent.hover" },
-    },
+      accent: { color: "accent.hover" }
+    }
   },
   defaultVariants: {
     size: "sm",
-    tone: "default",
-  },
+    tone: "default"
+  }
 })
 
 const StyledText = styled(ark.p, textRecipe)

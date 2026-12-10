@@ -2,7 +2,7 @@ import type {
   ComposerCategory,
   SuggestionCategory,
   SuggestionComposerDraft,
-  SuggestionSort,
+  SuggestionSort
 } from "./types"
 
 export const GITHUB_REPO_OWNER = "effinrich"
@@ -40,7 +40,7 @@ export const BOARD_FILTER_CATEGORIES: CategoryOption[] = [
   { id: "component", label: "Components" },
   { id: "block", label: "Page Blocks" },
   { id: "ai-mcp", label: "AI & MCP" },
-  { id: "bug", label: "Bugs & Polish" },
+  { id: "bug", label: "Bugs & Polish" }
 ]
 
 export const COMPOSER_CATEGORIES: ComposerCategoryOption[] = [
@@ -49,35 +49,35 @@ export const COMPOSER_CATEGORIES: ComposerCategoryOption[] = [
     label: "Component",
     titlePrefix: "[Component]: ",
     githubLabels: ["enhancement", "component-request"],
-    placeholder: "e.g., DataGrid with sortable columns and row selection",
+    placeholder: "e.g., DataGrid with sortable columns and row selection"
   },
   {
     id: "block",
     label: "Page Block",
     titlePrefix: "[Block]: ",
     githubLabels: ["enhancement", "block-request"],
-    placeholder: "e.g., Billing & Usage Dashboard with invoice history",
+    placeholder: "e.g., Billing & Usage Dashboard with invoice history"
   },
   {
     id: "ai-mcp",
     label: "AI / MCP",
     titlePrefix: "[AI/MCP]: ",
     githubLabels: ["enhancement", "ai-mcp"],
-    placeholder: "e.g., MCP tool to scaffold full multi-route Vite starter",
+    placeholder: "e.g., MCP tool to scaffold full multi-route Vite starter"
   },
   {
     id: "bug",
     label: "Bug / Polish",
     titlePrefix: "[Bug]: ",
     githubLabels: ["bug"],
-    placeholder: "e.g., Focus ring clipped inside ScrollArea on Safari",
-  },
+    placeholder: "e.g., Focus ring clipped inside ScrollArea on Safari"
+  }
 ]
 
 export const SORT_OPTIONS: Array<{ id: SuggestionSort; label: string }> = [
   { id: "votes", label: "Most Upvoted" },
   { id: "newest", label: "Newest" },
-  { id: "discussed", label: "Most Discussed" },
+  { id: "discussed", label: "Most Discussed" }
 ]
 
 export function inferSuggestionCategory(labels: string[], title: string): ComposerCategory {
@@ -112,13 +112,13 @@ export function buildGitHubSuggestionUrl(draft: SuggestionComposerDraft): string
     meta.label,
     "",
     "---",
-    "_Submitted via the ForgeKit UI public suggestion board._",
+    "_Submitted via the ForgeKit UI public suggestion board._"
   ]
 
   const params = new URLSearchParams({
     title: formattedTitle,
     labels: meta.githubLabels.join(","),
-    body: bodyLines.join("\n"),
+    body: bodyLines.join("\n")
   })
 
   return `${GITHUB_ISSUES_URL}/new?${params.toString()}`

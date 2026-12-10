@@ -11,13 +11,13 @@ export const tocRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "2",
-      width: "100%",
+      width: "100%"
     },
     nav: {
       position: "relative",
       display: "flex",
       flexDirection: "column",
-      gap: "2",
+      gap: "2"
     },
     title: {
       fontFamily: "mono",
@@ -26,7 +26,7 @@ export const tocRecipe = sva({
       letterSpacing: "0.08em",
       textTransform: "uppercase",
       color: "fg.subtle",
-      margin: "0",
+      margin: "0"
     },
     list: {
       position: "relative",
@@ -38,12 +38,12 @@ export const tocRecipe = sva({
       padding: "0",
       borderLeftWidth: "1px",
       borderLeftStyle: "solid",
-      borderLeftColor: "border.default",
+      borderLeftColor: "border.default"
     },
     item: {
       display: "block",
       '&[data-depth="3"]': { pl: "3" },
-      '&[data-depth="4"]': { pl: "6" },
+      '&[data-depth="4"]': { pl: "6" }
     },
     link: {
       display: "block",
@@ -63,13 +63,13 @@ export const tocRecipe = sva({
       "&[data-current]": {
         color: "accent.hover",
         borderLeftColor: "accent.default",
-        fontWeight: "600",
+        fontWeight: "600"
       },
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
+        outlineOffset: "1px"
+      }
     },
     indicator: {
       position: "absolute",
@@ -78,9 +78,9 @@ export const tocRecipe = sva({
       bg: "accent.default",
       borderRadius: "full",
       transitionProperty: "top, height",
-      transitionDuration: "160ms",
-    },
-  },
+      transitionDuration: "160ms"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(tocRecipe)
@@ -137,5 +137,5 @@ export const Toc = Object.assign(TocBase, {
   Link,
   Indicator,
   Content: ArkToc.Content,
-  Context: ArkToc.Context,
+  Context: ArkToc.Context
 })

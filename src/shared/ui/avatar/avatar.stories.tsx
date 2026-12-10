@@ -5,7 +5,7 @@ import { Avatar } from "./avatar"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Avatar",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -29,5 +29,5 @@ export const FallbackInitials: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("RT")).toBeVisible()
     await expect(canvas.getByText("PV")).toBeVisible()
-  },
+  }
 }

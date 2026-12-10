@@ -22,7 +22,7 @@ export const clipboardRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      borderRadius: "md",
+      borderRadius: "md"
     },
     trigger: {
       display: "inline-flex",
@@ -42,14 +42,14 @@ export const clipboardRecipe = sva({
       cursor: "pointer",
       whiteSpace: "nowrap",
       _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" },
+      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" }
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1.5",
-    },
-  },
+      gap: "1.5"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(clipboardRecipe)
@@ -90,7 +90,7 @@ function ClipboardBase({
   copiedLabel = "Copied",
   timeout = 3000,
   showInput = true,
-  onStatusChange,
+  onStatusChange
 }: ClipboardProps) {
   return (
     <Root
@@ -126,5 +126,5 @@ export const Clipboard = Object.assign(ClipboardBase, {
   Control,
   Input,
   Trigger,
-  Indicator,
+  Indicator
 })

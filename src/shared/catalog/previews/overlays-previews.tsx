@@ -21,7 +21,7 @@ import {
   Tour,
   createToaster,
   useTour,
-  type TourStepDetails,
+  type TourStepDetails
 } from "../../ui"
 
 const previewToaster = createToaster({ placement: "bottom-end", overlap: true, gap: 12 })
@@ -37,7 +37,7 @@ const iconMd = css({ h: "4", w: "4" })
 const paletteActions = [
   { id: "theme", label: "Toggle Obsidian / Light Theme", group: "Theme", shortcut: "T" },
   { id: "tokens", label: "Inspect Semantic Tokens", group: "Docs", shortcut: "G T" },
-  { id: "mcp", label: "Open AI & MCP Hub", group: "AI", shortcut: "G M" },
+  { id: "mcp", label: "Open AI & MCP Hub", group: "AI", shortcut: "G M" }
 ]
 
 const tourSteps: TourStepDetails[] = [
@@ -46,7 +46,7 @@ const tourSteps: TourStepDetails[] = [
     type: "dialog",
     title: "ForgeKit Guided Tour",
     description: "Walk through 84 Ark UI v5 + Panda CSS v2 components with zero inline styles.",
-    actions: [{ label: "Next", action: "next" }],
+    actions: [{ label: "Next", action: "next" }]
   },
   {
     id: "finish",
@@ -55,9 +55,9 @@ const tourSteps: TourStepDetails[] = [
     description: "Every recipe compiles cleanly to atomic CSS layers with dual-theme tokens.",
     actions: [
       { label: "Back", action: "prev" },
-      { label: "Done", action: "dismiss" },
-    ],
-  },
+      { label: "Done", action: "dismiss" }
+    ]
+  }
 ]
 
 function MenuPreview() {
@@ -272,7 +272,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
           previewToaster.create({
             title: "Recipe verified",
             description: "Zero inline styles detected across 84 ForgeKit components.",
-            type: "success",
+            type: "success"
           })
         }
       >
@@ -371,5 +371,5 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         </Sheet.Content>
       </Sheet.Positioner>
     </Sheet.Root>
-  ),
+  )
 }

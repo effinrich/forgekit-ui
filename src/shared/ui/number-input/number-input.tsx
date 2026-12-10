@@ -18,7 +18,7 @@ export const numberInputRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       overflow: "hidden",
-      bg: "bg.canvas",
+      bg: "bg.canvas"
     },
     input: {
       h: "9",
@@ -28,7 +28,7 @@ export const numberInputRecipe = sva({
       color: "fg.default",
       bg: "transparent",
       border: "none",
-      _focusVisible: { outline: "none" },
+      _focusVisible: { outline: "none" }
     },
     incrementTrigger: {
       display: "inline-flex",
@@ -41,7 +41,7 @@ export const numberInputRecipe = sva({
       borderLeftStyle: "solid",
       borderLeftColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "accent.hover" },
+      _hover: { bg: "bg.subtle", color: "accent.hover" }
     },
     decrementTrigger: {
       display: "inline-flex",
@@ -57,14 +57,14 @@ export const numberInputRecipe = sva({
       borderTopStyle: "solid",
       borderTopColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", color: "accent.hover" },
-    },
-  },
+      _hover: { bg: "bg.subtle", color: "accent.hover" }
+    }
+  }
 })
 
 const stepperStack = css({
   display: "grid",
-  gridTemplateRows: "1fr 1fr",
+  gridTemplateRows: "1fr 1fr"
 })
 const iconXs = css({ w: "3", h: "3" })
 
@@ -121,7 +121,7 @@ function NumberInputBase({
   invalid,
   readOnly,
   name,
-  className,
+  className
 }: NumberInputProps) {
   return (
     <Root
@@ -161,5 +161,5 @@ export const NumberInput = Object.assign(NumberInputBase, {
   Control,
   Input,
   IncrementTrigger,
-  DecrementTrigger,
+  DecrementTrigger
 })

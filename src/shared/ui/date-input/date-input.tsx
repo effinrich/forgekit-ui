@@ -11,12 +11,12 @@ export const dateInputRecipe = sva({
       display: "flex",
       flexDirection: "column",
       gap: "1.5",
-      width: "100%",
+      width: "100%"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     control: {
       display: "inline-flex",
@@ -30,8 +30,8 @@ export const dateInputRecipe = sva({
       bg: "bg.canvas",
       _focusWithin: {
         borderColor: "accent.default",
-        boxShadow: "0 0 0 1px var(--colors-accent-default)",
-      },
+        boxShadow: "0 0 0 1px var(--colors-accent-default)"
+      }
     },
     segmentGroup: {
       display: "inline-flex",
@@ -40,7 +40,7 @@ export const dateInputRecipe = sva({
       fontFamily: "mono",
       fontSize: "sm",
       fontVariantNumeric: "tabular-nums",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     segment: {
       px: "1",
@@ -48,18 +48,18 @@ export const dateInputRecipe = sva({
       borderRadius: "xs",
       outline: "none",
       "&[data-placeholder-shown]": {
-        color: "fg.subtle",
+        color: "fg.subtle"
       },
       '&[data-type="literal"]': {
         px: "0",
-        color: "fg.subtle",
+        color: "fg.subtle"
       },
       _focus: {
         bg: "accent.default",
-        color: "accent.fg",
-      },
-    },
-  },
+        color: "accent.fg"
+      }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(dateInputRecipe)
@@ -99,7 +99,7 @@ function DateInputBase({
   label,
   disabled,
   readOnly,
-  name,
+  name
 }: DateInputProps) {
   return (
     <Root
@@ -134,5 +134,5 @@ export const DateInput = Object.assign(DateInputBase, {
   Segment,
   Context: ArkDateInput.Context,
   SegmentContext: ArkDateInput.SegmentContext,
-  HiddenInput: ArkDateInput.HiddenInput,
+  HiddenInput: ArkDateInput.HiddenInput
 })

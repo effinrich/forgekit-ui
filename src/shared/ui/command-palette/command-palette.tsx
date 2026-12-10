@@ -25,7 +25,7 @@ export const commandPaletteRecipe = sva({
     "item",
     "itemLabel",
     "itemGroup",
-    "empty",
+    "empty"
   ],
   base: {
     trigger: {
@@ -46,7 +46,7 @@ export const commandPaletteRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _hover: { borderColor: "border.strong", color: "fg.default" },
+      _hover: { borderColor: "border.strong", color: "fg.default" }
     },
     backdrop: {
       position: "fixed",
@@ -55,7 +55,7 @@ export const commandPaletteRecipe = sva({
       zIndex: 60,
       '&[data-state="open"]': { animation: "overlayFadeIn 160ms ease-out" },
       '&[data-state="closed"]': { animation: "overlayFadeOut 130ms ease-in forwards" },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     positioner: {
       position: "fixed",
@@ -67,7 +67,7 @@ export const commandPaletteRecipe = sva({
       px: "4",
       zIndex: 61,
       pointerEvents: "none",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     content: {
       pointerEvents: "auto",
@@ -81,12 +81,12 @@ export const commandPaletteRecipe = sva({
       boxShadow: "elevated",
       overflow: "hidden",
       '&[data-state="open"]': {
-        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "dialogPopOut 130ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "dialogPopOut 130ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     searchRow: {
       display: "flex",
@@ -96,7 +96,7 @@ export const commandPaletteRecipe = sva({
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      bg: "bg.canvas",
+      bg: "bg.canvas"
     },
     searchInput: {
       flex: "1",
@@ -106,7 +106,7 @@ export const commandPaletteRecipe = sva({
       bg: "transparent",
       border: "none",
       _focusVisible: { outline: "none" },
-      _placeholder: { color: "fg.subtle" },
+      _placeholder: { color: "fg.subtle" }
     },
     list: {
       maxH: "300px",
@@ -114,7 +114,7 @@ export const commandPaletteRecipe = sva({
       p: "2",
       display: "flex",
       flexDirection: "column",
-      gap: "1",
+      gap: "1"
     },
     item: {
       display: "flex",
@@ -126,7 +126,7 @@ export const commandPaletteRecipe = sva({
       fontSize: "xs",
       color: "fg.default",
       cursor: "pointer",
-      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
+      "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" }
     },
     itemLabel: {
       fontWeight: "500",
@@ -134,22 +134,22 @@ export const commandPaletteRecipe = sva({
         bg: "accent.subtle",
         color: "accent.hover",
         borderRadius: "xs",
-        px: "0.5",
-      },
+        px: "0.5"
+      }
     },
     itemGroup: {
       fontFamily: "mono",
       fontSize: "2xs",
       color: "fg.muted",
-      mr: "2",
+      mr: "2"
     },
     empty: {
       py: "8",
       textAlign: "center",
       fontSize: "xs",
-      color: "fg.muted",
-    },
-  },
+      color: "fg.muted"
+    }
+  }
 })
 
 const iconSm = css({ h: "3.5", w: "3.5", color: "fg.muted", flexShrink: 0 })
@@ -169,7 +169,7 @@ export function CommandPalette({
   onSelectAction,
   triggerLabel = "Command Palette",
   open: controlledOpen,
-  onOpenChange,
+  onOpenChange
 }: CommandPaletteProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -187,7 +187,7 @@ export function CommandPalette({
     const q = query.trim().toLowerCase()
     if (!q) return actions
     return actions.filter(
-      (action) => action.label.toLowerCase().includes(q) || action.group.toLowerCase().includes(q),
+      (action) => action.label.toLowerCase().includes(q) || action.group.toLowerCase().includes(q)
     )
   }, [actions, query])
 
@@ -196,9 +196,9 @@ export function CommandPalette({
       createListCollection({
         items: filtered,
         itemToString: (item) => item.label,
-        itemToValue: (item) => item.id,
+        itemToValue: (item) => item.id
       }),
-    [filtered],
+    [filtered]
   )
 
   const classes = commandPaletteRecipe()

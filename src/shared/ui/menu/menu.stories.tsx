@@ -32,7 +32,7 @@ function ActionMenu() {
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Menu",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -46,5 +46,5 @@ export const SelectMenuItem: Story = {
     const item = await canvas.findByRole("menuitem", { name: "Run Oxlint" })
     await userEvent.click(item)
     await expect(canvas.getByRole("status")).toHaveTextContent("Last: oxlint")
-  },
+  }
 }

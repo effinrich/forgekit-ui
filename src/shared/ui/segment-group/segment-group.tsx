@@ -17,13 +17,13 @@ export const segmentGroupRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       borderRadius: "md",
-      gap: "1",
+      gap: "1"
     },
     label: { fontSize: "xs", fontWeight: "600", color: "fg.muted", mr: "2" },
     indicator: {
       bg: "bg.subtle",
       borderRadius: "sm",
-      zIndex: 0,
+      zIndex: 0
     },
     item: {
       position: "relative",
@@ -37,13 +37,13 @@ export const segmentGroupRecipe = sva({
       cursor: "pointer",
       '&[data-state="checked"]': {
         bg: "accent.subtle",
-        color: "accent.hover",
+        color: "accent.hover"
       },
-      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: 0.45, cursor: "not-allowed" }
     },
     itemText: { userSelect: "none" },
-    itemControl: { display: "none" },
-  },
+    itemControl: { display: "none" }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(segmentGroupRecipe)
@@ -90,7 +90,7 @@ function SegmentGroupBase({
   onValueChange,
   disabled,
   name,
-  className,
+  className
 }: SegmentGroupProps) {
   return (
     <Root
@@ -121,5 +121,5 @@ export const SegmentGroup = Object.assign(SegmentGroupBase, {
   Item,
   ItemText,
   ItemControl,
-  ItemHiddenInput: ArkSegmentGroup.ItemHiddenInput,
+  ItemHiddenInput: ArkSegmentGroup.ItemHiddenInput
 })

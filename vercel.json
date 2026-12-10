@@ -2,7 +2,25 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.py": {
+      "includeFiles": "{forgekit_api/**,public/registry.json,src/shared/ui/**,src/shared/blocks/**}",
+      "excludeFiles": "{node_modules/**,Python/**,.venv/**,storybook-static/**,dist/**,dist-lib/**}"
+    }
+  },
   "rewrites": [
+    {
+      "source": "/api/v1/openapi.json",
+      "destination": "/api/v1/openapi"
+    },
+    {
+      "source": "/api/v1/components/:id",
+      "destination": "/api/v1/component?id=:id"
+    },
+    {
+      "source": "/api/v1/blocks/:id",
+      "destination": "/api/v1/block?id=:id"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

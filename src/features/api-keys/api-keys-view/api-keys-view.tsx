@@ -24,14 +24,14 @@ const titleStyle = css({
   fontWeight: "700",
   letterSpacing: "-0.02em",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const leadStyle = css({
   fontSize: "sm",
   color: "fg.muted",
   lineHeight: "1.6",
   maxW: "40rem",
-  margin: "0",
+  margin: "0"
 })
 const sectionBlock = css({ display: "flex", flexDirection: "column", gap: "3", maxW: "32rem" })
 const sectionTitle = css({
@@ -39,7 +39,7 @@ const sectionTitle = css({
   fontSize: "md",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 const prose = css({ fontSize: "sm", color: "fg.muted", lineHeight: "1.6", margin: "0" })
 const formStack = css({ display: "flex", flexDirection: "column", gap: "3" })
@@ -80,7 +80,7 @@ export function ApiKeysView({ onNavigate }: ApiKeysViewProps) {
         window.history.replaceState(
           window.history.state,
           "",
-          locationWithoutClaimToken(window.location.href),
+          locationWithoutClaimToken(window.location.href)
         )
         setPhase({ kind: "revealed", apiKey })
       },
@@ -91,9 +91,9 @@ export function ApiKeysView({ onNavigate }: ApiKeysViewProps) {
         setPhase({
           kind: "claim-error",
           token,
-          message: errorText(error, "Could not claim this key."),
+          message: errorText(error, "Could not claim this key.")
         })
-      },
+      }
     )
     return () => {
       cancelled = true
@@ -119,9 +119,9 @@ export function ApiKeysView({ onNavigate }: ApiKeysViewProps) {
         setPhase({
           kind: "form",
           email,
-          error: errorText(error, "Could not send the magic link."),
+          error: errorText(error, "Could not send the magic link.")
         })
-      },
+      }
     )
   }
 
@@ -145,7 +145,7 @@ export function ApiKeysView({ onNavigate }: ApiKeysViewProps) {
         window.history.replaceState(
           window.history.state,
           "",
-          locationWithoutClaimToken(window.location.href),
+          locationWithoutClaimToken(window.location.href)
         )
         setPhase({ kind: "revealed", apiKey })
       },
@@ -153,9 +153,9 @@ export function ApiKeysView({ onNavigate }: ApiKeysViewProps) {
         setPhase({
           kind: "claim-error",
           token,
-          message: errorText(error, "Could not claim this key."),
+          message: errorText(error, "Could not claim this key.")
         })
-      },
+      }
     )
   }
 
@@ -191,7 +191,7 @@ function RequestPanel({
   phase,
   onSubmit,
   onReset,
-  onEmailChange,
+  onEmailChange
 }: {
   phase: KeysPhase
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
@@ -258,7 +258,7 @@ function RequestPanel({
 function ClaimPanel({
   phase,
   onRetry,
-  onNavigate,
+  onNavigate
 }: {
   phase: KeysPhase
   onRetry: (token: string) => void

@@ -4,7 +4,7 @@ import { AngleSlider } from "./angle-slider"
 
 const meta: Meta = {
   title: "DesignSystem/Form/AngleSlider",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -37,5 +37,5 @@ export const GradientAngleDial: Story = {
     await waitFor(async () => {
       await expect(slider).toHaveAttribute("aria-valuenow", "60")
     })
-  },
+  }
 }

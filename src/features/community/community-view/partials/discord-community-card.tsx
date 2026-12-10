@@ -10,7 +10,7 @@ interface DiscordCommunityCardProps {
 const cardGrid = css({
   display: "grid",
   gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-  gap: "4",
+  gap: "4"
 })
 
 const headerRow = css({
@@ -18,27 +18,27 @@ const headerRow = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const titleInline = css({
   display: "inline-flex",
   alignItems: "center",
-  gap: "2",
+  gap: "2"
 })
 
 const bodyCopy = css({
   margin: "0",
   fontSize: "xs",
   color: "fg.muted",
-  lineHeight: "1.6",
+  lineHeight: "1.6"
 })
 
 const footerActions = css({
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
-  gap: "2",
+  gap: "2"
 })
 
 const iconAccent = css({ h: "4", w: "4", color: "accent.hover", flexShrink: 0 })

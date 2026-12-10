@@ -5,7 +5,7 @@ import {
   pathnameForDocsRoute,
   publicPathHashSync,
   resolveLocationRoute,
-  serializeDocsRoute,
+  serializeDocsRoute
 } from "../shared/routing/docs-route"
 import { DEFAULT_THEME_CONFIG } from "../shared/theme/theme-presets"
 import type {
@@ -15,7 +15,7 @@ import type {
   RadiusScaleId,
   ThemeBuilderConfig,
   ThemeMode,
-  TypographyPresetId,
+  TypographyPresetId
 } from "../shared/types/design-system"
 import { THEME_BUILDER_STORAGE_KEY, THEME_STORAGE_KEY } from "./consts"
 
@@ -114,7 +114,7 @@ function loadInitialThemeConfig(): ThemeBuilderConfig {
       enforceZeroInlineStyles:
         typeof parsed.enforceZeroInlineStyles === "boolean"
           ? parsed.enforceZeroInlineStyles
-          : DEFAULT_THEME_CONFIG.enforceZeroInlineStyles,
+          : DEFAULT_THEME_CONFIG.enforceZeroInlineStyles
     }
   } catch {
     return DEFAULT_THEME_CONFIG

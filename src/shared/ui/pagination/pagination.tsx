@@ -10,7 +10,7 @@ export const paginationRecipe = sva({
     root: {
       display: "inline-flex",
       alignItems: "center",
-      gap: "1.5",
+      gap: "1.5"
     },
     prevTrigger: {
       px: "2.5",
@@ -28,7 +28,7 @@ export const paginationRecipe = sva({
       borderColor: "border.default",
       cursor: "pointer",
       _hover: { bg: "bg.subtle" },
-      _disabled: { opacity: 0.45, cursor: "not-allowed" },
+      _disabled: { opacity: 0.45, cursor: "not-allowed" }
     },
     nextTrigger: {
       px: "2.5",
@@ -46,7 +46,7 @@ export const paginationRecipe = sva({
       borderColor: "border.default",
       cursor: "pointer",
       _hover: { bg: "bg.subtle" },
-      _disabled: { opacity: 0.45, cursor: "not-allowed" },
+      _disabled: { opacity: 0.45, cursor: "not-allowed" }
     },
     item: {
       minW: "8",
@@ -69,15 +69,15 @@ export const paginationRecipe = sva({
         bg: "accent.default",
         borderColor: "accent.default",
         color: "accent.fg",
-        fontWeight: "600",
-      },
+        fontWeight: "600"
+      }
     },
     ellipsis: {
       px: "1.5",
       fontSize: "xs",
-      color: "fg.muted",
-    },
-  },
+      color: "fg.muted"
+    }
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -122,7 +122,7 @@ function PaginationBase({
   onPageChange,
   prevLabel = "Prev",
   nextLabel = "Next",
-  className,
+  className
 }: PaginationProps) {
   return (
     <Root
@@ -149,7 +149,7 @@ function PaginationBase({
               <Ellipsis key={`ellipsis-${idx}`} index={idx}>
                 …
               </Ellipsis>
-            ),
+            )
           )
         }
       </ArkPagination.Context>
@@ -167,5 +167,5 @@ export const Pagination = Object.assign(PaginationBase, {
   PrevTrigger,
   NextTrigger,
   Item,
-  Ellipsis,
+  Ellipsis
 })

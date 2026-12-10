@@ -5,12 +5,12 @@ import { SegmentGroup } from "./segment-group"
 const options = [
   { label: "All", value: "all" },
   { label: "Primitives", value: "primitives" },
-  { label: "Overlays", value: "overlays" },
+  { label: "Overlays", value: "overlays" }
 ]
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/SegmentGroup",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -35,5 +35,5 @@ export const SelectSegment: Story = {
     await expect(overlaysRadio).not.toBeChecked()
     await userEvent.click(canvas.getByText("Overlays"))
     await expect(overlaysRadio).toBeChecked()
-  },
+  }
 }

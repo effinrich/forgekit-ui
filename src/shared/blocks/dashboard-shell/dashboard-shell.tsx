@@ -88,7 +88,7 @@ const DEFAULT_DEPLOYMENTS: readonly DashboardDeploymentRow[] = [
     environment: "Production",
     status: "healthy",
     latency: "18ms",
-    section: "overview",
+    section: "overview"
   },
   {
     id: "dep-2",
@@ -96,7 +96,7 @@ const DEFAULT_DEPLOYMENTS: readonly DashboardDeploymentRow[] = [
     environment: "Production",
     status: "healthy",
     latency: "31ms",
-    section: "deployments",
+    section: "deployments"
   },
   {
     id: "dep-3",
@@ -104,7 +104,7 @@ const DEFAULT_DEPLOYMENTS: readonly DashboardDeploymentRow[] = [
     environment: "Staging",
     status: "degraded",
     latency: "142ms",
-    section: "deployments",
+    section: "deployments"
   },
   {
     id: "dep-4",
@@ -112,19 +112,19 @@ const DEFAULT_DEPLOYMENTS: readonly DashboardDeploymentRow[] = [
     environment: "CI Runner",
     status: "healthy",
     latency: "64ms",
-    section: "audit",
-  },
+    section: "audit"
+  }
 ]
 
 const DEFAULT_NAV_ITEMS: readonly DashboardNavItem[] = [
   { id: "overview", label: "Overview", count: "4" },
   { id: "deployments", label: "Deployments", count: "2" },
-  { id: "audit", label: "Audit Gate", count: "1" },
+  { id: "audit", label: "Audit Gate", count: "1" }
 ]
 
 const DEFAULT_ACCOUNT_ACTIONS: readonly DashboardAccountAction[] = [
   { value: "profile", label: "Profile & Preferences" },
-  { value: "keys", label: "API Tokens" },
+  { value: "keys", label: "API Tokens" }
 ]
 
 const frame = css({
@@ -137,7 +137,7 @@ const frame = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.canvas",
-  overflow: "hidden",
+  overflow: "hidden"
 })
 
 const sideRail = css({
@@ -152,8 +152,8 @@ const sideRail = css({
   p: "3.5",
   gap: "4",
   "@container (min-width: 640px)": {
-    display: "flex",
-  },
+    display: "flex"
+  }
 })
 
 const brandRow = css({
@@ -165,14 +165,14 @@ const brandRow = css({
   fontFamily: "display",
   fontSize: "sm",
   fontWeight: "700",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const mainCol = css({
   display: "flex",
   flexDirection: "column",
   flex: "1",
-  minW: "0",
+  minW: "0"
 })
 
 const topHeader = css({
@@ -185,7 +185,7 @@ const topHeader = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const headerLeft = css({ display: "flex", alignItems: "center", gap: "2", minW: "0" })
@@ -194,13 +194,13 @@ const headerTitle = css({
   fontSize: "sm",
   fontWeight: "600",
   color: "fg.strong",
-  whiteSpace: "nowrap",
+  whiteSpace: "nowrap"
 })
 const mobileTrigger = css({
   display: "inline-flex",
   "@container (min-width: 640px)": {
-    display: "none",
-  },
+    display: "none"
+  }
 })
 const contentArea = css({
   display: "flex",
@@ -209,21 +209,21 @@ const contentArea = css({
   p: "3.5",
   minW: "0",
   "@container (min-width: 480px)": {
-    p: "4",
-  },
+    p: "4"
+  }
 })
 const statGrid = css({
   display: "grid",
   gridTemplateColumns: "1fr",
   gap: "3",
   "@container (min-width: 480px)": {
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-  },
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
+  }
 })
 const tableScrollWrap = css({
   w: "full",
   overflowX: "auto",
-  borderRadius: "md",
+  borderRadius: "md"
 })
 const monoText = css({ fontFamily: "mono", fontSize: "xs", fontVariantNumeric: "tabular-nums" })
 const iconSm = css({ h: "3.5", w: "3.5" })
@@ -241,7 +241,7 @@ export function DashboardShell({
   onAccountAction,
   metrics,
   rows: allRows = DEFAULT_DEPLOYMENTS,
-  children,
+  children
 }: DashboardShellProps = {}) {
   const [internalSection, setInternalSection] = useState(defaultSection)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -255,20 +255,20 @@ export function DashboardShell({
       label: "Uptime (30d)",
       value: "99.98%",
       trend: "+0.04%",
-      helpText: accountNote,
+      helpText: accountNote
     },
     {
       label: "Static CSS Size",
       value: "71.6",
       unit: "KB",
-      helpText: "0 inline styles verified",
+      helpText: "0 inline styles verified"
     },
     {
       label: "Active Services",
       value: String(rows.length),
       unit: "nodes",
-      helpText: `Filtered by ${section}`,
-    },
+      helpText: `Filtered by ${section}`
+    }
   ]
 
   const selectSection = (nextId: string) => {

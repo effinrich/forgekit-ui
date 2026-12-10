@@ -16,18 +16,18 @@ export const sliderRecipe = sva({
       alignItems: "center",
       h: "5",
       userSelect: "none",
-      touchAction: "none",
+      touchAction: "none"
     },
     track: {
       flex: "1",
       h: "1.5",
       borderRadius: "full",
       bg: "bg.muted",
-      overflow: "hidden",
+      overflow: "hidden"
     },
     range: {
       h: "100%",
-      bg: "accent.default",
+      bg: "accent.default"
     },
     thumb: {
       w: "4",
@@ -42,17 +42,17 @@ export const sliderRecipe = sva({
         outlineWidth: "2px",
         outlineStyle: "solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
-    },
-  },
+        outlineOffset: "2px"
+      }
+    }
+  }
 })
 
 const headerRow = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "2",
+  gap: "2"
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(sliderRecipe)
@@ -109,7 +109,7 @@ function SliderBase({
   disabled,
   readOnly,
   name,
-  className,
+  className
 }: SliderProps) {
   const thumbCount = Math.max(1, (value ?? defaultValue).length)
   return (
@@ -154,5 +154,5 @@ export const Slider = Object.assign(SliderBase, {
   Track,
   Range,
   Thumb,
-  HiddenInput: ArkSlider.HiddenInput,
+  HiddenInput: ArkSlider.HiddenInput
 })

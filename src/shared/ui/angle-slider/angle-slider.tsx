@@ -11,12 +11,12 @@ export const angleSliderRecipe = sva({
       display: "inline-flex",
       flexDirection: "column",
       alignItems: "center",
-      gap: "2",
+      gap: "2"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     control: {
       position: "relative",
@@ -32,7 +32,7 @@ export const angleSliderRecipe = sva({
       bg: "bg.panel",
       cursor: "pointer",
       userSelect: "none",
-      _hover: { borderColor: "border.strong" },
+      _hover: { borderColor: "border.strong" }
     },
     thumb: {
       position: "absolute",
@@ -49,16 +49,16 @@ export const angleSliderRecipe = sva({
         w: "1.5",
         h: "4",
         borderRadius: "full",
-        bg: "accent.default",
+        bg: "accent.default"
       },
       _focusVisible: {
-        boxShadow: "0 0 0 2px var(--colors-accent-default)",
-      },
+        boxShadow: "0 0 0 2px var(--colors-accent-default)"
+      }
     },
     markerGroup: {
       position: "absolute",
       inset: "0",
-      pointerEvents: "none",
+      pointerEvents: "none"
     },
     marker: {
       position: "absolute",
@@ -72,17 +72,17 @@ export const angleSliderRecipe = sva({
         transform: "translateX(-50%)",
         w: "1px",
         h: "1.5",
-        bg: "border.strong",
-      },
+        bg: "border.strong"
+      }
     },
     valueText: {
       fontFamily: "mono",
       fontSize: "xs",
       fontWeight: "600",
       color: "fg.strong",
-      fontVariantNumeric: "tabular-nums",
-    },
-  },
+      fontVariantNumeric: "tabular-nums"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(angleSliderRecipe)
@@ -129,7 +129,7 @@ function AngleSliderBase({
   markers = DEFAULT_MARKERS,
   showValueText = true,
   disabled,
-  name,
+  name
 }: AngleSliderProps) {
   return (
     <Root
@@ -164,5 +164,5 @@ export const AngleSlider = Object.assign(AngleSliderBase, {
   Marker,
   ValueText,
   HiddenInput: ArkAngleSlider.HiddenInput,
-  Context: ArkAngleSlider.Context,
+  Context: ArkAngleSlider.Context
 })

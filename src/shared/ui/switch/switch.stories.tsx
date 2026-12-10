@@ -4,7 +4,7 @@ import { Switch } from "./switch"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Switch",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -26,5 +26,5 @@ export const ToggleSwitch: Story = {
     await expect(control).not.toBeChecked()
     await userEvent.click(canvas.getByText("Use Rust/Oxc compiler"))
     await expect(control).toBeChecked()
-  },
+  }
 }

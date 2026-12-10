@@ -6,7 +6,7 @@ import { ToggleGroup } from "./toggle-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/ToggleGroup",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -33,5 +33,5 @@ export const ToggleAlignmentOptions: Story = {
     await waitFor(async () => {
       await expect(centerBtn).toHaveAttribute("aria-checked", "true")
     })
-  },
+  }
 }

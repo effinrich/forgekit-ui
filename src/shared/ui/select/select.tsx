@@ -21,7 +21,7 @@ export const selectRecipe = sva({
     "itemGroupLabel",
     "item",
     "itemText",
-    "itemIndicator",
+    "itemIndicator"
   ],
   base: {
     root: { display: "flex", flexDirection: "column", gap: "1.5", width: "100%" },
@@ -42,7 +42,7 @@ export const selectRecipe = sva({
       cursor: "pointer",
       transition: "border-color 140ms ease",
       _hover: { borderColor: "border.strong" },
-      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" },
+      _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" }
     },
     valueText: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
     clearTrigger: {
@@ -59,7 +59,7 @@ export const selectRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       cursor: "pointer",
-      _hover: { color: "fg.strong", borderColor: "border.strong" },
+      _hover: { color: "fg.strong", borderColor: "border.strong" }
     },
     indicator: { color: "fg.muted", display: "inline-flex", alignItems: "center" },
     positioner: { zIndex: 50 },
@@ -74,14 +74,14 @@ export const selectRecipe = sva({
       minW: "var(--reference-width)",
       maxH: "var(--available-height)",
       overflowY: "auto",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
     },
     itemGroup: {
       py: "1",
       borderBottomWidth: "1px",
       borderBottomStyle: "solid",
       borderBottomColor: "border.default",
-      _last: { borderBottomWidth: "0" },
+      _last: { borderBottomWidth: "0" }
     },
     itemGroupLabel: {
       px: "2.5",
@@ -91,7 +91,7 @@ export const selectRecipe = sva({
       fontWeight: "600",
       color: "fg.muted",
       textTransform: "uppercase",
-      letterSpacing: "0.06em",
+      letterSpacing: "0.06em"
     },
     item: {
       display: "flex",
@@ -104,21 +104,21 @@ export const selectRecipe = sva({
       color: "fg.default",
       cursor: "pointer",
       "&[data-highlighted]": { bg: "bg.subtle", color: "accent.hover" },
-      "&[data-disabled]": { opacity: "0.45", cursor: "not-allowed" },
+      "&[data-disabled]": { opacity: "0.45", cursor: "not-allowed" }
     },
     itemText: { fontWeight: "500" },
-    itemIndicator: { color: "accent.default" },
+    itemIndicator: { color: "accent.default" }
   },
   variants: {
     size: {
       sm: { trigger: { h: "8", px: "2.5", fontSize: "xs" } },
       md: { trigger: { h: "9", px: "3", fontSize: "sm" } },
-      lg: { trigger: { h: "10", px: "3.5", fontSize: "sm" } },
-    },
+      lg: { trigger: { h: "10", px: "3.5", fontSize: "sm" } }
+    }
   },
   defaultVariants: {
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -208,7 +208,7 @@ function SelectBase({
   invalid,
   required,
   name,
-  className,
+  className
 }: SelectProps) {
   const collection = useMemo(
     () =>
@@ -216,9 +216,9 @@ function SelectBase({
         items: options,
         itemToString: (item) => item.label,
         itemToValue: (item) => item.value,
-        isItemDisabled: (item) => Boolean(item.disabled),
+        isItemDisabled: (item) => Boolean(item.disabled)
       }),
-    [options],
+    [options]
   )
 
   return (
@@ -282,5 +282,5 @@ export const Select = Object.assign(SelectBase, {
   Item,
   ItemText,
   ItemIndicator,
-  HiddenSelect: ArkSelect.HiddenSelect,
+  HiddenSelect: ArkSelect.HiddenSelect
 })

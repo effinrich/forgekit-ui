@@ -25,24 +25,24 @@ export const colorPickerRecipe = sva({
     "swatch",
     "valueSwatch",
     "valueText",
-    "view",
+    "view"
   ],
   base: {
     root: {
       display: "flex",
       flexDirection: "column",
       gap: "1.5",
-      width: "100%",
+      width: "100%"
     },
     label: {
       fontSize: "xs",
       fontWeight: "600",
-      color: "fg.default",
+      color: "fg.default"
     },
     control: {
       display: "flex",
       alignItems: "center",
-      gap: "2",
+      gap: "2"
     },
     trigger: {
       display: "inline-flex",
@@ -63,11 +63,11 @@ export const colorPickerRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
-      },
+        outlineOffset: "2px"
+      }
     },
     positioner: {
-      zIndex: "40",
+      zIndex: "40"
     },
     content: {
       display: "flex",
@@ -81,7 +81,7 @@ export const colorPickerRecipe = sva({
       borderColor: "border.default",
       bg: "bg.panel",
       boxShadow: "elevated",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     area: {
       position: "relative",
@@ -89,12 +89,12 @@ export const colorPickerRecipe = sva({
       width: "100%",
       borderRadius: "sm",
       overflow: "hidden",
-      cursor: "crosshair",
+      cursor: "crosshair"
     },
     areaBackground: {
       width: "100%",
       height: "100%",
-      borderRadius: "sm",
+      borderRadius: "sm"
     },
     areaThumb: {
       w: "3.5",
@@ -104,17 +104,17 @@ export const colorPickerRecipe = sva({
       borderStyle: "solid",
       borderColor: "#FFFFFF",
       boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.5)",
-      transform: "translate(-50%, -50%)",
+      transform: "translate(-50%, -50%)"
     },
     channelSlider: {
       position: "relative",
       width: "100%",
-      borderRadius: "full",
+      borderRadius: "full"
     },
     channelSliderTrack: {
       h: "3",
       width: "100%",
-      borderRadius: "full",
+      borderRadius: "full"
     },
     channelSliderThumb: {
       w: "4",
@@ -124,7 +124,7 @@ export const colorPickerRecipe = sva({
       borderStyle: "solid",
       borderColor: "#FFFFFF",
       boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.45)",
-      transform: "translate(-50%, -50%)",
+      transform: "translate(-50%, -50%)"
     },
     channelInput: {
       h: "8",
@@ -141,16 +141,16 @@ export const colorPickerRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
+        outlineOffset: "1px"
+      }
     },
     transparencyGrid: {
-      borderRadius: "sm",
+      borderRadius: "sm"
     },
     swatchGroup: {
       display: "flex",
       flexWrap: "wrap",
-      gap: "2",
+      gap: "2"
     },
     swatchTrigger: {
       p: "0",
@@ -165,14 +165,14 @@ export const colorPickerRecipe = sva({
       '&[data-state="checked"]': {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
+        outlineOffset: "1px"
+      }
     },
     swatch: {
       display: "block",
       w: "6",
       h: "6",
-      borderRadius: "xs",
+      borderRadius: "xs"
     },
     valueSwatch: {
       display: "inline-block",
@@ -181,19 +181,19 @@ export const colorPickerRecipe = sva({
       borderRadius: "xs",
       borderWidth: "1px",
       borderStyle: "solid",
-      borderColor: "border.default",
+      borderColor: "border.default"
     },
     valueText: {
       fontFamily: "mono",
       fontSize: "xs",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     view: {
       display: "flex",
       alignItems: "center",
-      gap: "2",
-    },
-  },
+      gap: "2"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(colorPickerRecipe)
@@ -250,7 +250,7 @@ function ColorPickerBase({
   swatches = DEFAULT_SWATCHES,
   showInput = true,
   disabled,
-  name,
+  name
 }: ColorPickerProps) {
   return (
     <Root
@@ -316,7 +316,7 @@ export const ColorPicker = Object.assign(ColorPickerBase, {
   ValueText,
   View,
   HiddenInput: ArkColorPicker.HiddenInput,
-  Context: ArkColorPicker.Context,
+  Context: ArkColorPicker.Context
 })
 
 export { parseColor }

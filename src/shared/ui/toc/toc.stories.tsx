@@ -5,7 +5,7 @@ import { Toc } from "./toc"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/Toc",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -15,7 +15,7 @@ const HEADINGS = [
   { value: "overview", depth: 2, label: "Overview" },
   { value: "tokens", depth: 2, label: "Semantic Tokens" },
   { value: "dual-theme", depth: 3, label: "Dual-Theme Conditions" },
-  { value: "recipes", depth: 2, label: "Slot Recipes" },
+  { value: "recipes", depth: 2, label: "Slot Recipes" }
 ]
 
 export const OnThisPageOutline: Story = {
@@ -40,8 +40,8 @@ export const OnThisPageOutline: Story = {
     await expect(canvas.getByRole("navigation", { name: /on this page/i })).toBeInTheDocument()
     await expect(canvas.getByRole("link", { name: "Semantic Tokens" })).toHaveAttribute(
       "href",
-      "#tokens",
+      "#tokens"
     )
     await expect(canvas.getByRole("link", { name: "Dual-Theme Conditions" })).toBeInTheDocument()
-  },
+  }
 }

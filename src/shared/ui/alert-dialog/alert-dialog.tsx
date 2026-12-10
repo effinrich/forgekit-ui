@@ -14,7 +14,7 @@ export const alertDialogRecipe = sva({
     "description",
     "footer",
     "cancelTrigger",
-    "actionTrigger",
+    "actionTrigger"
   ],
   base: {
     trigger: {
@@ -30,7 +30,7 @@ export const alertDialogRecipe = sva({
       color: "accent.fg",
       border: "none",
       cursor: "pointer",
-      _hover: { opacity: "0.92" },
+      _hover: { opacity: "0.92" }
     },
     backdrop: {
       position: "fixed",
@@ -39,7 +39,7 @@ export const alertDialogRecipe = sva({
       zIndex: 50,
       '&[data-state="open"]': { animation: "overlayFadeIn 180ms ease-out" },
       '&[data-state="closed"]': { animation: "overlayFadeOut 150ms ease-in forwards" },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     positioner: {
       position: "fixed",
@@ -50,7 +50,7 @@ export const alertDialogRecipe = sva({
       p: "4",
       zIndex: 51,
       pointerEvents: "none",
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     content: {
       position: "relative",
@@ -66,31 +66,31 @@ export const alertDialogRecipe = sva({
       p: "5",
       color: "fg.default",
       '&[data-state="open"]': {
-        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "dialogPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
       '&[data-state="closed"]': {
-        animation: "dialogPopOut 140ms cubic-bezier(0.4, 0, 1, 1) forwards",
+        animation: "dialogPopOut 140ms cubic-bezier(0.4, 0, 1, 1) forwards"
       },
-      "&[hidden]": { display: "none" },
+      "&[hidden]": { display: "none" }
     },
     title: {
       fontFamily: "heading",
       fontSize: "md",
       fontWeight: "600",
-      color: "fg.strong",
+      color: "fg.strong"
     },
     description: {
       mt: "2",
       fontSize: "sm",
       color: "fg.muted",
-      lineHeight: "1.5",
+      lineHeight: "1.5"
     },
     footer: {
       mt: "5",
       display: "flex",
       alignItems: "center",
       justifyContent: "flex-end",
-      gap: "2.5",
+      gap: "2.5"
     },
     cancelTrigger: {
       display: "inline-flex",
@@ -107,7 +107,7 @@ export const alertDialogRecipe = sva({
       borderStyle: "solid",
       borderColor: "border.default",
       cursor: "pointer",
-      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
+      _hover: { bg: "bg.subtle", borderColor: "border.strong" }
     },
     actionTrigger: {
       display: "inline-flex",
@@ -122,9 +122,9 @@ export const alertDialogRecipe = sva({
       color: "accent.fg",
       border: "none",
       cursor: "pointer",
-      _hover: { opacity: "0.9" },
-    },
-  },
+      _hover: { opacity: "0.9" }
+    }
+  }
 })
 
 const { withRootProvider, withContext } = createSlotRecipeContext(alertDialogRecipe)
@@ -182,7 +182,7 @@ function AlertDialogBase({
   onCancel,
   open,
   defaultOpen,
-  onOpenChange,
+  onOpenChange
 }: AlertDialogProps) {
   return (
     <Root
@@ -217,5 +217,5 @@ export const AlertDialog = Object.assign(AlertDialogBase, {
   Description,
   Footer,
   CancelTrigger,
-  ActionTrigger,
+  ActionTrigger
 })

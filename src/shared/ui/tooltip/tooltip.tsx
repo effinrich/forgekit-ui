@@ -20,7 +20,7 @@ export const tooltipRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       borderColor: "border.default",
-      cursor: "pointer",
+      cursor: "pointer"
     },
     positioner: { zIndex: 55 },
     content: {
@@ -35,9 +35,9 @@ export const tooltipRecipe = sva({
       fontSize: "xs",
       fontWeight: "500",
       maxW: "xs",
-      '&[hidden], &[data-state="closed"]': { display: "none" },
-    },
-  },
+      '&[hidden], &[data-state="closed"]': { display: "none" }
+    }
+  }
 })
 
 const { withRootProvider, withContext } = createSlotRecipeContext(tooltipRecipe)
@@ -76,7 +76,7 @@ function TooltipBase({
   open,
   defaultOpen,
   onOpenChange,
-  disabled,
+  disabled
 }: TooltipProps) {
   return (
     <Root
@@ -99,5 +99,5 @@ export const Tooltip = Object.assign(TooltipBase, {
   Root,
   Trigger,
   Positioner,
-  Content,
+  Content
 })

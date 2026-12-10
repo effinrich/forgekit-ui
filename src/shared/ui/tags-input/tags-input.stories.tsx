@@ -6,7 +6,7 @@ import { TagsInput } from "./tags-input"
 
 const meta: Meta = {
   title: "DesignSystem/Form/TagsInput",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -48,5 +48,5 @@ export const AddAndRemoveTags: Story = {
     await waitFor(async () => {
       await expect(canvas.getByText("oxlint")).toBeInTheDocument()
     })
-  },
+  }
 }

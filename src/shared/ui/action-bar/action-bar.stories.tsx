@@ -8,7 +8,7 @@ import { ActionBar } from "./action-bar"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/ActionBar",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -58,5 +58,5 @@ export const ContextualBulkActions: Story = {
     await expect(canvas.getByText("3 selected")).toBeInTheDocument()
     await userEvent.click(canvas.getByRole("button", { name: "Clear selection" }))
     await expect(canvas.getByText("Selection cleared")).toBeInTheDocument()
-  },
+  }
 }

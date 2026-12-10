@@ -17,25 +17,25 @@ export const fieldsetRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       bg: "bg.panel",
-      width: "100%",
+      width: "100%"
     },
     legend: {
       fontFamily: "heading",
       fontSize: "xs",
       fontWeight: "600",
       color: "fg.strong",
-      px: "1",
+      px: "1"
     },
     helperText: {
       fontSize: "xs",
-      color: "fg.muted",
+      color: "fg.muted"
     },
     errorText: {
       fontSize: "xs",
       color: "danger.fg",
-      fontWeight: "500",
-    },
-  },
+      fontWeight: "500"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(fieldsetRecipe)
@@ -71,7 +71,7 @@ function FieldsetBase({
   invalid,
   disabled,
   children,
-  className,
+  className
 }: FieldsetProps) {
   return (
     <Root invalid={Boolean(invalid || errorText)} disabled={disabled} className={className}>
@@ -87,5 +87,5 @@ export const Fieldset = Object.assign(FieldsetBase, {
   Root,
   Legend,
   HelperText,
-  ErrorText,
+  ErrorText
 })

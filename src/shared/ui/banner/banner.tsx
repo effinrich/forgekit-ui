@@ -21,12 +21,12 @@ export const bannerRecipe = sva({
       borderWidth: "1px",
       borderStyle: "solid",
       fontSize: "xs",
-      color: "fg.default",
+      color: "fg.default"
     },
     icon: {
       display: "inline-flex",
       alignItems: "center",
-      flexShrink: 0,
+      flexShrink: 0
     },
     content: {
       display: "flex",
@@ -34,24 +34,24 @@ export const bannerRecipe = sva({
       flexWrap: "wrap",
       gap: "2",
       flex: "1",
-      minW: "0",
+      minW: "0"
     },
     title: {
       fontWeight: "600",
       color: "fg.strong",
       fontSize: "xs",
-      margin: "0",
+      margin: "0"
     },
     description: {
       color: "fg.muted",
       fontSize: "xs",
-      margin: "0",
+      margin: "0"
     },
     actions: {
       display: "inline-flex",
       alignItems: "center",
       gap: "2",
-      flexShrink: 0,
+      flexShrink: 0
     },
     closeTrigger: {
       display: "inline-flex",
@@ -68,37 +68,37 @@ export const bannerRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "1px",
-      },
-    },
+        outlineOffset: "1px"
+      }
+    }
   },
   variants: {
     tone: {
       neutral: {
         root: { bg: "bg.panel", borderColor: "border.default" },
-        icon: { color: "fg.muted" },
+        icon: { color: "fg.muted" }
       },
       info: {
         root: { bg: "bg.subtle", borderColor: "border.strong" },
-        icon: { color: "accent.hover" },
+        icon: { color: "accent.hover" }
       },
       success: {
         root: { bg: "status.emerald.bg", borderColor: "status.emerald.border" },
-        icon: { color: "status.emerald.fg" },
+        icon: { color: "status.emerald.fg" }
       },
       warning: {
         root: { bg: "status.amber.bg", borderColor: "status.amber.border" },
-        icon: { color: "status.amber.fg" },
+        icon: { color: "status.amber.fg" }
       },
       danger: {
         root: { bg: "status.crimson.bg", borderColor: "status.crimson.border" },
-        icon: { color: "status.crimson.fg" },
-      },
-    },
+        icon: { color: "status.crimson.fg" }
+      }
+    }
   },
   defaultVariants: {
-    tone: "info",
-  },
+    tone: "info"
+  }
 })
 
 const iconSm = css({ w: "3.5", h: "3.5" })
@@ -153,7 +153,7 @@ function BannerBase({
   icon,
   actions,
   onDismiss,
-  className,
+  className
 }: BannerProps) {
   return (
     <Root tone={tone} className={className}>
@@ -183,5 +183,5 @@ export const Banner = Object.assign(BannerBase, {
   Title,
   Description,
   Actions,
-  CloseTrigger,
+  CloseTrigger
 })

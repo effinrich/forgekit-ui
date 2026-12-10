@@ -5,7 +5,7 @@ import { Separator } from "./separator"
 
 const meta: Meta = {
   title: "DesignSystem/Primitives/Separator",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -35,5 +35,5 @@ export const OrientationsAndLabel: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("Semantic Boundary")).toBeInTheDocument()
     await expect(canvas.getAllByRole("separator").length).toBeGreaterThanOrEqual(3)
-  },
+  }
 }

@@ -6,7 +6,7 @@ import { Dialog } from "./dialog"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Dialog",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -37,5 +37,5 @@ export const OpenAndCloseDialog: Story = {
     await expect(dialog).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Close dialog" }))
     await expect(dialog).not.toBeVisible()
-  },
+  }
 }

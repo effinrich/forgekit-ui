@@ -5,7 +5,7 @@ import { Marquee } from "./marquee"
 
 const meta: Meta = {
   title: "DesignSystem/DataDisplay/Marquee",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -17,7 +17,7 @@ const TOKENS = [
   "fg.strong",
   "accent.default",
   "border.strong",
-  "shadows.elevated",
+  "shadows.elevated"
 ]
 
 export const SemanticTokenTicker: Story = {
@@ -40,5 +40,5 @@ export const SemanticTokenTicker: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("region", { name: "Marquee content" })).toBeInTheDocument()
     await expect(canvas.getAllByText("accent.default").length).toBeGreaterThanOrEqual(1)
-  },
+  }
 }

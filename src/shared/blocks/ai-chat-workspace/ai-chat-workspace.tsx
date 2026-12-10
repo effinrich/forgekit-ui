@@ -8,7 +8,7 @@ import {
   Sparkles,
   Square,
   ThumbsDown,
-  ThumbsUp,
+  ThumbsUp
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -23,7 +23,7 @@ import {
   Separator,
   Status,
   Textarea,
-  createSelectCollection,
+  createSelectCollection
 } from "forgekit-ui"
 
 export interface CitationSource {
@@ -91,7 +91,7 @@ export interface AiChatWorkspaceProps {
   /** Optional async/sync handler returning an assistant ChatMessage for submitted prompts. */
   onSendMessage?: (
     prompt: string,
-    model: string,
+    model: string
   ) => Promise<ChatMessage | void> | ChatMessage | void
   /** Callback fired when thumbs-up or thumbs-down feedback toggles on a message. */
   onFeedback?: (messageId: string, feedback: "up" | "down" | null) => void
@@ -102,13 +102,13 @@ export interface AiChatWorkspaceProps {
 const DEFAULT_MODELS: readonly AiModelOption[] = [
   { label: "Gemini 2.5 Pro", value: "gemini-2.5-pro" },
   { label: "Claude Sonnet 4", value: "claude-sonnet-4" },
-  { label: "GPT-4.1", value: "gpt-4.1" },
+  { label: "GPT-4.1", value: "gpt-4.1" }
 ]
 
 const DEFAULT_STARTER_PROMPTS: readonly string[] = [
   "Audit Dialog anatomy for zero-inline-style compliance",
   "Map semantic tokens for an Alabaster Light alert card",
-  "Generate an accessible SearchSelect filter bar",
+  "Generate an accessible SearchSelect filter bar"
 ]
 
 const DEFAULT_MESSAGES: readonly ChatMessage[] = [
@@ -118,7 +118,7 @@ const DEFAULT_MESSAGES: readonly ChatMessage[] = [
     author: "Rich",
     initials: "RT",
     content:
-      "Build a compact release status card in ForgeKit UI using semantic tokens and compound anatomy without any inline styles.",
+      "Build a compact release status card in ForgeKit UI using semantic tokens and compound anatomy without any inline styles."
   },
   {
     id: "msg-2",
@@ -131,7 +131,7 @@ const DEFAULT_MESSAGES: readonly ChatMessage[] = [
     reasoning: [
       "Queried forgekit://registry for Card, Status, Separator, and Button slot contracts.",
       "Verified Separator requires compound <Separator.Root><Separator.Line /></Separator.Root>.",
-      "Ran validate_snippet: 0 inline styles, 0 hardcoded hex values, 100% semantic tokens.",
+      "Ran validate_snippet: 0 inline styles, 0 hardcoded hex values, 100% semantic tokens."
     ],
     content:
       'Use Card.Root with variant="outline", pair Status.Root (tone="emerald") with an explicit text label, and separate header metadata using Separator.Root and Separator.Line. All surfaces resolve automatically across Obsidian Dark and Alabaster Light via bg.panel and border.default.',
@@ -142,7 +142,7 @@ const DEFAULT_MESSAGES: readonly ChatMessage[] = [
         title: "Card Slot Recipe",
         path: "src/shared/ui/card/card.tsx",
         excerpt:
-          "Slots: Root, Header, Title, Description, Body, Footer · variants: outline | elevated | subtle.",
+          "Slots: Root, Header, Title, Description, Body, Footer · variants: outline | elevated | subtle."
       },
       {
         id: "2",
@@ -150,23 +150,23 @@ const DEFAULT_MESSAGES: readonly ChatMessage[] = [
         title: "Semantic Token Contract",
         path: "src/preset/tokens-metadata.ts",
         excerpt:
-          "Use bg.panel, fg.strong, border.default, and accent.default instead of raw hex literals.",
-      },
+          "Use bg.panel, fg.strong, border.default, and accent.default instead of raw hex literals."
+      }
     ],
-    feedback: null,
-  },
+    feedback: null
+  }
 ]
 
 const shellRoot = css({
   containerType: "inline-size",
-  width: "100%",
+  width: "100%"
 })
 
 const workspaceCard = css({
   display: "flex",
   flexDirection: "column",
   width: "100%",
-  overflow: "hidden",
+  overflow: "hidden"
 })
 
 const topBar = css({
@@ -180,14 +180,14 @@ const topBar = css({
   borderBottomWidth: "1px",
   borderBottomStyle: "solid",
   borderBottomColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const topBarTitleGroup = css({
   display: "flex",
   flexDirection: "column",
   gap: "0.5",
-  minW: "0",
+  minW: "0"
 })
 
 const topBarHeading = css({
@@ -195,14 +195,14 @@ const topBarHeading = css({
   fontSize: "sm",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 
 const topBarMeta = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const topBarControls = css({
@@ -212,16 +212,16 @@ const topBarControls = css({
   flexWrap: "wrap",
   "@container (max-width: 540px)": {
     width: "100%",
-    justifyContent: "space-between",
-  },
+    justifyContent: "space-between"
+  }
 })
 
 const modelSelectWrap = css({
   w: "44",
   "@container (max-width: 540px)": {
     flex: "1",
-    minW: "36",
-  },
+    minW: "36"
+  }
 })
 
 const threadScroll = css({
@@ -231,14 +231,14 @@ const threadScroll = css({
   p: "4",
   bg: "bg.canvas",
   maxH: "26rem",
-  overflowY: "auto",
+  overflowY: "auto"
 })
 
 const messageRow = css({
   display: "flex",
   alignItems: "flex-start",
   gap: "3",
-  minW: "0",
+  minW: "0"
 })
 
 const messageColumn = css({
@@ -246,7 +246,7 @@ const messageColumn = css({
   flexDirection: "column",
   gap: "2",
   flex: "1",
-  minW: "0",
+  minW: "0"
 })
 
 const messageHeader = css({
@@ -254,20 +254,20 @@ const messageHeader = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const authorName = css({
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const metaMono = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums"
 })
 
 const userBubble = css({
@@ -280,7 +280,7 @@ const userBubble = css({
   bg: "bg.subtle",
   fontSize: "sm",
   color: "fg.strong",
-  lineHeight: "1.6",
+  lineHeight: "1.6"
 })
 
 const assistantBody = css({
@@ -293,14 +293,14 @@ const assistantBody = css({
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const assistantText = css({
   fontSize: "sm",
   color: "fg.default",
   lineHeight: "1.65",
-  margin: "0",
+  margin: "0"
 })
 
 const reasoningList = css({
@@ -312,20 +312,20 @@ const reasoningList = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "fg.muted",
-  lineHeight: "1.55",
+  lineHeight: "1.55"
 })
 
 const reasoningTitle = css({
   display: "inline-flex",
   alignItems: "center",
-  gap: "2",
+  gap: "2"
 })
 
 const citationsRow = css({
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
-  gap: "2",
+  gap: "2"
 })
 
 const citationsLabel = css({
@@ -333,7 +333,7 @@ const citationsLabel = css({
   fontSize: "2xs",
   color: "fg.subtle",
   textTransform: "uppercase",
-  letterSpacing: "0.06em",
+  letterSpacing: "0.06em"
 })
 
 const citationTrigger = css({
@@ -347,34 +347,34 @@ const citationTrigger = css({
   borderColor: "border.default",
   bg: "bg.subtle",
   color: "accent.hover",
-  textDecoration: "none",
+  textDecoration: "none"
 })
 
 const citationCardStack = css({
   display: "flex",
   flexDirection: "column",
-  gap: "1.5",
+  gap: "1.5"
 })
 
 const citationTitle = css({
   fontSize: "xs",
   fontWeight: "600",
   color: "fg.strong",
-  margin: "0",
+  margin: "0"
 })
 
 const citationPath = css({
   fontFamily: "mono",
   fontSize: "2xs",
   color: "accent.hover",
-  wordBreak: "break-all",
+  wordBreak: "break-all"
 })
 
 const citationExcerpt = css({
   fontSize: "xs",
   color: "fg.muted",
   lineHeight: "1.5",
-  margin: "0",
+  margin: "0"
 })
 
 const messageActions = css({
@@ -383,19 +383,19 @@ const messageActions = css({
   justifyContent: "space-between",
   gap: "2",
   flexWrap: "wrap",
-  pt: "1",
+  pt: "1"
 })
 
 const actionButtons = css({
   display: "flex",
   alignItems: "center",
-  gap: "1.5",
+  gap: "1.5"
 })
 
 const compactCopyTrigger = css({
   h: "7",
   px: "2",
-  fontSize: "2xs",
+  fontSize: "2xs"
 })
 
 const composerFooter = css({
@@ -406,13 +406,13 @@ const composerFooter = css({
   borderTopWidth: "1px",
   borderTopStyle: "solid",
   borderTopColor: "border.default",
-  bg: "bg.panel",
+  bg: "bg.panel"
 })
 
 const startersRow = css({
   display: "flex",
   flexWrap: "wrap",
-  gap: "1.5",
+  gap: "1.5"
 })
 
 const composerControls = css({
@@ -420,11 +420,11 @@ const composerControls = css({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "2",
-  flexWrap: "wrap",
+  flexWrap: "wrap"
 })
 
 const composerTextarea = css({
-  minH: "16",
+  minH: "16"
 })
 
 const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 })
@@ -450,7 +450,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
       reasoning: [
         "Loaded semantic color tokens via get_tokens MCP tool.",
         "Verified WCAG AA contrast for Alabaster Light (bg.panel #FFFFFF vs fg.strong #090C10).",
-        "Validated snippet with validate_snippet: 0 errors.",
+        "Validated snippet with validate_snippet: 0 errors."
       ],
       content:
         'Bind alert surfaces to bg.panel with border.default and semantic status.amber.fg / status.crimson.fg accents. Because ForgeKit swaps CSS custom properties under data-theme="light", zero dark-mode overrides are required.',
@@ -461,10 +461,10 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
           title: "Alabaster Light Semantic Tokens",
           path: "src/preset/tokens-metadata.ts",
           excerpt:
-            "bg.panel resolves to #11161D in Obsidian Dark and #FFFFFF in Alabaster High-Contrast Light.",
-        },
+            "bg.panel resolves to #11161D in Obsidian Dark and #FFFFFF in Alabaster High-Contrast Light."
+        }
       ],
-      feedback: null,
+      feedback: null
     }
   }
 
@@ -480,7 +480,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
       reasoning: [
         'Fetched SearchSelect anatomy via get_component("search-select").',
         "Confirmed createListCollection keyboard navigation and clear trigger slots.",
-        "Verified zero inline styles and valid forgekit-ui imports.",
+        "Verified zero inline styles and valid forgekit-ui imports."
       ],
       content:
         "Compose SearchSelect.Root with a createListCollection source, wrap SearchSelect.Input and SearchSelect.Trigger inside SearchSelect.Control, and render options inside SearchSelect.Positioner > SearchSelect.Content for full ARIA combobox semantics.",
@@ -490,10 +490,10 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
           label: "[1]",
           title: "SearchSelect Recipe",
           path: "src/shared/ui/search-select/search-select.tsx",
-          excerpt: "Combines Ark UI Combobox state machine with Panda CSS sva slot tokens.",
-        },
+          excerpt: "Combines Ark UI Combobox state machine with Panda CSS sva slot tokens."
+        }
       ],
-      feedback: null,
+      feedback: null
     }
   }
 
@@ -508,7 +508,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
     reasoning: [
       `Checked registry.json anatomy and variant unions for "${prompt.slice(0, 48)}".`,
       "Confirmed Dialog.Root -> Backdrop -> Positioner -> Content -> CloseTrigger hierarchy.",
-      "Ran validate_snippet: passed with 0 errors and 0 warnings.",
+      "Ran validate_snippet: passed with 0 errors and 0 warnings."
     ],
     content:
       "Checked against ForgeKit registry.json: compose Dialog.Root with Dialog.Trigger, Dialog.Backdrop, Dialog.Positioner, and Dialog.Content, and move all layout rules into Panda css() declarations so NoInlineStyle<P> and Oxlint stay green.",
@@ -518,17 +518,17 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
         label: "[1]",
         title: "Dialog Anatomy Contract",
         path: "src/shared/ui/dialog/dialog.tsx",
-        excerpt: "Slots: backdrop, positioner, content, title, description, closeTrigger.",
+        excerpt: "Slots: backdrop, positioner, content, title, description, closeTrigger."
       },
       {
         id: "2",
         label: "[2]",
         title: "Zero-Inline-Style Rule",
         path: "src/shared/ui/no-inline-style.ts",
-        excerpt: "Strips style from every exported component prop type at compile time.",
-      },
+        excerpt: "Strips style from every exported component prop type at compile time."
+      }
     ],
-    feedback: null,
+    feedback: null
   }
 }
 
@@ -543,7 +543,7 @@ export function AiChatWorkspace({
   userInitials = "RT",
   onSendMessage,
   onFeedback,
-  onReset,
+  onReset
 }: AiChatWorkspaceProps = {}) {
   const [selectedModel, setSelectedModel] = useState<string[]>([defaultModel])
   const [messages, setMessages] = useState<ChatMessage[]>(() => [...initialMessages])
@@ -572,7 +572,7 @@ export function AiChatWorkspace({
       role: "user",
       author: userAuthor,
       initials: userInitials,
-      content: trimmed,
+      content: trimmed
     }
 
     setMessages((prev) => [...prev, userTurn])
@@ -621,7 +621,7 @@ export function AiChatWorkspace({
         if (item.id !== messageId) return item
         resolved = item.feedback === next ? null : next
         return { ...item, feedback: resolved }
-      }),
+      })
     )
     onFeedback?.(messageId, resolved)
   }

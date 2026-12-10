@@ -16,16 +16,16 @@ export const scrollAreaRecipe = sva({
       borderColor: "border.default",
       borderRadius: "md",
       bg: "bg.canvas",
-      overflow: "hidden",
+      overflow: "hidden"
     },
     viewport: {
       width: "100%",
       height: "100%",
       scrollbarWidth: "none",
-      "&::-webkit-scrollbar": { display: "none" },
+      "&::-webkit-scrollbar": { display: "none" }
     },
     content: {
-      p: "3",
+      p: "3"
     },
     scrollbar: {
       display: "flex",
@@ -35,23 +35,23 @@ export const scrollAreaRecipe = sva({
       bg: "transparent",
       transition: "background-color 150ms ease",
       '&[data-orientation="vertical"]': {
-        width: "2.5",
+        width: "2.5"
       },
       '&[data-orientation="horizontal"]': {
         flexDirection: "column",
-        height: "2.5",
-      },
+        height: "2.5"
+      }
     },
     thumb: {
       flex: "1",
       borderRadius: "full",
       bg: "border.strong",
-      _hover: { bg: "fg.muted" },
+      _hover: { bg: "fg.muted" }
     },
     corner: {
-      bg: "transparent",
-    },
-  },
+      bg: "transparent"
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(scrollAreaRecipe)
@@ -102,5 +102,5 @@ export const ScrollArea = Object.assign(ScrollAreaBase, {
   Content,
   Scrollbar,
   Thumb,
-  Corner,
+  Corner
 })

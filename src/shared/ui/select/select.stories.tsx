@@ -6,7 +6,7 @@ import { Select, createListCollection } from "./select"
 
 const meta: Meta = {
   title: "DesignSystem/Form/Select",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -16,7 +16,7 @@ const groupedItems = [
   { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
   { label: "High-Contrast Light", value: "light", group: "Themes" },
   { label: "Panda CSS v2", value: "panda-v2", group: "Engine" },
-  { label: "Ark UI v5", value: "ark-v5", group: "Engine" },
+  { label: "Ark UI v5", value: "ark-v5", group: "Engine" }
 ]
 
 const collection = createListCollection({ items: groupedItems })
@@ -67,5 +67,5 @@ export const GroupedSelectMenu: Story = {
     await waitFor(async () => {
       await expect(trigger).toHaveTextContent("Panda CSS v2")
     })
-  },
+  }
 }

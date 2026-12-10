@@ -15,7 +15,7 @@ import {
   Star,
   Trash2,
   Upload,
-  X,
+  X
 } from "lucide-react"
 import { css } from "styled-system/css"
 import {
@@ -49,7 +49,7 @@ import {
   createComboboxCollection,
   createListboxCollection,
   createSelectCollection,
-  parseColor,
+  parseColor
 } from "../../../../shared/ui"
 
 const gridStyles = css({
@@ -57,9 +57,9 @@ const gridStyles = css({
   gridTemplateColumns: {
     base: "1fr",
     md: "repeat(2, minmax(0, 1fr))",
-    lg: "repeat(3, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))"
   },
-  gap: "4",
+  gap: "4"
 })
 
 const tileStyles = css({
@@ -68,27 +68,27 @@ const tileStyles = css({
   borderStyle: "solid",
   borderColor: "border.default",
   bg: "bg.panel",
-  p: "4",
+  p: "4"
 })
 
 const tileHeaderStyles = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  mb: "3",
+  mb: "3"
 })
 
 const tileTitleStyles = css({
   fontFamily: "display",
   fontSize: "xs",
   fontWeight: "600",
-  color: "fg.strong",
+  color: "fg.strong"
 })
 
 const tileMetaStyles = css({
   fontFamily: "mono",
   fontSize: "2xs",
-  color: "fg.muted",
+  color: "fg.muted"
 })
 
 const stackSmStyles = css({ display: "flex", flexDirection: "column", gap: "2.5" })
@@ -96,7 +96,7 @@ const stackMdStyles = css({ display: "flex", flexDirection: "column", gap: "3" }
 const betweenStyles = css({
   display: "flex",
   alignItems: "center",
-  justifyContent: "space-between",
+  justifyContent: "space-between"
 })
 const stepperGridStyles = css({ display: "grid", gridTemplateRows: "repeat(2, minmax(0, 1fr))" })
 const iconXsStyles = css({ h: "3", w: "3" })
@@ -108,7 +108,7 @@ const groupedSelectItems = [
   { label: "Obsidian Dark", value: "obsidian", group: "Themes" },
   { label: "High-Contrast Light", value: "light", group: "Themes" },
   { label: "Panda CSS v2", value: "panda-v2", group: "Engine" },
-  { label: "Ark UI v5", value: "ark-v5", group: "Engine" },
+  { label: "Ark UI v5", value: "ark-v5", group: "Engine" }
 ]
 
 const selectCollection = createSelectCollection({ items: groupedSelectItems })
@@ -117,7 +117,7 @@ const searchSelectOptions = [
   { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
   { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
   { label: "Storybook 11", value: "storybook", description: "Component docs & browser runner" },
-  { label: "Oxlint", value: "oxlint", description: "Rust linter enforcing zero inline styles" },
+  { label: "Oxlint", value: "oxlint", description: "Rust linter enforcing zero inline styles" }
 ]
 
 const autocompleteOptions = [
@@ -125,15 +125,15 @@ const autocompleteOptions = [
   { label: "AlertDialog", value: "alert-dialog" },
   { label: "CommandPalette", value: "command-palette" },
   { label: "DatePicker", value: "date-picker" },
-  { label: "SearchSelect", value: "search-select" },
+  { label: "SearchSelect", value: "search-select" }
 ]
 
 const listboxCollection = createListboxCollection({
   items: [
     { label: "Obsidian Dark", value: "obsidian" },
     { label: "Alabaster Light", value: "light" },
-    { label: "Zero Inline Styles", value: "no-inline" },
-  ],
+    { label: "Zero Inline Styles", value: "no-inline" }
+  ]
 })
 
 const colorSwatches = ["#10B981", "#047857", "#F59E0B", "#EF4444", "#38BDF8"]
@@ -152,13 +152,13 @@ const cropPreviewSvg =
       <rect width="600" height="360" fill="url(#g)"/>
       <circle cx="300" cy="180" r="95" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-opacity="0.45"/>
       <rect x="205" y="110" width="190" height="140" rx="8" fill="none" stroke="#34D399" stroke-width="3"/>
-    </svg>`,
+    </svg>`
   )
 
 export function FormControlsShowcase() {
   const [query, setQuery] = useState("")
   const filteredItems = autocompleteOptions.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+    item.label.toLowerCase().includes(query.trim().toLowerCase())
   )
   const comboboxCollection = createComboboxCollection({ items: filteredItems })
 
@@ -430,7 +430,7 @@ export function FormControlsShowcase() {
             <RadioGroup.Label>Recipe Strategy</RadioGroup.Label>
             {[
               { value: "cva", label: "Atomic cva primitive" },
-              { value: "sva", label: "Multi-slot sva compound" },
+              { value: "sva", label: "Multi-slot sva compound" }
             ].map((option) => (
               <RadioGroup.Item key={option.value} value={option.value}>
                 <RadioGroup.ItemControl />
@@ -633,7 +633,7 @@ export function FormControlsShowcase() {
                             className={css({
                               h: "4",
                               w: "4",
-                              fill: highlighted ? "currentColor" : "none",
+                              fill: highlighted ? "currentColor" : "none"
                             })}
                             aria-hidden="true"
                           />

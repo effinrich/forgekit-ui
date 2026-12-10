@@ -20,20 +20,20 @@ export const linkRecipe = cva({
       outlineWidth: "2px",
       outlineStyle: "solid",
       outlineColor: "accent.default",
-      outlineOffset: "2px",
+      outlineOffset: "2px"
     },
-    "&[data-current]": { color: "accent.hover" },
+    "&[data-current]": { color: "accent.hover" }
   },
   variants: {
     tone: {
       accent: { color: "accent.hover" },
       default: { color: "fg.default" },
-      muted: { color: "fg.muted", _hover: { color: "fg.default" } },
-    },
+      muted: { color: "fg.muted", _hover: { color: "fg.default" } }
+    }
   },
   defaultVariants: {
-    tone: "accent",
-  },
+    tone: "accent"
+  }
 })
 
 const StyledLink = styled(ark.a, linkRecipe)

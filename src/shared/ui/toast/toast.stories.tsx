@@ -8,7 +8,7 @@ import { Toast, Toaster, createToaster } from "./toast"
 const storyToaster = createToaster({
   placement: "bottom-end",
   overlap: true,
-  gap: 12,
+  gap: 12
 })
 
 function ToastDemo() {
@@ -20,7 +20,7 @@ function ToastDemo() {
           storyToaster.create({
             title: "Panda CSS extracted",
             description: "Static stylesheet written without runtime overhead.",
-            type: "success",
+            type: "success"
           })
         }
       >
@@ -43,7 +43,7 @@ function ToastDemo() {
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Toast",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -55,5 +55,5 @@ export const DispatchToast: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Trigger Toast" }))
     await expect(await canvas.findByText("Panda CSS extracted")).toBeVisible()
-  },
+  }
 }

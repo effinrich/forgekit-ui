@@ -4,7 +4,7 @@ import { Tooltip } from "./tooltip"
 
 const meta: Meta = {
   title: "DesignSystem/Overlay/Tooltip",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -24,7 +24,7 @@ export const HoverToReveal: Story = {
     const trigger = canvas.getByRole("button", { name: "Static Extraction" })
     await userEvent.hover(trigger)
     await expect(
-      await canvas.findByText("Zero runtime style injection via Panda CSS v2"),
+      await canvas.findByText("Zero runtime style injection via Panda CSS v2")
     ).toBeVisible()
-  },
+  }
 }

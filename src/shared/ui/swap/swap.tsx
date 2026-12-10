@@ -11,18 +11,18 @@ export const swapRecipe = sva({
       position: "relative",
       display: "inline-flex",
       alignItems: "center",
-      justifyContent: "center",
+      justifyContent: "center"
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
       '&[data-state="open"]': {
-        animation: "swapIn 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        animation: "swapIn 180ms cubic-bezier(0.16, 1, 0.3, 1)"
       },
-      "&[hidden]": { display: "none" },
-    },
-  },
+      "&[hidden]": { display: "none" }
+    }
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(swapRecipe)
@@ -56,5 +56,5 @@ function SwapBase({ swap, onContent, offContent, lazyMount, unmountOnExit }: Swa
 
 export const Swap = Object.assign(SwapBase, {
   Root,
-  Indicator,
+  Indicator
 })

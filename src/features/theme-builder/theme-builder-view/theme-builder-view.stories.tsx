@@ -14,7 +14,7 @@ function InteractiveThemeBuilder() {
 
 const meta: Meta<typeof InteractiveThemeBuilder> = {
   title: "Features/ThemeBuilderView",
-  component: InteractiveThemeBuilder,
+  component: InteractiveThemeBuilder
 }
 
 export default meta
@@ -25,7 +25,7 @@ export const CustomizeAndExportTheme: Story = {
     const canvas = within(canvasElement)
 
     await expect(
-      canvas.getByRole("heading", { name: /Theme Builder & Exporter/i }),
+      canvas.getByRole("heading", { name: /Theme Builder & Exporter/i })
     ).toBeInTheDocument()
 
     await userEvent.click(canvas.getByRole("button", { name: "Slate" }))
@@ -61,5 +61,5 @@ export const CustomizeAndExportTheme: Story = {
     await expect(canvas.getByText("Reset to Obsidian defaults")).toBeInTheDocument()
     await expect(canvas.getByText("forgekit-obsidian-emerald.tokens.json")).toBeInTheDocument()
     await expect(canvas.getByText("Dual Theme")).toBeInTheDocument()
-  },
+  }
 }

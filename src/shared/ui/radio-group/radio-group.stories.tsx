@@ -4,7 +4,7 @@ import { RadioGroup } from "./radio-group"
 
 const meta: Meta = {
   title: "DesignSystem/Form/RadioGroup",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -12,7 +12,7 @@ type Story = StoryObj
 
 const OPTIONS = [
   { value: "obsidian-dark", label: "Obsidian Dark Semantic Theme" },
-  { value: "alabaster-light", label: "Alabaster High-Contrast Light" },
+  { value: "alabaster-light", label: "Alabaster High-Contrast Light" }
 ]
 
 export const SelectArchitectureOption: Story = {
@@ -34,5 +34,5 @@ export const SelectArchitectureOption: Story = {
     await expect(light).not.toBeChecked()
     await userEvent.click(canvas.getByText("Alabaster High-Contrast Light"))
     await expect(light).toBeChecked()
-  },
+  }
 }

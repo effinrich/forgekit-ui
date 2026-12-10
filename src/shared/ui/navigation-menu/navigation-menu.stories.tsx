@@ -6,7 +6,7 @@ import { NavigationMenu } from "./navigation-menu"
 
 const meta: Meta = {
   title: "DesignSystem/Navigation/NavigationMenu",
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 }
 
 export default meta
@@ -39,5 +39,5 @@ export const OpenDropdownNavSection: Story = {
     await waitFor(async () => {
       await expect(canvas.getByRole("link", { name: "Form Controls" })).toBeVisible()
     })
-  },
+  }
 }

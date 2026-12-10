@@ -21,15 +21,15 @@ export const toggleRecipe = sva({
       _focusVisible: {
         outline: "2px solid",
         outlineColor: "accent.default",
-        outlineOffset: "2px",
+        outlineOffset: "2px"
       },
-      _disabled: { opacity: "0.45", cursor: "not-allowed" },
+      _disabled: { opacity: "0.45", cursor: "not-allowed" }
     },
     indicator: {
       display: "inline-flex",
       alignItems: "center",
-      justifyContent: "center",
-    },
+      justifyContent: "center"
+    }
   },
   variants: {
     variant: {
@@ -44,9 +44,9 @@ export const toggleRecipe = sva({
           '&[data-state="on"]': {
             bg: "accent.subtle",
             borderColor: "accent.default",
-            color: "accent.hover",
-          },
-        },
+            color: "accent.hover"
+          }
+        }
       },
       subtle: {
         root: {
@@ -56,9 +56,9 @@ export const toggleRecipe = sva({
           _hover: { color: "fg.strong" },
           '&[data-state="on"]': {
             bg: "accent.default",
-            color: "accent.fg",
-          },
-        },
+            color: "accent.fg"
+          }
+        }
       },
       ghost: {
         root: {
@@ -68,21 +68,21 @@ export const toggleRecipe = sva({
           _hover: { bg: "bg.subtle", color: "fg.strong" },
           '&[data-state="on"]': {
             bg: "accent.subtle",
-            color: "accent.hover",
-          },
-        },
-      },
+            color: "accent.hover"
+          }
+        }
+      }
     },
     size: {
       sm: { root: { h: "8", px: "2.5", fontSize: "xs" } },
       md: { root: { h: "9", px: "3.5", fontSize: "sm" } },
-      lg: { root: { h: "10", px: "4", fontSize: "sm" } },
-    },
+      lg: { root: { h: "10", px: "4", fontSize: "sm" } }
+    }
   },
   defaultVariants: {
     variant: "outline",
-    size: "md",
-  },
+    size: "md"
+  }
 })
 
 const { withProvider, withContext } = createSlotRecipeContext(toggleRecipe)
@@ -125,7 +125,7 @@ function ToggleBase({
   pressedIndicator,
   fallbackIndicator,
   ariaLabel,
-  children,
+  children
 }: ToggleProps) {
   return (
     <Root
@@ -148,5 +148,5 @@ function ToggleBase({
 export const Toggle = Object.assign(ToggleBase, {
   Root,
   Indicator,
-  Context: ArkToggle.Context,
+  Context: ArkToggle.Context
 })
