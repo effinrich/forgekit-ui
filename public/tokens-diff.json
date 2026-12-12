@@ -1,19 +1,80 @@
 {
   "schemaVersion": "1.0.0",
   "preset": "forgekit-ui",
-  "hasChanges": false,
+  "hasChanges": true,
   "baselinePresent": true,
   "summary": {
     "totalTokens": 143,
     "added": 0,
-    "changed": 0,
+    "changed": 2,
     "removed": 0,
-    "impactedComponents": 0,
-    "impactedBlocks": 0
+    "impactedComponents": 22,
+    "impactedBlocks": 4
   },
   "added": [],
-  "changed": [],
+  "changed": [
+    {
+      "path": "colors.fg.subtle",
+      "category": "colors",
+      "kind": "semantic",
+      "cssVar": "--colors-fg-subtle",
+      "before": {
+        "obsidian": "#526071",
+        "light": "#475569",
+        "type": "color"
+      },
+      "after": {
+        "obsidian": "#738190",
+        "light": "#475569",
+        "type": "color"
+      }
+    },
+    {
+      "path": "colors.obsidian.500",
+      "category": "colors",
+      "kind": "primitive",
+      "cssVar": "--colors-obsidian-500",
+      "before": {
+        "obsidian": "#526071",
+        "light": "#526071",
+        "type": "color"
+      },
+      "after": {
+        "obsidian": "#738190",
+        "light": "#738190",
+        "type": "color"
+      }
+    }
+  ],
   "removed": [],
-  "impactedComponents": [],
-  "impactedBlocks": []
+  "impactedComponents": [
+    "breadcrumb",
+    "command-palette",
+    "context-menu",
+    "date-input",
+    "input",
+    "json-tree-view",
+    "listbox",
+    "menu",
+    "password-input",
+    "rating-group",
+    "search-select",
+    "separator",
+    "sidebar-nav",
+    "stat",
+    "status",
+    "tags-input",
+    "text",
+    "textarea",
+    "timeline",
+    "timer",
+    "toc",
+    "tour"
+  ],
+  "impactedBlocks": [
+    "ai-agent-run-inspector",
+    "ai-chat-workspace",
+    "data-table-inspector",
+    "master-detail-workspace"
+  ]
 }

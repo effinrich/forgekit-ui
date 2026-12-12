@@ -431,7 +431,7 @@
       "kind": "semantic",
       "type": "color",
       "cssVar": "--colors-fg-subtle",
-      "obsidian": "#526071",
+      "obsidian": "#738190",
       "light": "#475569"
     },
     "colors.info.fg": {
@@ -496,8 +496,8 @@
       "kind": "primitive",
       "type": "color",
       "cssVar": "--colors-obsidian-500",
-      "obsidian": "#526071",
-      "light": "#526071"
+      "obsidian": "#738190",
+      "light": "#738190"
     },
     "colors.obsidian.600": {
       "path": "colors.obsidian.600",
