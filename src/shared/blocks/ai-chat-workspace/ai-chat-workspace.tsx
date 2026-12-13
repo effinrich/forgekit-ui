@@ -551,6 +551,7 @@ export function AiChatWorkspace({
   const [isGenerating, setIsGenerating] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const turnCounterRef = useRef(initialMessages.length)
+  const usedMessageIdsRef = useRef(new Set(initialMessages.map((message) => message.id)))
 
   const modelCollection = useMemo(() => createSelectCollection({ items: [...models] }), [models])
 
@@ -564,13 +565,22 @@ export function AiChatWorkspace({
     }
   }
 
+  function allocateMessageId(prefix: "turn-user" | "turn-msg") {
+    let id: string
+    do {
+      turnCounterRef.current += 1
+      id = `${prefix}-${turnCounterRef.current}`
+    } while (usedMessageIdsRef.current.has(id))
+    usedMessageIdsRef.current.add(id)
+    return id
+  }
+
   function submitPrompt(rawText: string) {
     const trimmed = rawText.trim()
     if (!trimmed || isGenerating) return
 
-    turnCounterRef.current += 1
     const userTurn: ChatMessage = {
-      id: `turn-user-${turnCounterRef.current}`,
+      id: allocateMessageId("turn-user"),
       role: "user",
       author: userAuthor,
       initials: userInitials,
@@ -585,6 +595,7 @@ export function AiChatWorkspace({
       void Promise.resolve(onSendMessage(trimmed, activeModel))
         .then((reply) => {
           if (reply) {
+            usedMessageIdsRef.current.add(reply.id)
             setMessages((prev) => [...prev, reply])
           }
         })
@@ -596,8 +607,7 @@ export function AiChatWorkspace({
 
     cancelPendingTimer()
     timerRef.current = setTimeout(() => {
-      turnCounterRef.current += 1
-      const reply = buildAssistantReply(trimmed, activeModel, `turn-msg-${turnCounterRef.current}`)
+      const reply = buildAssistantReply(trimmed, activeModel, allocateMessageId("turn-msg"))
       setMessages((prev) => [...prev, reply])
       setIsGenerating(false)
       timerRef.current = null
@@ -612,6 +622,7 @@ export function AiChatWorkspace({
   function handleReset() {
     cancelPendingTimer()
     setIsGenerating(false)
+    initialMessages.forEach((message) => usedMessageIdsRef.current.add(message.id))
     setMessages([...initialMessages])
     setDraft("")
     onReset?.()
