@@ -1344,7 +1344,7 @@ import { Splitter } from 'forgekit-ui';
 ```tsx
 import { Clipboard } from 'forgekit-ui';
 
-<Clipboard label="Install" value="npm i forgekit-ui @ark-ui/react" />
+<Clipboard label="Install" value="npm install forgekit-ui" />
 ```
 
 ### SearchSelect

@@ -311,6 +311,11 @@ function cmdAdd(args) {
   const relOut = path.relative(process.cwd(), outFile) || outFile;
   console.log(`Added ${entry.name} -> ${relOut}`);
   console.log(`Ensure \`${customPkg}\` is installed or wired in your workspace.`);
+  const usesArkDirect = entry.source.includes('@ark-ui/react');
+  const directDeps = usesArkDirect ? 'lucide-react @ark-ui/react' : 'lucide-react';
+  console.log(
+    `If using pnpm with strict hoisting, also add direct block imports to your app: pnpm add ${directDeps}`
+  );
 }
 
 function cmdInitSkill(args) {
