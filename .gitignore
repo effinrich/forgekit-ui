@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 dist-lib/
+storybook-static/
 *.tgz
 coverage/
 .DS_Store
