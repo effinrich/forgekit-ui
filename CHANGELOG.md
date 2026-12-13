@@ -4,6 +4,16 @@ All notable changes to `forgekit-ui` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-13
+
+### Fixed
+
+- **AiChatWorkspace (`forgekit-ui/blocks`)**: Initialized `turnCounterRef` from `initialMessages.length` and prefixed generated message IDs (`turn-user-*` / `turn-msg-*`) to prevent duplicate `msg-2` React keys on the first user prompt.
+- **Standalone App Wiring (`wire-app`, `nx g ...:app`, `turbo gen forgekit-app`)**: Resolved `<libDir>` automatically in `wireConsumingApp` (and added optional `directory` overrides) so apps wired after `init` include `<relToLib>/src/**/*.{ts,tsx}` in `panda.config.ts`.
+- **Generated `<libDir>/README.md`**: Updated example `panda.config.ts` to use `designSystem: "forgekit-ui"` + `<relToLib>/src/**/*.{ts,tsx}` and the `codegen` target.
+- **Windows CLI Subprocess Quoting**: Replaced `execFileSync(..., { shell: true })` on Windows with `cmd.exe /d /s /c` + `windowsVerbatimArguments: true` and explicit argument quoting, eliminating Node `DEP0190` warnings and protecting paths with spaces.
+- **CI & Package Scripts**: Restored `test:nx-e2e` and `tokens:*` scripts/exports in root `package.json`, removed the hardcoded Chromatic token script, and added `timeout-minutes: 15` to `.github/workflows/ci.yml`.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

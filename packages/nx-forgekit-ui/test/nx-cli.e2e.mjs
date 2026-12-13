@@ -11,18 +11,32 @@ const pluginDir = path.resolve(testDir, '..');
 const repoRoot = path.resolve(pluginDir, '../..');
 const isWin = process.platform === 'win32';
 
+function quoteWinCmdArg(arg) {
+  const str = String(arg);
+  if (!/[ \t"&()<>^|]/.test(str)) return str;
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
 function run(bin, args, cwd, extraEnv = {}) {
-  const cmd = isWin && ['npm', 'npx'].includes(bin) ? `${bin}.cmd` : bin;
-  return execFileSync(cmd, args, {
+  const env = {
+    ...process.env,
+    NX_DAEMON: 'false',
+    CI: 'true',
+    ...extraEnv,
+  };
+  if (isWin && ['npm', 'npx'].includes(bin)) {
+    const cmdLine = `"${[quoteWinCmdArg(`${bin}.cmd`), ...args.map(quoteWinCmdArg)].join(' ')}"`;
+    return execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', cmdLine], {
+      cwd,
+      encoding: 'utf8',
+      windowsVerbatimArguments: true,
+      env,
+    });
+  }
+  return execFileSync(bin, args, {
     cwd,
     encoding: 'utf8',
-    shell: isWin,
-    env: {
-      ...process.env,
-      NX_DAEMON: 'false',
-      CI: 'true',
-      ...extraEnv,
-    },
+    env,
   });
 }
 

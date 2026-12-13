@@ -109,11 +109,12 @@ export function registerForgekitGenerators(plop, defaults = {}) {
         const packageManager = detectPackageManager(tree);
         wireConsumingApp(tree, {
           appDir: answers.appDir,
+          libDir: defaults.libraryDir,
           packageName,
           packageManager,
           monorepo: 'turbo',
         });
-        return `Wired ${answers.appDir} -> designSystem: "${packageName}"`;
+        return `Wired ${answers.appDir} -> designSystem: "forgekit-ui" (${packageName})`;
       },
     ],
   });

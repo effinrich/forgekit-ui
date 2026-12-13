@@ -191,6 +191,20 @@ export default defineConfig({
     'utf8'
   );
   assert.match(blockFile, /from ['"]@acme\/forgekit-ui['"]/);
+
+  // Test standalone appGenerator includes relative path to open-code UI library src/
+  mkdirSync(path.join(tmpDir, 'apps/admin/src'), { recursive: true });
+  writeFileSync(
+    path.join(tmpDir, 'apps/admin/package.json'),
+    JSON.stringify({ name: '@acme/admin', dependencies: { react: '^19.0.0' } }, null, 2)
+  );
+  await nxPlugin.appGenerator(tree, {
+    app: 'apps/admin',
+    skipFormat: true,
+  });
+  const adminPanda = readFileSync(path.join(tmpDir, 'apps/admin/panda.config.ts'), 'utf8');
+  assert.match(adminPanda, /designSystem:\s*"forgekit-ui"/);
+  assert.match(adminPanda, /\.\.\/\.\.\/libs\/ui\/forgekit-ui\/src\/\*\*\/\*\.\{ts,tsx\}/);
 });
 
 test('Turborepo installer + @turbo/gen registers generators and configures turbo.json + packages/ui/forgekit-ui', (t) => {

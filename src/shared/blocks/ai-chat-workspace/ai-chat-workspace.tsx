@@ -550,7 +550,7 @@ export function AiChatWorkspace({
   const [draft, setDraft] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const turnCounterRef = useRef(0)
+  const turnCounterRef = useRef(initialMessages.length)
 
   const modelCollection = useMemo(() => createSelectCollection({ items: [...models] }), [models])
 
@@ -570,7 +570,7 @@ export function AiChatWorkspace({
 
     turnCounterRef.current += 1
     const userTurn: ChatMessage = {
-      id: `user-${turnCounterRef.current}`,
+      id: `turn-user-${turnCounterRef.current}`,
       role: "user",
       author: userAuthor,
       initials: userInitials,
@@ -597,7 +597,7 @@ export function AiChatWorkspace({
     cancelPendingTimer()
     timerRef.current = setTimeout(() => {
       turnCounterRef.current += 1
-      const reply = buildAssistantReply(trimmed, activeModel, `msg-${turnCounterRef.current}`)
+      const reply = buildAssistantReply(trimmed, activeModel, `turn-msg-${turnCounterRef.current}`)
       setMessages((prev) => [...prev, reply])
       setIsGenerating(false)
       timerRef.current = null
