@@ -41,7 +41,7 @@
   },
   "scripts": {
     "test": "node --test test/generators.e2e.test.mjs",
-    "e2e": "node --test test/generators.e2e.test.mjs"
+    "e2e": "node --test test/nx-cli.e2e.mjs"
   },
   "dependencies": {
     "@nx/devkit": "^24.1.1",

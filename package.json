@@ -139,6 +139,7 @@
     "stories:watch": "tsx scripts/sync-stories.ts --watch",
     "test:browser": "vitest run --project=storybook",
     "test:monorepo": "node --test packages/nx-forgekit-ui/test/generators.e2e.test.mjs",
+    "test:nx-e2e": "node --test packages/nx-forgekit-ui/test/nx-cli.e2e.mjs",
     "panda:codegen": "panda codegen --clean",
     "panda:css": "panda cssgen --outfile src/styles/panda.css",
     "validate:arch": "node scripts/validate-architecture.mjs",
