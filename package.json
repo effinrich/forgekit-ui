@@ -62,9 +62,6 @@
     "./registry.json": "./public/registry.json",
     "./kit-sources.json": "./public/kit-sources.json",
     "./arch-presets.json": "./public/arch-presets.json",
-    "./tokens.dtcg.json": "./public/tokens.dtcg.json",
-    "./tokens.css": "./public/tokens.css",
-    "./tokens-diff.json": "./public/tokens-diff.json",
     "./panda/*": "./dist-lib/panda/*",
     "./css": {
       "types": "./styled-system/css/index.d.ts",
@@ -117,10 +114,6 @@
     "public/block-sources.json",
     "public/kit-sources.json",
     "public/arch-presets.json",
-    "public/tokens.dtcg.json",
-    "public/tokens.css",
-    "public/tokens-diff.json",
-    "tokens.lock.json",
     "README.md",
     "CHANGELOG.md"
   ],
@@ -139,28 +132,24 @@
     "lint": "oxlint --deny-warnings && tsc --noEmit",
     "format": "oxfmt src .storybook",
     "format:check": "oxfmt --check src .storybook",
+    "typecheck": "oxlint --type-aware --type-check",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "stories:sync": "tsx scripts/sync-stories.ts",
     "stories:watch": "tsx scripts/sync-stories.ts --watch",
     "test:browser": "vitest run --project=storybook",
     "test:monorepo": "node --test packages/nx-forgekit-ui/test/generators.e2e.test.mjs",
-    "test:nx-e2e": "node --test packages/nx-forgekit-ui/test/nx-cli.e2e.mjs",
     "panda:codegen": "panda codegen --clean",
     "panda:css": "panda cssgen --outfile src/styles/panda.css",
     "validate:arch": "node scripts/validate-architecture.mjs",
     "generate:ai": "tsx scripts/generate-ai-artifacts.ts",
-    "tokens:export": "tsx scripts/export-tokens.ts",
-    "tokens:diff": "tsx scripts/diff-tokens.ts",
-    "tokens:lock": "tsx scripts/diff-tokens.ts --update-lock",
-    "mcp": "tsx scripts/mcp-server.ts"
-  },
-  "dependencies": {
-    "@ark-ui/react": "^5.40.1",
-    "lucide-react": "^0.546.0"
+    "mcp": "tsx scripts/mcp-server.ts",
+    "chromatic": "npx chromatic --project-token=chpt_d15e24a5c4df619 --exit-once-uploa"
   },
   "peerDependencies": {
+    "@ark-ui/react": "^5.40.0",
     "@pandacss/dev": "^2.0.0",
+    "lucide-react": "^0.546.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -170,6 +159,7 @@
     }
   },
   "devDependencies": {
+    "@ark-ui/react": "^5.40.1",
     "@google/genai": "^2.4.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@pandacss/dev": "^2.6.0",
@@ -186,8 +176,10 @@
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser-playwright": "^5.1.1",
     "autoprefixer": "^10.4.21",
+    "chromatic": "^18.17.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
@@ -195,6 +187,7 @@
     "playwright": "^1.65.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "shadow-dom-testing-library": "^1.14.2",
     "storybook": "11.0.0-beta.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
