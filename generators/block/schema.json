@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ForgekitNxBlock",
+  "title": "Scaffold ForgeKit UI Page Block",
+  "type": "object",
+  "properties": {
+    "block": {
+      "type": "string",
+      "description": "ForgeKit UI Page Block ID (e.g. ai-chat-workspace, dashboard-shell, pricing-section).",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "Which ForgeKit UI Page Block would you like to scaffold?"
+    },
+    "directory": {
+      "type": "string",
+      "default": "apps/web/src/components/blocks",
+      "description": "Destination directory relative to workspace root."
+    },
+    "packageName": {
+      "type": "string",
+      "description": "ForgeKit UI workspace package name used in block imports (defaults to @<workspace>/forgekit-ui)."
+    },
+    "force": {
+      "type": "boolean",
+      "default": false,
+      "description": "Overwrite destination file if it already exists."
+    }
+  },
+  "required": ["block"]
+}

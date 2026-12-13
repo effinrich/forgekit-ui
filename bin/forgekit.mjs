@@ -3,6 +3,16 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  createFsTree,
+  detectMonorepo,
+  detectPackageManager,
+  installForgekitMonorepo,
+  resolvePackageName,
+  runPostInstallSetup,
+  scaffoldFeatureIntoTree,
+  wireConsumingApp,
+} from './monorepo-installer.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const pkgRoot = path.resolve(scriptDir, '..');
@@ -24,21 +34,186 @@ function getFlagValue(args, flag, fallback) {
   return fallback;
 }
 
+function getMultiFlagValues(args, flag) {
+  const values = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === flag && i + 1 < args.length) {
+      values.push(args[i + 1]);
+      i += 1;
+    } else if (arg.startsWith(`${flag}=`)) {
+      values.push(arg.slice(flag.length + 1));
+    }
+  }
+  return values
+    .flatMap((v) => v.split(','))
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function printHelp() {
   console.log(`ForgeKit UI CLI (forgekit-ui)
 
 Usage:
-  forgekit-ui list [--components]               List all 10 Page Blocks (or 84 components)
+  forgekit-ui init [options]                    Install open-code ForgeKit UI library, Storybook, and Panda v2 panda lib in Nx or Turborepo
+  forgekit-ui wire-app <app-dir> [options]      Wire a monorepo app to consume ForgeKit UI via Panda CSS v2 designSystem
+  forgekit-ui add-feature <feature> [component] Scaffold a feature-based component folder (<app>/src/features/<feature>/<component>/)
+  forgekit-ui list [--components]               List all 10 Page Blocks (or 85 components)
   forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into your project
   forgekit-ui init-skill [--dir <path>]         Install SKILL.md for AI coding agents
   forgekit-ui mcp                               Launch the local ForgeKit stdio MCP server
 
+Init Options:
+  --monorepo <nx|turbo>                     Target monorepo tool (auto-detects nx.json or turbo.json by default)
+  --architecture, --arch <mode>             App architecture: default | feature-based | fsd (default: default)
+  --dir, --directory <path>                 UI library path (defaults to packages/ui/forgekit-ui or libs/ui/forgekit-ui)
+  --package-name, --name <pkg>              Package name (defaults to @<workspace>/forgekit-ui)
+  --app <app-dir>                           Consuming app directory to wire with designSystem (repeatable or comma-separated)
+  --all-apps                                Auto-detect and wire React apps under apps/*
+  --dry-run                                 Preview all file creations/updates without writing to disk
+  --skip-install                            Skip running package manager install
+  --skip-codegen                            Skip running panda codegen and panda lib
+  --skip-skill                              Skip installing .agents/skills/forgekit-ui/SKILL.md
+  --force                                   Overwrite existing UI library directory
+
 Examples:
-  npx forgekit-ui list
-  npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
-  npx forgekit-ui add ai-agent-run-inspector --dir src/components/blocks
-  npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
+  npx forgekit-ui init
+  npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
+  npx forgekit-ui init --monorepo turbo --arch feature-based --all-apps
+  npx forgekit-ui add-feature billing invoice-table --app apps/web
+  npx forgekit-ui wire-app apps/admin
+  npx forgekit-ui add ai-chat-workspace --dir apps/web/src/components/blocks
 `);
+}
+
+function cmdInit(args) {
+  const cwd = getFlagValue(args, '--cwd', process.cwd());
+  const rootDir = path.resolve(cwd);
+  const dryRun = args.includes('--dry-run');
+  const skipInstall = args.includes('--skip-install') || dryRun;
+  const skipCodegen = args.includes('--skip-codegen') || dryRun;
+  const skipSkill = args.includes('--skip-skill');
+  const force = args.includes('--force');
+  const allApps = args.includes('--all-apps');
+  const monorepo = getFlagValue(args, '--monorepo', 'auto');
+  const architecture =
+    getFlagValue(args, '--architecture', undefined) ??
+    getFlagValue(args, '--arch', 'default');
+  const directory =
+    getFlagValue(args, '--directory', undefined) ?? getFlagValue(args, '--dir', undefined);
+  const packageName =
+    getFlagValue(args, '--package-name', undefined) ?? getFlagValue(args, '--name', undefined);
+  const apps = getMultiFlagValues(args, '--app');
+
+  const tree = createFsTree(rootDir, { dryRun });
+  const summary = installForgekitMonorepo(tree, {
+    monorepo,
+    architecture,
+    directory,
+    packageName,
+    apps,
+    allApps,
+    skipSkill,
+    force,
+  });
+
+  if (dryRun) {
+    console.log(
+      `[dry-run] ForgeKit UI (${summary.monorepo}, arch: ${summary.architecture}) -> ${summary.libDir} (${summary.packageName})`
+    );
+    for (const change of tree.changes) {
+      console.log(`  ${change.type.padEnd(6)} ${change.path}`);
+    }
+    console.log(`\nTotal staged file operations: ${tree.changes.length}`);
+    return;
+  }
+
+  console.log(
+    `Scaffolded ${summary.packageName} in ${summary.libDir} (${tree.changes.length} files written for ${summary.monorepo}, architecture: ${summary.architecture}).`
+  );
+  if (summary.wiredApps.length > 0) {
+    console.log(
+      `Wired consuming app(s) with designSystem: "${summary.packageName}" -> ${summary.wiredApps.join(', ')}`
+    );
+  }
+
+  if (!skipInstall || !skipCodegen) {
+    console.log('Running post-install Panda CSS v2 codegen & panda lib...');
+    runPostInstallSetup(rootDir, summary, { skipInstall, skipCodegen });
+  } else {
+    console.log(
+      `Next steps:\n  1. ${summary.packageManager} install\n  2. cd ${summary.libDir} && npx panda codegen && npx panda lib`
+    );
+  }
+}
+
+function cmdWireApp(args) {
+  const appDir = args.find((arg) => !arg.startsWith('-'));
+  if (!appDir) {
+    console.error('Error: missing <app-dir>. Usage: forgekit-ui wire-app apps/web');
+    process.exit(1);
+  }
+  const rootDir = path.resolve(getFlagValue(args, '--cwd', process.cwd()));
+  const dryRun = args.includes('--dry-run');
+  const tree = createFsTree(rootDir, { dryRun });
+  const monorepo = detectMonorepo(tree, getFlagValue(args, '--monorepo', 'auto'));
+  const packageManager = detectPackageManager(tree);
+  const packageName = resolvePackageName(
+    tree,
+    getFlagValue(args, '--package-name', undefined) ?? getFlagValue(args, '--name', undefined)
+  );
+
+  wireConsumingApp(tree, {
+    appDir,
+    packageName,
+    packageManager,
+    monorepo,
+  });
+
+  for (const change of tree.changes) {
+    console.log(`${dryRun ? '[dry-run] ' : ''}${change.type.padEnd(6)} ${change.path}`);
+  }
+}
+
+function cmdAddFeature(args) {
+  const positionals = [];
+  const flagsWithValues = new Set(['--cwd', '--app', '--package-name', '--name']);
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (flagsWithValues.has(arg)) {
+      i += 1;
+      continue;
+    }
+    if (!arg.startsWith('-')) {
+      positionals.push(arg);
+    }
+  }
+  const [feature, component] = positionals;
+  if (!feature) {
+    console.error(
+      'Error: missing <feature>. Usage: forgekit-ui add-feature <feature> [component] [--app apps/web]'
+    );
+    process.exit(1);
+  }
+  const rootDir = path.resolve(getFlagValue(args, '--cwd', process.cwd()));
+  const dryRun = args.includes('--dry-run');
+  const force = args.includes('--force');
+  const appDir = getFlagValue(args, '--app', 'apps/web');
+  const tree = createFsTree(rootDir, { dryRun });
+  const packageName = resolvePackageName(
+    tree,
+    getFlagValue(args, '--package-name', undefined) ?? getFlagValue(args, '--name', undefined)
+  );
+  const res = scaffoldFeatureIntoTree(tree, {
+    appDir,
+    feature,
+    component,
+    packageName,
+    force,
+  });
+  console.log(
+    `${dryRun ? '[dry-run] ' : ''}Scaffolded ${res.componentName} -> ${res.basePath}/ (${tree.changes.length} files)`
+  );
 }
 
 function cmdList(args) {
@@ -48,7 +223,9 @@ function cmdList(args) {
   if (showComponents) {
     console.log(`ForgeKit UI Components (${registry.components.length}):\n`);
     for (const item of registry.components) {
-      console.log(`  ${item.id.padEnd(22)} ${item.category.padEnd(14)} ${item.name} (${item.recipeType})`);
+      console.log(
+        `  ${item.id.padEnd(22)} ${item.category.padEnd(14)} ${item.name} (${item.recipeType})`
+      );
     }
     return;
   }
@@ -76,21 +253,34 @@ function cmdAdd(args) {
     process.exit(1);
   }
 
-  const targetDir = path.resolve(process.cwd(), getFlagValue(args, '--dir', 'src/components/blocks'));
+  const targetDir = path.resolve(
+    process.cwd(),
+    getFlagValue(args, '--dir', 'src/components/blocks')
+  );
+  const customPkg = getFlagValue(args, '--package-name', 'forgekit-ui');
   const force = args.includes('--force');
   const outFile = path.join(targetDir, entry.fileName);
 
   if (existsSync(outFile) && !force) {
-    console.error(`Refusing to overwrite existing file: ${outFile} (pass --force to overwrite).`);
+    console.error(
+      `Refusing to overwrite existing file: ${outFile} (pass --force to overwrite).`
+    );
     process.exit(1);
   }
 
+  let source = entry.source;
+  if (customPkg && customPkg !== 'forgekit-ui') {
+    source = source
+      .replace(/from\s+(['"])forgekit-ui\1/g, `from $1${customPkg}$1`)
+      .replace(/from\s+(['"])forgekit-ui\/blocks\1/g, `from $1${customPkg}/blocks$1`);
+  }
+
   mkdirSync(targetDir, { recursive: true });
-  writeFileSync(outFile, entry.source, 'utf8');
+  writeFileSync(outFile, source, 'utf8');
 
   const relOut = path.relative(process.cwd(), outFile) || outFile;
   console.log(`Added ${entry.name} -> ${relOut}`);
-  console.log(`Ensure \`forgekit-ui\` and \`forgekit-ui/styles.css\` are installed in your app.`);
+  console.log(`Ensure \`${customPkg}\` is installed or wired in your workspace.`);
 }
 
 function cmdInitSkill(args) {
@@ -137,21 +327,35 @@ if (!command || command === '--help' || command === '-h' || command === 'help') 
   process.exit(0);
 }
 
-switch (command) {
-  case 'list':
-    cmdList(rest);
-    break;
-  case 'add':
-    cmdAdd(rest);
-    break;
-  case 'init-skill':
-    cmdInitSkill(rest);
-    break;
-  case 'mcp':
-    cmdMcp();
-    break;
-  default:
-    console.error(`Unknown command: "${command}"\n`);
-    printHelp();
-    process.exit(1);
+try {
+  switch (command) {
+    case 'init':
+      cmdInit(rest);
+      break;
+    case 'wire-app':
+      cmdWireApp(rest);
+      break;
+    case 'add-feature':
+      cmdAddFeature(rest);
+      break;
+    case 'list':
+      cmdList(rest);
+      break;
+    case 'add':
+      cmdAdd(rest);
+      break;
+    case 'init-skill':
+      cmdInitSkill(rest);
+      break;
+    case 'mcp':
+      cmdMcp();
+      break;
+    default:
+      console.error(`Unknown command: "${command}"\n`);
+      printHelp();
+      process.exit(1);
+  }
+} catch (error) {
+  console.error(`Error: ${error instanceof Error ? error.message : String(error)}`);
+  process.exit(1);
 }

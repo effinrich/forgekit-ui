@@ -25,13 +25,29 @@ Use this skill alongside upstream `@ark-ui/mcp`, `@pandacss/mcp`, and `npx skill
 5. **Validate Generated Snippets**: Call the MCP `validate_snippet` tool on every generated TSX snippet to catch inline styles or invalid imports before finishing.
 6. **Extract Static CSS & Verify**: After modifying recipes, run `npm run panda:css` (`diagnostics: 0`) and verify with `npm run format:check && npm run validate:arch && npm run lint && npm run test:browser`.
 
-## CLI Scaffolding
+## CLI & Monorepo Scaffolding (Nx & Turborepo)
 
 ```bash
+# Auto-detect Nx or Turborepo, install full open-code UI kit + Storybook + Panda v2 panda lib into <packages|libs>/ui/forgekit-ui
+npx forgekit-ui init
+npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
+npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/forgekit-ui --app apps/web
+
+# Native Nx generators (AIO or standalone forgekit-ui-nx plugin; prompts for default | feature-based | fsd interactively)
+npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
+npx nx add forgekit-ui-nx
+
+# Individual Page Blocks & Agent Skill
 npx forgekit-ui list
 npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
 npx forgekit-ui init-skill
 ```
+
+### Panda CSS v2 Monorepo Contract (`panda lib` + `designSystem`)
+
+- The UI library (`<packages|libs>/ui/forgekit-ui`) runs `panda codegen && panda lib`, writing `dist/panda/{lib.json,preset.mjs,buildinfo.json}` and syncing `./panda/*`, `./css`, `./jsx`, `./tokens`, and `./types` exports into its `package.json`. Do **not** hand-edit those generated export subpaths.
+- Consuming apps set `designSystem: "@<scope>/forgekit-ui"` in their `panda.config.ts` and must **never** list the UI package or its `node_modules` path inside `include` (avoids `design_system_in_include` and duplicate runtime extraction).
+- Storybook lives colocated at `<packages|libs>/ui/forgekit-ui/.storybook` (`@storybook/react-vite`), stories import sibling modules (`./button`), and Chromatic config lives at the monorepo root (`chromatic.config.json` with `onlyChanged: true` and `exitOnceUploaded: true`).
 
 ## Component Inventory (85 Components)
 

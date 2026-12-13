@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "name": "forgekit-ui-nx",
+  "version": "0.1.6",
+  "generators": {
+    "init": {
+      "factory": "./src/generators/init/generator.cjs",
+      "schema": "./src/generators/init/schema.json",
+      "description": "Initialize ForgeKit UI open-code design system (<packages|libs>/ui/forgekit-ui), colocated Storybook, root Chromatic config, and Panda CSS v2 panda lib targets in an Nx workspace.",
+      "x-Init": true
+    },
+    "library": {
+      "factory": "./src/generators/init/generator.cjs",
+      "schema": "./src/generators/init/schema.json",
+      "description": "Generate the ForgeKit UI open-code design-system library with colocated Storybook and Panda CSS v2 panda lib."
+    },
+    "app": {
+      "factory": "./src/generators/app/generator.cjs",
+      "schema": "./src/generators/app/schema.json",
+      "description": "Wire an existing Nx application to consume ForgeKit UI via Panda CSS v2 designSystem."
+    },
+    "block": {
+      "factory": "./src/generators/block/generator.cjs",
+      "schema": "./src/generators/block/schema.json",
+      "description": "Scaffold an open-code ForgeKit UI Page Block into an Nx application or library."
+    },
+    "feature": {
+      "factory": "./src/generators/feature/generator.cjs",
+      "schema": "./src/generators/feature/schema.json",
+      "description": "Scaffold a feature-based architecture component folder (<app>/src/features/<feature>/<component>/)."
+    }
+  }
+}

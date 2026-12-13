@@ -1,0 +1,50 @@
+{
+  "name": "forgekit-ui-nx",
+  "version": "0.1.6",
+  "description": "Nx plugin for ForgeKit UI — scaffolds an open-code Ark UI v5 + Panda CSS v2 design-system library (<packages|libs>/ui/forgekit-ui) with colocated Storybook, Chromatic config, and Panda CSS v2 panda lib monorepo wiring.",
+  "license": "MIT",
+  "homepage": "https://github.com/effinrich/forgekit-ui/tree/main/packages/forgekit-ui-nx#readme",
+  "bugs": {
+    "url": "https://github.com/effinrich/forgekit-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/effinrich/forgekit-ui.git",
+    "directory": "packages/forgekit-ui-nx"
+  },
+  "keywords": [
+    "nx",
+    "nx-plugin",
+    "forgekit-ui",
+    "panda-css",
+    "ark-ui",
+    "storybook",
+    "design-system",
+    "react"
+  ],
+  "main": "./index.cjs",
+  "generators": "./generators.json",
+  "exports": {
+    ".": "./index.cjs",
+    "./package.json": "./package.json",
+    "./generators.json": "./generators.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "index.cjs",
+    "generators.json",
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/generators.e2e.test.mjs",
+    "e2e": "node --test test/generators.e2e.test.mjs"
+  },
+  "dependencies": {
+    "@nx/devkit": "^24.1.1",
+    "forgekit-ui": "^0.1.6"
+  }
+}

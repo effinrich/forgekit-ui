@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ForgekitNxApp",
+  "title": "Wire Nx Application to ForgeKit UI Design System",
+  "type": "object",
+  "properties": {
+    "app": {
+      "type": "string",
+      "description": "Path to the consuming Nx application directory (e.g. apps/web).",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "Which Nx application directory should be wired to ForgeKit UI (e.g. apps/web)?"
+    },
+    "packageName": {
+      "type": "string",
+      "description": "ForgeKit UI workspace package name (defaults to @<workspace>/forgekit-ui)."
+    }
+  },
+  "required": ["app"]
+}
