@@ -2,3 +2,6 @@ Python
 .venv
 storybook-static
 dist-lib
+loopany
+.serena
+.impeccable
