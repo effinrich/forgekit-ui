@@ -17,7 +17,7 @@
 
 - Install ForgeKit Agent Skill: `npx skills add effinrich/forgekit-ui`
 - Install Open-Code Design System in Nx or Turborepo: `npx forgekit-ui init` (scaffolds `<packages|libs>/ui/forgekit-ui` with Storybook, `panda lib`, root `chromatic.config.json`, and wires consuming apps with `designSystem`)
-- Nx Generator (AIO or Community Plugin): `npx nx g forgekit-ui:init` or `npx nx add forgekit-ui-nx`
+- Nx Generator (AIO or Community Plugin): `npx nx g forgekit-ui:init` or `npx nx add nx-forgekit-ui`
 - Turborepo Generator (`@turbo/gen`): `npx forgekit-ui init --monorepo turbo` (also registers `turbo gen forgekit-block` & `turbo gen forgekit-app`)
 - List Blocks & Components: `npx forgekit-ui list`
 - Scaffold an Open-Code Block: `npx forgekit-ui add ai-chat-workspace`

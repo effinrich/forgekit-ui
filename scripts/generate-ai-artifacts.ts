@@ -540,33 +540,49 @@ export const Default: Story = {
 `;
 }
 
+function buildPureBlocksIndex(): string {
+  const lines = BLOCK_REGISTRY.map(
+    (b) => `export * from "./${b.id}/${b.id}"`
+  );
+  return `${lines.join('\n')}\n`;
+}
+
 function buildKitSourcesJson(): { version: string; files: Record<string, string> } {
   const root = process.cwd();
   const files: Record<string, string> = {};
 
-  // 1. All 85 UI components + colocated stories
+  // 1. All 85 exported UI components + colocated stories under src/components/
   const uiBase = path.resolve(root, 'src/shared/ui');
   for (const rel of walkRelativeFiles(uiBase)) {
     if (rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) continue;
-    const targetPath = `src/ui/${rel}`;
+    const targetPath = `src/components/${rel}`;
     const raw = readFileSync(path.join(uiBase, rel), 'utf8');
     files[targetPath] = rewriteStyledSystemToRelative(raw, targetPath);
   }
 
-  // 2. All 10 Page Blocks + colocated block stories (excluding Vite ?raw loader)
+  // 2. All 10 exported Page Blocks + colocated stories under src/blocks/
+  //    (strips internal block-registry.ts, block-source-loader.ts, and studio renderBlockPreview)
   const blocksBase = path.resolve(root, 'src/shared/blocks');
   for (const rel of walkRelativeFiles(blocksBase)) {
-    if (rel === 'block-source-loader.ts' || rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) {
+    if (
+      rel === 'block-source-loader.ts' ||
+      rel === 'block-registry.ts' ||
+      rel === 'index.tsx' ||
+      rel.endsWith('.test.ts') ||
+      rel.endsWith('.test.tsx')
+    ) {
       continue;
     }
     const targetPath = `src/blocks/${rel}`;
     const raw = readFileSync(path.join(blocksBase, rel), 'utf8');
     const rewritten = rewriteStyledSystemToRelative(raw, targetPath).replace(
       /from\s+(['"])forgekit-ui\1/g,
-      (_m, quote: string) => `from ${quote}../../ui${quote}`
+      (_m, quote: string) => `from ${quote}../../components${quote}`
     );
     files[targetPath] = rewritten;
   }
+  files['src/blocks/index.ts'] = buildPureBlocksIndex();
+
   for (const block of BLOCK_REGISTRY) {
     const storyPath = `src/blocks/${block.id}/${block.id}.stories.tsx`;
     if (!files[storyPath]) {
@@ -574,32 +590,8 @@ function buildKitSourcesJson(): { version: string; files: Record<string, string>
     }
   }
 
-  // 3. Preset, theme, and design-system types
-  const presetBase = path.resolve(root, 'src/preset');
-  for (const rel of walkRelativeFiles(presetBase)) {
-    const targetPath = `src/preset/${rel}`;
-    const raw = readFileSync(path.join(presetBase, rel), 'utf8');
-    files[targetPath] = raw
-      .replace(/from\s+(['"])@pandacss\/dev\1/g, 'from $1@pandacss/dev/define$1')
-      .replace(
-        /from\s+(['"])\.\.\/shared\/theme\/theme-presets\1/g,
-        'from $1../theme/theme-presets$1'
-      )
-      .replace(
-        /from\s+(['"])\.\.\/shared\/types\/design-system\1/g,
-        'from $1../types/design-system$1'
-      );
-  }
-
-  files['src/theme/theme-presets.ts'] = readFileSync(
-    path.resolve(root, 'src/shared/theme/theme-presets.ts'),
-    'utf8'
-  );
-  files['src/types/design-system.ts'] = readFileSync(
-    path.resolve(root, 'src/shared/types/design-system.ts'),
-    'utf8'
-  );
-  files['src/index.ts'] = 'export * from "./ui"\n';
+  // 3. Root barrel (no internal src/preset, src/theme, or src/types dumped)
+  files['src/index.ts'] = 'export * from "./components"\n';
 
   // 4. Base CSS + Storybook config (richtillman-studio isolated react-vite pattern)
   const rawIndexCss = readFileSync(path.resolve(root, 'src/index.css'), 'utf8');
@@ -693,7 +685,7 @@ function buildLlmsTxt(): string {
 
 - Install ForgeKit Agent Skill: \`npx skills add effinrich/forgekit-ui\`
 - Install Open-Code Design System in Nx or Turborepo: \`npx forgekit-ui init\` (scaffolds \`<packages|libs>/ui/forgekit-ui\` with Storybook, \`panda lib\`, root \`chromatic.config.json\`, and wires consuming apps with \`designSystem\`)
-- Nx Generator (AIO or Community Plugin): \`npx nx g forgekit-ui:init\` or \`npx nx add forgekit-ui-nx\`
+- Nx Generator (AIO or Community Plugin): \`npx nx g forgekit-ui:init\` or \`npx nx add nx-forgekit-ui\`
 - Turborepo Generator (\`@turbo/gen\`): \`npx forgekit-ui init --monorepo turbo\` (also registers \`turbo gen forgekit-block\` & \`turbo gen forgekit-app\`)
 - List Blocks & Components: \`npx forgekit-ui list\`
 - Scaffold an Open-Code Block: \`npx forgekit-ui add ai-chat-workspace\`
@@ -874,9 +866,9 @@ npx forgekit-ui init
 npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
 npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/forgekit-ui --app apps/web
 
-# Native Nx generators (AIO or standalone forgekit-ui-nx plugin; prompts for default | feature-based | fsd interactively)
+# Native Nx generators (AIO or standalone nx-forgekit-ui plugin; prompts for default | feature-based | fsd interactively)
 npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
-npx nx add forgekit-ui-nx
+npx nx add nx-forgekit-ui
 
 # Individual Page Blocks & Agent Skill
 npx forgekit-ui list
@@ -886,8 +878,9 @@ npx forgekit-ui init-skill
 
 ### Panda CSS v2 Monorepo Contract (\`panda lib\` + \`designSystem\`)
 
-- The UI library (\`<packages|libs>/ui/forgekit-ui\`) runs \`panda codegen && panda lib\`, writing \`dist/panda/{lib.json,preset.mjs,buildinfo.json}\` and syncing \`./panda/*\`, \`./css\`, \`./jsx\`, \`./tokens\`, and \`./types\` exports into its \`package.json\`. Do **not** hand-edit those generated export subpaths.
-- Consuming apps set \`designSystem: "@<scope>/forgekit-ui"\` in their \`panda.config.ts\` and must **never** list the UI package or its \`node_modules\` path inside \`include\` (avoids \`design_system_in_include\` and duplicate runtime extraction).
+- \`forgekit-ui\` on npm runs \`panda lib\` at publish time (\`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}\`), keeping Panda's generated \`./panda/*\`, \`./css\`, \`./jsx\`, and \`./tokens\` exports inside \`node_modules/forgekit-ui\`.
+- \`<packages|libs>/ui/forgekit-ui\` sets \`designSystem: "forgekit-ui"\` in \`panda.config.ts\`, holds only the exported components (\`src/components/*\`) and blocks (\`src/blocks/*\`) + stories, and keeps a clean 3-line \`package.json#exports\` (\`.\`, \`./blocks\`, \`./styles.css\`).
+- Consuming apps set \`designSystem: "forgekit-ui"\` in \`panda.config.ts\` and include \`<relToLib>/src/**/*.{ts,tsx}\` so local edits extract automatically without listing \`"forgekit-ui"\` in \`include\`.
 - Storybook lives colocated at \`<packages|libs>/ui/forgekit-ui/.storybook\` (\`@storybook/react-vite\`), stories import sibling modules (\`./button\`), and Chromatic config lives at the monorepo root (\`chromatic.config.json\` with \`onlyChanged: true\` and \`exitOnceUploaded: true\`).
 
 ## Component Inventory (${COMPONENT_REGISTRY.length} Components)

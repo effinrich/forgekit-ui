@@ -4,10 +4,16 @@ All notable changes to `forgekit-ui` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-12
 
 ### Added
 
+- **Nx & Turborepo Monorepo Plugins (`forgekit-ui` AIO + `nx-forgekit-ui`)**:
+  - Added `npx forgekit-ui init` (`--monorepo nx|turbo`, `--arch default|feature-based|fsd`, `--dir`, `--app`, `--all-apps`, `--dry-run`), `eject`, `wire-app`, and `add-feature`.
+  - Shipped built-in Nx generators (`forgekit-ui:{init,library,app,block,feature,eject}`), standalone Nx community plugin `nx-forgekit-ui` (`packages/nx-forgekit-ui`), and Turborepo `@turbo/gen` registration (`forgekit-ui/turbo`).
+  - Added three selectable application architectures: `default`, `feature-based` (`effinrich/feature-based-skill`), and `fsd` (`feature-sliced-design-skill` for both Nx and Turborepo, including brownfield `fsd.gate.json` baselines).
+- **Panda CSS v2 Design-System Manifest (`dist-lib/panda/*`)**:
+  - Built `panda lib` at `forgekit-ui` publish time (`panda.lib.config.ts`) so scaffolded `<packages|libs>/ui/forgekit-ui` libraries set `designSystem: "forgekit-ui"`, contain only the 85 open-code components (`src/components/*`) and 10 Page Blocks (`src/blocks/*`) + colocated Storybook + root Chromatic config, and keep a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`).
 - **Owned Preset API (`forgekit-ui/preset`)**: Exported `createForgekitPreset(options?)` alongside `forgekitPreset` so consumers configure fonts, radii, and Obsidian/Alabaster theme overrides cleanly instead of copying raw `definePreset(...)` boilerplate.
 - **Callable Prop-Driven Components (`forgekit-ui`)**: Upgraded all 68 slot-recipe (`sva`) components into callable React components with exported `*Props` and item/option/column/node interfaces (all 85 components are now directly callable with typed props while preserving compound sub-parts via `Object.assign`).
 - **Prop-Driven Page Blocks (`forgekit-ui/blocks`)**: Refactored all 10 Page Blocks (`AuthSignIn`, `TwoFactorVerify`, `DashboardShell`, `MasterDetailWorkspace`, `OnboardingWizard`, `SettingsPageSection`, `PricingSection`, `DataTableInspector`, `AiChatWorkspace`, `AiAgentRunInspector`) with exported `*Props` and domain item types, callbacks, and sensible preview defaults.

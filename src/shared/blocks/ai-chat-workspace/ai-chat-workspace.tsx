@@ -431,7 +431,7 @@ const iconXs = css({ h: "3.5", w: "3.5", flexShrink: 0 })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover", flexShrink: 0 })
 const activeFeedback = css({ color: "accent.hover", borderColor: "accent.default" })
 
-function buildAssistantReply(prompt: string, model: string): ChatMessage {
+function buildAssistantReply(prompt: string, model: string, replyId: string): ChatMessage {
   const lower = prompt.toLowerCase()
   const isTokenQuery =
     lower.includes("token") || lower.includes("alabaster") || lower.includes("light")
@@ -440,7 +440,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
 
   if (isTokenQuery) {
     return {
-      id: `msg-${Date.now()}`,
+      id: replyId,
       role: "assistant",
       author: "ForgeKit Copilot",
       initials: "FK",
@@ -470,7 +470,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
 
   if (isSearchQuery) {
     return {
-      id: `msg-${Date.now()}`,
+      id: replyId,
       role: "assistant",
       author: "ForgeKit Copilot",
       initials: "FK",
@@ -498,7 +498,7 @@ function buildAssistantReply(prompt: string, model: string): ChatMessage {
   }
 
   return {
-    id: `msg-${Date.now()}`,
+    id: replyId,
     role: "assistant",
     author: "ForgeKit Copilot",
     initials: "FK",
@@ -550,6 +550,7 @@ export function AiChatWorkspace({
   const [draft, setDraft] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const turnCounterRef = useRef(0)
 
   const modelCollection = useMemo(() => createSelectCollection({ items: [...models] }), [models])
 
@@ -567,8 +568,9 @@ export function AiChatWorkspace({
     const trimmed = rawText.trim()
     if (!trimmed || isGenerating) return
 
+    turnCounterRef.current += 1
     const userTurn: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${turnCounterRef.current}`,
       role: "user",
       author: userAuthor,
       initials: userInitials,
@@ -594,7 +596,8 @@ export function AiChatWorkspace({
 
     cancelPendingTimer()
     timerRef.current = setTimeout(() => {
-      const reply = buildAssistantReply(trimmed, activeModel)
+      turnCounterRef.current += 1
+      const reply = buildAssistantReply(trimmed, activeModel, `msg-${turnCounterRef.current}`)
       setMessages((prev) => [...prev, reply])
       setIsGenerating(false)
       timerRef.current = null

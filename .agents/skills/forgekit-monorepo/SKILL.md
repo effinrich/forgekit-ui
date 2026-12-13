@@ -3,7 +3,7 @@ name: forgekit-monorepo
 description: >-
   Install, wire, and troubleshoot ForgeKit UI as an open-code Panda CSS v2 design-system package
   (<packages|libs>/ui/forgekit-ui) with colocated Storybook and Chromatic in Nx and Turborepo monorepos.
-  Use when scaffolding ForgeKit UI in Nx or Turborepo, running forgekit-ui init / forgekit-ui-nx generators /
+  Use when scaffolding ForgeKit UI in Nx or Turborepo, running forgekit-ui init / nx-forgekit-ui generators /
   turbo gen, wiring apps with Panda CSS v2 designSystem, or debugging panda lib monorepo errors.
 ---
 
@@ -21,17 +21,22 @@ npx forgekit-ui init --dry-run
 npx forgekit-ui init --arch feature-based --app apps/web
 npx forgekit-ui init --arch fsd --app apps/web
 
-# Native Nx generators (via forgekit-ui AIO or standalone forgekit-ui-nx community plugin)
+# Native Nx generators (via forgekit-ui AIO or standalone nx-forgekit-ui community plugin)
 npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --dry-run --no-interactive
 npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
 # Or via standalone Nx plugin:
-npx nx add forgekit-ui-nx
+npx nx add nx-forgekit-ui
 
 # Wire additional consuming apps later
 npx forgekit-ui wire-app apps/admin
 npx nx g forgekit-ui:app --app=apps/admin --no-interactive
 
-# Scaffold an open-code Page Block or a Feature-Based component folder
+# Eject a single component or block (+ story) into <packages|libs>/ui/forgekit-ui/src/ only when customizing
+npx forgekit-ui eject button
+npx nx g forgekit-ui:eject --item=button --no-interactive
+npx turbo gen forgekit-eject
+
+# Scaffold an open-code Page Block or a Feature-Based component folder into an app
 npx nx g forgekit-ui:block --block=ai-chat-workspace --directory=apps/web/src/components/blocks --no-interactive
 npx nx g forgekit-ui:feature --feature=billing --component=invoice-table --app=apps/web --no-interactive
 npx forgekit-ui add-feature billing invoice-table --app apps/web
@@ -47,35 +52,34 @@ npx turbo gen forgekit-feature
 
 ## 2. Non-Negotiable Architecture Rules
 
-1. **Let `panda lib` own `./panda/*` and styled-system exports**:
-   In `<packages|libs>/ui/forgekit-ui/package.json`, only hand-declare `"."`, `"./blocks"`, `"./preset"`, and `"./styles.css"`. Running `panda codegen && panda lib` writes `dist/panda/{lib.json,preset.mjs,buildinfo.json}` and syncs `./panda/*`, `./css`, `./jsx`, `./tokens`, `./helpers`, and `./types`.
-2. **Never put the design-system package in an app's `include`**:
-   Consuming apps configure `designSystem: "@<scope>/forgekit-ui"` in `panda.config.ts`:
+1. **Keep `panda lib` exports in upstream `forgekit-ui` and 3-line exports in `<libDir>`**:
+   `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`). `<packages|libs>/ui/forgekit-ui` sets `designSystem: "forgekit-ui"` in `panda.config.ts`, runs `panda codegen` (never `panda lib`), holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`) + stories, and keeps a clean 3-line `package.json#exports` (`"."`, `"./blocks"`, `"./styles.css"`).
+2. **Consuming App `panda.config.ts`**:
+   Consuming apps configure `designSystem: "forgekit-ui"` and scan `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically without listing `"forgekit-ui"` in `include`:
    ```ts
    import { defineConfig } from "@pandacss/dev"
 
    export default defineConfig({
-     designSystem: "@acme/forgekit-ui",
-     include: ["src/**/*.{ts,tsx}"],
+     designSystem: "forgekit-ui",
+     include: ["src/**/*.{ts,tsx}", "../../libs/ui/forgekit-ui/src/{components,blocks}/**/*.{ts,tsx}"],
+     exclude: ["../../libs/ui/forgekit-ui/src/**/*.stories.{ts,tsx}"],
      outdir: "styled-system",
      jsxFramework: "react"
    })
    ```
-   Listing `"@acme/forgekit-ui"` in `include` throws `design_system_in_include`; adding `./node_modules/@acme/forgekit-ui/src/**` causes redundant re-extraction.
 3. **2-Level Workspace Globs**:
-   Because the library lives two levels deep (`packages/ui/forgekit-ui` or `libs/ui/forgekit-ui`), ensure `package.json#workspaces` or `pnpm-workspace.yaml` includes `packages/ui/*` or `libs/ui/*` so Node resolves `@<scope>/forgekit-ui/panda/lib.json`.
+   Because the library lives two levels deep (`packages/ui/forgekit-ui` or `libs/ui/forgekit-ui`), ensure `package.json#workspaces` or `pnpm-workspace.yaml` includes `packages/ui/*` or `libs/ui/*` so workspace imports (`@<scope>/forgekit-ui` and `@<scope>/forgekit-ui/blocks`) resolve cleanly.
 4. **Colocated Storybook + Root Chromatic**:
    - `.storybook/` lives inside `<packages|libs>/ui/forgekit-ui` on `@storybook/react-vite` (`@storybook/addon-docs`, `@storybook/addon-a11y`).
    - Colocated `*.stories.tsx` import sibling modules (`./button`), not the package barrel.
-   - `panda.storybook.config.ts` sets `staticCss: { recipes: "*" }` for Storybook interactive controls while keeping `panda.config.ts` (`panda lib`) lean for production apps.
+   - `panda.storybook.config.ts` sets `staticCss: { recipes: "*" }` for Storybook interactive controls.
    - `chromatic.config.json` lives at the monorepo root with `onlyChanged: true`, `zip: true`, and `exitOnceUploaded: true`; pass `CHROMATIC_PROJECT_TOKEN` via CI env only.
 5. **Build Order**:
-   - **Nx**: `targetDefaults` for `build`, `typecheck`, `lint`, and `test` depend on `^panda-lib`.
-   - **Turborepo**: `turbo.json` `tasks` for `build`, `typecheck`, `lint`, and `test` include `^panda:lib` in `dependsOn`.
+   - **Nx**: `targetDefaults` for `build`, `typecheck`, `lint`, and `test` depend on `^codegen`.
+   - **Turborepo**: `turbo.json` `tasks` for `build`, `typecheck`, `lint`, and `test` include `^codegen` in `dependsOn`.
 
 ## 3. Troubleshooting Checklist
 
-- `design_system_manifest_not_found` / `design_system_export_missing`: Run `panda codegen && panda lib` inside `<packages|libs>/ui/forgekit-ui` and verify workspace symlinks (`pnpm install` / `bun install` / `npm install`).
-- `design_system_in_include`: Remove the UI package name and any `node_modules/<pkg>` glob from the consuming app's `panda.config.ts` `include`.
-- `Could not resolve "../styled-system/..."`: Ensure `outExtension: "js"` is set in the UI library's `panda.config.ts` and relative `../../../styled-system/*` imports are intact.
-- Vite dev server in consuming app does not hot-reload library CSS after `panda lib --watch`: Add `server: { watch: { ignored: ["!**/node_modules/@<scope>/forgekit-ui/**"] } }` to the app's `vite.config.ts`.
+- `design_system_manifest_not_found`: Ensure `forgekit-ui` (with `dist-lib/panda/lib.json`) is installed in `node_modules` (`pnpm install` / `bun install` / `npm install`) and run `panda codegen` in `<packages|libs>/ui/forgekit-ui` and the consuming app.
+- `design_system_in_include`: Never add `"forgekit-ui"` itself to `include`; only include `src/**/*.{ts,tsx}` and the relative workspace path `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}`.
+- `Could not resolve "../../../styled-system/..."`: Run `panda codegen` inside `<packages|libs>/ui/forgekit-ui` (`outExtension: "js"`).

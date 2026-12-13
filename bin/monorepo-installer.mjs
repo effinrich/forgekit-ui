@@ -10,8 +10,35 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const installerDir = path.dirname(fileURLToPath(import.meta.url));
-const pkgRoot = path.resolve(installerDir, '..');
+function resolveForgekitPkgRoot() {
+  if (typeof import.meta?.url === 'string' && import.meta.url) {
+    const candidate = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+    if (existsSync(path.join(candidate, 'public/kit-sources.json'))) {
+      return candidate;
+    }
+  }
+  // Fallback when bundled to CJS by @turbo/gen's esbuild loader (where import.meta.url is undefined)
+  const roots = [process.cwd()];
+  if (typeof __dirname === 'string') roots.push(__dirname);
+  for (const base of roots) {
+    let dir = path.resolve(base);
+    for (let depth = 0; depth < 6; depth += 1) {
+      const inNodeModules = path.join(dir, 'node_modules/forgekit-ui');
+      if (existsSync(path.join(inNodeModules, 'public/kit-sources.json'))) {
+        return inNodeModules;
+      }
+      if (existsSync(path.join(dir, 'public/kit-sources.json'))) {
+        return dir;
+      }
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  return process.cwd();
+}
+
+const pkgRoot = resolveForgekitPkgRoot();
 
 function normalizeRelPath(p) {
   return String(p || '')
@@ -148,7 +175,19 @@ function readTreeJson(tree, relPath) {
   return JSON.parse(text);
 }
 
+function sortRecordKeys(rec) {
+  if (!rec || typeof rec !== 'object' || Array.isArray(rec)) return rec;
+  return Object.fromEntries(
+    Object.entries(rec).toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  );
+}
+
 function writeTreeJson(tree, relPath, obj) {
+  if (relPath.endsWith('package.json') && obj && typeof obj === 'object') {
+    if (obj.dependencies) obj.dependencies = sortRecordKeys(obj.dependencies);
+    if (obj.devDependencies) obj.devDependencies = sortRecordKeys(obj.devDependencies);
+    if (obj.peerDependencies) obj.peerDependencies = sortRecordKeys(obj.peerDependencies);
+  }
   tree.write(relPath, `${JSON.stringify(obj, null, 2)}\n`);
 }
 
@@ -185,6 +224,73 @@ export function workspaceDependencyRange(packageManager) {
   return '*';
 }
 
+function parsePnpmCatalogKeys(tree) {
+  const keys = new Set();
+  const pnpmWs = readTreeText(tree, 'pnpm-workspace.yaml');
+  if (!pnpmWs) return keys;
+  let inCatalog = false;
+  for (const line of pnpmWs.split(/\r?\n/)) {
+    if (/^catalog\s*:/.test(line)) {
+      inCatalog = true;
+      continue;
+    }
+    if (inCatalog && /^[a-zA-Z0-9_-]+\s*:/.test(line)) {
+      inCatalog = false;
+      continue;
+    }
+    if (!inCatalog) continue;
+    const m = /^\s+['"]?(@?[a-zA-Z0-9._/-]+)['"]?\s*:\s*\S+/.exec(line);
+    if (m) keys.add(m[1]);
+  }
+  return keys;
+}
+
+function collectWorkspaceDependencySpecs(tree, packageManager) {
+  const specs = {};
+  const sharedKeys = [
+    'react',
+    'react-dom',
+    '@types/react',
+    '@types/react-dom',
+    'typescript',
+    'vite',
+    '@vitejs/plugin-react',
+    '@pandacss/dev',
+    '@ark-ui/react',
+    'lucide-react',
+  ];
+
+  if (tree.exists('apps')) {
+    for (const child of tree.children('apps')) {
+      const appPkg = readTreeJson(tree, `apps/${child}/package.json`);
+      if (!appPkg) continue;
+      const merged = { ...appPkg.devDependencies, ...appPkg.dependencies };
+      for (const key of sharedKeys) {
+        const val = merged[key];
+        if (typeof val === 'string' && !val.startsWith('workspace:') && !specs[key]) {
+          specs[key] = val;
+        }
+      }
+    }
+  }
+
+  const rootPkg = readTreeJson(tree, 'package.json') || {};
+  const rootMerged = { ...rootPkg.devDependencies, ...rootPkg.dependencies };
+  for (const [key, val] of Object.entries(rootMerged)) {
+    if (typeof val === 'string' && !val.startsWith('workspace:')) {
+      specs[key] = val;
+    }
+  }
+
+  if (packageManager === 'pnpm') {
+    for (const catKey of parsePnpmCatalogKeys(tree)) {
+      specs[catKey] = 'catalog:';
+    }
+  }
+
+  return specs;
+}
+
 function extractWorkspaceGlobs(tree) {
   const globs = [];
   const rootPkg = readTreeJson(tree, 'package.json');
@@ -195,7 +301,17 @@ function extractWorkspaceGlobs(tree) {
   }
   const pnpmWs = readTreeText(tree, 'pnpm-workspace.yaml');
   if (pnpmWs) {
+    let inPackages = false;
     for (const line of pnpmWs.split(/\r?\n/)) {
+      if (/^packages\s*:/.test(line)) {
+        inPackages = true;
+        continue;
+      }
+      if (inPackages && /^[a-zA-Z0-9_-]+\s*:/.test(line)) {
+        inPackages = false;
+        continue;
+      }
+      if (!inPackages) continue;
       const m = /^\s*-\s*['"]?([^'"#]+?)['"]?\s*$/.exec(line);
       if (m) globs.push(m[1].trim());
     }
@@ -222,12 +338,21 @@ function globMatchesPath(globPattern, targetPosix) {
 
 export function resolveLibraryDirectory(tree, monorepo, requestedDir) {
   if (requestedDir) return normalizeRelPath(requestedDir);
-  if (monorepo === 'turbo') return 'packages/ui/forgekit-ui';
+  if (monorepo === 'turbo') {
+    return tree.exists('packages/ui/package.json') && !tree.exists('packages/ui/forgekit-ui/package.json')
+      ? 'packages/forgekit-ui'
+      : 'packages/ui/forgekit-ui';
+  }
   const globs = extractWorkspaceGlobs(tree);
   const usesPackages =
     globs.some((g) => normalizeRelPath(g).startsWith('packages/')) ||
     (tree.exists('packages') && !tree.exists('libs'));
-  return usesPackages ? 'packages/ui/forgekit-ui' : 'libs/ui/forgekit-ui';
+  if (usesPackages) {
+    return tree.exists('packages/ui/package.json') && !tree.exists('packages/ui/forgekit-ui/package.json')
+      ? 'packages/forgekit-ui'
+      : 'packages/ui/forgekit-ui';
+  }
+  return 'libs/ui/forgekit-ui';
 }
 
 export function resolvePackageName(tree, requestedName) {
@@ -258,8 +383,30 @@ function ensureWorkspaceCoversLibrary(tree, libDir, packageManager) {
 
   if (tree.exists('pnpm-workspace.yaml')) {
     const current = readTreeText(tree, 'pnpm-workspace.yaml') || 'packages:\n';
-    const trimmed = current.trimEnd();
-    tree.write('pnpm-workspace.yaml', `${trimmed}\n  - '${globToAdd}'\n`);
+    const lines = current.split(/\r?\n/);
+    let inPackages = false;
+    let insertIdx = -1;
+    for (let i = 0; i < lines.length; i += 1) {
+      if (/^packages\s*:/.test(lines[i])) {
+        inPackages = true;
+        insertIdx = i + 1;
+        continue;
+      }
+      if (inPackages) {
+        if (/^[a-zA-Z0-9_-]+\s*:/.test(lines[i])) {
+          break;
+        }
+        if (/^\s*-\s*/.test(lines[i])) {
+          insertIdx = i + 1;
+        }
+      }
+    }
+    if (insertIdx !== -1) {
+      lines.splice(insertIdx, 0, `  - '${globToAdd}'`);
+      tree.write('pnpm-workspace.yaml', `${lines.join('\n').trimEnd()}\n`);
+    } else {
+      tree.write('pnpm-workspace.yaml', `packages:\n  - '${globToAdd}'\n${current}`);
+    }
     return;
   }
 
@@ -291,14 +438,14 @@ function updateTsconfigBaseIfPresent(tree, libDir, packageName) {
     } catch {
       continue;
     }
-    if (candidate === 'tsconfig.json' && !parsed?.compilerOptions?.paths) {
+    // Only add path aliases when the workspace already uses compilerOptions.paths
+    // (classic integrated Nx). Modern workspace-package / TS project-reference repos
+    // resolve via package.json exports and would hit TS6059 if paths were injected.
+    if (!parsed?.compilerOptions?.paths) {
       continue;
     }
-    parsed.compilerOptions ??= {};
-    parsed.compilerOptions.paths ??= {};
     parsed.compilerOptions.paths[packageName] = [`${libDir}/src/index.ts`];
-    parsed.compilerOptions.paths[`${packageName}/blocks`] = [`${libDir}/src/blocks/index.tsx`];
-    parsed.compilerOptions.paths[`${packageName}/preset`] = [`${libDir}/src/preset/index.ts`];
+    parsed.compilerOptions.paths[`${packageName}/blocks`] = [`${libDir}/src/blocks/index.ts`];
     writeTreeJson(tree, candidate, parsed);
     break;
   }
@@ -306,16 +453,13 @@ function updateTsconfigBaseIfPresent(tree, libDir, packageName) {
 
 function buildLibraryPandaConfig() {
   return `import { defineConfig } from "@pandacss/dev"
-import presetBase from "@pandacss/preset-base"
-import { forgekitPreset } from "./src/preset"
 
 export default defineConfig({
-  presets: [presetBase, forgekitPreset],
-  preflight: true,
+  designSystem: "forgekit-ui",
   jsxFramework: "react",
   outExtension: "js",
-  include: ["src/**/*.{ts,tsx}"],
-  exclude: ["src/**/*.stories.{ts,tsx}"],
+  include: ["src/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
+  exclude: [],
   outdir: "styled-system"
 })
 `;
@@ -323,12 +467,9 @@ export default defineConfig({
 
 function buildStorybookPandaConfig() {
   return `import { defineConfig } from "@pandacss/dev"
-import presetBase from "@pandacss/preset-base"
-import { forgekitPreset } from "./src/preset"
 
 export default defineConfig({
-  presets: [presetBase, forgekitPreset],
-  preflight: true,
+  designSystem: "forgekit-ui",
   jsxFramework: "react",
   outExtension: "js",
   include: ["src/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
@@ -341,25 +482,27 @@ export default defineConfig({
 `;
 }
 
-function buildLibraryPackageJson({ packageName, libDir }) {
+function buildLibraryPackageJson({
+  packageName,
+  libDir,
+  rootDeps = {},
+  forgekitSpec = '^0.2.0',
+}) {
   const relRoot = path.posix.relative(libDir, '.') || '.';
+  const pick = (pkg, fallback) => rootDeps[pkg] || fallback;
   return {
     name: packageName,
     version: '0.1.0',
     private: true,
     type: 'module',
     sideEffects: ['**/*.css'],
-    files: ['dist', 'src', 'styled-system', 'README.md'],
     exports: {
       '.': './src/index.ts',
-      './blocks': './src/blocks/index.tsx',
-      './preset': './src/preset/index.ts',
+      './blocks': './src/blocks/index.ts',
       './styles.css': './src/styles/styles.css',
     },
     scripts: {
       codegen: 'panda codegen',
-      'panda:lib': 'panda codegen && panda lib',
-      'panda:watch': 'panda codegen && panda lib --watch',
       'panda:css': 'panda cssgen -c panda.storybook.config.ts --outfile src/styles/panda.css',
       storybook: 'storybook dev -p 6006',
       'build-storybook': 'storybook build --stats-json',
@@ -370,38 +513,80 @@ function buildLibraryPackageJson({ packageName, libDir }) {
       format: 'oxfmt src .storybook',
     },
     dependencies: {
-      '@ark-ui/react': '^5.40.3',
-      'lucide-react': '^0.546.0',
+      '@ark-ui/react': pick('@ark-ui/react', '^5.40.3'),
+      'forgekit-ui': forgekitSpec,
+      'lucide-react': pick('lucide-react', '^0.546.0'),
     },
     devDependencies: {
-      '@pandacss/dev': '^2.7.0',
-      '@pandacss/preset-base': '^2.7.0',
-      '@storybook/addon-a11y': '^11.0.5',
-      '@storybook/addon-docs': '^11.0.5',
-      '@storybook/react-vite': '^11.0.5',
-      '@types/react': '^19.2.0',
-      '@types/react-dom': '^19.2.0',
-      '@vitejs/plugin-react': '^6.3.1',
-      chromatic: '^18.19.1',
-      oxfmt: '^0.82.0',
-      oxlint: '^1.97.0',
-      react: '^19.2.0',
-      'react-dom': '^19.2.0',
-      storybook: '^11.0.5',
-      typescript: '^5.9.3',
-      vite: '^8.4.2',
+      '@pandacss/dev': pick('@pandacss/dev', '^2.7.0'),
+      '@storybook/addon-a11y': pick('@storybook/addon-a11y', '^11.0.5'),
+      '@storybook/addon-docs': pick('@storybook/addon-docs', '^11.0.5'),
+      '@storybook/react-vite': pick('@storybook/react-vite', '^11.0.5'),
+      '@types/react': pick('@types/react', '^19.2.0'),
+      '@types/react-dom': pick('@types/react-dom', '^19.2.0'),
+      '@vitejs/plugin-react': pick('@vitejs/plugin-react', '^6.3.1'),
+      chromatic: pick('chromatic', '^18.19.1'),
+      oxfmt: pick('oxfmt', '^0.82.0'),
+      oxlint: pick('oxlint', '^1.97.0'),
+      react: pick('react', '^19.2.0'),
+      'react-dom': pick('react-dom', '^19.2.0'),
+      storybook: pick('storybook', '^11.0.5'),
+      typescript: pick('typescript', '^5.9.3'),
+      vite: pick('vite', '^8.4.2'),
     },
     peerDependencies: {
-      '@ark-ui/react': '^5.40.0',
-      '@pandacss/dev': '^2.0.0',
-      'lucide-react': '>=0.545.0',
       react: '^19.0.0',
       'react-dom': '^19.0.0',
     },
   };
 }
 
-function buildLibraryTsconfig() {
+function buildLibraryOxlintConfig() {
+  return {
+    plugins: ['react', 'typescript', 'jsx-a11y'],
+    rules: {
+      'max-lines': 'off',
+      'max-lines-per-function': 'off',
+      'react/no-multi-comp': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/forbid-dom-props': ['error', { forbid: ['style'] }],
+      'react/forbid-component-props': ['error', { forbid: ['style'] }],
+    },
+    ignorePatterns: ['styled-system', 'dist', 'storybook-static', 'node_modules'],
+  };
+}
+
+function buildLibraryTsconfig({ composite = false } = {}) {
+  if (composite) {
+    return {
+      include: ['src/**/*.ts', 'src/**/*.tsx', 'styled-system/**/*.d.ts'],
+      exclude: [
+        'src/**/*.stories.ts',
+        'src/**/*.stories.tsx',
+        'out-tsc',
+        'dist',
+        'storybook-static',
+      ],
+      compilerOptions: {
+        composite: true,
+        declaration: true,
+        declarationMap: true,
+        emitDeclarationOnly: true,
+        outDir: 'out-tsc',
+        tsBuildInfoFile: 'out-tsc/tsconfig.tsbuildinfo',
+        target: 'ES2022',
+        jsx: 'react-jsx',
+        module: 'ESNext',
+        lib: ['ES2023', 'DOM', 'DOM.Iterable'],
+        types: ['vite/client'],
+        moduleResolution: 'bundler',
+        verbatimModuleSyntax: false,
+        skipLibCheck: true,
+        strict: true,
+      },
+    };
+  }
+
   return {
     include: [
       'src/**/*.ts',
@@ -489,20 +674,20 @@ function ensureChromaticRootConfig(tree, libDir) {
   });
 }
 
-function configureNxWorkspace(tree, { libDir, packageName }) {
+function configureNxWorkspace(tree, { libDir, packageName, composite = false }) {
   const projectJsonPath = `${libDir}/project.json`;
   writeTreeJson(tree, projectJsonPath, {
     name: packageName,
     $schema: `${path.posix.relative(libDir, '.')}/node_modules/nx/schemas/project-schema.json`,
     sourceRoot: `${libDir}/src`,
     projectType: 'library',
-    tags: ['type:ui', 'scope:shared', 'forgekit-ui'],
+    tags: ['scope:shared', 'type:ui'],
     targets: {
-      'panda-lib': {
-        command: 'panda codegen && panda lib',
+      codegen: {
+        command: 'panda codegen',
         options: { cwd: libDir },
         cache: true,
-        outputs: ['{projectRoot}/dist/panda', '{projectRoot}/styled-system'],
+        outputs: ['{projectRoot}/styled-system'],
       },
       'panda-css': {
         command: 'panda cssgen -c panda.storybook.config.ts --outfile src/styles/panda.css',
@@ -513,33 +698,33 @@ function configureNxWorkspace(tree, { libDir, packageName }) {
       storybook: {
         command: 'storybook dev -p 6006',
         options: { cwd: libDir },
-        dependsOn: ['panda-css'],
+        dependsOn: ['codegen', 'panda-css'],
         cache: false,
         continuous: true,
       },
       'build-storybook': {
         command: 'storybook build --stats-json',
         options: { cwd: libDir },
-        dependsOn: ['panda-css', 'panda-lib'],
+        dependsOn: ['codegen', 'panda-css'],
         cache: true,
         outputs: ['{projectRoot}/storybook-static'],
       },
       chromatic: {
         command: `chromatic --config-file ${path.posix.relative(libDir, '.')}/chromatic.config.json`,
         options: { cwd: libDir },
-        dependsOn: ['panda-css', 'panda-lib'],
+        dependsOn: ['codegen', 'panda-css'],
         cache: false,
       },
       typecheck: {
-        command: 'tsc --noEmit',
+        command: composite ? 'tsc --build tsconfig.json' : 'tsc --noEmit',
         options: { cwd: libDir },
-        dependsOn: ['panda-lib'],
+        dependsOn: ['codegen'],
         cache: true,
       },
       lint: {
         command: 'oxlint --deny-warnings src .storybook',
         options: { cwd: libDir },
-        dependsOn: ['panda-lib'],
+        dependsOn: ['codegen'],
         cache: true,
       },
     },
@@ -547,16 +732,16 @@ function configureNxWorkspace(tree, { libDir, packageName }) {
 
   const nxJson = readTreeJson(tree, 'nx.json') || {};
   nxJson.targetDefaults ??= {};
-  nxJson.targetDefaults['panda-lib'] ??= {
+  nxJson.targetDefaults.codegen ??= {
     cache: true,
-    dependsOn: ['^panda-lib'],
-    outputs: ['{projectRoot}/dist/panda', '{projectRoot}/styled-system'],
+    dependsOn: ['^codegen'],
+    outputs: ['{projectRoot}/styled-system'],
   };
   for (const targetName of ['build', 'typecheck', 'test', 'lint']) {
     const existing = nxJson.targetDefaults[targetName] ?? {};
     const deps = Array.isArray(existing.dependsOn) ? [...existing.dependsOn] : [];
-    if (!deps.includes('^panda-lib')) {
-      deps.push('^panda-lib');
+    if (!deps.includes('^codegen')) {
+      deps.push('^codegen');
     }
     nxJson.targetDefaults[targetName] = {
       ...existing,
@@ -579,7 +764,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 `;
 }
 
-function configureTurboWorkspace(tree, { libDir, packageName }) {
+function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = '^0.2.0' }) {
   const turboJson = readTreeJson(tree, 'turbo.json') || {
     $schema: 'https://turbo.build/schema.json',
     tasks: {},
@@ -588,22 +773,22 @@ function configureTurboWorkspace(tree, { libDir, packageName }) {
   turboJson[tasksKey] ??= {};
   const tasks = turboJson[tasksKey];
 
-  tasks['panda:lib'] ??= {
-    dependsOn: ['^panda:lib'],
-    outputs: ['dist/panda/**', 'styled-system/**'],
+  tasks.codegen ??= {
+    dependsOn: ['^codegen'],
+    outputs: ['styled-system/**'],
   };
   tasks['panda:css'] ??= {
     outputs: ['src/styles/panda.css'],
   };
   tasks.storybook ??= {
-    dependsOn: ['panda:css'],
+    dependsOn: ['codegen', 'panda:css'],
     cache: false,
     persistent: true,
   };
   tasks['build-storybook'] = {
     ...tasks['build-storybook'],
     dependsOn: Array.from(
-      new Set([...(tasks['build-storybook']?.dependsOn || []), 'panda:css', 'panda:lib'])
+      new Set([...(tasks['build-storybook']?.dependsOn || []), 'codegen', 'panda:css'])
     ),
     outputs: tasks['build-storybook']?.outputs || ['storybook-static/**'],
   };
@@ -615,8 +800,8 @@ function configureTurboWorkspace(tree, { libDir, packageName }) {
   for (const taskName of ['build', 'typecheck', 'lint', 'test']) {
     const current = tasks[taskName] || {};
     const deps = Array.isArray(current.dependsOn) ? [...current.dependsOn] : [];
-    if (!deps.includes('^panda:lib')) {
-      deps.push('^panda:lib');
+    if (!deps.includes('^codegen')) {
+      deps.push('^codegen');
     }
     tasks[taskName] = {
       ...current,
@@ -628,12 +813,13 @@ function configureTurboWorkspace(tree, { libDir, packageName }) {
   const rootPkg = readTreeJson(tree, 'package.json');
   if (rootPkg) {
     rootPkg.scripts ??= {};
-    rootPkg.scripts['panda:lib'] ??= 'turbo run panda:lib';
+    rootPkg.scripts.codegen ??= 'turbo run codegen';
     rootPkg.scripts.storybook ??= 'turbo run storybook';
     rootPkg.scripts['build-storybook'] ??= 'turbo run build-storybook';
     rootPkg.scripts.chromatic ??= `turbo run chromatic --filter=${packageName}`;
     rootPkg.devDependencies ??= {};
     rootPkg.devDependencies['@turbo/gen'] ??= '^2.11.14';
+    rootPkg.devDependencies['forgekit-ui'] ??= forgekitSpec;
     writeTreeJson(tree, 'package.json', rootPkg);
   }
 
@@ -657,22 +843,27 @@ export function discoverReactApps(tree, libDir) {
       ...pkg?.devDependencies,
       ...pkg?.peerDependencies,
     };
-    if (allDeps.react || tree.exists(`${appDir}/src`)) {
+    if (allDeps.react || allDeps['react-dom'] || allDeps.next) {
       apps.push(appDir);
     }
   }
   return apps;
 }
 
-export function wireConsumingApp(tree, { appDir, packageName, packageManager, monorepo }) {
+export function wireConsumingApp(
+  tree,
+  { appDir, libDir, packageName, packageManager, monorepo, forgekitSpec = '^0.2.0' }
+) {
   const normApp = normalizeRelPath(appDir);
   const pkgPath = `${normApp}/package.json`;
   const depRange = workspaceDependencyRange(packageManager);
+  const designSystemPkg = 'forgekit-ui';
 
   if (tree.exists(pkgPath)) {
     const appPkg = readTreeJson(tree, pkgPath) || {};
     appPkg.dependencies ??= {};
     appPkg.dependencies[packageName] = depRange;
+    appPkg.dependencies['forgekit-ui'] ??= forgekitSpec;
     appPkg.devDependencies ??= {};
     appPkg.devDependencies['@pandacss/dev'] ??= '^2.7.0';
     if (
@@ -683,7 +874,7 @@ export function wireConsumingApp(tree, { appDir, packageName, packageManager, mo
       appPkg.dependencies.vite
     ) {
       appPkg.devDependencies['@pandacss/vite'] ??= '^2.7.0';
-    } else {
+    } else if (!tree.exists(`${normApp}/postcss.config.json`)) {
       appPkg.devDependencies['@pandacss/postcss'] ??= '^2.7.0';
     }
     appPkg.scripts ??= {};
@@ -692,11 +883,11 @@ export function wireConsumingApp(tree, { appDir, packageName, packageManager, mo
     appPkg.scripts.prebuild ??= 'panda codegen';
     writeTreeJson(tree, pkgPath, appPkg);
   } else if (monorepo === 'nx' && tree.exists(`${normApp}/project.json`)) {
-    // Classic integrated Nx app without its own package.json: add dependency to root package.json
     const rootPkg = readTreeJson(tree, 'package.json');
     if (rootPkg) {
       rootPkg.dependencies ??= {};
       rootPkg.dependencies[packageName] ??= depRange;
+      rootPkg.dependencies['forgekit-ui'] ??= forgekitSpec;
       rootPkg.devDependencies ??= {};
       rootPkg.devDependencies['@pandacss/dev'] ??= '^2.7.0';
       rootPkg.devDependencies['@pandacss/vite'] ??= '^2.7.0';
@@ -704,15 +895,85 @@ export function wireConsumingApp(tree, { appDir, packageName, packageManager, mo
     }
   }
 
+  // Wire PostCSS JSON config if present (common in Next.js / Mantine apps)
+  const postcssJsonPath = `${normApp}/postcss.config.json`;
+  if (tree.exists(postcssJsonPath)) {
+    const postcssJson = readTreeJson(tree, postcssJsonPath);
+    if (postcssJson && typeof postcssJson.plugins === 'object' && postcssJson.plugins !== null) {
+      if (!postcssJson.plugins['@pandacss/dev/postcss'] && !postcssJson.plugins['@pandacss/postcss']) {
+        postcssJson.plugins['@pandacss/dev/postcss'] = {};
+        writeTreeJson(tree, postcssJsonPath, postcssJson);
+      }
+    }
+  }
+
+  // Add workspace design-system package to Next.js transpilePackages if next.config.* uses it
+  for (const nextCfg of ['next.config.mjs', 'next.config.js', 'next.config.ts']) {
+    const nextPath = `${normApp}/${nextCfg}`;
+    if (!tree.exists(nextPath)) continue;
+    const rawNext = readTreeText(tree, nextPath) || '';
+    if (/\btranspilePackages\s*:\s*\[/.test(rawNext) && !rawNext.includes(packageName)) {
+      const updatedNext = rawNext.replace(
+        /(\btranspilePackages\s*:\s*\[)([^\]]*)(\])/,
+        (_m, open, inner, close) => {
+          const trimmedInner = inner.trim();
+          const sep = trimmedInner && !trimmedInner.endsWith(',') ? ', ' : trimmedInner ? ' ' : '';
+          return `${open}${inner}${sep}'${packageName}'${close}`;
+        }
+      );
+      tree.write(nextPath, updatedNext);
+    }
+    break;
+  }
+
+  // Ensure generated styled-system is ignored in git & prettier when ignore files exist
+  for (const ignoreRel of [`${normApp}/.gitignore`, `${normApp}/.prettierignore`]) {
+    if (!tree.exists(ignoreRel)) continue;
+    const rawIgnore = readTreeText(tree, ignoreRel) || '';
+    if (!/^\s*\/?styled-system\/?\s*$/m.test(rawIgnore)) {
+      tree.write(ignoreRel, `${rawIgnore.trimEnd()}\nstyled-system\n`);
+    }
+  }
+
   const pandaConfigPath = `${normApp}/panda.config.ts`;
+  // Ensure oxlint ignores generated Panda CSS `styled-system` in wired apps
+  for (const oxlintPath of [`${normApp}/.oxlintrc.json`, '.oxlintrc.json']) {
+    if (!tree.exists(oxlintPath)) continue;
+    const oxlintJson = readTreeJson(tree, oxlintPath);
+    if (!oxlintJson) continue;
+    const ignores = Array.isArray(oxlintJson.ignorePatterns)
+      ? [...oxlintJson.ignorePatterns]
+      : [];
+    let changed = false;
+    for (const pat of ['styled-system', 'styled-system/**', 'out-tsc']) {
+      if (!ignores.includes(pat)) {
+        ignores.push(pat);
+        changed = true;
+      }
+    }
+    if (changed) {
+      oxlintJson.ignorePatterns = ignores;
+      writeTreeJson(tree, oxlintPath, oxlintJson);
+    }
+    break;
+  }
+
+  const relLibFromApp = libDir ? path.posix.relative(normApp, libDir) : null;
+  const includeGlobs = relLibFromApp
+    ? `["src/**/*.{ts,tsx}", "${relLibFromApp}/src/**/*.{ts,tsx}"]`
+    : `["src/**/*.{ts,tsx}"]`;
+  const excludeGlobs = relLibFromApp
+    ? `\n  exclude: ["${relLibFromApp}/src/**/*.stories.{ts,tsx}"],`
+    : '';
+
   if (!tree.exists(pandaConfigPath)) {
     tree.write(
       pandaConfigPath,
       `import { defineConfig } from "@pandacss/dev"
 
 export default defineConfig({
-  designSystem: "${packageName}",
-  include: ["src/**/*.{ts,tsx}"],
+  designSystem: "${designSystemPkg}",
+  include: ${includeGlobs},${excludeGlobs}
   outdir: "styled-system",
   jsxFramework: "react"
 })
@@ -720,19 +981,80 @@ export default defineConfig({
     );
   } else {
     let existing = readTreeText(tree, pandaConfigPath) || '';
-    // Remove forbidden design-system package references from include array (`design_system_in_include`)
-    const escapedPkg = packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    existing = existing
-      .replace(new RegExp(`['"][^'"]*${escapedPkg}[^'"]*['"]\\s*,?`, 'g'), '')
-      .replace(/,\s*\]/g, ']');
+    const escapedPkg = designSystemPkg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    existing = existing.replace(
+      /(\binclude\s*:\s*\[)([^\]]*)(\])/,
+      (_m, open, inner, close) => {
+        const cleaned = inner
+          .replace(new RegExp(`['"][^'"]*${escapedPkg}[^'"]*['"]\\s*,?`, 'g'), '')
+          .replace(/,\s*$/, '');
+        return `${open}${cleaned}${close}`;
+      }
+    );
     if (!/\bdesignSystem\s*:/.test(existing)) {
       existing = existing.replace(
         /defineConfig\s*\(\s*\{/,
-        `defineConfig({\n  designSystem: "${packageName}",`
+        `defineConfig({\n  designSystem: "${designSystemPkg}",`
       );
     }
     tree.write(pandaConfigPath, existing);
   }
+}
+
+export function ejectForgekitItemIntoTree(
+  tree,
+  { itemId, libDir, monorepo = 'auto', force = false }
+) {
+  const id = String(itemId || '')
+    .trim()
+    .toLowerCase();
+  if (!id) {
+    throw new Error('Missing component or block ID (e.g. button, dialog, ai-chat-workspace).');
+  }
+  const detectedMono = tree.exists('nx.json') || tree.exists('turbo.json')
+    ? detectMonorepo(tree, monorepo)
+    : 'turbo';
+  const resolvedLibDir = resolveLibraryDirectory(tree, detectedMono, libDir);
+  const kit = loadKitSources();
+
+  const compMainKey = `src/components/${id}/${id}.tsx`;
+  const blockMainKey = `src/blocks/${id}/${id}.tsx`;
+
+  if (kit.files[compMainKey]) {
+    const destMain = `${resolvedLibDir}/${compMainKey}`;
+    if (tree.exists(destMain) && !force) {
+      throw new Error(`Refusing to overwrite existing component: ${destMain} (pass --force to overwrite).`);
+    }
+    if (!tree.exists(`${resolvedLibDir}/src/components/no-inline-style.ts`)) {
+      tree.write(
+        `${resolvedLibDir}/src/components/no-inline-style.ts`,
+        kit.files['src/components/no-inline-style.ts']
+      );
+    }
+    tree.write(destMain, kit.files[compMainKey]);
+    const storyKey = `src/components/${id}/${id}.stories.tsx`;
+    if (kit.files[storyKey]) {
+      tree.write(`${resolvedLibDir}/${storyKey}`, kit.files[storyKey]);
+    }
+    return { kind: 'component', id, outPath: destMain, libDir: resolvedLibDir };
+  }
+
+  if (kit.files[blockMainKey]) {
+    const destMain = `${resolvedLibDir}/${blockMainKey}`;
+    if (tree.exists(destMain) && !force) {
+      throw new Error(`Refusing to overwrite existing block: ${destMain} (pass --force to overwrite).`);
+    }
+    tree.write(destMain, kit.files[blockMainKey]);
+    const storyKey = `src/blocks/${id}/${id}.stories.tsx`;
+    if (kit.files[storyKey]) {
+      tree.write(`${resolvedLibDir}/${storyKey}`, kit.files[storyKey]);
+    }
+    return { kind: 'block', id, outPath: destMain, libDir: resolvedLibDir };
+  }
+
+  throw new Error(
+    `Unknown ForgeKit component or block "${itemId}". Run \`forgekit-ui list --components\` or \`forgekit-ui list\` to see valid IDs.`
+  );
 }
 
 export function scaffoldBlockIntoTree(tree, { blockId, targetDir, packageName = 'forgekit-ui', force = false }) {
@@ -793,22 +1115,26 @@ export function scaffoldFeatureIntoTree(
 
 export function ${pascal}() {
   return (
-    <Card
-      variant="outline"
-      title="${pascal}"
-      footer={<Button variant="solid" size="sm">Continue</Button>}
-    >
-      <Status tone="emerald" label="Ready" />
-    </Card>
+    <Card.Root variant="outline">
+      <Card.Header>
+        <Card.Title>${pascal}</Card.Title>
+      </Card.Header>
+      <Card.Body>
+        <Status.Root tone="emerald">
+          <Status.Dot />
+          <Status.Label>Ready</Status.Label>
+        </Status.Root>
+      </Card.Body>
+      <Card.Footer>
+        <Button variant="solid" size="sm">
+          Continue
+        </Button>
+      </Card.Footer>
+    </Card.Root>
   )
 }
 `
   );
-  tree.write(`${basePath}/types.ts`, `// ${compName} types — domain models and shared prop contracts.\nexport {}\n`);
-  tree.write(`${basePath}/consts.ts`, `// ${compName} constants — option lists and static config.\nexport {}\n`);
-  tree.write(`${basePath}/hooks.ts`, `// ${compName} hooks — state, handlers, useEffect, and server-state hooks.\nexport {}\n`);
-  tree.write(`${basePath}/utils.ts`, `// ${compName} pure helpers — no React imports.\nexport {}\n`);
-  tree.write(`${basePath}/api.ts`, `// ${compName} network requests — consumed by hooks.ts only.\nexport {}\n`);
   return { basePath, mainFile, componentName: pascal };
 }
 
@@ -948,35 +1274,59 @@ function applyFsdArchitecture(tree, { monorepo, libDir, packageName, wiredApps }
   const turboJson = readTreeJson(tree, 'turbo.json') || { tasks: {} };
   const tasksKey = turboJson.pipeline && !turboJson.tasks ? 'pipeline' : 'tasks';
   turboJson[tasksKey] ??= {};
-  turboJson[tasksKey].gate ??= { dependsOn: ['^panda:lib'] };
+  turboJson[tasksKey].gate ??= { dependsOn: ['^codegen'] };
   writeTreeJson(tree, 'turbo.json', turboJson);
 
   const primaryApp = wiredApps[0];
   const gateSrc = primaryApp ? `${primaryApp}/src` : 'src';
-  const baselineIgnore = [];
+  const rootBaselineIgnore = [];
+  const appBaselineIgnore = [];
 
   if (primaryApp && tree.exists(gateSrc)) {
     const existingChildren = tree.children(gateSrc);
+    const hasNonFsdFolder = existingChildren.some(
+      (name) => !FSD_LAYERS.has(name) && !tree.isFile(`${gateSrc}/${name}`)
+    );
     const hasAnyFsdLayer = existingChildren.some((name) => FSD_LAYERS.has(name));
+
+    const allowedRootFiles = new Set(['main.ts', 'main.tsx', 'index.ts', 'index.tsx', 'vite-env.d.ts']);
+    const isAllowedFsdRootFile = (name) => allowedRootFiles.has(name) || name.endsWith('.d.ts');
+
     for (const child of existingChildren) {
-      if (FSD_LAYERS.has(child)) continue;
-      if (tree.isFile(`${gateSrc}/${child}`)) continue;
-      baselineIgnore.push(child);
+      const childIsFile = tree.isFile(`${gateSrc}/${child}`);
+      if (childIsFile) {
+        if (!isAllowedFsdRootFile(child)) {
+          rootBaselineIgnore.push(`${gateSrc}/${child}`);
+          appBaselineIgnore.push(`src/${child}`);
+        }
+        continue;
+      }
+      if (FSD_LAYERS.has(child) && !hasNonFsdFolder) continue;
+      // On brownfield apps (e.g. Next.js Pages Router with src/components + src/pages),
+      // baseline existing non-FSD folders (including legacy Next.js `pages/`) relative to cwd.
+      if (!FSD_LAYERS.has(child) || hasNonFsdFolder) {
+        rootBaselineIgnore.push(`${gateSrc}/${child}`);
+        appBaselineIgnore.push(`src/${child}`);
+      }
     }
-    if (!hasAnyFsdLayer && baselineIgnore.length === 0) {
+    if (!hasAnyFsdLayer && rootBaselineIgnore.length === 0) {
       tree.write(
         `${gateSrc}/pages/home/ui/home.tsx`,
         `import { Button, Card, Status } from "${packageName}"
 
 export function Home() {
   return (
-    <Card
-      variant="outline"
-      title="Home"
-      footer={<Button variant="solid" size="sm">Get Started</Button>}
-    >
-      <Status tone="emerald" label="Feature-Sliced Design Active" />
-    </Card>
+    <Card.Root variant="outline">
+      <Card.Header>
+        <Card.Title>Home</Card.Title>
+      </Card.Header>
+      <Card.Body>
+        <Status tone="emerald" label="Feature-Sliced Design Active" />
+      </Card.Body>
+      <Card.Footer>
+        <Button variant="solid" size="sm">Get Started</Button>
+      </Card.Footer>
+    </Card.Root>
   )
 }
 `
@@ -985,13 +1335,14 @@ export function Home() {
     }
   }
 
+  const isBrownfield = rootBaselineIgnore.length > 0;
   if (!tree.exists('fsd.gate.json')) {
     writeTreeJson(tree, 'fsd.gate.json', {
       src: gateSrc,
-      maxFiles: 80,
-      maxLines: 4000,
+      maxFiles: isBrownfield ? null : 80,
+      maxLines: isBrownfield ? null : 4000,
       maxFileLines: 200,
-      ignore: baselineIgnore,
+      ignore: rootBaselineIgnore,
       steiger: false,
       extra: [],
     });
@@ -1003,9 +1354,20 @@ export function Home() {
     const relRoot = path.posix.relative(appDir, '.') || '.';
     const appPkg = readTreeJson(tree, appPkgPath) || {};
     appPkg.scripts ??= {};
-    appPkg.scripts.gate ??= `node ${relRoot}/.agents/skills/feature-sliced-design/scripts/gate.mjs --src src`;
+    appPkg.scripts.gate ??= `node ${relRoot}/.agents/skills/feature-sliced-design/scripts/gate.mjs`;
     appPkg.scripts['scaffold:slice'] ??= `node ${relRoot}/.agents/skills/feature-sliced-design/scripts/scaffold.mjs`;
     writeTreeJson(tree, appPkgPath, appPkg);
+    if (!tree.exists(`${appDir}/fsd.gate.json`)) {
+      writeTreeJson(tree, `${appDir}/fsd.gate.json`, {
+        src: 'src',
+        maxFiles: isBrownfield ? null : 80,
+        maxLines: isBrownfield ? null : 4000,
+        maxFileLines: 200,
+        ignore: appDir === primaryApp ? appBaselineIgnore : [],
+        steiger: false,
+        extra: [],
+      });
+    }
   }
 }
 
@@ -1025,17 +1387,29 @@ export function installForgekitMonorepo(tree, rawOptions = {}) {
     );
   }
 
-  // 1. Copy all 85 components, 10 blocks, preset, theme, styles, and colocated .storybook
   const kit = loadKitSources();
+  const forgekitSpec = rawOptions.forgekitVersion || `^${kit.version}`;
+
+  // 1. Copy all 85 components (src/components/) and 10 blocks (src/blocks/) + colocated stories + .storybook
   for (const [relFile, content] of Object.entries(kit.files)) {
     tree.write(`${libDir}/${relFile}`, content);
   }
 
-  // 2. Write Panda v2 design-system configs, package.json, tsconfig.json, README.md
+  const rootDeps = collectWorkspaceDependencySpecs(tree, packageManager);
+
+  const tsBase = readTreeJson(tree, 'tsconfig.base.json');
+  const composite = Boolean(tsBase?.compilerOptions?.composite);
+
+  // 2. Write Panda v2 configs (designSystem: "forgekit-ui"), 3-line exports package.json, tsconfig, oxlint, README
   tree.write(`${libDir}/panda.config.ts`, buildLibraryPandaConfig());
   tree.write(`${libDir}/panda.storybook.config.ts`, buildStorybookPandaConfig());
-  writeTreeJson(tree, `${libDir}/package.json`, buildLibraryPackageJson({ packageName, libDir }));
-  writeTreeJson(tree, `${libDir}/tsconfig.json`, buildLibraryTsconfig());
+  writeTreeJson(
+    tree,
+    `${libDir}/package.json`,
+    buildLibraryPackageJson({ packageName, libDir, rootDeps, forgekitSpec })
+  );
+  writeTreeJson(tree, `${libDir}/tsconfig.json`, buildLibraryTsconfig({ composite }));
+  writeTreeJson(tree, `${libDir}/.oxlintrc.json`, buildLibraryOxlintConfig());
   tree.write(
     `${libDir}/README.md`,
     buildLibraryReadme({ packageName, libDir, monorepo })
@@ -1048,9 +1422,9 @@ export function installForgekitMonorepo(tree, rawOptions = {}) {
 
   // 4. Configure Nx or Turborepo task pipelines
   if (monorepo === 'nx') {
-    configureNxWorkspace(tree, { libDir, packageName });
+    configureNxWorkspace(tree, { libDir, packageName, composite });
   } else {
-    configureTurboWorkspace(tree, { libDir, packageName });
+    configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec });
   }
 
   // 5. Wire consuming apps (--app <dir> or --all-apps)
@@ -1079,9 +1453,11 @@ export function installForgekitMonorepo(tree, rawOptions = {}) {
     if (!normApp) continue;
     wireConsumingApp(tree, {
       appDir: normApp,
+      libDir,
       packageName,
       packageManager,
       monorepo,
+      forgekitSpec,
     });
     wiredApps.push(normApp);
   }
@@ -1129,6 +1505,22 @@ function runCmd(bin, args, cwd) {
   });
 }
 
+function runPkgExec(packageManager, args, cwd) {
+  if (packageManager === 'bun') {
+    runCmd('bunx', args, cwd);
+    return;
+  }
+  if (packageManager === 'pnpm') {
+    runCmd('pnpm', ['exec', ...args], cwd);
+    return;
+  }
+  if (packageManager === 'yarn') {
+    runCmd('yarn', args, cwd);
+    return;
+  }
+  runCmd('npx', args, cwd);
+}
+
 /**
  * Post-install lifecycle: installs workspace dependencies and runs `panda codegen && panda lib`
  * inside `<libDir>` so `./panda/*`, `./css`, `./jsx`, `./tokens`, and `./types` exports are ready.
@@ -1147,7 +1539,7 @@ export function runPostInstallSetup(rootDir, summary, { skipInstall = false, ski
           ? JSON.parse(readFileSync(path.join(rootDir, 'fsd.gate.json'), 'utf8'))
           : null;
 
-      runCmd('npx', ['fsd-adopt', fsdFlag], rootDir);
+      runPkgExec(summary.packageManager, ['fsd-adopt', fsdFlag], rootDir);
 
       if (preFsdNx) {
         writeFileSync(
@@ -1167,17 +1559,23 @@ export function runPostInstallSetup(rootDir, summary, { skipInstall = false, ski
   }
   if (!skipCodegen) {
     const libAbs = path.join(rootDir, summary.libDir);
-    runCmd('npx', ['panda', 'codegen'], libAbs);
-    runCmd('npx', ['panda', 'lib'], libAbs);
-    runCmd(
-      'npx',
+    runPkgExec(summary.packageManager, ['panda', 'codegen'], libAbs);
+    runPkgExec(
+      summary.packageManager,
       ['panda', 'cssgen', '-c', 'panda.storybook.config.ts', '--outfile', 'src/styles/panda.css'],
       libAbs
     );
     for (const appRel of summary.wiredApps) {
       const appAbs = path.join(rootDir, appRel);
       if (existsSync(path.join(appAbs, 'panda.config.ts'))) {
-        runCmd('npx', ['panda', 'codegen'], appAbs);
+        runPkgExec(summary.packageManager, ['panda', 'codegen'], appAbs);
+      }
+    }
+    if (summary.monorepo === 'nx') {
+      try {
+        runPkgExec(summary.packageManager, ['nx', 'sync', '--yes'], rootDir);
+      } catch {
+        // Older Nx versions (<19.8) do not have `nx sync`; safe to ignore.
       }
     }
   }

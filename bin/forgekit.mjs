@@ -7,6 +7,7 @@ import {
   createFsTree,
   detectMonorepo,
   detectPackageManager,
+  ejectForgekitItemIntoTree,
   installForgekitMonorepo,
   resolvePackageName,
   runPostInstallSetup,
@@ -55,11 +56,12 @@ function printHelp() {
   console.log(`ForgeKit UI CLI (forgekit-ui)
 
 Usage:
-  forgekit-ui init [options]                    Install open-code ForgeKit UI library, Storybook, and Panda v2 panda lib in Nx or Turborepo
+  forgekit-ui init [options]                    Install open-code ForgeKit UI monorepo library, Storybook, and Panda v2 designSystem in Nx or Turborepo
+  forgekit-ui eject <id> [--dir <lib-dir>]      Reset or sync any of the 85 components or 10 blocks (+ story) in your UI library from upstream
   forgekit-ui wire-app <app-dir> [options]      Wire a monorepo app to consume ForgeKit UI via Panda CSS v2 designSystem
   forgekit-ui add-feature <feature> [component] Scaffold a feature-based component folder (<app>/src/features/<feature>/<component>/)
   forgekit-ui list [--components]               List all 10 Page Blocks (or 85 components)
-  forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into your project
+  forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into an app directory
   forgekit-ui init-skill [--dir <path>]         Install SKILL.md for AI coding agents
   forgekit-ui mcp                               Launch the local ForgeKit stdio MCP server
 
@@ -94,8 +96,10 @@ function cmdInit(args) {
   const skipCodegen = args.includes('--skip-codegen') || dryRun;
   const skipSkill = args.includes('--skip-skill');
   const force = args.includes('--force');
+  const fullSource = args.includes('--full-source');
   const allApps = args.includes('--all-apps');
   const monorepo = getFlagValue(args, '--monorepo', 'auto');
+  const forgekitVersion = getFlagValue(args, '--forgekit-version', undefined);
   const architecture =
     getFlagValue(args, '--architecture', undefined) ??
     getFlagValue(args, '--arch', 'default');
@@ -115,6 +119,8 @@ function cmdInit(args) {
     allApps,
     skipSkill,
     force,
+    fullSource,
+    forgekitVersion,
   });
 
   if (dryRun) {
@@ -133,18 +139,42 @@ function cmdInit(args) {
   );
   if (summary.wiredApps.length > 0) {
     console.log(
-      `Wired consuming app(s) with designSystem: "${summary.packageName}" -> ${summary.wiredApps.join(', ')}`
+      `Wired consuming app(s) with designSystem: "forgekit-ui" -> ${summary.wiredApps.join(', ')}`
     );
   }
 
   if (!skipInstall || !skipCodegen) {
-    console.log('Running post-install Panda CSS v2 codegen & panda lib...');
+    console.log('Running post-install Panda CSS v2 codegen...');
     runPostInstallSetup(rootDir, summary, { skipInstall, skipCodegen });
   } else {
     console.log(
-      `Next steps:\n  1. ${summary.packageManager} install\n  2. cd ${summary.libDir} && npx panda codegen && npx panda lib`
+      `Next steps:\n  1. ${summary.packageManager} install\n  2. cd ${summary.libDir} && npx panda codegen`
     );
   }
+}
+
+function cmdEject(args) {
+  const itemId = args.find((arg) => !arg.startsWith('-'));
+  if (!itemId) {
+    console.error(
+      'Error: missing <component-or-block-id>. Usage: forgekit-ui eject button [--dir libs/ui/forgekit-ui]'
+    );
+    process.exit(1);
+  }
+  const rootDir = path.resolve(getFlagValue(args, '--cwd', process.cwd()));
+  const dryRun = args.includes('--dry-run');
+  const force = args.includes('--force');
+  const libDir =
+    getFlagValue(args, '--directory', undefined) ?? getFlagValue(args, '--dir', undefined);
+  const tree = createFsTree(rootDir, { dryRun });
+  const res = ejectForgekitItemIntoTree(tree, {
+    itemId,
+    libDir,
+    force,
+  });
+  console.log(
+    `${dryRun ? '[dry-run] ' : ''}Synced ${res.kind} "${res.id}" -> ${res.outPath}`
+  );
 }
 
 function cmdWireApp(args) {
@@ -331,6 +361,9 @@ try {
   switch (command) {
     case 'init':
       cmdInit(rest);
+      break;
+    case 'eject':
+      cmdEject(rest);
       break;
     case 'wire-app':
       cmdWireApp(rest);

@@ -22,7 +22,7 @@ function makeTempWorkspace(prefix) {
   return mkdtempSync(path.join(os.tmpdir(), `forgekit-${prefix}-`));
 }
 
-test('forgekit-ui-nx init generator scaffolds libs/ui/forgekit-ui, nx.json ^panda-lib, chromatic, and wires consuming app', async (t) => {
+test('nx-forgekit-ui init generator scaffolds libs/ui/forgekit-ui, nx.json ^codegen, chromatic, and wires consuming app', async (t) => {
   const tmpDir = makeTempWorkspace('nx');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -63,12 +63,12 @@ test('forgekit-ui-nx init generator scaffolds libs/ui/forgekit-ui, nx.json ^pand
       2
     )
   );
-  // Pre-seed a broken include with the design system to verify automatic design_system_in_include cleanup
+  // Pre-seed a broken include with forgekit-ui to verify automatic design_system_in_include cleanup
   writeFileSync(
     path.join(tmpDir, 'apps/web/panda.config.ts'),
     `import { defineConfig } from "@pandacss/dev"
 export default defineConfig({
-  include: ["src/**/*.{ts,tsx}", "@acme/forgekit-ui"]
+  include: ["src/**/*.{ts,tsx}", "forgekit-ui"]
 })
 `
   );
@@ -82,47 +82,72 @@ export default defineConfig({
   });
   assert.equal(typeof postTask, 'function');
 
-  // Verify default Nx directory selection (`libs/ui/forgekit-ui`)
+  // Verify clean 3-line exports, src/components + src/blocks open-code files, and zero internal repo files
   const libPkg = JSON.parse(
     readFileSync(path.join(tmpDir, 'libs/ui/forgekit-ui/package.json'), 'utf8')
   );
   assert.equal(libPkg.name, '@acme/forgekit-ui');
-  assert.equal(libPkg.exports['.'], './src/index.ts');
-  assert.equal(libPkg.exports['./panda/*'], undefined, 'panda lib must own ./panda/*');
+  assert.deepEqual(Object.keys(libPkg.exports), ['.', './blocks', './styles.css']);
 
-  // Verify 85 components + colocated stories + relative styled-system imports
-  const buttonSrc = readFileSync(
-    path.join(tmpDir, 'libs/ui/forgekit-ui/src/ui/button/button.tsx'),
-    'utf8'
-  );
-  assert.match(buttonSrc, /from ["']\.\.\/\.\.\/\.\.\/styled-system\/css["']/);
   assert.ok(
-    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/ui/button/button.stories.tsx'))
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/components/button/button.tsx'))
+  );
+  assert.ok(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/components/button/button.stories.tsx'))
   );
   assert.ok(
     existsSync(
       path.join(
         tmpDir,
-        'libs/ui/forgekit-ui/src/blocks/ai-chat-workspace/ai-chat-workspace.stories.tsx'
+        'libs/ui/forgekit-ui/src/blocks/ai-chat-workspace/ai-chat-workspace.tsx'
       )
     )
   );
-  assert.ok(existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/.storybook/main.ts')));
+  assert.equal(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/preset')),
+    false,
+    'internal src/preset must not be dumped'
+  );
+  assert.equal(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/theme')),
+    false,
+    'internal src/theme must not be dumped'
+  );
+  assert.equal(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/types')),
+    false,
+    'internal src/types must not be dumped'
+  );
+  assert.equal(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/blocks/block-registry.ts')),
+    false,
+    'internal block-registry.ts must not be dumped'
+  );
+
+  // Verify ejectGenerator resets/syncs an individual component cleanly when --force is passed
+  await nxPlugin.ejectGenerator(tree, {
+    item: 'button',
+    force: true,
+    skipFormat: true,
+  });
+  assert.ok(
+    existsSync(path.join(tmpDir, 'libs/ui/forgekit-ui/src/components/button/button.tsx'))
+  );
 
   // Verify pnpm-workspace.yaml added 2-level libs/ui/* glob
   const pnpmWs = readFileSync(path.join(tmpDir, 'pnpm-workspace.yaml'), 'utf8');
   assert.match(pnpmWs, /libs\/ui\/\*/);
 
-  // Verify nx.json ^panda-lib build order + project.json targets
+  // Verify nx.json ^codegen build order + project.json targets
   const nxJson = JSON.parse(readFileSync(path.join(tmpDir, 'nx.json'), 'utf8'));
-  assert.ok(nxJson.targetDefaults.build.dependsOn.includes('^panda-lib'));
-  assert.ok(nxJson.targetDefaults.typecheck.dependsOn.includes('^panda-lib'));
+  assert.ok(nxJson.targetDefaults.build.dependsOn.includes('^codegen'));
+  assert.ok(nxJson.targetDefaults.typecheck.dependsOn.includes('^codegen'));
 
   const projectJson = JSON.parse(
     readFileSync(path.join(tmpDir, 'libs/ui/forgekit-ui/project.json'), 'utf8')
   );
   assert.equal(projectJson.name, '@acme/forgekit-ui');
-  assert.ok(projectJson.targets['panda-lib']);
+  assert.ok(projectJson.targets.codegen);
   assert.ok(projectJson.targets.storybook);
 
   // Verify root chromatic.config.json (richtillman-studio pattern)
@@ -134,11 +159,26 @@ export default defineConfig({
   // Verify consuming app wiring & removal of forbidden include entry
   const appPkg = JSON.parse(readFileSync(path.join(tmpDir, 'apps/web/package.json'), 'utf8'));
   assert.equal(appPkg.dependencies['@acme/forgekit-ui'], 'workspace:*');
+  assert.ok(appPkg.dependencies['forgekit-ui']);
   assert.ok(appPkg.devDependencies['@pandacss/vite']);
 
   const appPanda = readFileSync(path.join(tmpDir, 'apps/web/panda.config.ts'), 'utf8');
-  assert.match(appPanda, /designSystem:\s*"@acme\/forgekit-ui"/);
-  assert.doesNotMatch(appPanda, /include:\s*\[[^\]]*@acme\/forgekit-ui/);
+  assert.match(appPanda, /designSystem:\s*"forgekit-ui"/);
+  assert.doesNotMatch(appPanda, /include:\s*\[[^\]]*forgekit-ui["']/);
+
+  // Verify idempotent second run preserves valid designSystem in apps/web/panda.config.ts
+  await nxPlugin.initGenerator(tree, {
+    app: 'apps/web',
+    force: true,
+    skipInstall: true,
+    skipCodegen: true,
+    skipFormat: true,
+  });
+  const appPandaAfterRerun = readFileSync(
+    path.join(tmpDir, 'apps/web/panda.config.ts'),
+    'utf8'
+  );
+  assert.match(appPandaAfterRerun, /designSystem:\s*"forgekit-ui"/);
 
   // Test block generator
   await nxPlugin.blockGenerator(tree, {
@@ -207,10 +247,10 @@ test('Turborepo installer + @turbo/gen registers generators and configures turbo
   assert.ok(rootPkg.devDependencies['@turbo/gen']);
 
   const turboJson = JSON.parse(readFileSync(path.join(tmpDir, 'turbo.json'), 'utf8'));
-  assert.ok(turboJson.tasks['panda:lib']);
-  assert.ok(turboJson.tasks.build.dependsOn.includes('^panda:lib'));
+  assert.ok(turboJson.tasks.codegen);
+  assert.ok(turboJson.tasks.build.dependsOn.includes('^codegen'));
   assert.ok(turboJson.tasks.typecheck.dependsOn.includes('transit'));
-  assert.ok(turboJson.tasks.typecheck.dependsOn.includes('^panda:lib'));
+  assert.ok(turboJson.tasks.typecheck.dependsOn.includes('^codegen'));
   assert.ok(existsSync(path.join(tmpDir, 'turbo/generators/config.ts')));
 
   // Verify @turbo/gen Plop registration contract
@@ -225,7 +265,7 @@ test('Turborepo installer + @turbo/gen registers generators and configures turbo
   );
   assert.deepEqual(
     [...registered.keys()].toSorted((a, b) => a.localeCompare(b)),
-    ['forgekit-app', 'forgekit-block', 'forgekit-feature', 'forgekit-init']
+    ['forgekit-app', 'forgekit-block', 'forgekit-eject', 'forgekit-feature', 'forgekit-init']
   );
 });
 

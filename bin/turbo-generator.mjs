@@ -2,6 +2,7 @@ import path from 'node:path';
 import {
   createFsTree,
   detectPackageManager,
+  ejectForgekitItemIntoTree,
   installForgekitMonorepo,
   loadBlockSources,
   resolvePackageName,
@@ -183,6 +184,37 @@ export function registerForgekitGenerators(plop, defaults = {}) {
           packageName,
         });
         return `Scaffolded ${result.componentName} -> ${result.basePath}/`;
+      },
+    ],
+  });
+
+  plop.setGenerator('forgekit-eject', {
+    description:
+      'Eject any ForgeKit UI component or block (+ story) into your UI wrapper library for local customization',
+    prompts: [
+      {
+        type: 'input',
+        name: 'itemId',
+        message: 'Component or block ID to eject (e.g. button, dialog, ai-chat-workspace):',
+      },
+      {
+        type: 'input',
+        name: 'directory',
+        message: 'UI wrapper library path:',
+        default: defaults.libraryDir || 'packages/ui/forgekit-ui',
+      },
+    ],
+    actions: [
+      function ejectAction(answers) {
+        const rootDir = answers?.turbo?.paths?.root || process.cwd();
+        const tree = createFsTree(rootDir);
+        const res = ejectForgekitItemIntoTree(tree, {
+          itemId: answers.itemId,
+          libDir: answers.directory || defaults.libraryDir,
+          monorepo: 'turbo',
+          force: true,
+        });
+        return `Ejected ${res.kind} "${res.id}" -> ${res.outPath}`;
       },
     ],
   });
