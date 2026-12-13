@@ -10,7 +10,7 @@ module.exports = async function forgekitBlockGenerator(tree, options = {}) {
   const packageName = resolvePackageName(tree, options.packageName);
   scaffoldBlockIntoTree(tree, {
     blockId: options.block,
-    targetDir: options.directory || 'src/components/blocks',
+    targetDir: options.directory || 'apps/web/src/components/blocks',
     packageName,
     force: Boolean(options.force),
   });

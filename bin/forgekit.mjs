@@ -96,7 +96,6 @@ function cmdInit(args) {
   const skipCodegen = args.includes('--skip-codegen') || dryRun;
   const skipSkill = args.includes('--skip-skill');
   const force = args.includes('--force');
-  const fullSource = args.includes('--full-source');
   const allApps = args.includes('--all-apps');
   const monorepo = getFlagValue(args, '--monorepo', 'auto');
   const forgekitVersion = getFlagValue(args, '--forgekit-version', undefined);
@@ -119,7 +118,6 @@ function cmdInit(args) {
     allApps,
     skipSkill,
     force,
-    fullSource,
     forgekitVersion,
   });
 
@@ -193,8 +191,12 @@ function cmdWireApp(args) {
     getFlagValue(args, '--package-name', undefined) ?? getFlagValue(args, '--name', undefined)
   );
 
+  const libDir =
+    getFlagValue(args, '--directory', undefined) ?? getFlagValue(args, '--dir', undefined);
+
   wireConsumingApp(tree, {
     appDir,
+    libDir,
     packageName,
     packageManager,
     monorepo,

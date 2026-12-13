@@ -11,6 +11,7 @@ module.exports = async function forgekitAppGenerator(tree, options = {}) {
   const packageManager = detectPackageManager(tree);
   wireConsumingApp(tree, {
     appDir: options.app,
+    libDir: options.directory,
     packageName,
     packageManager,
     monorepo: 'nx',

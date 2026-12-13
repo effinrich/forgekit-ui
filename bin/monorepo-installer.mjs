@@ -486,7 +486,7 @@ function buildLibraryPackageJson({
   packageName,
   libDir,
   rootDeps = {},
-  forgekitSpec = '^0.2.0',
+  forgekitSpec = '^0.2.1',
 }) {
   const relRoot = path.posix.relative(libDir, '.') || '.';
   const pick = (pkg, fallback) => rootDeps[pkg] || fallback;
@@ -616,10 +616,11 @@ function buildLibraryReadme({ packageName, libDir, monorepo }) {
     monorepo === 'nx'
       ? `npx nx run ${packageName}:storybook`
       : `npx turbo run storybook --filter=${packageName}`;
-  const libBuildHint =
+  const codegenHint =
     monorepo === 'nx'
-      ? `npx nx run ${packageName}:panda-lib`
-      : `npx turbo run panda:lib --filter=${packageName}`;
+      ? `npx nx run ${packageName}:codegen`
+      : `npx turbo run codegen --filter=${packageName}`;
+  const relFromSampleApp = path.posix.relative('apps/web', libDir);
 
   return `# ${packageName}
 
@@ -627,20 +628,21 @@ Open-code ForgeKit UI design-system workspace package (85 Ark UI v5 + Panda CSS 
 
 ## Consuming in Monorepo Apps (Panda CSS v2 \`designSystem\`)
 
-Point any consuming app's \`panda.config.ts\` at \`${packageName}\` using the single \`designSystem\` field. Do **not** add \`${packageName}\` or its \`node_modules\` path to \`include\` (causes \`design_system_in_include\` / duplicate extraction):
+Configure consuming apps with \`designSystem: "forgekit-ui"\` and scan this package's \`src/\` folder so local edits to open-code components extract automatically without listing \`"forgekit-ui"\` in \`include\`:
 
 \`\`\`ts
 import { defineConfig } from "@pandacss/dev"
 
 export default defineConfig({
-  designSystem: "${packageName}",
-  include: ["src/**/*.{ts,tsx}"],
+  designSystem: "forgekit-ui",
+  include: ["src/**/*.{ts,tsx}", "${relFromSampleApp}/src/**/*.{ts,tsx}"],
+  exclude: ["${relFromSampleApp}/src/**/*.stories.{ts,tsx}"],
   outdir: "styled-system",
   jsxFramework: "react"
 })
 \`\`\`
 
-Import components and blocks by package name:
+Import components and blocks by workspace package name:
 
 \`\`\`tsx
 import { Button, Card } from "${packageName}"
@@ -655,7 +657,7 @@ import "${packageName}/styles.css"
 
 ## Commands
 
-- Generate Panda manifest & sync \`./panda/*\` exports: \`${libBuildHint}\`
+- Run Panda CSS v2 codegen: \`${codegenHint}\`
 - Launch colocated Storybook (\`${libDir}/.storybook\`): \`${runnerHint}\`
 - Chromatic config lives at the monorepo root (\`chromatic.config.json\` with \`onlyChanged: true\` and \`exitOnceUploaded: true\`). Set \`CHROMATIC_PROJECT_TOKEN\` in CI environment variables.
 `;
@@ -764,7 +766,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 `;
 }
 
-function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = '^0.2.0' }) {
+function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = '^0.2.1' }) {
   const turboJson = readTreeJson(tree, 'turbo.json') || {
     $schema: 'https://turbo.build/schema.json',
     tasks: {},
@@ -852,9 +854,14 @@ export function discoverReactApps(tree, libDir) {
 
 export function wireConsumingApp(
   tree,
-  { appDir, libDir, packageName, packageManager, monorepo, forgekitSpec = '^0.2.0' }
+  { appDir, libDir, packageName, packageManager, monorepo, forgekitSpec = '^0.2.1' }
 ) {
   const normApp = normalizeRelPath(appDir);
+  const resolvedMono =
+    monorepo || (tree.exists('nx.json') || tree.exists('turbo.json') ? detectMonorepo(tree, 'auto') : 'nx');
+  const resolvedLibDir = libDir
+    ? normalizeRelPath(libDir)
+    : resolveLibraryDirectory(tree, resolvedMono);
   const pkgPath = `${normApp}/package.json`;
   const depRange = workspaceDependencyRange(packageManager);
   const designSystemPkg = 'forgekit-ui';
@@ -958,7 +965,7 @@ export function wireConsumingApp(
     break;
   }
 
-  const relLibFromApp = libDir ? path.posix.relative(normApp, libDir) : null;
+  const relLibFromApp = resolvedLibDir ? path.posix.relative(normApp, resolvedLibDir) : null;
   const includeGlobs = relLibFromApp
     ? `["src/**/*.{ts,tsx}", "${relLibFromApp}/src/**/*.{ts,tsx}"]`
     : `["src/**/*.{ts,tsx}"]`;
@@ -1495,13 +1502,26 @@ export function installForgekitMonorepo(tree, rawOptions = {}) {
   };
 }
 
+function quoteWinCmdArg(arg) {
+  const str = String(arg);
+  if (!/[ \t"&()<>^|]/.test(str)) return str;
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
 function runCmd(bin, args, cwd) {
   const isWin = process.platform === 'win32';
-  const resolvedBin = isWin && ['npm', 'npx', 'pnpm', 'yarn'].includes(bin) ? `${bin}.cmd` : bin;
-  execFileSync(resolvedBin, args, {
+  if (isWin && ['npm', 'npx', 'pnpm', 'yarn'].includes(bin)) {
+    const cmdLine = `"${[quoteWinCmdArg(`${bin}.cmd`), ...args.map(quoteWinCmdArg)].join(' ')}"`;
+    execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', cmdLine], {
+      cwd,
+      stdio: 'inherit',
+      windowsVerbatimArguments: true,
+    });
+    return;
+  }
+  execFileSync(bin, args, {
     cwd,
     stdio: 'inherit',
-    shell: isWin,
   });
 }
 
