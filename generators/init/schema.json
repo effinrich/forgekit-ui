@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ForgekitNxInit",
+  "title": "Initialize ForgeKit UI in an Nx Workspace",
+  "type": "object",
+  "properties": {
+    "architecture": {
+      "type": "string",
+      "enum": ["default", "feature-based", "fsd"],
+      "default": "default",
+      "description": "Application architecture preset: default (unopinionated), feature-based (effinrich/feature-based-skill), or fsd (feature-sliced-design-skill).",
+      "x-prompt": {
+        "message": "Which application architecture should this workspace use?",
+        "type": "list",
+        "items": [
+          {
+            "value": "default",
+            "label": "default — Keep existing project structure (ForgeKit UI library + Storybook + Panda designSystem)"
+          },
+          {
+            "value": "feature-based",
+            "label": "feature-based — Feature folders (src/features/<feature>/<component>/ + validate.mjs gate)"
+          },
+          {
+            "value": "fsd",
+            "label": "fsd — Feature-Sliced Design on Nx (feature-sliced-nx slice tags, fsd.nx.json, segment gate)"
+          }
+        ]
+      }
+    },
+    "directory": {
+      "type": "string",
+      "description": "Full path for the UI library relative to workspace root (defaults to packages/ui/forgekit-ui or libs/ui/forgekit-ui)."
+    },
+    "packageName": {
+      "type": "string",
+      "description": "Package name for the UI design system (defaults to @<workspace>/forgekit-ui)."
+    },
+    "app": {
+      "type": "string",
+      "description": "Comma-separated consuming app path(s) to wire with Panda CSS v2 designSystem (e.g. apps/web)."
+    },
+    "allApps": {
+      "type": "boolean",
+      "default": false,
+      "description": "Automatically wire all detected React apps under apps/* to consume ForgeKit UI."
+    },
+    "skipInstall": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip running package manager install after generating files."
+    },
+    "skipCodegen": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip running panda codegen and panda lib after generating files."
+    },
+    "skipSkill": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip installing .agents/skills/forgekit-ui/SKILL.md."
+    },
+    "force": {
+      "type": "boolean",
+      "default": true,
+      "description": "Overwrite existing files in the target UI library directory."
+    }
+  },
+  "required": []
+}

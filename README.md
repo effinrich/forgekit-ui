@@ -135,6 +135,44 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). That's the Vite docs playground (port 3000). Click a component or a Page Block and you're looking at the real kit.
 
+## Nx & Turborepo Monorepo Plugins
+
+Install ForgeKit UI as an owned **open-code workspace design system** (`packages/ui/forgekit-ui` or `libs/ui/forgekit-ui`) containing only the exported 85 components (`src/components/`) and 10 Page Blocks (`src/blocks/`) + their colocated stories, a clean 3-line `package.json#exports` map (`.`, `./blocks`, `./styles.css`), colocated Storybook (`@storybook/react-vite`), and root Chromatic TurboSnap config:
+
+```bash
+# All-In-One CLI (auto-detects nx.json or turbo.json; --arch selects default | feature-based | fsd)
+npx forgekit-ui init
+npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
+npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/forgekit-ui --all-apps
+
+# Reset or sync any individual component or block (+ story) back to upstream ForgeKit UI
+npx forgekit-ui eject button
+npx nx g forgekit-ui:eject button --no-interactive
+npx turbo gen forgekit-eject
+
+# Native Nx Generator (prompts for architecture interactively, or pass --architecture)
+npx nx g forgekit-ui:init --architecture=feature-based --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
+npx nx add nx-forgekit-ui
+
+# Turborepo @turbo/gen (registered automatically at turbo/generators/config.ts)
+npx turbo gen forgekit-init
+npx turbo gen forgekit-eject
+npx turbo gen forgekit-block
+npx turbo gen forgekit-feature
+npx turbo gen forgekit-app
+```
+
+### Architecture Presets (`--architecture default | feature-based | fsd`)
+
+- **`default`**: Leaves app folder structure untouched; installs `<packages|libs>/ui/forgekit-ui`, Storybook, Chromatic, and Panda `designSystem`.
+- **`feature-based`** ([effinrich/feature-based-skill](https://github.com/effinrich/feature-based-skill)): Vendors `.agents/skills/feature-based-architecture`, agent rules (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/*`, `.windsurf/rules/*`), `validate:arch` (`validate.mjs`), and scaffolds `<app>/src/features/<feature>/<component>/`.
+- **`fsd`** ([feature-sliced-design-skill](https://www.npmjs.com/package/feature-sliced-design-skill)): Installs `feature-sliced-design-skill` and runs `fsd-adopt`. On **Nx** (`feature-sliced-nx`), tags the UI library `fsd:layer:shared` + `fsd:domain:shared`, tags wired apps `fsd:layer:app`, and adds `<libDir>` to `fsd.nx.json#ignore`. On **Turborepo** (`feature-sliced-design`), wires `fsd.gate.json` and per-app `gate` tasks.
+
+How the Panda CSS v2 monorepo setup works:
+- `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`), keeping Panda's 35 generated `./panda/*`, `./css`, `./jsx`, and `./tokens` exports inside `node_modules/forgekit-ui`.
+- `<packages|libs>/ui/forgekit-ui` keeps a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), sets `designSystem: "forgekit-ui"` in `panda.config.ts`, and holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`)—no internal preset or studio files.
+- Consuming apps set `designSystem: "forgekit-ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically.
+
 ## CLI & Open-Code Page Blocks
 
 Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
@@ -261,4 +299,3 @@ MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
 <!-- atlas:begin -->
 **85 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 1,291 downloads since 30 Nov.**
 <!-- atlas:end -->
-

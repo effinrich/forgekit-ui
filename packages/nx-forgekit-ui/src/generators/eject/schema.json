@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ForgekitUiNxEject",
+  "title": "Eject ForgeKit UI Component or Page Block into Workspace UI Library",
+  "type": "object",
+  "properties": {
+    "item": {
+      "type": "string",
+      "description": "Component or block ID (e.g. button, dialog, ai-chat-workspace).",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "Which ForgeKit UI component or block ID do you want to eject?"
+    },
+    "directory": {
+      "type": "string",
+      "description": "Path to the workspace UI wrapper library (defaults to packages/ui/forgekit-ui or libs/ui/forgekit-ui)."
+    },
+    "force": {
+      "type": "boolean",
+      "default": false,
+      "description": "Overwrite existing ejected file if present."
+    },
+    "skipFormat": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip formatting files with @nx/devkit formatFiles."
+    }
+  },
+  "required": ["item"]
+}

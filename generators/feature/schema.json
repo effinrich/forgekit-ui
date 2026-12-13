@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ForgekitNxFeature",
+  "title": "Scaffold Feature-Based Component Folder",
+  "type": "object",
+  "properties": {
+    "feature": {
+      "type": "string",
+      "description": "Feature folder name in kebab-case (e.g. billing).",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "Feature name (kebab-case, e.g. billing):"
+    },
+    "component": {
+      "type": "string",
+      "description": "Component folder name in kebab-case (defaults to feature name)."
+    },
+    "app": {
+      "type": "string",
+      "default": "apps/web",
+      "description": "Target application directory relative to workspace root."
+    },
+    "packageName": {
+      "type": "string",
+      "description": "ForgeKit UI workspace package name (defaults to @<workspace>/forgekit-ui)."
+    },
+    "force": {
+      "type": "boolean",
+      "default": false,
+      "description": "Overwrite destination component file if it exists."
+    }
+  },
+  "required": ["feature"]
+}

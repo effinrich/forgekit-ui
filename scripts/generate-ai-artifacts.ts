@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   parseSync,
@@ -491,6 +491,148 @@ function buildRegistryJson() {
   };
 }
 
+function walkRelativeFiles(baseDir: string, currentRel = ''): string[] {
+  const fullDir = currentRel ? path.join(baseDir, currentRel) : baseDir;
+  const results: string[] = [];
+  for (const entry of readdirSync(fullDir, { withFileTypes: true })) {
+    const nextRel = currentRel ? `${currentRel}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...walkRelativeFiles(baseDir, nextRel));
+    } else if (entry.isFile()) {
+      results.push(nextRel);
+    }
+  }
+  return results.sort();
+}
+
+function rewriteStyledSystemToRelative(source: string, targetFilePosix: string): string {
+  const fromDir = path.posix.dirname(targetFilePosix);
+  const relToStyled = path.posix.relative(fromDir, 'styled-system');
+  const prefix = relToStyled.startsWith('.') ? relToStyled : `./${relToStyled}`;
+  return source.replace(
+    /from\s+(['"])styled-system\/([^'"]+)\1/g,
+    (_m, quote: string, sub: string) => `from ${quote}${prefix}/${sub}${quote}`
+  );
+}
+
+function buildBlockStorySource(blockId: string, blockName: string): string {
+  return `import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect } from "storybook/test"
+import { ${blockName} } from "./${blockId}"
+
+const meta: Meta<typeof ${blockName}> = {
+  title: "Blocks/${blockName}",
+  component: ${blockName},
+  tags: ["autodocs"],
+  parameters: {
+    layout: "fullscreen"
+  }
+}
+
+export default meta
+type Story = StoryObj<typeof ${blockName}>
+
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.firstElementChild).not.toBeNull()
+  }
+}
+`;
+}
+
+function buildPureBlocksIndex(): string {
+  const lines = BLOCK_REGISTRY.map(
+    (b) => `export * from "./${b.id}/${b.id}"`
+  );
+  return `${lines.join('\n')}\n`;
+}
+
+function buildKitSourcesJson(): { version: string; files: Record<string, string> } {
+  const root = process.cwd();
+  const files: Record<string, string> = {};
+
+  // 1. All 85 exported UI components + colocated stories under src/components/
+  const uiBase = path.resolve(root, 'src/shared/ui');
+  for (const rel of walkRelativeFiles(uiBase)) {
+    if (rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) continue;
+    const targetPath = `src/components/${rel}`;
+    const raw = readFileSync(path.join(uiBase, rel), 'utf8');
+    files[targetPath] = rewriteStyledSystemToRelative(raw, targetPath);
+  }
+
+  // 2. All 10 exported Page Blocks + colocated stories under src/blocks/
+  //    (strips internal block-registry.ts, block-source-loader.ts, and studio renderBlockPreview)
+  const blocksBase = path.resolve(root, 'src/shared/blocks');
+  for (const rel of walkRelativeFiles(blocksBase)) {
+    if (
+      rel === 'block-source-loader.ts' ||
+      rel === 'block-registry.ts' ||
+      rel === 'index.tsx' ||
+      rel.endsWith('.test.ts') ||
+      rel.endsWith('.test.tsx')
+    ) {
+      continue;
+    }
+    const targetPath = `src/blocks/${rel}`;
+    const raw = readFileSync(path.join(blocksBase, rel), 'utf8');
+    const rewritten = rewriteStyledSystemToRelative(raw, targetPath).replace(
+      /from\s+(['"])forgekit-ui\1/g,
+      (_m, quote: string) => `from ${quote}../../components${quote}`
+    );
+    files[targetPath] = rewritten;
+  }
+  files['src/blocks/index.ts'] = buildPureBlocksIndex();
+
+  for (const block of BLOCK_REGISTRY) {
+    const storyPath = `src/blocks/${block.id}/${block.id}.stories.tsx`;
+    if (!files[storyPath]) {
+      files[storyPath] = buildBlockStorySource(block.id, block.name);
+    }
+  }
+
+  // 3. Root barrel (no internal src/preset, src/theme, or src/types dumped)
+  files['src/index.ts'] = 'export * from "./components"\n';
+
+  // 4. Base CSS + Storybook config (richtillman-studio isolated react-vite pattern)
+  const rawIndexCss = readFileSync(path.resolve(root, 'src/index.css'), 'utf8');
+  files['src/styles/styles.css'] = rawIndexCss.replace(
+    /@import\s+(['"])\.\/styles\/panda\.css\1;/,
+    '@import "./panda.css";'
+  );
+
+  const pandaCssPath = path.resolve(root, 'src/styles/panda.css');
+  try {
+    files['src/styles/panda.css'] = readFileSync(pandaCssPath, 'utf8');
+  } catch {
+    files['src/styles/panda.css'] = '@layer reset, base, tokens, recipes, utilities;\n';
+  }
+
+  files['.storybook/main.ts'] = `import type { StorybookConfig } from "@storybook/react-vite"
+
+const config: StorybookConfig = {
+  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
+  framework: {
+    name: "@storybook/react-vite",
+    options: {}
+  }
+}
+
+export default config
+`;
+
+  const rawPreview = readFileSync(path.resolve(root, '.storybook/preview.ts'), 'utf8');
+  files['.storybook/preview.ts'] = rawPreview.replace(
+    /import\s+(['"])\.\.\/src\/index\.css\1/,
+    'import "../src/styles/styles.css"'
+  );
+
+  const pkgJson = JSON.parse(readFileSync(path.resolve(root, 'package.json'), 'utf8')) as {
+    version: string;
+  };
+  return { version: pkgJson.version, files };
+}
+
 function buildBlockSourcesJson(): Record<string, { id: string; name: string; category: string; fileName: string; source: string }> {
   const map: Record<
     string,
@@ -539,9 +681,12 @@ function buildLlmsTxt(): string {
 - Upstream Ark UI llms.txt: https://ark-ui.com/llms.txt
 - Upstream Panda CSS llms.txt: https://panda-css.com/llms.txt
 
-## CLI & Agent Skills
+## CLI & Monorepo Plugins (Nx & Turborepo)
 
 - Install ForgeKit Agent Skill: \`npx skills add effinrich/forgekit-ui\`
+- Install Open-Code Design System in Nx or Turborepo: \`npx forgekit-ui init\` (scaffolds \`<packages|libs>/ui/forgekit-ui\` with Storybook, \`panda lib\`, root \`chromatic.config.json\`, and wires consuming apps with \`designSystem\`)
+- Nx Generator (AIO or Community Plugin): \`npx nx g forgekit-ui:init\` or \`npx nx add nx-forgekit-ui\`
+- Turborepo Generator (\`@turbo/gen\`): \`npx forgekit-ui init --monorepo turbo\` (also registers \`turbo gen forgekit-block\` & \`turbo gen forgekit-app\`)
 - List Blocks & Components: \`npx forgekit-ui list\`
 - Scaffold an Open-Code Block: \`npx forgekit-ui add ai-chat-workspace\`
 - Official Panda CSS Agent Skills: \`npx skills add chakra-ui/panda\`
@@ -713,13 +858,30 @@ Use this skill alongside upstream \`@ark-ui/mcp\`, \`@pandacss/mcp\`, and \`npx 
 5. **Validate Generated Snippets**: Call the MCP \`validate_snippet\` tool on every generated TSX snippet to catch inline styles or invalid imports before finishing.
 6. **Extract Static CSS & Verify**: After modifying recipes, run \`npm run panda:css\` (\`diagnostics: 0\`) and verify with \`npm run format:check && npm run validate:arch && npm run lint && npm run test:browser\`.
 
-## CLI Scaffolding
+## CLI & Monorepo Scaffolding (Nx & Turborepo)
 
 \`\`\`bash
+# Auto-detect Nx or Turborepo, install full open-code UI kit + Storybook + Panda v2 panda lib into <packages|libs>/ui/forgekit-ui
+npx forgekit-ui init
+npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
+npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/forgekit-ui --app apps/web
+
+# Native Nx generators (AIO or standalone nx-forgekit-ui plugin; prompts for default | feature-based | fsd interactively)
+npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
+npx nx add nx-forgekit-ui
+
+# Individual Page Blocks & Agent Skill
 npx forgekit-ui list
 npx forgekit-ui add ai-chat-workspace --dir src/components/blocks
 npx forgekit-ui init-skill
 \`\`\`
+
+### Panda CSS v2 Monorepo Contract (\`panda lib\` + \`designSystem\`)
+
+- \`forgekit-ui\` on npm runs \`panda lib\` at publish time (\`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}\`), keeping Panda's generated \`./panda/*\`, \`./css\`, \`./jsx\`, and \`./tokens\` exports inside \`node_modules/forgekit-ui\`.
+- \`<packages|libs>/ui/forgekit-ui\` sets \`designSystem: "forgekit-ui"\` in \`panda.config.ts\`, holds only the exported components (\`src/components/*\`) and blocks (\`src/blocks/*\`) + stories, and keeps a clean 3-line \`package.json#exports\` (\`.\`, \`./blocks\`, \`./styles.css\`).
+- Consuming apps set \`designSystem: "forgekit-ui"\` in \`panda.config.ts\` and include \`<relToLib>/src/**/*.{ts,tsx}\` so local edits extract automatically without listing \`"forgekit-ui"\` in \`include\`.
+- Storybook lives colocated at \`<packages|libs>/ui/forgekit-ui/.storybook\` (\`@storybook/react-vite\`), stories import sibling modules (\`./button\`), and Chromatic config lives at the monorepo root (\`chromatic.config.json\` with \`onlyChanged: true\` and \`exitOnceUploaded: true\`).
 
 ## Component Inventory (${COMPONENT_REGISTRY.length} Components)
 
@@ -817,6 +979,8 @@ mkdirSync(sharedAiDir, { recursive: true });
 const registryObj = buildRegistryJson();
 const registryJson = `${JSON.stringify(registryObj, null, 2)}\n`;
 const blockSourcesJson = `${JSON.stringify(buildBlockSourcesJson(), null, 2)}\n`;
+const kitSourcesObj = buildKitSourcesJson();
+const kitSourcesJson = `${JSON.stringify(kitSourcesObj, null, 2)}\n`;
 const llms = buildLlmsTxt();
 const llmsFull = buildLlmsFullTxt();
 const skill = buildSkillMd();
@@ -835,6 +999,7 @@ for (const block of registryObj.blocks) {
 
 writeFileSync(path.join(publicDir, 'registry.json'), registryJson, 'utf8');
 writeFileSync(path.join(publicDir, 'block-sources.json'), blockSourcesJson, 'utf8');
+writeFileSync(path.join(publicDir, 'kit-sources.json'), kitSourcesJson, 'utf8');
 writeFileSync(path.join(publicDir, 'llms.txt'), llms, 'utf8');
 writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull, 'utf8');
 writeFileSync(path.join(publicDir, 'SKILL.md'), skill, 'utf8');
@@ -861,5 +1026,5 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = ${JSON.stringify(
 writeFileSync(path.join(sharedAiDir, 'generated-artifacts.ts'), tsModule, 'utf8');
 
 console.log(
-  `Generated ForgeKit AI artifacts: registry.json (${registryJson.length}B), block-sources.json (${blockSourcesJson.length}B), llms.txt (${llms.length}B), llms-full.txt (${llmsFull.length}B), SKILL.md (${skill.length}B) + root /SKILL.md`
+  `Generated ForgeKit AI artifacts: registry.json (${registryJson.length}B), block-sources.json (${blockSourcesJson.length}B), kit-sources.json (${Object.keys(kitSourcesObj.files).length} files, ${kitSourcesJson.length}B), llms.txt (${llms.length}B), llms-full.txt (${llmsFull.length}B), SKILL.md (${skill.length}B) + root /SKILL.md`
 );
