@@ -1,6 +1,6 @@
 # Harness
 
-Project rules live in `AGENTS.md` (when present; agent rules also under `.cursor/rules/`). This file is the loop, the gate, the surfaces, and the contracts agents read.
+Project rules live in `AGENTS.md` (when present) and `.claude/agents/`. This file is the loop, the gate, the surfaces, and the contracts agents read.
 
 ## Loop
 

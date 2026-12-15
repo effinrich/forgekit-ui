@@ -10,7 +10,7 @@
 |----------|-------------|----------|----------------------|
 | Documents | Repo markdown (`README`, `HARNESS.md`, `CHANGELOG`, workflows) + session brief | 6 core refs | No Glean/wiki/meeting corpus for this solo OSS project |
 | People | 1 owner + Alignerr (process) | 2 | No enterprise stakeholders or PMs |
-| Open Items | Session notes + repo gaps | 5 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
+| Open Items | Session notes + repo gaps | 3 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
 
 **Evidence scope:** Verified against repo files and git state on `spotify` (December 15, 2026). No internal meeting transcripts or Slack.
 
@@ -101,7 +101,7 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 | Accidental gate loosening | M | H | Run verify-gates; never apply `fail-*.diff` fixtures; use label if intentional |
 | Missing Playwright browsers locally | H | M | `npx playwright install chromium` before first `test:browser` |
 | Panda CSS not generated | M | H | Always `npm run panda:css` (and codegen when changing preset) before dev/build |
-| No root `AGENTS.md` | — | M | Rules split: `HARNESS.md`, `.cursor/rules/`, `public/SKILL.md` for consumers |
+| No root `AGENTS.md` | — | M | Rules split: `HARNESS.md`, `.claude/agents/`, `public/SKILL.md` for consumers |
 | `.env.local` gitignored | — | M | API keys for local Vercel/API features stay local; never commit or paste into Alignerr sessions |
 | Storybook 11 beta | — | L | Pin upgrades carefully; watch `test:browser` after Storybook bumps |
 | Editing wrong repo for “Open With” / shunt | — | M | Claude/Cursor hook fixes live **outside** forgekit-ui |
