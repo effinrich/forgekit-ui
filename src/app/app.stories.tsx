@@ -31,8 +31,8 @@ export const EndToEndStudioNavigation: Story = {
     const themeBtn = canvas.getByRole("button", {
       name: /Switch to (high-contrast light|Obsidian dark) theme/i
     })
-    await expect(Math.round(searchBtn.getBoundingClientRect().height)).toBe(32)
-    await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(32)
+    await expect(Math.round(searchBtn.getBoundingClientRect().height)).toBe(40)
+    await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(40)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Blocks" }))
     await expect(

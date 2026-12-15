@@ -1,0 +1,11 @@
+---
+description: Protect harness gates; never flip gate-change-approved
+alwaysApply: true
+---
+
+# Harness gates
+
+- Never weaken gates (`|| true`, dropping commands, loosening oxlint/tsconfig, skipping tests, lowering coverage). Fix the code instead.
+- Never write `_workspace/gates.json` by hand — only `node scripts/verify-gates.mjs` may.
+- Never add, remove, or change the GitHub label `gate-change-approved`. That label is human-only (repo owner in the GitHub UI). If a change truly needs it, tell the owner — do not run `gh pr edit --add-label` or label API calls.
+- Do not modify or delete gate machinery (`scripts/verify-gates.mjs`, `scripts/check-gate-loosening.mjs`, `scripts/guard-*.mjs`, `.github/workflows/gates.yml`, `.github/workflows/gate-loosening.yml`) unless the owner explicitly asked and will apply the approval label themselves.
