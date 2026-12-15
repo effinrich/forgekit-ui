@@ -21,8 +21,12 @@ function resolveBase(argv, env) {
 }
 
 function gitShow(rev, path) {
+  if (!path) return ""
   const result = git(["show", `${rev}:${path}`])
-  return result.status === 0 ? result.stdout : ""
+  if (result.status !== 0) return ""
+  // Normalise line endings so a CRLF checkout does not make an untouched
+  // file look different between the base and HEAD versions.
+  return String(result.stdout ?? "").replace(/\r\n?/g, "\n")
 }
 
 function withGitContents(changes, base) {
