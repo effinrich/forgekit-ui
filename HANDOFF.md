@@ -10,7 +10,7 @@
 |----------|-------------|----------|----------------------|
 | Documents | Repo markdown (`README`, `HARNESS.md`, `CHANGELOG`, workflows) + session brief | 6 core refs | No Glean/wiki/meeting corpus for this solo OSS project |
 | People | 1 owner + Alignerr (process) | 2 | No enterprise stakeholders or PMs |
-| Open Items | Session notes + repo gaps | 3 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
+| Open Items | Session notes + repo gaps | 2 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
 
 **Evidence scope:** Verified against repo files and git state on `spotify` (December 15, 2026). No internal meeting transcripts or Slack.
 
@@ -159,7 +159,6 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 |------|--------|------------|-------|
 | Merge `spotify` → `main` when CI green | Open | Owner merges after review | Harness not on `main` yet |
 | Alignerr monitored sessions | Blocked on approval | Rich waits for project OK | Keep secrets out of sessions |
-| Optional root `AGENTS.md` | Gap | Add pointer to `HARNESS.md` if desired | Not blocking |
 
 ### Pending Decisions
 
