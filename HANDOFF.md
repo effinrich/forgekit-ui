@@ -2,15 +2,15 @@
 
 **Prepared by:** Rich Tillman (sole developer / Owner–Lead)  
 **Date:** December 15, 2026  
-**Reason for handoff:** **Not** a transfer of ownership or org reorg. Rich remains the only human owner and committer. This document is **agent/session ramp-up** so a new Cursor/Claude session—or an Alignerr reviewer monitoring paid AI-eval sessions—can work on the repo without Rich re-explaining context. Alignerr records sessions for model improvement; per the Alignerr coding-assistant role, **Rich keeps code ownership** and must not paste secrets into monitored sessions.
+**Reason for handoff:** **Not** a transfer of ownership or org reorg. Rich remains the only human owner and committer. This document is **agent/session ramp-up** so a new Cursor/Claude session can work on the repo without Rich re-explaining context. **Rich keeps code ownership** and must not paste secrets into sessions.
 
 ## Content Quality
 
 | Category | Items Found | Included | Reason for Filtering |
 |----------|-------------|----------|----------------------|
 | Documents | Repo markdown (`README`, `HARNESS.md`, `CHANGELOG`, workflows) + session brief | 6 core refs | No Glean/wiki/meeting corpus for this solo OSS project |
-| People | 1 owner + Alignerr (process) | 2 | No enterprise stakeholders or PMs |
-| Open Items | Session notes + repo gaps | 2 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
+| People | 1 owner | 1 | No enterprise stakeholders or PMs |
+| Open Items | Session notes + repo gaps | 1 | LinkedIn profile work and Open With/shunt hooks are **out of repo** |
 
 **Evidence scope:** Verified against repo files and git state on `spotify` (December 15, 2026). No internal meeting transcripts or Slack.
 
@@ -20,7 +20,7 @@
 
 **forgekit-ui** (v0.2.1, MIT) is a beta React 19 component kit: **Ark UI v5**, **Panda CSS v2**, **85 components** + **10 Page Blocks**, dual semantic themes, CLI/registry/MCP tooling, and a Vite docs app. Live docs: [ui.forgekit.cloud](https://ui.forgekit.cloud). Published as `forgekit-ui` on npm.
 
-**Why this handoff exists:** Rich is the sole developer. Alignerr will observe his AI-assisted coding sessions. Future agents and reviewers should treat this file plus `HARNESS.md` and `README.md` as the canonical ramp, not as instructions from a departing human lead.
+**Why this handoff exists:** Rich is the sole developer. Future agents and reviewers should treat this file plus `HARNESS.md` and `README.md` as the canonical ramp, not as instructions from a departing human lead.
 
 **Current source of truth:** Git branch **`spotify`** was **6 commits ahead of `main`** as of December 15, 2026 (harness, browser tests in CI, gate updates; check the current count with `git rev-list --count main..HEAD`). Work from `spotify` until merged.
 
@@ -64,7 +64,6 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 | Person | Role | Relationship | How to Engage | Why Critical |
 |--------|------|--------------|---------------|--------------|
 | **Rich Tillman** | Sole developer, repo owner | **Owner** | GitHub issues/PRs on [effinrich/forgekit-ui](https://github.com/effinrich/forgekit-ui); same machine for local dev | Only human with full product intent and merge authority |
-| **Alignerr** | AI-eval monitor | **Process** (not code owner) | Rich participates per Alignerr onboarding; reviewers read session transcripts | Sessions are recorded for model improvement; **do not expose secrets** in monitored work |
 
 ### Stakeholders to Keep Updated
 
@@ -102,13 +101,12 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 | Missing Playwright browsers locally | H | M | `npx playwright install chromium` before first `test:browser` |
 | Panda CSS not generated | M | H | Always `npm run panda:css` (and codegen when changing preset) before dev/build |
 | No root `AGENTS.md` | — | M | Rules split: `HARNESS.md`, `.claude/agents/`, `.agents/skills/agent-harness/`, root `SKILL.md` and `public/SKILL.md` for consumers |
-| `.env.local` gitignored | — | M | API keys for local Vercel/API features stay local; never commit or paste into Alignerr sessions |
+| `.env.local` gitignored | — | M | API keys for local Vercel/API features stay local; never commit secrets |
 | Storybook 11 beta | — | L | Pin upgrades carefully; watch `test:browser` after Storybook bumps |
 | Editing wrong repo for “Open With” / shunt | — | M | Claude/Cursor hook fixes live **outside** forgekit-ui |
 
 ### What's Not Documented
 
-- Alignerr **project approval** timing—Rich waits before starting monitored sessions (per session tribal knowledge).
 - Exact Vercel env for production API keys—use dashboard + local `.env.local` only.
 - Full merge plan for `spotify` → `main` (owner decision when gates are green on CI).
 
@@ -158,7 +156,6 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 | Item | Status | What To Do | Notes |
 |------|--------|------------|-------|
 | Merge `spotify` → `main` when CI green | Open | Owner merges after review | Harness not on `main` yet |
-| Alignerr monitored sessions | Blocked on approval | Rich waits for project OK | Keep secrets out of sessions |
 
 ### Pending Decisions
 
@@ -171,7 +168,7 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 
 | Blocker | Impact | Who Can Unblock |
 |---------|--------|-----------------|
-| Alignerr project approval | Monitored paid sessions | Alignerr + Rich |
+| None currently | — | — |
 
 ### Out of Scope (this repo)
 
@@ -235,7 +232,7 @@ None for this OSS project.
 - [ ] GitHub repo (collaborator or fork) — Rich owner  
 - [ ] npm publish — Rich only  
 - [ ] Vercel project — Rich / deploy keys in GitHub  
-- [ ] Local `.env.local` — Rich only; **not** for monitored session paste  
+- [ ] Local `.env.local` — Rich only  
 
 ---
 
@@ -267,7 +264,6 @@ Use this instead of a “first 30 days” enterprise plan.
 
 ## Questions?
 
-**Rich Tillman** remains sole owner and primary contact for product and merge decisions.  
-For **Alignerr** session policy and approval status, Rich is the source of truth—not this repo.
+**Rich Tillman** remains sole owner and primary contact for product and merge decisions.
 
-When in doubt: **run the gates, don’t loosen them, don’t leak secrets into monitored sessions.**
+When in doubt: **run the gates, don’t loosen them, don’t leak secrets.**
