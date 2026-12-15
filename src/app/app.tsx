@@ -14,7 +14,36 @@ import { SIDEBAR_GUIDE_ITEMS, TOP_NAV_ITEMS, getTocItemsForRoute, isTopNavActive
 import { ErrorBoundary } from "./error-boundary"
 import { useCommandPaletteShortcut, useDocsRoute, useTheme, useThemeBuilderConfig } from "./hooks"
 import { DocsSidebarNav } from "./partials/docs-sidebar-nav"
-import { brandMarkStyles, brandLogoImgStyles, routeFallbackStyles, drawerBrandMarkStyles, drawerBrandRowStyles, topNavLinkActive, topNavLinkBase, topNavLinkIdle, topNavStyles } from "./app-styles"
+import {
+  bodyFrameStyles,
+  brandButtonStyles,
+  brandLogoImgStyles,
+  brandMarkStyles,
+  brandTitleStyles,
+  desktopSidebarStyles,
+  drawerBrandMarkStyles,
+  drawerBrandRowStyles,
+  iconAccent,
+  iconMd,
+  iconMuted,
+  mainContentStyles,
+  mainInnerNarrowStyles,
+  mainInnerWideStyles,
+  mobileMenuButtonStyles,
+  rightTocRailStyles,
+  routeFallbackStyles,
+  shellStyles,
+  sidebarStickyScrollStyles,
+  themeToggleStyles,
+  tocStickyStyles,
+  topBarLeftStyles,
+  topBarRightStyles,
+  topBarStyles,
+  topNavLinkActive,
+  topNavLinkBase,
+  topNavLinkIdle,
+  topNavStyles
+} from "./app-styles"
 
 const AiMcpView = lazy(() =>
   import("../features/ai-mcp/ai-mcp-view/ai-mcp-view").then((m) => ({ default: m.AiMcpView }))
@@ -64,11 +93,12 @@ const ThemeBuilderView = lazy(() =>
     default: m.ThemeBuilderView
   }))
 )
+const PaperView = lazy(() =>
+  import("../features/paper/paper-view/paper-view").then((m) => ({ default: m.PaperView }))
+)
 const TokensView = lazy(() =>
   import("../features/tokens/tokens-view/tokens-view").then((m) => ({ default: m.TokensView }))
 )
-
-import { shellStyles, topBarStyles, topBarLeftStyles, topBarRightStyles, mobileMenuButtonStyles, themeToggleStyles, bodyFrameStyles, desktopSidebarStyles, sidebarStickyScrollStyles, mainContentStyles, mainInnerNarrowStyles, mainInnerWideStyles, rightTocRailStyles, tocStickyStyles, iconMd, iconAccent, iconMuted, brandButtonStyles, brandTitleStyles } from "./app-styles"
 
 export default function App() {
   const { route, navigate } = useDocsRoute()
@@ -79,11 +109,7 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
 
-  const toggleCommandPalette = useCallback(() => {
-    setCommandOpen((prev) => !prev)
-  }, [])
-
-  useCommandPaletteShortcut(toggleCommandPalette)
+  useCommandPaletteShortcut(() => setCommandOpen((prev) => !prev))
 
   const isLightTheme = theme === "light"
   const tocItems = getTocItemsForRoute(route)
@@ -325,6 +351,7 @@ export default function App() {
                 {route.kind === "themes" && (
                   <ThemeBuilderView config={themeConfig} onChange={setThemeConfig} />
                 )}
+                {route.kind === "paper" && <PaperView onNavigate={handleNavigate} />}
                 {route.kind === "ai-mcp" && <AiMcpView />}
                 {route.kind === "community" && <CommunityView />}
                 {route.kind === "pricing" && <PricingView onNavigate={handleNavigate} />}

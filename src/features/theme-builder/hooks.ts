@@ -175,7 +175,7 @@ export function useSavedThemePresets(storageKey = SAVED_THEME_PRESETS_STORAGE_KE
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(presets))
     } catch {
-      // Ignore storage quota or private-mode errors
+      // no-op: quota / private mode
     }
   }, [presets, storageKey])
 
@@ -236,33 +236,27 @@ export function useThemeBuilderStyleSheet(config: ThemeBuilderConfig, active: bo
     const existing = document.getElementById(STYLE_ELEMENT_ID)
 
     if (!active && !config.applyGlobally) {
-      if (existing) {
-        existing.remove()
-      }
+      existing?.remove()
       return undefined
     }
 
     ensureThemeFonts(config.typography)
 
-    const styleEl =
-      existing instanceof HTMLStyleElement
-        ? existing
-        : (() => {
-            const created = document.createElement("style")
-            created.id = STYLE_ELEMENT_ID
-            document.head.appendChild(created)
-            return created
-          })()
+    let styleEl: HTMLStyleElement
+    if (existing instanceof HTMLStyleElement) {
+      styleEl = existing
+    } else {
+      styleEl = document.createElement("style")
+      styleEl.id = STYLE_ELEMENT_ID
+      document.head.appendChild(styleEl)
+    }
 
     const scope = config.applyGlobally ? "global" : "preview"
     styleEl.textContent = buildThemeOverrideCss(config, scope)
 
     return () => {
       if (!config.applyGlobally) {
-        const node = document.getElementById(STYLE_ELEMENT_ID)
-        if (node) {
-          node.remove()
-        }
+        document.getElementById(STYLE_ELEMENT_ID)?.remove()
       }
     }
   }, [config, active])

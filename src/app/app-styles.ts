@@ -1,7 +1,7 @@
- import { css } from "styled-system/css"
+import { css } from "styled-system/css"
 
- export const shellStyles = css({
- display: "flex",
+export const shellStyles = css({
+  display: "flex",
   flexDirection: "column",
   minH: "100vh",
   bg: "bg.canvas",
@@ -249,8 +249,6 @@ export const tocStickyStyles = css({
   top: "14",
   p: "5"
 })
-
-
 
 export const iconMd = css({ h: "4", w: "4", flexShrink: 0 })
 export const iconAccent = css({ h: "3.5", w: "3.5", flexShrink: 0, color: "accent.hover" })
