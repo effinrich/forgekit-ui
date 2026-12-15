@@ -14,17 +14,33 @@ const meta: Meta<typeof App> = {
 export default meta
 type Story = StoryObj<typeof App>
 
+function replaceAppHash(hash: string): void {
+  const nextUrl = `${window.location.pathname}${window.location.search}${hash}`
+  const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`
+  if (currentUrl === nextUrl) {
+    return
+  }
+  // Prefer replaceState over `location.hash =` so Vitest Browser's
+  // `<base target="_parent">` cannot navigate the tester parent shell.
+  window.history.replaceState(window.history.state, "", nextUrl)
+  window.dispatchEvent(new PopStateEvent("popstate"))
+}
+
+async function expectHeading(
+  canvas: ReturnType<typeof within>,
+  name: string | RegExp,
+  options?: { level?: number }
+): Promise<void> {
+  await expect(await canvas.findByRole("heading", { name, ...options }, { timeout: 10_000 })).toBeInTheDocument()
+}
+
 export const EndToEndStudioNavigation: Story = {
   play: async ({ canvasElement }) => {
     window.localStorage.removeItem(THEME_BUILDER_STORAGE_KEY)
-    window.location.hash = "#/docs"
+    replaceAppHash("#/docs")
     const canvas = within(canvasElement)
 
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /ForgeKit UI — Accessible primitives/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /ForgeKit UI — Accessible primitives/i)
 
     const primaryNav = canvas.getByRole("navigation", { name: /Primary sections/i })
     const searchBtn = canvas.getByRole("button", { name: /Search docs/i })
@@ -35,52 +51,28 @@ export const EndToEndStudioNavigation: Story = {
     await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(40)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Blocks" }))
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /Page Blocks & Sections/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /Page Blocks & Sections/i)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Themes" }))
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /Theme Builder & Exporter/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /Theme Builder & Exporter/i)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "AI & MCP" }))
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /AI, Skills & MCP Hub/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /AI, Skills & MCP Hub/i)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Components" }))
-    await waitFor(async () => {
-      await expect(canvas.getByRole("heading", { name: "Component Library" })).toBeInTheDocument()
-    })
+    await expectHeading(canvas, "Component Library")
 
     const sidebar = canvas.getByRole("navigation", { name: /Documentation sidebar/i })
     await userEvent.click(within(sidebar).getByRole("link", { name: "Accordion" }))
-    await waitFor(async () => {
-      await expect(canvas.getByRole("heading", { name: "Accordion", level: 1 })).toBeInTheDocument()
-    })
+    await expectHeading(canvas, "Accordion", { level: 1 })
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Design Tokens" }))
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /Design Tokens & Dual Theme/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /Design Tokens & Dual Theme/i)
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Preset & Recipes" }))
-    await waitFor(async () => {
-      await expect(
-        canvas.getByRole("heading", { name: /Preset & Recipe Architecture/i })
-      ).toBeInTheDocument()
-    })
+    await expectHeading(canvas, /Preset & Recipe Architecture/i)
 
-    window.location.hash = "#/docs"
+    replaceAppHash("#/docs")
   }
 }
 
@@ -92,7 +84,7 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     if (existingOverrides) {
       existingOverrides.remove()
     }
-    window.location.hash = "#/docs/components"
+    replaceAppHash("#/docs/components")
 
     const canvas = within(canvasElement)
 
@@ -168,6 +160,6 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     })
 
     window.localStorage.removeItem(THEME_STORAGE_KEY)
-    window.location.hash = "#/docs"
+    replaceAppHash("#/docs")
   }
 }

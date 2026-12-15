@@ -132,6 +132,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
                   <SidebarNav.Item key={guide.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(guide.route)}
+                      target="_self"
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
                         event.preventDefault()
@@ -159,6 +160,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
                   <SidebarNav.Item key={block.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(blockRoute)}
+                      target="_self"
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
                         event.preventDefault()
@@ -187,6 +189,7 @@ export function DocsSidebarNav({ route, onNavigate }: DocsSidebarNavProps) {
                   <SidebarNav.Item key={item.id}>
                     <SidebarNav.Link
                       href={serializeDocsRoute(itemRoute)}
+                      target="_self"
                       aria-current={active ? "page" : undefined}
                       onClick={(event) => {
                         event.preventDefault()
