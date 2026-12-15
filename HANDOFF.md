@@ -143,7 +143,7 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 
 | Resource | Location | Access Needed |
 |----------|----------|---------------|
-| Source | `d:\documents-from-c\GitHub\forgekit-ui` (clone: GitHub `effinrich/forgekit-ui`) | GitHub write for Rich; fork/PR for others |
+| Source | GitHub `effinrich/forgekit-ui` (branch `spotify` until merged) | GitHub write for Rich; fork/PR for others |
 | Live docs | https://ui.forgekit.cloud | Public |
 | Storybook (deployed) | https://ui.forgekit.cloud/storybook/ | Public |
 | npm | `forgekit-ui` | npm publish token (owner) |
