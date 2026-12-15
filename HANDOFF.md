@@ -24,7 +24,7 @@
 
 **Current source of truth:** Git branch **`spotify`** was **6 commits ahead of `main`** as of December 15, 2026 (harness, browser tests in CI, gate updates; check the current count with `git rev-list --count main..HEAD`). Work from `spotify` until merged.
 
-**Highest-priority rule:** Do **not** weaken harness gates (`|| true`, dropping `tsc` or `test:browser`, loosening oxlint/tsconfig). CI runs a **gate-loosening detector**; intentional gate edits need the **`gate-change-approved`** PR label. Never apply `scripts/gate-loosening/fixtures/fail-*.diff`—those are negative tests.
+**Highest-priority rule:** Do **not** weaken harness gates (`|| true`, dropping `tsc` or `test:browser`, loosening oxlint/tsconfig). CI runs a **gate-loosening detector**; intentional gate edits need the human-only **`gate-change-approved`** PR label (owner applies it in GitHub UI — agents must never flip it). Never apply `scripts/gate-loosening/fixtures/fail-*.diff`—those are negative tests.
 
 **Typical success path:** `npm install` → `npm run panda:css` → edit in `src/shared/ui/` or `src/features/` → `node scripts/verify-gates.mjs` (after `npx playwright install chromium` once) → PR from `spotify` toward `main`.
 
@@ -82,7 +82,7 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 
 ### The #1 Thing to Know
 
-**Protect the harness gates.** Run `node scripts/verify-gates.mjs` before claiming done. Gates (from `harness.config.json`): `npm run lint`, `npx tsc --noEmit`, `npm run test:browser`. Do not weaken CI/lint/tsconfig/test config without the `gate-change-approved` label and explicit human intent.
+**Protect the harness gates.** Run `node scripts/verify-gates.mjs` before claiming done. Gates (from `harness.config.json`): `npm run lint`, `npx tsc --noEmit`, `npm run test:browser`. Do not weaken CI/lint/tsconfig/test config without explicit human intent and the owner applying `gate-change-approved`. Agents must never add that label.
 
 ### Key Decisions Made (that still matter)
 

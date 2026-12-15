@@ -4,6 +4,12 @@
       {
         "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
         "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guard-gates-file.mjs\"" }]
+      },
+      {
+        "matcher": "Bash|Shell",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guard-gate-approval-label.mjs\"" }
+        ]
       }
     ]
   }

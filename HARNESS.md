@@ -25,7 +25,7 @@ Configured gates:
 2. `npx tsc --noEmit` — explicit typecheck (defense in depth if the lint script changes)
 3. `npm run test:browser` — Storybook `play` tests via Vitest browser mode (headless Chromium; install browsers locally with `npx playwright install chromium` before first run)
 
-CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
+CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, or that modifies/deletes gate machinery. First-time install of those files is allowed. Intentional weakenings need the human-only `gate-change-approved` label (repo owner applies it in the GitHub UI — agents must never add or remove it; a PreToolUse hook blocks the easy shell paths).
 
 ## Surfaces
 

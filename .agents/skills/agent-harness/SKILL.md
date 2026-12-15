@@ -23,7 +23,7 @@ It copies files in and never overwrites existing ones; it prints each skipped fi
 4. Edit the install step in `.github/workflows/gates.yml` for the repo's package manager.
 5. Run `node scripts/verify-gates.mjs` and report the verdict and exit codes.
 
-Tell the user to create the `gate-change-approved` label and mark the `gates` and `gate-loosening` checks required. Those are GitHub settings you should not change without asking.
+Tell the user to create the `gate-change-approved` label (human-only; never apply it yourself) and mark the `gates` and `gate-loosening` checks required. Those are GitHub settings you should not change without asking.
 
 ## Run a feature through the loop
 
@@ -32,7 +32,8 @@ Follow `HARNESS.md` in the repo: `harness-architect` scopes, `harness-implemente
 ## Rules
 
 - Never write `_workspace/gates.json`. Only `scripts/verify-gates.mjs` writes it; a hook blocks other writes.
-- Never weaken a gate (remove a command, disable a rule, skip a test, lower coverage) to make it pass. Fix the code. CI fails such PRs unless a human approves them.
+- Never weaken a gate (remove a command, disable a rule, skip a test, lower coverage) to make it pass. Fix the code. CI fails such PRs unless a human applies `gate-change-approved`.
+- Never add, remove, or change the `gate-change-approved` label. Only the human repo owner may do that in the GitHub UI.
 - A skipped check is not a pass. Say what was skipped and why.
 
 Full docs: https://github.com/effinrich/agent-harness
