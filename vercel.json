@@ -2,6 +2,35 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(forgekit-logo.jpg|favicon.svg|favicon.ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(registry.json|kit-sources.json|block-sources.json|tokens.css|tokens.dtcg.json|llms.txt|llms-full.txt|SKILL.md|arch-presets.json|tokens-diff.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ],
   "functions": {
     "api/**/*.py": {
       "includeFiles": "{forgekit_api/**,public/registry.json,src/shared/ui/**,src/shared/blocks/**}",
