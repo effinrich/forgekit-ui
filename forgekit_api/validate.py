@@ -3,28 +3,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from forgekit_api.catalog import block_names, component_names, compound_components
-
-KNOWN_HELPER_EXPORTS = frozenset(
-    {
-        "createSelectCollection",
-        "createComboboxCollection",
-        "createListboxCollection",
-        "createTreeCollection",
-        "Highlight",
-        "parseColor",
-        "useTour",
-        "Toaster",
-        "createToaster",
-        "createForgekitPreset",
-        "forgekitPreset",
-        "obsidianPreset",
-        "COMPONENT_REGISTRY",
-        "CATALOG_CATEGORIES",
-        "BLOCK_REGISTRY",
-        "BLOCK_CATEGORIES",
-    }
-)
+from forgekit_api.catalog import block_names, component_names, compound_components, known_helper_exports
 
 STYLE_RE = re.compile(r"\bstyle\s*=\s*\{")
 RAW_HTML_RE = re.compile(r"\bdangerouslySetInnerHTML\b")
@@ -59,7 +38,7 @@ def validate_snippet(code: str) -> dict[str, Any]:
                 "fix": "Render structured JSX elements using safe React bindings.",
             }
         )
-    known = component_names() | block_names() | KNOWN_HELPER_EXPORTS
+    known = component_names() | block_names() | known_helper_exports()
     for match in IMPORT_RE.finditer(code):
         specifier_list = match.group(1) or ""
         source_module = match.group(2) or ""

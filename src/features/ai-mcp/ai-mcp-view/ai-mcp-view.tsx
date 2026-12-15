@@ -1,11 +1,6 @@
+import { useEffect, useState } from "react"
 import { Check, Copy, Download } from "lucide-react"
 import { css } from "styled-system/css"
-import {
-  FORGEKIT_LLMS_FULL_TXT,
-  FORGEKIT_LLMS_TXT,
-  FORGEKIT_REGISTRY_JSON,
-  FORGEKIT_SKILL_MD
-} from "../../../shared/ai/generated-artifacts"
 import { Card, Clipboard, Code, DownloadTrigger, Table, Tabs } from "../../../shared/ui"
 import { FORGEKIT_MCP_TOOLS, IDE_MCP_CONFIGS, UPSTREAM_LINKS } from "../consts"
 
@@ -75,7 +70,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "registry.json",
     pathHint: "/registry.json · forgekit://registry · Machine-readable schemas & variants",
     mimeType: "application/json",
-    content: FORGEKIT_REGISTRY_JSON
+    url: "/registry.json"
   },
   {
     id: "skill",
@@ -83,7 +78,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "SKILL.md",
     pathHint: "/SKILL.md · forgekit://skill",
     mimeType: "text/markdown",
-    content: FORGEKIT_SKILL_MD
+    url: "/SKILL.md"
   },
   {
     id: "llms",
@@ -91,7 +86,7 @@ const GENERATED_ARTIFACTS = [
     fileName: "llms.txt",
     pathHint: "/llms.txt · forgekit://llms",
     mimeType: "text/plain",
-    content: FORGEKIT_LLMS_TXT
+    url: "/llms.txt"
   },
   {
     id: "llms-full",
@@ -99,11 +94,94 @@ const GENERATED_ARTIFACTS = [
     fileName: "llms-full.txt",
     pathHint: "/llms-full.txt · Full 85-component API & token manual",
     mimeType: "text/plain",
-    content: FORGEKIT_LLMS_FULL_TXT
+    url: "/llms-full.txt"
   }
 ] as const
 
+type ArtifactId = (typeof GENERATED_ARTIFACTS)[number]["id"]
+
+type ArtifactLoadState = {
+  status: "loading" | "ready" | "error"
+  content: string
+  error: string | null
+}
+
+function initialArtifactStates(): Record<ArtifactId, ArtifactLoadState> {
+  return {
+    registry: { status: "loading", content: "", error: null },
+    skill: { status: "loading", content: "", error: null },
+    llms: { status: "loading", content: "", error: null },
+    "llms-full": { status: "loading", content: "", error: null }
+  }
+}
+
+function isArtifactId(value: string): value is ArtifactId {
+  return GENERATED_ARTIFACTS.some((artifact) => artifact.id === value)
+}
+
+async function fetchArtifactText(url: string): Promise<string> {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`)
+  }
+  return response.text()
+}
+
+function artifactPreviewText(state: ArtifactLoadState): string {
+  switch (state.status) {
+    case "loading":
+      return "Loading…"
+    case "error":
+      return state.error ?? "Failed to load file."
+    case "ready":
+      return state.content
+    default:
+      return "Loading…"
+  }
+}
+
 export function AiMcpView() {
+  const [artifactStates, setArtifactStates] =
+    useState<Record<ArtifactId, ArtifactLoadState>>(initialArtifactStates)
+  const [activeArtifactId, setActiveArtifactId] = useState<ArtifactId>("registry")
+
+  useEffect(() => {
+    let cancelled = false
+
+
+    void Promise.all(
+      GENERATED_ARTIFACTS.map(async (artifact) => {
+        try {
+          const content = await fetchArtifactText(artifact.url)
+          if (cancelled) {
+            return
+          }
+          setArtifactStates((prev) => ({
+            ...prev,
+            [artifact.id]: { status: "ready", content, error: null }
+          }))
+        } catch (error: unknown) {
+          if (cancelled) {
+            return
+          }
+          const message =
+            error instanceof Error && error.message
+              ? `Failed to load ${artifact.url}: ${error.message}`
+              : `Failed to load ${artifact.url}`
+          setArtifactStates((prev) => ({
+            ...prev,
+            [artifact.id]: { status: "error", content: "", error: message }
+          }))
+        }
+      })
+    )
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+
   return (
     <div className={pageStack}>
       <header className={headerBlock}>
@@ -221,7 +299,15 @@ export function AiMcpView() {
           <Code>npm run generate:ai</Code> and served statically from <Code>/registry.json</Code>,{" "}
           <Code>/SKILL.md</Code>, <Code>/llms.txt</Code>, and <Code>/llms-full.txt</Code>.
         </p>
-        <Tabs.Root defaultValue="registry">
+        <Tabs.Root
+          value={activeArtifactId}
+          onValueChange={(details) => {
+            const value = details.value
+            if (value && isArtifactId(value)) {
+              setActiveArtifactId(value)
+            }
+          }}
+        >
           <Tabs.List>
             {GENERATED_ARTIFACTS.map((artifact) => (
               <Tabs.Trigger key={artifact.id} value={artifact.id}>
@@ -229,45 +315,55 @@ export function AiMcpView() {
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-          {GENERATED_ARTIFACTS.map((artifact) => (
-            <Tabs.Content key={artifact.id} value={artifact.id}>
-              <div className={sectionBlock}>
-                <div className={toolbarRow}>
-                  <span className={fileHint}>{artifact.pathHint}</span>
-                  <div className={toolbarActions}>
-                    <Clipboard.Root value={artifact.content}>
-                      <Clipboard.Trigger aria-label={`Copy ${artifact.fileName}`}>
-                        <Clipboard.Indicator
-                          copied={
-                            <>
-                              <Check className={iconAccent} aria-hidden="true" />
-                              <span>Copied</span>
-                            </>
-                          }
+          {GENERATED_ARTIFACTS.map((artifact) => {
+            const state = artifactStates[artifact.id]
+            const preview = artifactPreviewText(state)
+            const actionsReady = state.status === "ready"
+
+            return (
+              <Tabs.Content key={artifact.id} value={artifact.id}>
+                <div className={sectionBlock}>
+                  <div className={toolbarRow}>
+                    <span className={fileHint}>{artifact.pathHint}</span>
+                    <div className={toolbarActions}>
+                      <Clipboard.Root value={actionsReady ? state.content : ""}>
+                        <Clipboard.Trigger
+                          aria-label={`Copy ${artifact.fileName}`}
+                          disabled={!actionsReady}
                         >
-                          <Copy className={iconSm} aria-hidden="true" />
-                          <span>Copy</span>
-                        </Clipboard.Indicator>
-                      </Clipboard.Trigger>
-                    </Clipboard.Root>
-                    <DownloadTrigger
-                      variant="solid"
-                      size="sm"
-                      data={artifact.content}
-                      fileName={artifact.fileName}
-                      mimeType={artifact.mimeType}
-                    >
-                      <Download className={iconSm} aria-hidden="true" />
-                      <span>Download {artifact.fileName}</span>
-                    </DownloadTrigger>
+                          <Clipboard.Indicator
+                            copied={
+                              <>
+                                <Check className={iconAccent} aria-hidden="true" />
+                                <span>Copied</span>
+                              </>
+                            }
+                          >
+                            <Copy className={iconSm} aria-hidden="true" />
+                            <span>Copy</span>
+                          </Clipboard.Indicator>
+                        </Clipboard.Trigger>
+                      </Clipboard.Root>
+                      <DownloadTrigger
+                        variant="solid"
+                        size="sm"
+                        data={actionsReady ? state.content : ""}
+                        fileName={artifact.fileName}
+                        mimeType={artifact.mimeType}
+                        disabled={!actionsReady}
+                      >
+                        <Download className={iconSm} aria-hidden="true" />
+                        <span>Download {artifact.fileName}</span>
+                      </DownloadTrigger>
+                    </div>
                   </div>
+                  <pre className={preBlock}>
+                    <code>{preview}</code>
+                  </pre>
                 </div>
-                <pre className={preBlock}>
-                  <code>{artifact.content}</code>
-                </pre>
-              </div>
-            </Tabs.Content>
-          ))}
+              </Tabs.Content>
+            )
+          })}
         </Tabs.Root>
       </section>
     </div>

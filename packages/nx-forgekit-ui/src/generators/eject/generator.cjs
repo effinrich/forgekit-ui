@@ -1,14 +1,9 @@
-const { formatTreeIfDevkitAvailable, loadInstaller } = require('../../load-installer.cjs');
+const { formatTreeIfDevkitAvailable, loadRootGenerator } = require('../../load-installer.cjs');
+
+const rootGenerator = loadRootGenerator('eject');
 
 module.exports = async function forgekitNxEjectGenerator(tree, options = {}) {
-  const { ejectForgekitItemIntoTree } = await loadInstaller();
-
-  ejectForgekitItemIntoTree(tree, {
-    itemId: options.item,
-    libDir: options.directory,
-    monorepo: 'nx',
-    force: Boolean(options.force),
-  });
-
+  const result = await rootGenerator(tree, options);
   await formatTreeIfDevkitAvailable(tree, options.skipFormat);
+  return result;
 };

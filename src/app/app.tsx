@@ -91,7 +91,8 @@ export default function App() {
     route.kind === "overview" ||
     route.kind === "blocks" ||
     route.kind === "themes" ||
-    route.kind === "tokens"
+    route.kind === "tokens" ||
+    route.kind === "paper"
 
   const commandActions = useMemo<CommandPaletteAction[]>(() => {
     const guideActions: CommandPaletteAction[] = SIDEBAR_GUIDE_ITEMS.map((guide) => ({
@@ -99,16 +100,19 @@ export default function App() {
       label: guide.label,
       group: "Docs"
     }))
+
     const blockActions: CommandPaletteAction[] = BLOCK_REGISTRY.map((block) => ({
       id: `block:${block.id}`,
       label: block.name,
       group: "Blocks"
     }))
+
     const componentActions: CommandPaletteAction[] = COMPONENT_REGISTRY.map((item) => ({
       id: `component:${item.id}`,
       label: item.name,
       group: item.category
     }))
+
     return [
       ...guideActions,
       { id: "action:toggle-theme", label: "Toggle Obsidian / Light Theme", group: "Theme" },

@@ -31,8 +31,8 @@ export const EndToEndStudioNavigation: Story = {
     const themeBtn = canvas.getByRole("button", {
       name: /Switch to (high-contrast light|Obsidian dark) theme/i
     })
-    await expect(Math.round(searchBtn.getBoundingClientRect().height)).toBe(32)
-    await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(32)
+    await expect(Math.round(searchBtn.getBoundingClientRect().height)).toBe(40)
+    await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(40)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Blocks" }))
     await expect(
@@ -101,8 +101,8 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     await expect(shellRoot).not.toBeNull()
     if (!shellRoot) return
 
-    const cardTitle = canvas.getByRole("heading", { name: /Panda CSS v2 Extraction/i })
-    const card = cardTitle.closest("article")
+    const cardTitle = canvas.getByRole("heading", { name: "Outline Card" })
+    const card = cardTitle.closest("[data-catalog-component='card']")
     await expect(card).not.toBeNull()
     if (!card) return
     const table = canvas.getByRole("table")
