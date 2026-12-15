@@ -22,7 +22,8 @@ Runs every command in `harness.config.json` `gates` and writes `_workspace/gates
 Configured gates:
 
 1. `npm run lint` — Oxlint (`--deny-warnings`) and `tsc --noEmit`
-2. `npm run test:browser` — Storybook `play` tests via Vitest browser mode (headless Chromium; install browsers locally with `npx playwright install chromium` before first run)
+2. `npx tsc --noEmit` — explicit typecheck (defense in depth if the lint script changes)
+3. `npm run test:browser` — Storybook `play` tests via Vitest browser mode (headless Chromium; install browsers locally with `npx playwright install chromium` before first run)
 
 CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
 
