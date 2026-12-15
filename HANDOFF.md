@@ -22,7 +22,7 @@
 
 **Why this handoff exists:** Rich is the sole developer. Alignerr will observe his AI-assisted coding sessions. Future agents and reviewers should treat this file plus `HARNESS.md` and `README.md` as the canonical ramp, not as instructions from a departing human lead.
 
-**Current source of truth:** Git branch **`spotify`** was **4 commits ahead of `main`** as of December 15, 2026 (harness, browser tests in CI, gate updates; check the current count with `git rev-list --count main..HEAD`). Work from `spotify` until merged.
+**Current source of truth:** Git branch **`spotify`** was **6 commits ahead of `main`** as of December 15, 2026 (harness, browser tests in CI, gate updates; check the current count with `git rev-list --count main..HEAD`). Work from `spotify` until merged.
 
 **Highest-priority rule:** Do **not** weaken harness gates (`|| true`, dropping `tsc` or `test:browser`, loosening oxlint/tsconfig). CI runs a **gate-loosening detector**; intentional gate edits need the **`gate-change-approved`** PR label. Never apply `scripts/gate-loosening/fixtures/fail-*.diff`—those are negative tests.
 
