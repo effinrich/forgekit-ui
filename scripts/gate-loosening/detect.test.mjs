@@ -137,6 +137,16 @@ void describe("harness gate config and runner", () => {
     ])
   })
 
+  void test("deleting gate machinery fails", () => {
+    assert.deepEqual(messages(fromFixture("fail-harness-machinery-deleted.diff")), [
+      "gate machinery scripts/verify-gates.mjs deleted",
+    ])
+  })
+
+  void test("first-time gate machinery add passes", () => {
+    assert.deepEqual(fromFixture("pass-harness-machinery-added.diff"), [])
+  })
+
   void test("adding a gate passes", () => {
     assert.deepEqual(fromFixture("pass-harness-gate-added.diff"), [])
   })
