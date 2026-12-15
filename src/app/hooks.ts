@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks"
 import {
   normalizePathname,
+  parsePathnameRoute,
   pathnameForDocsRoute,
   publicPathHashSync,
   resolveLocationRoute,
@@ -170,7 +171,11 @@ export function useDocsRoute() {
     const nextPath = pathnameForDocsRoute(next)
     const currentPath = normalizePathname(window.location.pathname)
     setRoute(next)
-    if (currentPath !== nextPath) {
+    // Only rewrite pathname on real app paths (`/` or dedicated public routes).
+    // Storybook serves stories from `/iframe.html`; pushing `/#/...` tears down the
+    // preview and leaves lazy route Suspense stuck on "Loading page".
+    const onAppPath = currentPath === "/" || parsePathnameRoute(currentPath) !== null
+    if (onAppPath && currentPath !== nextPath) {
       const search = next.kind === "keys" && currentPath === "/keys" ? window.location.search : ""
       window.history.pushState(window.history.state, "", `${nextPath}${search}${nextHash}`)
     } else if (window.location.hash !== nextHash) {

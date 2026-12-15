@@ -35,34 +35,50 @@ export const EndToEndStudioNavigation: Story = {
     await expect(Math.round(themeBtn.getBoundingClientRect().height)).toBe(40)
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Blocks" }))
-    await expect(
-      canvas.getByRole("heading", { name: /Page Blocks & Sections/i })
-    ).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole("heading", { name: /Page Blocks & Sections/i })
+      ).toBeInTheDocument()
+    })
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Themes" }))
-    await expect(
-      canvas.getByRole("heading", { name: /Theme Builder & Exporter/i })
-    ).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole("heading", { name: /Theme Builder & Exporter/i })
+      ).toBeInTheDocument()
+    })
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "AI & MCP" }))
-    await expect(canvas.getByRole("heading", { name: /AI, Skills & MCP Hub/i })).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole("heading", { name: /AI, Skills & MCP Hub/i })
+      ).toBeInTheDocument()
+    })
 
     await userEvent.click(within(primaryNav).getByRole("link", { name: "Components" }))
-    await expect(canvas.getByRole("heading", { name: "Component Library" })).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByRole("heading", { name: "Component Library" })).toBeInTheDocument()
+    })
 
     const sidebar = canvas.getByRole("navigation", { name: /Documentation sidebar/i })
     await userEvent.click(within(sidebar).getByRole("link", { name: "Accordion" }))
-    await expect(canvas.getByRole("heading", { name: "Accordion", level: 1 })).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(canvas.getByRole("heading", { name: "Accordion", level: 1 })).toBeInTheDocument()
+    })
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Design Tokens" }))
-    await expect(
-      canvas.getByRole("heading", { name: /Design Tokens & Dual Theme/i })
-    ).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole("heading", { name: /Design Tokens & Dual Theme/i })
+      ).toBeInTheDocument()
+    })
 
     await userEvent.click(within(sidebar).getByRole("link", { name: "Preset & Recipes" }))
-    await expect(
-      canvas.getByRole("heading", { name: /Preset & Recipe Architecture/i })
-    ).toBeInTheDocument()
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole("heading", { name: /Preset & Recipe Architecture/i })
+      ).toBeInTheDocument()
+    })
 
     window.location.hash = "#/docs"
   }
