@@ -19,7 +19,6 @@ export interface RegistryPropEntry {
   defaultValue?: string
   description?: string
 }
-
 export interface ValidationIssue {
   rule: string
   severity: "error" | "warning"
@@ -521,4 +520,3 @@ export function validateSnippet(code: string): SnippetValidationResult {
     issues
   }
 }
-
