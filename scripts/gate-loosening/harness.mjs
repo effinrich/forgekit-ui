@@ -24,8 +24,9 @@ function gatesOf(text) {
   }
 }
 
-// An added gate that swallows failures (`|| true`, `;`, `|`, `&& true`) can hide a real check.
-const SUSPICIOUS_GATE_RE = /(?:\|\||&&|[;|]|\btrue\b)/
+// An added gate that swallows failures (`|| true`, `|| :`, `;`, `|`, bare `true`) can hide a real check.
+// `&&` is not an escape: `a && b` fails when either side fails, so it cannot swallow a failure.
+const SUSPICIOUS_GATE_RE = /(?:\|\|\s*(?:true|:)\s*$|;|\|(?!\|)|\btrue\b)/
 
 export function checkHarness(change) {
   const path = norm(change.path)
