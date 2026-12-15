@@ -4,11 +4,7 @@ import { css } from "styled-system/css"
 import type { ComponentCategory } from "../../../shared/types/design-system"
 import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry"
 import { Badge, Button, Code, Heading, Input, Text } from "../../../shared/ui"
-import { DataDisplayShowcase } from "./partials/data-display-showcase"
-import { FormControlsShowcase } from "./partials/form-controls-showcase"
-import { NavigationShowcase } from "./partials/navigation-showcase"
-import { OverlaysShowcase } from "./partials/overlays-showcase"
-import { PrimitivesShowcase } from "./partials/primitives-showcase"
+import { CategoryShowcase } from "./partials/category-showcase"
 
 const rootStyles = css({
   display: "flex",
@@ -345,11 +341,7 @@ export function CatalogView({
             {activeTab.summary}
           </Text>
           <div role="tabpanel" aria-label={activeTab.label}>
-            {activeCategory === "primitives" && <PrimitivesShowcase />}
-            {activeCategory === "forms" && <FormControlsShowcase />}
-            {activeCategory === "overlays" && <OverlaysShowcase />}
-            {activeCategory === "navigation" && <NavigationShowcase />}
-            {activeCategory === "data-display" && <DataDisplayShowcase />}
+            <CategoryShowcase category={activeCategory} />
           </div>
         </>
       )}

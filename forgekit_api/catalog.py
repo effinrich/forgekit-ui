@@ -233,6 +233,18 @@ def _registry_path() -> Path:
 
 
 @lru_cache(maxsize=1)
+def known_helper_exports() -> frozenset[str]:
+    path = _repo_root() / "public" / "validate-helpers.json"
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ApiError(500, "Validate helpers list is unavailable.") from exc
+    if not isinstance(parsed, list) or not all(isinstance(item, str) for item in parsed):
+        raise ApiError(500, "Validate helpers list is unavailable.")
+    return frozenset(parsed)
+
+
+@lru_cache(maxsize=1)
 def _repo_root() -> Path:
     for parent in Path(__file__).resolve().parents:
         if (parent / "public" / "registry.json").is_file():

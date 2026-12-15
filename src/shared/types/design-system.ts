@@ -1,7 +1,5 @@
 export type ThemeMode = "obsidian" | "light"
 
-export type StudioSection = "catalog" | "tokens" | "architecture"
-
 export type ComponentCategory = "primitives" | "forms" | "overlays" | "navigation" | "data-display"
 
 export type BlockCategory = "shells" | "auth" | "forms" | "saas" | "ai"

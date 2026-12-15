@@ -11,12 +11,7 @@ const VALID_CATEGORIES = new Set<ComponentCategory>([
 ])
 
 function isComponentCategory(value: string): value is ComponentCategory {
-  for (const category of VALID_CATEGORIES) {
-    if (category === value) {
-      return true
-    }
-  }
-  return false
+  return (VALID_CATEGORIES as ReadonlySet<string>).has(value)
 }
 
 export function parseDocsHash(rawHash: string): DocsRoute {

@@ -122,25 +122,6 @@ interface ParsedRegistry {
   blocks: ParsedBlockSchema[]
 }
 
-const KNOWN_HELPER_EXPORTS = new Set([
-  "createSelectCollection",
-  "createComboboxCollection",
-  "createListboxCollection",
-  "createTreeCollection",
-  "Highlight",
-  "parseColor",
-  "useTour",
-  "Toaster",
-  "createToaster",
-  "createForgekitPreset",
-  "forgekitPreset",
-  "obsidianPreset",
-  "COMPONENT_REGISTRY",
-  "CATALOG_CATEGORIES",
-  "BLOCK_REGISTRY",
-  "BLOCK_CATEGORIES"
-])
-
 const COMPONENT_NAME_SET = new Set(COMPONENT_REGISTRY.map((item) => item.name))
 const BLOCK_NAME_SET = new Set(BLOCK_REGISTRY.map((block) => block.name))
 const COMPOUND_COMPONENTS = new Map(
@@ -160,6 +141,16 @@ const repoRoot = resolveRepoRoot()
 function readRepoFile(relativePath: string): string {
   return readFileSync(path.resolve(repoRoot, relativePath), "utf8")
 }
+
+function loadKnownHelperExports(): Set<string> {
+  const parsed: unknown = JSON.parse(readRepoFile("public/validate-helpers.json"))
+  if (!Array.isArray(parsed) || !parsed.every((entry) => typeof entry === "string")) {
+    throw new Error("public/validate-helpers.json must be a JSON array of strings")
+  }
+  return new Set(parsed)
+}
+
+const KNOWN_HELPER_EXPORTS = loadKnownHelperExports()
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -531,4 +522,3 @@ export function validateSnippet(code: string): SnippetValidationResult {
   }
 }
 
-export const validateForgeKitSnippet = validateSnippet

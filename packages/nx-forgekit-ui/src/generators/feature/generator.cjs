@@ -1,16 +1,9 @@
-const { formatTreeIfDevkitAvailable, loadInstaller } = require('../../load-installer.cjs');
+const { formatTreeIfDevkitAvailable, loadRootGenerator } = require('../../load-installer.cjs');
+
+const rootGenerator = loadRootGenerator('feature');
 
 module.exports = async function forgekitNxFeatureGenerator(tree, options = {}) {
-  const { resolvePackageName, scaffoldFeatureIntoTree } = await loadInstaller();
-
-  const packageName = resolvePackageName(tree, options.packageName);
-  scaffoldFeatureIntoTree(tree, {
-    appDir: options.app || 'apps/web',
-    feature: options.feature,
-    component: options.component || options.feature,
-    packageName,
-    force: Boolean(options.force),
-  });
-
+  const result = await rootGenerator(tree, options);
   await formatTreeIfDevkitAvailable(tree, options.skipFormat);
+  return result;
 };

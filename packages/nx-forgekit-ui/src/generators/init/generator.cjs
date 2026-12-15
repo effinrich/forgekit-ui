@@ -1,26 +1,9 @@
-const { formatTreeIfDevkitAvailable, loadInstaller } = require('../../load-installer.cjs');
+const { formatTreeIfDevkitAvailable, loadRootGenerator } = require('../../load-installer.cjs');
+
+const rootGenerator = loadRootGenerator('init');
 
 module.exports = async function forgekitNxInitGenerator(tree, options = {}) {
-  const { installForgekitMonorepo, runPostInstallSetup } = await loadInstaller();
-
-  const summary = installForgekitMonorepo(tree, {
-    monorepo: 'nx',
-    architecture: options.architecture || 'default',
-    directory: options.directory,
-    packageName: options.packageName,
-    app: options.app,
-    allApps: Boolean(options.allApps),
-    skipSkill: Boolean(options.skipSkill),
-    force: options.force !== false,
-  });
-
+  const result = await rootGenerator(tree, options);
   await formatTreeIfDevkitAvailable(tree, options.skipFormat);
-
-  return async () => {
-    if (options.skipInstall && options.skipCodegen) return;
-    runPostInstallSetup(tree.root, summary, {
-      skipInstall: Boolean(options.skipInstall),
-      skipCodegen: Boolean(options.skipCodegen),
-    });
-  };
+  return result;
 };
