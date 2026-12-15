@@ -222,6 +222,7 @@ export default function App() {
               <a
                 key={item.id}
                 href={serializeDocsRoute(item.route)}
+                target="_self"
                 aria-current={active ? "page" : undefined}
                 onClick={(event) => {
                   event.preventDefault()
