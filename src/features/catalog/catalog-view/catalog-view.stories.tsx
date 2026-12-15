@@ -20,13 +20,13 @@ export const BrowseAndFilterCategories: Story = {
     await expect(canvas.getByText("Preset Namespace")).toBeInTheDocument()
 
     await userEvent.click(canvas.getByRole("tab", { name: /Data Display/i }))
-    await expect(canvas.getByText("Panda CSS v2 Extraction")).toBeInTheDocument()
+    await expect(canvas.getByText("Outline Card")).toBeInTheDocument()
 
     const searchInput = canvas.getByRole("textbox", { name: /Filter components/i })
     await userEvent.type(searchInput, "Table")
     await expect(canvas.getByRole("heading", { name: "Table" })).toBeInTheDocument()
 
     await userEvent.click(canvas.getByRole("button", { name: /Clear component filter/i }))
-    await expect(canvas.getByText("Panda CSS v2 Extraction")).toBeInTheDocument()
+    await expect(canvas.getByText("Outline Card")).toBeInTheDocument()
   }
 }

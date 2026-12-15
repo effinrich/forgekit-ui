@@ -9,11 +9,6 @@
       "description": "Initialize ForgeKit UI open-code design system, colocated Storybook, Chromatic config, and Panda CSS v2 panda lib in an Nx workspace.",
       "x-Init": true
     },
-    "library": {
-      "factory": "./generators/init/generator.cjs",
-      "schema": "./generators/init/schema.json",
-      "description": "Generate the ForgeKit UI open-code library (<packages|libs>/ui/forgekit-ui) with Storybook and Panda CSS v2 panda lib."
-    },
     "app": {
       "factory": "./generators/app/generator.cjs",
       "schema": "./generators/app/schema.json",

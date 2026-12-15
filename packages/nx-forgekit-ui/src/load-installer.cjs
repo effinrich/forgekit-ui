@@ -10,6 +10,14 @@ async function loadInstaller() {
   return import('forgekit-ui/monorepo-installer');
 }
 
+function loadRootGenerator(name) {
+  const localPath = path.resolve(__dirname, `../../../generators/${name}/generator.cjs`);
+  if (fs.existsSync(localPath)) {
+    return require(localPath);
+  }
+  return require(`forgekit-ui/generators/${name}/generator.cjs`);
+}
+
 async function formatTreeIfDevkitAvailable(tree, skipFormat) {
   if (skipFormat) return;
   try {
@@ -24,5 +32,6 @@ async function formatTreeIfDevkitAvailable(tree, skipFormat) {
 
 module.exports = {
   loadInstaller,
+  loadRootGenerator,
   formatTreeIfDevkitAvailable,
 };

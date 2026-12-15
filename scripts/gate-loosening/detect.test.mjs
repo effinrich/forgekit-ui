@@ -122,7 +122,6 @@ void describe("eslint configs", () => {
     assert.deepEqual(fromFixture("pass-eslint-tightened.diff"), [])
   })
 })
-
 void describe("harness gate config and runner", () => {
   void test("removing or weakening a gate command fails", () => {
     assert.deepEqual(messages(fromFixture("fail-harness-gate-removed.diff")).sort(), [
