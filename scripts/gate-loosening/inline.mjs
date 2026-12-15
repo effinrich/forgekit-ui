@@ -1,9 +1,5 @@
-import { FIXTURE_DIR, INLINE_RE } from "./consts.mjs"
-import { violation } from "./utils.mjs"
-
-function isFixturePath(path) {
-  return String(path).replaceAll("\\", "/").includes(FIXTURE_DIR)
-}
+import { INLINE_RE } from "./consts.mjs"
+import { isFixturePath, violation } from "./utils.mjs"
 
 export function checkInline(change) {
   if (isFixturePath(change.path)) return []

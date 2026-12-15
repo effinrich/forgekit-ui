@@ -1,14 +1,10 @@
-import { COVERAGE_METRICS, FIXTURE_DIR, TEST_SKIP_RE, TEST_X_RE } from "./consts.mjs"
-import { lineOf, parseJsonc, violation } from "./utils.mjs"
+import { COVERAGE_METRICS, TEST_SKIP_RE, TEST_X_RE } from "./consts.mjs"
+import { isFixturePath, lineOf, parseJsonc, violation } from "./utils.mjs"
 
 export function isTestFile(path) {
   const normalized = String(path).replaceAll("\\", "/")
   if (normalized.includes("/__snapshots__/")) return false
   return /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(normalized) || normalized.includes("/__tests__/")
-}
-
-function isFixturePath(path) {
-  return String(path).replaceAll("\\", "/").includes(FIXTURE_DIR)
 }
 
 export function checkTestSkip(change) {
