@@ -5,6 +5,7 @@ description: >-
   (<packages|libs>/ui/forgekit-ui) with colocated Storybook and Chromatic in Nx and Turborepo monorepos.
   Use when scaffolding ForgeKit UI in Nx or Turborepo, running forgekit-ui init / nx-forgekit-ui generators /
   turbo gen, wiring apps with Panda CSS v2 designSystem, or debugging panda lib monorepo errors.
+version: "1.0.0"
 ---
 
 # ForgeKit UI Monorepo Skill (Nx & Turborepo)

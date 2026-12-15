@@ -1,6 +1,7 @@
 ---
 name: devrel-draft
 description: Draft human-in-the-loop LinkedIn, X/Bluesky, Reddit/HN, and Discord release posts grounded strictly in real ForgeKit UI git commits, registry counts, and Rich's calibrated writing voice. Includes a voice-calibration routine. Never auto-publishes.
+version: "1.0.0"
 ---
 
 # ForgeKit UI — DevRel Content Drafting & Voice Calibration Skill

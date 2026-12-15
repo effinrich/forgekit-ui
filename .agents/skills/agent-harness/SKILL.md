@@ -1,6 +1,7 @@
 ---
 name: agent-harness
 description: Install and run an architect → implementer → QA agent loop with an exit-code quality gate and a CI guard that fails PRs which loosen lint, type, test or coverage settings. Use when the user wants to add an agent harness, quality gates, or anti-gate-loosening CI to a repo, or asks to run a feature through the harness loop.
+version: "1.0.0"
 ---
 
 # agent-harness
