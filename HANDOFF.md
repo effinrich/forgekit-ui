@@ -208,10 +208,10 @@ node scripts/verify-gates.mjs
 
 | Command | Purpose |
 |---------|---------|
-| `npm run test:browser` | **Primary** — Storybook `play` via Vitest browser (Chromium) |
+| `npm run test:browser` | **Primary** — Storybook play via Vitest browser (Chromium) |
 | `npm run test:monorepo` | Nx generator e2e |
 | `npm run test:nx-e2e` | Nx CLI e2e |
-| CI `ci.yml` | Broader matrix including `build:lib`, Nx E2E |
+| CI `ci.yml` | Broader matrix including build:lib, Nx E2E |
 
 There are **no** classic `*.test.ts` files under `src/`; behavior lives in stories.
 
