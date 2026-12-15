@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG = join(root, "harness.config.json");
 
+// Cap each gate so a hung Playwright/Vitest browser (piped-stdio deadlock) cannot burn the full job.
+const GATE_TIMEOUT_MS = Number(process.env.GATE_TIMEOUT_MS) || 10 * 60 * 1000;
+
 // Gates are shell strings so `npm`, `bun`, `make`, `pytest` all resolve the same way on Windows and POSIX.
 export function readGates(text) {
   const gates = JSON.parse(text).gates;
@@ -19,10 +22,6 @@ export function readGates(text) {
 export function verdictFrom(codes, expected) {
   if (codes.length !== expected) return "fail";
   return codes.every((code) => code === 0) ? "pass" : "fail";
-}
-
-function tail(text) {
-  return text.replace(/\s+$/, "").split("\n").slice(-30).join("\n");
 }
 
 function selfCheck() {
@@ -55,12 +54,27 @@ const gates = readGates(readFileSync(CONFIG, "utf8"));
 
 const startedAt = new Date().toISOString();
 const commands = gates.map((command) => {
-  const result = spawnSync(command, { cwd: root, shell: true, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
+  console.log(`\n── gate: ${command}`);
+  // Inherit stdio so Vitest Browser / Playwright do not deadlock on piped pipes held by
+  // chrome-headless-shell grandchildren, and so CI shows live gate output.
+  const result = spawnSync(command, {
+    cwd: root,
+    shell: true,
+    stdio: "inherit",
+    timeout: GATE_TIMEOUT_MS,
+    killSignal: "SIGKILL",
+  });
+  const timedOut = result.error?.code === "ETIMEDOUT";
+  if (timedOut) {
+    console.error(`verify-gates: timed out after ${GATE_TIMEOUT_MS}ms: ${command}`);
+  } else if (result.error) {
+    console.error(`verify-gates: ${result.error.message}: ${command}`);
+  }
   return {
     command,
-    exitCode: result.status ?? 1,
-    tail: tail(`${result.stdout ?? ""}${result.stderr ?? ""}`),
-    ...(result.error ? { error: result.error.message } : {}),
+    exitCode: timedOut ? 124 : (result.status ?? 1),
+    ...(timedOut ? { error: `ETIMEDOUT after ${GATE_TIMEOUT_MS}ms` } : {}),
+    ...(!timedOut && result.error ? { error: result.error.message } : {}),
   };
 });
 const report = {

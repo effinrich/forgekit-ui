@@ -1,22 +1,22 @@
 import { useCallback, useEffect, useState } from "react"
 import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks"
 import {
-  normalizePathname,
-  parsePathnameRoute,
-  pathnameForDocsRoute,
-  publicPathHashSync,
-  resolveLocationRoute,
-  serializeDocsRoute
+    normalizePathname,
+    parsePathnameRoute,
+    pathnameForDocsRoute,
+    publicPathHashSync,
+    resolveLocationRoute,
+    serializeDocsRoute
 } from "../shared/routing/docs-route"
 import { DEFAULT_THEME_CONFIG } from "../shared/theme/theme-presets"
 import type {
-  AccentPresetId,
-  DocsRoute,
-  NeutralPresetId,
-  RadiusScaleId,
-  ThemeBuilderConfig,
-  ThemeMode,
-  TypographyPresetId
+    AccentPresetId,
+    DocsRoute,
+    NeutralPresetId,
+    RadiusScaleId,
+    ThemeBuilderConfig,
+    ThemeMode,
+    TypographyPresetId
 } from "../shared/types/design-system"
 import { THEME_BUILDER_STORAGE_KEY, THEME_STORAGE_KEY } from "./consts"
 
