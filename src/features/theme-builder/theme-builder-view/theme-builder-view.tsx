@@ -29,6 +29,9 @@ import {
   Tabs,
   parseColor
 } from "../../../shared/ui"
+import { useSavedThemePresets } from "../hooks"
+import type { SavedThemePreset } from "../types"
+import { SavedThemePresetsPanel } from "./partials/saved-theme-presets-panel"
 import { ThemePreviewCanvas } from "./partials/theme-preview-canvas"
 
 function isRadiusScaleId(value: string): value is RadiusScaleId {
@@ -166,6 +169,8 @@ function jumpToExport() {
 }
 
 export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
+  const { presets, savePreset, deletePreset } = useSavedThemePresets()
+  const [presetName, setPresetName] = useState("")
   const [status, setStatus] = useState({
     title: "Tokens synchronized",
     description: "Zero inline styles injected into component markup."
@@ -191,10 +196,41 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
 
   const handleSavePreset = () => {
     const pkg = config.packageName.trim() || "forgekit-ui"
-    onChange({ ...config, packageName: pkg })
+    const normalizedConfig: ThemeBuilderConfig = { ...config, packageName: pkg }
+    onChange(normalizedConfig)
+    const saved = savePreset(presetName, normalizedConfig)
+    setPresetName("")
     setStatus({
       title: `Preset saved for ${pkg}`,
-      description: `${presetSlug}-${config.neutral}-${config.accent} persisted locally and ready to export.`
+      description: `${saved.name} (${presetSlug}-${config.neutral}-${config.accent}) persisted locally and ready to export.`
+    })
+  }
+
+  const handleSaveNamedPreset = () => {
+    const pkg = config.packageName.trim() || "forgekit-ui"
+    const normalizedConfig: ThemeBuilderConfig = { ...config, packageName: pkg }
+    onChange(normalizedConfig)
+    const saved = savePreset(presetName, normalizedConfig)
+    setPresetName("")
+    setStatus({
+      title: `Saved preset ${saved.name}`,
+      description: `Stored ${saved.config.neutral} / ${saved.config.accent} configuration in local storage.`
+    })
+  }
+
+  const handleLoadPreset = (preset: SavedThemePreset) => {
+    onChange(preset.config)
+    setStatus({
+      title: `Loaded preset ${preset.name}`,
+      description: `Applied ${preset.config.neutral} neutral, ${preset.config.accent} accent, and ${preset.config.packageName}.`
+    })
+  }
+
+  const handleDeletePreset = (preset: SavedThemePreset) => {
+    deletePreset(preset.id)
+    setStatus({
+      title: `Deleted preset ${preset.name}`,
+      description: "Removed saved theme configuration from browser local storage."
     })
   }
 
@@ -218,6 +254,16 @@ export function ThemeBuilderView({ config, onChange }: ThemeBuilderViewProps) {
           <span>Reset Default</span>
         </Button>
       </header>
+
+      <SavedThemePresetsPanel
+        presets={presets}
+        currentConfig={config}
+        presetName={presetName}
+        onPresetNameChange={setPresetName}
+        onSaveCurrent={handleSaveNamedPreset}
+        onLoadPreset={handleLoadPreset}
+        onDeletePreset={handleDeletePreset}
+      />
 
       <section id="customize" aria-label="Live theme workspace" className={workspaceGrid}>
         <aside aria-label="Theme customization controls" className={controlsPanel}>

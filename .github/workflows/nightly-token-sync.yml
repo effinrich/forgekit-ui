@@ -32,10 +32,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Export canonical tokens and regenerate CSS & AI registry
+      - name: Export canonical tokens and regenerate CSS, Paper canvas & AI registry
         run: |
           npm run tokens:export
-          npm run panda:css
+          npm run paper:export
           npm run generate:ai
 
       - name: Diff tokens against tokens.lock.json
@@ -53,7 +53,7 @@ jobs:
       - name: Check for modified source-of-truth artifacts
         id: status
         run: |
-          if [ -n "$(git status --porcelain tokens.lock.json public/tokens.dtcg.json public/tokens.css public/tokens-diff.json public/registry.json public/llms.txt public/llms-full.txt public/SKILL.md SKILL.md src/styles/panda.css src/shared/ai/generated-artifacts.ts)" ]; then
+          if [ -n "$(git status --porcelain tokens.lock.json public/tokens.dtcg.json public/tokens.css public/tokens-diff.json public/paper-tokens.json public/paper-artboards.json public/paper-design-system.html public/registry.json public/llms.txt public/llms-full.txt public/SKILL.md SKILL.md src/styles/panda.css src/shared/ai/generated-artifacts.ts src/shared/paper/generated-paper-tokens.ts)" ]; then
             echo "dirty=true" >> "$GITHUB_OUTPUT"
           else
             echo "dirty=false" >> "$GITHUB_OUTPUT"
@@ -71,6 +71,9 @@ jobs:
             public/tokens.dtcg.json
             public/tokens.css
             public/tokens-diff.json
+            public/paper-tokens.json
+            public/paper-artboards.json
+            public/paper-design-system.html
             tokens.lock.json
             tokens-diff-report.md
           retention-days: 30
@@ -89,13 +92,17 @@ jobs:
             public/tokens.dtcg.json \
             public/tokens.css \
             public/tokens-diff.json \
+            public/paper-tokens.json \
+            public/paper-artboards.json \
+            public/paper-design-system.html \
             public/registry.json \
             public/llms.txt \
             public/llms-full.txt \
             public/SKILL.md \
             SKILL.md \
             src/styles/panda.css \
-            src/shared/ai/generated-artifacts.ts
+            src/shared/ai/generated-artifacts.ts \
+            src/shared/paper/generated-paper-tokens.ts
           git commit -m "chore(tokens): sync nightly design tokens and diff artifacts"
           git push --force-with-lease origin "$BRANCH"
 

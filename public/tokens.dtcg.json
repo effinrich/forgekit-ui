@@ -477,12 +477,12 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "#526071",
+        "$value": "#738190",
         "$extensions": {
           "com.forgekit.cssVar": "--colors-fg-subtle",
           "com.forgekit.kind": "semantic",
           "com.forgekit.modes": {
-            "obsidian": "#526071",
+            "obsidian": "#738190",
             "light": "#475569"
           }
         }
@@ -549,7 +549,7 @@
       },
       "500": {
         "$type": "color",
-        "$value": "#526071",
+        "$value": "#738190",
         "$extensions": {
           "com.forgekit.cssVar": "--colors-obsidian-500",
           "com.forgekit.kind": "primitive"
