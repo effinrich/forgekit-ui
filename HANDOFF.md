@@ -264,6 +264,4 @@ Use this instead of a “first 30 days” enterprise plan.
 
 ## Questions?
 
-**Rich Tillman** remains sole owner and primary contact for product and merge decisions.
-
-When in doubt: **run the gates, don’t loosen them, don’t leak secrets.**
+**Rich Tillman** remains sole owner and primary contact for product and merge decisions. When in doubt: **run the gates, don’t loosen them, don’t leak secrets.**
