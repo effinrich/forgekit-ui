@@ -26,7 +26,6 @@ Interactive `nx add nx-forgekit-ui` / `nx g nx-forgekit-ui:init` prompts for one
 | --- | --- |
 | `nx-forgekit-ui:init` | Scaffolds `<packages\|libs>/ui/forgekit-ui` with all 85 open-code components (`src/components/*`) and 10 Page Blocks (`src/blocks/*`) + stories, a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), colocated `.storybook`, `panda.config.ts` (`designSystem: "forgekit-ui"`), `project.json` targets, root `chromatic.config.json`, `nx.json` `^codegen` task dependencies, and selected `--architecture`. |
 | `nx-forgekit-ui:eject` | Resets or syncs an individual ForgeKit UI component or block (`--item=button`) + its `.stories.tsx` in `<libDir>/src/components/` or `<libDir>/src/blocks/` from upstream `forgekit-ui`. |
-| `nx-forgekit-ui:library` | Alias for `init` to scaffold a ForgeKit UI design-system library at `--directory`. |
 | `nx-forgekit-ui:app` | Wires an existing Nx app (`--app=apps/web`) with workspace package dependency and `designSystem: "forgekit-ui"` in `<app>/panda.config.ts`. |
 | `nx-forgekit-ui:block` | Scaffolds one of the 10 open-code ForgeKit UI Page Blocks (`--block=ai-chat-workspace --directory=apps/web/src/components/blocks`) rewritten to import from your workspace UI package. |
 | `nx-forgekit-ui:feature` | Scaffolds a feature-based component folder (`--feature=billing --component=invoice-table --app=apps/web`) following `feature-based-architecture`. |

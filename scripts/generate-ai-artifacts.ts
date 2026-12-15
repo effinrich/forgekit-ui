@@ -12,6 +12,26 @@ import { SEMANTIC_COLOR_TOKENS, TYPOGRAPHY_SCALE } from '../src/preset/tokens-me
 import { BLOCK_CATEGORIES, BLOCK_REGISTRY } from '../src/shared/blocks/block-registry.ts';
 import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from '../src/shared/catalog/component-registry.ts';
 
+/** Shared with catalog-queries validate_snippet and forgekit_api/validate.py */
+const VALIDATE_HELPER_EXPORTS = [
+  'createSelectCollection',
+  'createComboboxCollection',
+  'createListboxCollection',
+  'createTreeCollection',
+  'Highlight',
+  'parseColor',
+  'useTour',
+  'Toaster',
+  'createToaster',
+  'createForgekitPreset',
+  'forgekitPreset',
+  'obsidianPreset',
+  'COMPONENT_REGISTRY',
+  'CATALOG_CATEGORIES',
+  'BLOCK_REGISTRY',
+  'BLOCK_CATEGORIES',
+] as const;
+
 export interface PropDocEntry {
   name: string;
   type: string;
@@ -997,6 +1017,11 @@ for (const block of registryObj.blocks) {
   blockPropsMap[block.id] = block.props;
 }
 
+writeFileSync(
+  path.join(publicDir, 'validate-helpers.json'),
+  `${JSON.stringify([...VALIDATE_HELPER_EXPORTS], null, 2)}\n`,
+  'utf8'
+);
 writeFileSync(path.join(publicDir, 'registry.json'), registryJson, 'utf8');
 writeFileSync(path.join(publicDir, 'block-sources.json'), blockSourcesJson, 'utf8');
 writeFileSync(path.join(publicDir, 'kit-sources.json'), kitSourcesJson, 'utf8');
@@ -1014,10 +1039,6 @@ export interface PropDocEntry {
   description?: string
 }
 
-export const FORGEKIT_LLMS_TXT = ${JSON.stringify(llms)}
-export const FORGEKIT_LLMS_FULL_TXT = ${JSON.stringify(llmsFull)}
-export const FORGEKIT_SKILL_MD = ${JSON.stringify(skill)}
-export const FORGEKIT_REGISTRY_JSON = ${JSON.stringify(registryJson)}
 export const COMPONENT_PROPS_MAP: Record<string, PropDocEntry[]> = ${JSON.stringify(componentPropsMap)}
 export const COMPONENT_CALLABLE_MAP: Record<string, boolean> = ${JSON.stringify(componentCallableMap)}
 export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = ${JSON.stringify(blockPropsMap)}
@@ -1026,5 +1047,5 @@ export const BLOCK_PROPS_MAP: Record<string, PropDocEntry[]> = ${JSON.stringify(
 writeFileSync(path.join(sharedAiDir, 'generated-artifacts.ts'), tsModule, 'utf8');
 
 console.log(
-  `Generated ForgeKit AI artifacts: registry.json (${registryJson.length}B), block-sources.json (${blockSourcesJson.length}B), kit-sources.json (${Object.keys(kitSourcesObj.files).length} files, ${kitSourcesJson.length}B), llms.txt (${llms.length}B), llms-full.txt (${llmsFull.length}B), SKILL.md (${skill.length}B) + root /SKILL.md`
+  `Generated ForgeKit AI artifacts: registry.json (${registryJson.length}B), block-sources.json (${blockSourcesJson.length}B), kit-sources.json (${Object.keys(kitSourcesObj.files).length} files, ${kitSourcesJson.length}B), llms.txt (${llms.length}B), llms-full.txt (${llmsFull.length}B), SKILL.md (${skill.length}B) + root /SKILL.md, generated-artifacts.ts (prop maps only)`
 );

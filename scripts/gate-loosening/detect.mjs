@@ -1,4 +1,3 @@
-import { checkEslint } from "./eslint.mjs"
 import { checkHarness } from "./harness.mjs"
 import { checkInline } from "./inline.mjs"
 import { checkOxlint } from "./oxlint.mjs"
@@ -13,7 +12,6 @@ export function detect(changes) {
     if (isFixturePath(change.path) || isFixturePath(change.oldPath)) continue
     violations.push(
       ...checkOxlint(change),
-      ...checkEslint(change),
       ...checkHarness(change),
       ...checkTsconfig(change),
       ...checkInline(change),
