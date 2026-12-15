@@ -265,7 +265,21 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 | `npm run stories:watch` | Watch `src/shared/ui/` for new components and recipe variant changes |
 | `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |
 | `npm run generate:ai` | AST-extract Props APIs and regenerate `public/registry.json`, `public/block-sources.json`, `public/llms*.txt`, and `SKILL.md` |
+| `npm run paper:export` | Regenerate `public/paper-tokens.json`, `public/paper-artboards.json`, and inline-styled `public/paper-design-system.html` |
+| `npm run paper:auth` | One-time OAuth 2.0 Device Code login for Paper Hosted MCP (saves gitignored `.env.paper.session`) |
+| `npm run paper:push` | Push inline-styled artboards and tokens to a local Paper Desktop MCP server (`http://127.0.0.1:29979/mcp` or `paper mcp`) |
+| `npm run paper:push:remote` | Push all 14 artboards and 141 Theme tokens to Paper Hosted MCP (`https://mcp.paper.design`) idempotently |
+| `npm run paper:tokens` | Sync ForgeKit design tokens into the Paper Theme panel via `create_tokens` |
+| `npm run paper:sync` | Run `paper:export` then `paper:push:remote` to refresh artifacts and update the Paper canvas in one step |
 | `npm run mcp` | Start the local stdio MCP server from this repo |
+
+### Paper Canvas Sync (`paper.design`)
+
+ForgeKit UI serializes all 143 tokens, 85 components (including open overlay anatomy), and 10 Page Blocks into 14 inline-styled, `layer-name`-annotated artboards across Obsidian Dark and Alabaster Light (see [`design/PAPER.md`](design/PAPER.md) for the full guide).
+
+- **Copy and paste into Paper:** Open `/paper` (`#/docs/paper`), click **Copy Visible Artboards** (or **Copy for Paper** on any individual artboard), and paste (`Ctrl+V` / `Cmd+V`) onto your Paper canvas.
+- **Hosted Paper MCP sync:** Run `npm run paper:auth` once to authorize, then run `npm run paper:sync` whenever tokens, recipes, or blocks change. Existing populated artboards and tokens are skipped automatically, and all 14 artboards are arranged in a 7×2 Obsidian Dark / Alabaster Light matrix.
+- **Local Paper Desktop MCP sync:** With Paper Desktop open locally, run `npm run paper:push` (supports `--theme obsidian|light`, `--artboard <key>`, `--file-id <id>`, `--force-recreate`, and `--dry-run`).
 
 ### Figma Sync (`story.to.design`)
 

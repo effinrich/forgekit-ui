@@ -1,9 +1,9 @@
 import { defineConfig } from '@pandacss/dev';
 import presetBase from '@pandacss/preset-base';
-import { obsidianPreset } from './src/preset';
+import { forgekitPreset } from './src/preset';
 
 export default defineConfig({
-  presets: [presetBase, obsidianPreset],
+  presets: [presetBase, forgekitPreset],
   preflight: true,
   jsxFramework: 'react',
   outExtension: 'js',
