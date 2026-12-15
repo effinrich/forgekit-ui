@@ -15,6 +15,45 @@ import { SAVED_THEME_PRESETS_STORAGE_KEY } from "./consts"
 import type { SavedThemePreset } from "./types"
 
 const STYLE_ELEMENT_ID = "forgekit-theme-overrides"
+const FONT_LINK_ID = "forgekit-theme-fonts"
+
+/** Fonts already loaded via index.html for the Obsidian default pairing. */
+const CRITICAL_FONT_FAMILIES = new Set(["Plus Jakarta Sans", "Public Sans", "JetBrains Mono"])
+
+const TYPOGRAPHY_EXTRA_FONTS: Record<TypographyPresetId, string[]> = {
+  obsidian: [],
+  editorial: ["Bricolage Grotesque", "DM Sans"],
+  technical: ["Manrope"]
+}
+
+function ensureThemeFonts(typography: TypographyPresetId) {
+  const families = TYPOGRAPHY_EXTRA_FONTS[typography].filter(
+    (family) => !CRITICAL_FONT_FAMILIES.has(family)
+  )
+  const existing = document.getElementById(FONT_LINK_ID)
+
+  if (families.length === 0) {
+    existing?.remove()
+    return
+  }
+
+  const href = `https://fonts.googleapis.com/css2?${families
+    .map((family) => `family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@400;500;600;700`)
+    .join("&")}&display=swap`
+
+  if (existing instanceof HTMLLinkElement) {
+    if (existing.href !== href) {
+      existing.href = href
+    }
+    return
+  }
+
+  const link = document.createElement("link")
+  link.id = FONT_LINK_ID
+  link.rel = "stylesheet"
+  link.href = href
+  document.head.appendChild(link)
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -136,7 +175,7 @@ export function useSavedThemePresets(storageKey = SAVED_THEME_PRESETS_STORAGE_KE
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(presets))
     } catch {
-      // Ignore storage quota or private-mode errors
+      // no-op: quota / private mode
     }
   }, [presets, storageKey])
 
@@ -197,31 +236,27 @@ export function useThemeBuilderStyleSheet(config: ThemeBuilderConfig, active: bo
     const existing = document.getElementById(STYLE_ELEMENT_ID)
 
     if (!active && !config.applyGlobally) {
-      if (existing) {
-        existing.remove()
-      }
+      existing?.remove()
       return undefined
     }
 
-    const styleEl =
-      existing instanceof HTMLStyleElement
-        ? existing
-        : (() => {
-            const created = document.createElement("style")
-            created.id = STYLE_ELEMENT_ID
-            document.head.appendChild(created)
-            return created
-          })()
+    ensureThemeFonts(config.typography)
+
+    let styleEl: HTMLStyleElement
+    if (existing instanceof HTMLStyleElement) {
+      styleEl = existing
+    } else {
+      styleEl = document.createElement("style")
+      styleEl.id = STYLE_ELEMENT_ID
+      document.head.appendChild(styleEl)
+    }
 
     const scope = config.applyGlobally ? "global" : "preview"
     styleEl.textContent = buildThemeOverrideCss(config, scope)
 
     return () => {
       if (!config.applyGlobally) {
-        const node = document.getElementById(STYLE_ELEMENT_ID)
-        if (node) {
-          node.remove()
-        }
+        document.getElementById(STYLE_ELEMENT_ID)?.remove()
       }
     }
   }, [config, active])

@@ -15,6 +15,27 @@ export default defineConfig(() => {
         { find: 'styled-system', replacement: path.resolve(import.meta.dirname, 'styled-system') },
       ],
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) {
+              return undefined;
+            }
+            if (id.includes('@ark-ui')) {
+              return 'ark-ui';
+            }
+            if (id.includes('lucide-react')) {
+              return 'lucide';
+            }
+            if (id.includes('react-dom') || id.includes('/react/') || id.endsWith('/react')) {
+              return 'react-vendor';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       hmr: process.env.DISABLE_HMR !== 'true',

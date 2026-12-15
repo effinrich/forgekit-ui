@@ -106,13 +106,15 @@ export const GlobalThemeToggleAdaptsComponents: Story = {
     await userEvent.click(canvas.getByRole("tab", { name: /Data Display/i }))
 
     const shellRoot = canvasElement.firstElementChild
-    await expect(shellRoot).not.toBeNull()
-    if (!shellRoot) return
+    if (!(shellRoot instanceof HTMLElement)) {
+      throw new Error("Expected App shell root element")
+    }
 
     const cardTitle = canvas.getByRole("heading", { name: "Outline Card" })
     const card = cardTitle.closest("[data-catalog-component='card']")
-    await expect(card).not.toBeNull()
-    if (!card) return
+    if (!(card instanceof HTMLElement)) {
+      throw new Error("Expected Outline Card catalog node")
+    }
     const table = canvas.getByRole("table")
 
     await waitFor(async () => {
