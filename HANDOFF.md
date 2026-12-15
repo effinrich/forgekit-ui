@@ -101,7 +101,7 @@ Ark UI v5 on Panda CSS v2 with an owned preset, zero inline styles, prop-driven 
 | Accidental gate loosening | M | H | Run verify-gates; never apply `fail-*.diff` fixtures; use label if intentional |
 | Missing Playwright browsers locally | H | M | `npx playwright install chromium` before first `test:browser` |
 | Panda CSS not generated | M | H | Always `npm run panda:css` (and codegen when changing preset) before dev/build |
-| No root `AGENTS.md` | — | M | Rules split: `HARNESS.md`, `.claude/agents/`, `public/SKILL.md` for consumers |
+| No root `AGENTS.md` | — | M | Rules split: `HARNESS.md`, `.claude/agents/`, `.agents/skills/agent-harness/`, root `SKILL.md` and `public/SKILL.md` for consumers |
 | `.env.local` gitignored | — | M | API keys for local Vercel/API features stay local; never commit or paste into Alignerr sessions |
 | Storybook 11 beta | — | L | Pin upgrades carefully; watch `test:browser` after Storybook bumps |
 | Editing wrong repo for “Open With” / shunt | — | M | Claude/Cursor hook fixes live **outside** forgekit-ui |
