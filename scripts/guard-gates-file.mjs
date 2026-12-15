@@ -1,10 +1,22 @@
 // Claude Code PreToolUse hook: only verify-gates.mjs may write _workspace/gates.json.
-// shortcut: string matching on tool input, so an agent determined to obfuscate a path can slip past.
-// That is why CI re-runs the gates and never trusts this file; this hook stops the easy forgery.
+// shortcut: string matching on tool input. Direct mentions and obvious joined forms
+// (quotes, escapes, $(...) joins) are caught, but a path built from shell variables
+// or split across pieces can slip past. CI re-runs the gates and never trusts this
+// file, so that re-run is the real guard; this hook is only a speed bump.
 import { readFileSync } from "node:fs"
 
 const TARGET = /gates\.json/
 const WRITE_TOOLS = new Set(["Write", "Edit", "MultiEdit", "NotebookEdit"])
+
+function mentionsTarget(command) {
+  const text = String(command)
+  if (TARGET.test(text)) return true
+  const compact = text
+    .replace(/\$\([^)]*\)/g, "")
+    .replace(/\\(.)/g, "$1")
+    .replace(/["'\s$(){}]/g, "")
+  return compact.includes("gates.json") || compact.includes("gatesjson")
+}
 
 export function blockReason({ tool_name: tool, tool_input: input = {} }) {
   if (WRITE_TOOLS.has(tool)) {
@@ -14,7 +26,7 @@ export function blockReason({ tool_name: tool, tool_input: input = {} }) {
   if (tool === "Bash") {
     const command = String(input.command ?? "")
     // Running verify-gates.mjs never names gates.json, so any mention means something else is touching it.
-    if (!TARGET.test(command)) return null
+    if (!mentionsTarget(command)) return null
     return "Shell commands may not touch gates.json. Run node scripts/verify-gates.mjs, and read the file with the Read tool."
   }
   return null
@@ -27,6 +39,8 @@ function selfCheck() {
     [{ tool_name: "Bash", tool_input: { command: "echo '{}' > _workspace/gates.json" } }, true],
     [{ tool_name: "Bash", tool_input: { command: "node scripts/verify-gates.mjs" } }, false],
     [{ tool_name: "Bash", tool_input: { command: "node scripts/verify-gates.mjs; echo x > _workspace/gates.json" } }, true],
+    [{ tool_name: "Bash", tool_input: { command: "echo x > _workspace/gates$(echo .)json" } }, true],
+    [{ tool_name: "Bash", tool_input: { command: 'echo x > "_workspace/gates.json"' } }, true],
     [{ tool_name: "Write", tool_input: { file_path: "src/app.ts" } }, false],
     [{ tool_name: "Read", tool_input: { file_path: "_workspace/gates.json" } }, false],
   ]

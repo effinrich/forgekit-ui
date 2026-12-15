@@ -16,6 +16,7 @@ import { CommunityView } from "../features/community/community-view/community-vi
 import { ComponentDocView } from "../features/component-doc/component-doc-view/component-doc-view"
 import { DocsHomeView } from "../features/docs-home/docs-home-view/docs-home-view"
 import { GettingStartedView } from "../features/docs-home/getting-started-view/getting-started-view"
+import { PaperView } from "../features/paper/paper-view/paper-view"
 import { PricingView } from "../features/pricing/pricing-view/pricing-view"
 import { ThemeBuilderView } from "../features/theme-builder/theme-builder-view/theme-builder-view"
 import { TokensView } from "../features/tokens/tokens-view/tokens-view"
@@ -298,7 +299,8 @@ export default function App() {
     route.kind === "overview" ||
     route.kind === "blocks" ||
     route.kind === "themes" ||
-    route.kind === "tokens"
+    route.kind === "tokens" ||
+    route.kind === "paper"
 
   const commandActions = useMemo<CommandPaletteAction[]>(() => {
     const guideActions: CommandPaletteAction[] = SIDEBAR_GUIDE_ITEMS.map((guide) => ({
@@ -508,6 +510,7 @@ export default function App() {
               <BlocksView selectedBlockId={route.blockId} onNavigate={handleNavigate} />
             )}
             {route.kind === "tokens" && <TokensView />}
+            {route.kind === "paper" && <PaperView onNavigate={handleNavigate} />}
             {route.kind === "architecture" && <ArchitectureView />}
             {route.kind === "themes" && (
               <ThemeBuilderView config={themeConfig} onChange={setThemeConfig} />

@@ -17,13 +17,16 @@ Use this spec when drafting social posts, changelogs, release notes, or README c
   - Use commas, periods, and occasional parentheses.
   - **Avoid em-dashes (`—`).** Rich almost never uses them; rewrite with a comma, period, or parentheses instead.
   - **Avoid exclamation points.** One rare exclamation only if genuinely warranted; default to zero.
-- **Concrete numbers over adjectives.** Use verified counts (`85 components`, `10 page blocks`, `143 tokens`, `7 MCP tools`) rather than "blazingly fast", "seamless", "production-ready", or "modern".
-- **Plain vocabulary with sharp visual phrases.** Natural idioms ("gumming up the code", "stuck in the classname weeds", "rough spots") over corporate buzzwords.
-- **Natural transitions over newsletter shorthand.** Prefer conversational phrasing ("Prior to this, ...", "As far as theming is concerned, ...") over clipped newsletter transitions ("On the theming side, ...", "Before this, ...").
+- **Concrete numbers over adjectives, without redundant version pinning.** Use verified counts (`85 components`, `10 page blocks`, `143 tokens`, `7 MCP tools`). Always write `React`, never `React 19` (only include major versions like `Ark UI v5` and `Panda CSS v2` where the major upgrade is the actual point).
+- **Plain vocabulary with sharp visual phrases.** Natural idioms ("gumming up the code", "stuck in the classname weeds", "rough spots", "a ton of startup experience", "the Storybook guys", "roughly a year") over corporate buzzwords or Twitter clichés ("vibes").
+- **Natural transitions & mid-clause qualifiers.** Prefer conversational phrasing ("Prior to this, ...", "As far as theming is concerned, ...") and mid-clause `"however"` / `"regardless"` ("Regardless, finding...", "Need to push much harder however, ...") over stiff newsletter transitions ("On the theming side, ...", "However, I need to...").
+- **Inline parenthetical self-edits & subject-drop closers (casual/1:1 register).** In casual replies and DMs, Rich qualifies words inline in parentheses ("very (super) senior engineer") and drops `"I"` on closing action notes ("Need to push much harder however...").
 
 ## Hard Never List
 
-- No "Excited to announce", "Thrilled to share", "Proud to unveil", "Huge milestone", "Game-changer", "Next-level", "Let's dive in", or "Here's why:".
+- Never write `React 19`; always write `React`.
+- No `1. **Bold Header:**` LLM list templates in prose or Q&A answers; write plain paragraphs or plain numbered sentences.
+- No "Excited to announce", "Thrilled to share", "Proud to unveil", "Huge milestone", "Game-changer", "Next-level", "Let's dive in", "Here's why:", or "not vibes".
 - No LinkedIn bro-etry (one-sentence dramatic cliffhanger lines separated by blank lines).
 - No emoji bullets, rocket/fire/sparkles emojis, or hashtag walls (at most 0–2 plain tags only if explicitly requested).
 - No rhetorical hype questions ("Ever wondered why design systems drift?").
@@ -51,6 +54,10 @@ Standard release set: **LinkedIn**, **X**, **Bluesky**, **Reddit (`r/reactjs`)**
 - **Length:** 1–3 concise paragraphs.
 - **Structure:** What it is, why you built it (the exact gap you hit), concrete tradeoffs/limitations up front, link. Zero self-promotion tone.
 
+### 1:1 Email / DM / Discord Reply
+- **Tone:** Direct, candid, zero corporate polish. Plain spoken nouns ("a ton of startup experience", "roughly a year", "presented to the community on discord").
+- **Cadence:** Mix medium narrative sentences with blunt 5–8 word declarative truths. Occasional inline parenthetical intensifiers and subject-dropped closing notes.
+
 ## Golden Few-Shot Anchors
 
 ### Anchor 1 — LinkedIn Launch Post
@@ -70,3 +77,6 @@ Standard release set: **LinkedIn**, **X**, **Bluesky**, **Reddit (`r/reactjs`)**
 
 ### Anchor 3 — Technical Take (Casual / Forum)
 > I avoid Tailwind too. I've been a dev long enough to experience basic CSS classnames gumming up my code, and unscoped CSS. It's ugly, and makes it hard to focus on moving fast while stuck in the classname weeds. I would try Panda CSS, goober, or @stylexjs/stylex.
+
+### Anchor 4 — Candid Origin & Community Context (Email / DM)
+> Growing ForgeKit is aimed at my job hunt, but also is a real product that fulfills a need as it replaces an older, very similar project named Park UI. The maintainer of that repo hasn't updated in roughly a year, so I built my own and presented to the community on discord as the replacement. Need to push much harder however, outside of LinkedIn and within LinkedIn.

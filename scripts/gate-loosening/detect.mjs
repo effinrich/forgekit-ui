@@ -1,4 +1,3 @@
-import { FIXTURE_DIR } from "./consts.mjs"
 import { checkEslint } from "./eslint.mjs"
 import { checkHarness } from "./harness.mjs"
 import { checkInline } from "./inline.mjs"
@@ -6,15 +5,12 @@ import { checkOxlint } from "./oxlint.mjs"
 import { checkStorybook } from "./storybook.mjs"
 import { checkCoverage, checkTestDeleted, checkTestSkip } from "./tests.mjs"
 import { checkTsconfig } from "./tsconfig.mjs"
-
-function isHarnessFixture(path) {
-  return String(path).replaceAll("\\", "/").includes(FIXTURE_DIR)
-}
+import { isFixturePath } from "./utils.mjs"
 
 export function detect(changes) {
   const violations = []
   for (const change of changes) {
-    if (isHarnessFixture(change.path) || isHarnessFixture(change.oldPath)) continue
+    if (isFixturePath(change.path) || isFixturePath(change.oldPath)) continue
     violations.push(
       ...checkOxlint(change),
       ...checkEslint(change),

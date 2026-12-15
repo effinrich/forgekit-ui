@@ -34,9 +34,11 @@ function emptyChange(path, oldPath) {
 function finalize(current) {
   const oldEnded = current.oldLines.length > 0
   const newEnded = current.newLines.length > 0
+  const isAdded = current.status === "added"
+  const isDeleted = current.status === "deleted"
   return {
-    path: current.path,
-    oldPath: current.oldPath ?? current.path,
+    path: isDeleted ? (current.oldPath ?? current.path) : current.path,
+    oldPath: isAdded ? null : (current.oldPath ?? current.path),
     status: current.status,
     addedLines: current.addedLines,
     removedLines: current.removedLines,

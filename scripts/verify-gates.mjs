@@ -77,4 +77,4 @@ const out = join(root, "_workspace", "gates.json");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`gates ${report.verdict} ${commands.map((command) => command.exitCode).join(" ")} wrote _workspace/gates.json`);
-process.exit(report.verdict === "pass" ? 0 : 1);
+process.exitCode = report.verdict === "pass" ? 0 : 1;

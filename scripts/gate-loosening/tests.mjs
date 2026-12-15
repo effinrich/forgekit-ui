@@ -1,14 +1,10 @@
-import { COVERAGE_METRICS, FIXTURE_DIR, TEST_SKIP_RE, TEST_X_RE } from "./consts.mjs"
-import { lineOf, parseJsonc, violation } from "./utils.mjs"
+import { COVERAGE_METRICS, TEST_SKIP_RE, TEST_X_RE } from "./consts.mjs"
+import { isFixturePath, lineOf, parseJsonc, violation } from "./utils.mjs"
 
 export function isTestFile(path) {
   const normalized = String(path).replaceAll("\\", "/")
   if (normalized.includes("/__snapshots__/")) return false
   return /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(normalized) || normalized.includes("/__tests__/")
-}
-
-function isFixturePath(path) {
-  return String(path).replaceAll("\\", "/").includes(FIXTURE_DIR)
 }
 
 export function checkTestSkip(change) {
@@ -45,13 +41,37 @@ function walkThresholds(value, found, inCoverage) {
   }
 }
 
+function balancedBlock(text, start) {
+  const open = text[start]
+  const close = open === "{" ? "}" : "]"
+  let depth = 0
+  for (let i = start; i < text.length; i += 1) {
+    if (text[i] === open) depth += 1
+    else if (text[i] === close) {
+      depth -= 1
+      if (depth === 0) return text.slice(start, i + 1)
+    }
+  }
+  return text.slice(start)
+}
+
 function regexThresholds(content) {
   const found = {}
-  const block = String(content).match(/(?:coverageThreshold|thresholds)\s*[:=]\s*\{[\s\S]*?\}/)
-  if (!block) return found
-  for (const metric of COVERAGE_METRICS) {
-    const match = block[0].match(new RegExp(`${metric}\\s*:\\s*(\\d+(?:\\.\\d+)?)`))
-    if (match) found[metric] = Number(match[1])
+  const text = String(content)
+  for (const keyword of text.matchAll(/(?:coverageThreshold|thresholds)\s*[:=]/g)) {
+    const rest = text.slice(keyword.index + keyword[0].length)
+    const brace = rest.indexOf("{")
+    const bracket = rest.indexOf("[")
+    const start = [brace, bracket].filter((i) => i >= 0).sort((a, b) => a - b)[0]
+    if (start === undefined) continue
+    const block = balancedBlock(rest, start)
+    for (const metric of COVERAGE_METRICS) {
+      const re = new RegExp(`(?<![\\w-])"?${metric}"?\\s*:\\s*(\\d+(?:\\.\\d+)?)`, "g")
+      for (const match of block.matchAll(re)) {
+        const value = Number(match[1])
+        found[metric] = Math.min(found[metric] ?? Number.POSITIVE_INFINITY, value)
+      }
+    }
   }
   return found
 }

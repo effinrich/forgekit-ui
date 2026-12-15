@@ -28,6 +28,18 @@ function ruleRanks(text) {
   return ranks
 }
 
+// Strongest severity per rule, used to spot added scoped overrides (for example a later
+// flat-config object with `files:` that turns a rule off for some files) even when the
+// weakest global rank did not change.
+function ruleMaxRanks(text) {
+  const ranks = new Map()
+  for (const match of text.matchAll(RULE_RE)) {
+    const rank = severityRank(/^\d$/.test(match[4]) ? Number(match[4]) : match[4])
+    ranks.set(match[2], Math.max(rank, ranks.get(match[2]) ?? 0))
+  }
+  return ranks
+}
+
 function presets(text) {
   return new Set(text.match(PRESET_RE) ?? [])
 }
@@ -48,11 +60,13 @@ function checkConfig(change) {
 
   const oldRules = ruleRanks(oldText)
   const newRules = ruleRanks(newText)
+  const flagged = new Set()
   for (const [name, oldRank] of oldRules) {
     const newRank = newRules.get(name)
     if (newRank === undefined) {
       if (oldRank > 0) found.push(violation(change.path, 1, `eslint rule ${name} removed`))
     } else if (newRank < oldRank) {
+      flagged.add(name)
       found.push(
         violation(
           change.path,
@@ -65,6 +79,26 @@ function checkConfig(change) {
   for (const [name, rank] of newRules) {
     if (!oldRules.has(name) && rank === 0) {
       found.push(violation(change.path, lineOf(newText, name), `eslint rule ${name} set to off`))
+    }
+  }
+
+  const oldMaxRules = ruleMaxRanks(oldText)
+  for (const { line, text } of change.addedLines ?? []) {
+    for (const match of text.matchAll(new RegExp(RULE_RE.source, "g"))) {
+      const name = match[2]
+      if (flagged.has(name)) continue
+      const rank = severityRank(/^\d$/.test(match[4]) ? Number(match[4]) : match[4])
+      const strongest = oldMaxRules.get(name)
+      if (strongest !== undefined && rank < strongest) {
+        flagged.add(name)
+        found.push(
+          violation(
+            change.path,
+            line,
+            `eslint rule ${name} downgraded ${severityLabel(strongest)} -> ${severityLabel(rank)}`,
+          ),
+        )
+      }
     }
   }
 

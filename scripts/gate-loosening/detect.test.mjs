@@ -126,6 +126,7 @@ void describe("eslint configs", () => {
 void describe("harness gate config and runner", () => {
   void test("removing or weakening a gate command fails", () => {
     assert.deepEqual(messages(fromFixture("fail-harness-gate-removed.diff")).sort(), [
+      "harness gate added with shell escape: npm test || true",
       "harness gate removed or changed: npm test",
       "harness gate removed or changed: npx tsc --noEmit",
     ])

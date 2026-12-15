@@ -24,6 +24,10 @@ function gatesOf(text) {
   }
 }
 
+// An added gate that swallows failures (`|| true`, `|| :`, `;`, `|`, bare `true`) can hide a real check.
+// `&&` is not an escape: `a && b` fails when either side fails, so it cannot swallow a failure.
+const SUSPICIOUS_GATE_RE = /(?:\|\|\s*(?:true|:)\s*$|;|\|(?!\|)|\btrue\b)/
+
 export function checkHarness(change) {
   const path = norm(change.path)
   const oldPath = norm(change.oldPath)
@@ -37,8 +41,17 @@ export function checkHarness(change) {
 
   if (path !== "harness.config.json" && oldPath !== "harness.config.json") return []
   if (change.status === "deleted") return [violation(change.path, 1, "harness.config.json deleted")]
-  const newGates = new Set(gatesOf(change.newContent))
-  return gatesOf(change.oldContent)
-    .filter((gate) => !newGates.has(gate))
+  const oldGates = gatesOf(change.oldContent)
+  const newGates = gatesOf(change.newContent)
+  const newGateSet = new Set(newGates)
+  const oldGateSet = new Set(oldGates)
+  const found = oldGates
+    .filter((gate) => !newGateSet.has(gate))
     .map((gate) => violation(change.path, 1, `harness gate removed or changed: ${gate}`))
+  for (const gate of newGates) {
+    if (!oldGateSet.has(gate) && SUSPICIOUS_GATE_RE.test(gate)) {
+      found.push(violation(change.path, 1, `harness gate added with shell escape: ${gate}`))
+    }
+  }
+  return found
 }

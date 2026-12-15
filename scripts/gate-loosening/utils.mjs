@@ -1,4 +1,8 @@
-import { GENERATED_IGNORE_DIRS } from "./consts.mjs"
+import { FIXTURE_DIR, GENERATED_IGNORE_DIRS } from "./consts.mjs"
+
+export function isFixturePath(path) {
+  return String(path ?? "").replaceAll("\\", "/").includes(FIXTURE_DIR)
+}
 
 export function lineOf(content, needle) {
   if (!content) return 1
