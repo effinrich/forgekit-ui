@@ -145,7 +145,7 @@
     "build-storybook": "storybook build",
     "stories:sync": "tsx scripts/sync-stories.ts",
     "stories:watch": "tsx scripts/sync-stories.ts --watch",
-    "test:browser": "vitest run --project=storybook",
+    "test:browser": "vitest run --project=storybook --forceExit",
     "test:monorepo": "node --test packages/nx-forgekit-ui/test/generators.e2e.test.mjs",
     "test:nx-e2e": "node --test packages/nx-forgekit-ui/test/nx-cli.e2e.mjs",
     "panda:codegen": "panda codegen --clean",
