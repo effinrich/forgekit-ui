@@ -19,6 +19,11 @@ Agent definitions: `.claude/agents/`. A one-file question skips the loop.
 
 Runs every command in `harness.config.json` `gates` and writes `_workspace/gates.json`. The gates pass only when that file says `pass`. Do not write the file by hand; a hook blocks it, and CI (`.github/workflows/gates.yml`) re-runs the gates and is the real verdict.
 
+Configured gates:
+
+1. `npm run lint` — Oxlint (`--deny-warnings`) and `tsc --noEmit`
+2. `npm run test:browser` — Storybook `play` tests via Vitest browser mode (headless Chromium; install browsers locally with `npx playwright install chromium` before first run)
+
 CI: `.github/workflows/gate-loosening.yml` fails a PR that weakens lint (oxlint, ESLint), tsconfig, test or coverage settings, unless the PR carries the `gate-change-approved` label.
 
 ## Surfaces
