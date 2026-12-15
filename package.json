@@ -160,9 +160,6 @@
     "paper:tokens": "tsx scripts/sync-to-paper-mcp.ts --remote --tokens-only",
     "paper:sync": "npm run paper:export && npm run paper:push:remote",
     "generate:ai": "tsx scripts/generate-ai-artifacts.ts",
-    "tokens:export": "tsx scripts/export-tokens.ts",
-    "tokens:diff": "tsx scripts/diff-tokens.ts",
-    "tokens:lock": "tsx scripts/diff-tokens.ts --update-lock",
     "mcp": "tsx scripts/mcp-server.ts"
   },
   "dependencies": {
