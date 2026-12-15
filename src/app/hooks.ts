@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks"
 import {
   normalizePathname,
+  parsePathnameRoute,
   pathnameForDocsRoute,
   publicPathHashSync,
   resolveLocationRoute,
