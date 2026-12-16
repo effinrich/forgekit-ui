@@ -38,7 +38,9 @@ function ensureThemeFonts(typography: TypographyPresetId) {
   }
 
   const href = `https://fonts.googleapis.com/css2?${families
-    .map((family) => `family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@400;500;600;700`)
+    .map(
+      (family) => `family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@400;500;600;700`
+    )
     .join("&")}&display=swap`
 
   if (existing instanceof HTMLLinkElement) {

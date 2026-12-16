@@ -4,7 +4,12 @@
  */
 
 import { Component, type ErrorInfo, type ReactNode } from "react"
-import { fallbackStyles, titleStyles, messageStyles, resetButtonStyles } from "./error-boundary-styles"
+import {
+  fallbackStyles,
+  titleStyles,
+  messageStyles,
+  resetButtonStyles
+} from "./error-boundary-styles"
 
 type ErrorBoundaryProps = {
   children: ReactNode
@@ -15,7 +20,6 @@ type ErrorBoundaryProps = {
 type ErrorBoundaryState = {
   error: Error | null
 }
-
 
 /**
  * Catches render and lazy-chunk failures for the docs route outlet.

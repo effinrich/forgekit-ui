@@ -91,6 +91,7 @@ const actionLink = css({
   textDecoration: "none",
   whiteSpace: "nowrap",
   flexShrink: 0,
+  cursor: "pointer",
   transition: "background-color 140ms ease, border-color 140ms ease",
   _hover: {
     bg: "bg.subtle",
@@ -208,6 +209,18 @@ export interface PaperViewProps {
   onNavigate?: (route: DocsRoute) => void
 }
 
+function triggerBlobDownload(filename: string, content: string, mimeType: string) {
+  const blob = new Blob([content], { type: mimeType })
+  const objectUrl = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = objectUrl
+  link.download = filename
+  document.body.append(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(objectUrl)
+}
+
 export function PaperView({ onNavigate }: PaperViewProps) {
   const [filter, setFilter] = useState<PaperArtboardFilter>("all")
   const [artboardTheme, setArtboardTheme] = useState<ThemeMode>("obsidian")
@@ -236,28 +249,89 @@ export function PaperView({ onNavigate }: PaperViewProps) {
     )
   }
 
-  const handleCopyAllVisibleArtboards = async () => {
+  const collectVisibleArtboards = () => {
     const container = canvasWrapRef.current
     if (!container) {
-      return
+      return null
     }
     const artboardEls = Array.from(container.querySelectorAll("[data-paper-artboard]"))
     if (artboardEls.length === 0) {
-      return
+      return null
     }
     const themeLabel = artboardTheme === "light" ? "Alabaster Light" : "Obsidian Dark"
-    const serializedSections = artboardEls.map((el) => {
+    const entries = artboardEls.map((el) => {
       const key = el.getAttribute("data-paper-artboard") ?? "artboard"
-      return serializeElementForPaper(el, {
-        layerName: `${themeLabel} / ${getPaperArtboardLabel(key)}`,
+      const label = getPaperArtboardLabel(key)
+      const html = serializeElementForPaper(el, {
+        layerName: `${themeLabel} / ${label}`,
         forceRootWidthPx: 1440
       })
+      return { key, label, theme: artboardTheme, mcpArtboardName: `${themeLabel} / ${label}`, html }
     })
-    const wrapperHtml = `<div layer-name="ForgeKit UI / ${themeLabel}" style="display: flex; flex-direction: column; gap: 32px; width: 1440px;">${serializedSections.join("")}</div>`
+    return { themeLabel, entries }
+  }
+
+  const handleCopyAllVisibleArtboards = async () => {
+    const collected = collectVisibleArtboards()
+    if (!collected) {
+      return
+    }
+    const wrapperHtml = `<div layer-name="ForgeKit UI / ${collected.themeLabel}" style="display: flex; flex-direction: column; gap: 32px; width: 1440px;">${collected.entries.map((entry) => entry.html).join("")}</div>`
     await navigator.clipboard.writeText(wrapperHtml)
     setCopiedArtboardKey("all-visible")
     setCopyStatusMessage(
-      `Copied ${serializedSections.length} ${themeLabel} artboards for Paper paste — press Ctrl+V / Cmd+V on your open Paper canvas.`
+      `Copied ${collected.entries.length} ${collected.themeLabel} artboards for Paper paste — press Ctrl+V / Cmd+V on your open Paper canvas.`
+    )
+  }
+
+  const handleDownloadPaperHtml = () => {
+    const collected = collectVisibleArtboards()
+    if (!collected) {
+      return
+    }
+    const htmlDocument = [
+      "<!doctype html>",
+      '<html lang="en">',
+      "  <head>",
+      '    <meta charset="UTF-8" />',
+      `    <title>ForgeKit UI — Paper Design System (${collected.themeLabel})</title>`,
+      "  </head>",
+      '  <body style="margin: 0; padding: 32px; background-color: #090c10;">',
+      `    <main layer-name="ForgeKit UI / ${collected.themeLabel}" style="display: flex; flex-direction: column; gap: 32px; width: 1440px;">`,
+      ...collected.entries.map((entry) => `      ${entry.html}`),
+      "    </main>",
+      "  </body>",
+      "</html>",
+      ""
+    ].join("\n")
+    triggerBlobDownload(
+      "forgekit-paper-design-system.html",
+      htmlDocument,
+      "text/html;charset=utf-8"
+    )
+    setCopyStatusMessage(
+      `Downloaded forgekit-paper-design-system.html (${collected.entries.length} ${collected.themeLabel} artboards).`
+    )
+  }
+
+  const handleDownloadArtboardsJson = () => {
+    const collected = collectVisibleArtboards()
+    if (!collected) {
+      return
+    }
+    const manifest = {
+      schema: "forgekit-paper-artboards/v1",
+      theme: artboardTheme,
+      artboardCount: collected.entries.length,
+      artboards: collected.entries
+    }
+    triggerBlobDownload(
+      "forgekit-paper-artboards.json",
+      `${JSON.stringify(manifest, null, 2)}\n`,
+      "application/json;charset=utf-8"
+    )
+    setCopyStatusMessage(
+      `Downloaded forgekit-paper-artboards.json (${collected.entries.length} ${collected.themeLabel} artboards).`
     )
   }
 
@@ -313,22 +387,14 @@ export function PaperView({ onNavigate }: PaperViewProps) {
               </span>
             </Button>
 
-            <a
-              href="/paper-artboards.json"
-              download="forgekit-paper-artboards.json"
-              className={actionLink}
-            >
+            <button type="button" onClick={handleDownloadArtboardsJson} className={actionLink}>
               <Download className={iconXs} aria-hidden="true" />
               <span>paper-artboards.json</span>
-            </a>
-            <a
-              href="/paper-design-system.html"
-              download="forgekit-paper-design-system.html"
-              className={actionLink}
-            >
+            </button>
+            <button type="button" onClick={handleDownloadPaperHtml} className={actionLink}>
               <Download className={iconXs} aria-hidden="true" />
               <span>paper-design-system.html</span>
-            </a>
+            </button>
             <a
               href="/paper-tokens.json"
               download="forgekit-paper-tokens.json"

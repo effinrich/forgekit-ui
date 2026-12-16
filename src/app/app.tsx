@@ -49,10 +49,14 @@ const AiMcpView = lazy(() =>
   import("../features/ai-mcp/ai-mcp-view/ai-mcp-view").then((m) => ({ default: m.AiMcpView }))
 )
 const ApiDocsView = lazy(() =>
-  import("../features/api-docs/api-docs-view/api-docs-view").then((m) => ({ default: m.ApiDocsView }))
+  import("../features/api-docs/api-docs-view/api-docs-view").then((m) => ({
+    default: m.ApiDocsView
+  }))
 )
 const ApiKeysView = lazy(() =>
-  import("../features/api-keys/api-keys-view/api-keys-view").then((m) => ({ default: m.ApiKeysView }))
+  import("../features/api-keys/api-keys-view/api-keys-view").then((m) => ({
+    default: m.ApiKeysView
+  }))
 )
 const ArchitectureView = lazy(() =>
   import("../features/architecture/architecture-view/architecture-view").then((m) => ({

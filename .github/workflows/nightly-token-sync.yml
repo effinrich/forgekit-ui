@@ -53,7 +53,7 @@ jobs:
       - name: Check for modified source-of-truth artifacts
         id: status
         run: |
-          if [ -n "$(git status --porcelain tokens.lock.json public/tokens.dtcg.json public/tokens.css public/tokens-diff.json public/paper-tokens.json public/paper-artboards.json public/paper-design-system.html public/registry.json public/llms.txt public/llms-full.txt public/SKILL.md SKILL.md src/styles/panda.css src/shared/ai/generated-artifacts.ts src/shared/paper/generated-paper-tokens.ts)" ]; then
+          if [ -n "$(git status --porcelain tokens.lock.json public/tokens.dtcg.json public/tokens.css public/tokens-diff.json public/paper-tokens.json public/registry.json public/llms.txt public/llms-full.txt public/SKILL.md SKILL.md src/styles/panda.css src/shared/ai/generated-artifacts.ts src/shared/paper/generated-paper-tokens.ts)" ]; then
             echo "dirty=true" >> "$GITHUB_OUTPUT"
           else
             echo "dirty=false" >> "$GITHUB_OUTPUT"
@@ -93,8 +93,6 @@ jobs:
             public/tokens.css \
             public/tokens-diff.json \
             public/paper-tokens.json \
-            public/paper-artboards.json \
-            public/paper-design-system.html \
             public/registry.json \
             public/llms.txt \
             public/llms-full.txt \

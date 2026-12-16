@@ -23,3 +23,5 @@ loopany/**
 /.agents/skills/idea-market-check
 /.agents/skills/idea-redteam
 /.agents/skills/idea-to-plan
+public/paper-design-system.html
+public/paper-artboards.json

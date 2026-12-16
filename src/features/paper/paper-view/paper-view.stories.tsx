@@ -68,10 +68,30 @@ export const CopiesInlineStyledPaperHtmlAndExposesRealMcpTools: Story = {
     await expect(artifactsSection.textContent ?? "").toContain("write_html")
     await expect(artifactsSection.textContent ?? "").not.toContain("paper_create_tokens")
 
-    const artboardsJsonLink = within(artifactsSection).getByRole("link", {
-      name: /paper-artboards\.json/i
+    const tokensJsonLink = within(artifactsSection).getByRole("link", {
+      name: /paper-tokens\.json/i
     })
-    await expect(artboardsJsonLink.getAttribute("href")).toBe("/paper-artboards.json")
+    await expect(tokensJsonLink.getAttribute("href")).toBe("/paper-tokens.json")
+
+    const createObjectUrlSpy = spyOn(URL, "createObjectURL").mockReturnValue("blob:forgekit-paper")
+    const revokeObjectUrlSpy = spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined)
+    try {
+      const artboardsJsonButton = within(artifactsSection).getByRole("button", {
+        name: /paper-artboards\.json/i
+      })
+      await userEvent.click(artboardsJsonButton)
+      await expect(createObjectUrlSpy).toHaveBeenCalledTimes(1)
+      await expect(revokeObjectUrlSpy).toHaveBeenCalledWith("blob:forgekit-paper")
+
+      const paperHtmlButton = within(artifactsSection).getByRole("button", {
+        name: /paper-design-system\.html/i
+      })
+      await userEvent.click(paperHtmlButton)
+      await expect(createObjectUrlSpy).toHaveBeenCalledTimes(2)
+    } finally {
+      createObjectUrlSpy.mockRestore()
+      revokeObjectUrlSpy.mockRestore()
+    }
 
     const writeTextSpy = spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined)
     try {
@@ -87,6 +107,7 @@ export const CopiesInlineStyledPaperHtmlAndExposesRealMcpTools: Story = {
       await expect(copiedHtml).toContain("style=")
       await expect(copiedHtml).toContain("background-color:")
       await expect(copiedHtml).not.toContain("class=")
+      await expect(copiedHtml).not.toContain("data-paper-token=")
 
       await expect(
         canvas.getByText(/Copied 01\. Foundations & Design Tokens for Paper paste/i)

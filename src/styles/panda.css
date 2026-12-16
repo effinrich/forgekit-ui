@@ -1508,6 +1508,9 @@
   .fs_xs {
     font-size: var(--font-sizes-xs);
   }
+  .font-style_italic {
+    font-style: italic;
+  }
   .fv-num_tabular-nums {
     font-variant-numeric: tabular-nums;
   }
@@ -2134,6 +2137,9 @@
   }
   .min-h_30rem {
     min-height: 30rem;
+  }
+  .min-h_40vh {
+    min-height: 40vh;
   }
   .min-h_calc\(100vh_-_3\.5rem\) {
     min-height: calc(100vh - 3.5rem);

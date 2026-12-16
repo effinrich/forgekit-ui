@@ -59,7 +59,7 @@ npm run paper:push -- --dry-run
 npm run paper:export
 ```
 
-Updates:
+Updates (`public/paper-artboards.json` and `public/paper-design-system.html` are gitignored build artifacts regenerated on demand by `npm run paper:export`, or downloaded live from `/paper`):
 1. **`public/paper-artboards.json`** — 14 structured 1440px artboard payloads (7 Obsidian Dark + 7 Alabaster Light) with dimensions, background colors, full `html`, and chunked `childrenHtml` for `create_artboard` + `write_html`.
 2. **`public/paper-design-system.html`** — Standalone, zero-stylesheet, inline-styled HTML sticker sheet with `layer-name="..."` labels on every artboard, token, component, and block.
 3. **`public/paper-tokens.json`** — 143-token manifest bucketed to Paper's Theme categories (`colors`, `typography`, `radii`, `spacing`, `sizes`, `breakpoints`, `shadows`).

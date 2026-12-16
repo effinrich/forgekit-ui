@@ -148,7 +148,6 @@ export function AiMcpView() {
   useEffect(() => {
     let cancelled = false
 
-
     void Promise.all(
       GENERATED_ARTIFACTS.map(async (artifact) => {
         try {
@@ -180,7 +179,6 @@ export function AiMcpView() {
       cancelled = true
     }
   }, [])
-
 
   return (
     <div className={pageStack}>

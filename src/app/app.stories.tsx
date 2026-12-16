@@ -31,7 +31,9 @@ async function expectHeading(
   name: string | RegExp,
   options?: { level?: number }
 ): Promise<void> {
-  await expect(await canvas.findByRole("heading", { name, ...options }, { timeout: 10_000 })).toBeInTheDocument()
+  await expect(
+    await canvas.findByRole("heading", { name, ...options }, { timeout: 10_000 })
+  ).toBeInTheDocument()
 }
 
 export const EndToEndStudioNavigation: Story = {

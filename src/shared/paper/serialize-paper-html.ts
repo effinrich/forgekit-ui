@@ -140,8 +140,6 @@ function resolveLayerName(
 function buildDataPaperAttributes(el: Element): string {
   const preserved = [
     "data-paper-artboard",
-    "data-paper-token",
-    "data-paper-token-category",
     "data-paper-component",
     "data-paper-category",
     "data-paper-block",
