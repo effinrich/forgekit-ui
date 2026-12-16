@@ -3389,7 +3389,7 @@
       "variants": {},
       "defaultVariants": {},
       "summary": "Copy-to-clipboard control with timed copied feedback indicator.",
-      "usage": "<Clipboard label=\"Install\" value=\"npm i forgekit-ui @ark-ui/react\" />"
+      "usage": "<Clipboard label=\"Install\" value=\"npm install forgekit-ui\" />"
     },
     {
       "id": "search-select",
@@ -6914,7 +6914,7 @@
         },
         {
           "name": "onSendMessage",
-          "type": "( prompt: string, model: string, ) => Promise<ChatMessage | void> | ChatMessage | void",
+          "type": "( prompt: string, model: string ) => Promise<ChatMessage | void> | ChatMessage | void",
           "required": false,
           "description": "Optional async/sync handler returning an assistant ChatMessage for submitted prompts."
         },

@@ -11,12 +11,7 @@ const VALID_CATEGORIES = new Set<ComponentCategory>([
 ])
 
 function isComponentCategory(value: string): value is ComponentCategory {
-  for (const category of VALID_CATEGORIES) {
-    if (category === value) {
-      return true
-    }
-  }
-  return false
+  return (VALID_CATEGORIES as ReadonlySet<string>).has(value)
 }
 
 export function parseDocsHash(rawHash: string): DocsRoute {
@@ -38,6 +33,9 @@ export function parseDocsHash(rawHash: string): DocsRoute {
   }
   if (cleaned === "docs/tokens" || cleaned === "tokens") {
     return { kind: "tokens" }
+  }
+  if (cleaned === "docs/paper" || cleaned === "paper") {
+    return { kind: "paper" }
   }
   if (cleaned === "docs/architecture" || cleaned === "architecture") {
     return { kind: "architecture" }
@@ -96,6 +94,8 @@ export function serializeDocsRoute(route: DocsRoute): string {
       return route.blockId ? `#/blocks/${route.blockId}` : "#/blocks"
     case "tokens":
       return "#/docs/tokens"
+    case "paper":
+      return "#/docs/paper"
     case "architecture":
       return "#/docs/architecture"
     case "themes":
@@ -120,7 +120,8 @@ export function serializeDocsRoute(route: DocsRoute): string {
 const PUBLIC_PATH_ROUTES: ReadonlyArray<{ path: string; route: DocsRoute }> = [
   { path: "/pricing", route: { kind: "pricing" } },
   { path: "/docs/api", route: { kind: "docs-api" } },
-  { path: "/keys", route: { kind: "keys" } }
+  { path: "/keys", route: { kind: "keys" } },
+  { path: "/paper", route: { kind: "paper" } }
 ]
 
 export function normalizePathname(pathname: string): string {
@@ -148,6 +149,8 @@ export function pathnameForDocsRoute(route: DocsRoute): string {
       return "/docs/api"
     case "keys":
       return "/keys"
+    case "paper":
+      return "/paper"
     case "home":
     case "getting-started":
     case "overview":

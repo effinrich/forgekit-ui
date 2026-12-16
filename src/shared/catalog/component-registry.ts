@@ -513,7 +513,7 @@ export const COMPONENT_REGISTRY: ComponentCatalogItem[] = [
     recipeType: "sva",
     parts: ["Root", "Label", "Control", "Input", "Trigger", "Indicator"],
     summary: "Copy-to-clipboard control with timed copied feedback indicator.",
-    usage: `<Clipboard label="Install" value="npm i forgekit-ui @ark-ui/react" />`
+    usage: `<Clipboard label="Install" value="npm install forgekit-ui" />`
   },
   {
     id: "search-select",

@@ -1,4 +1,4 @@
-import { definePreset } from "@pandacss/dev"
+import { definePreset } from "@pandacss/dev/define"
 import { DEFAULT_THEME_CONFIG, resolveThemeTokens } from "../shared/theme/theme-presets"
 import type {
   AccentPresetId,

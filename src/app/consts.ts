@@ -49,6 +49,7 @@ export const SIDEBAR_GUIDE_ITEMS: SidebarGuideItem[] = [
     badge: String(BLOCK_REGISTRY.length)
   },
   { id: "tokens", label: "Design Tokens", route: { kind: "tokens" } },
+  { id: "paper", label: "Paper Design System", route: { kind: "paper" }, badge: "New" },
   { id: "architecture", label: "Preset & Recipes", route: { kind: "architecture" } },
   { id: "themes", label: "Theme Builder", route: { kind: "themes" } },
   { id: "ai-mcp", label: "AI, Skills & MCP", route: { kind: "ai-mcp" } },
@@ -65,6 +66,7 @@ export function isTopNavActive(itemId: TopNavItem["id"], route: DocsRoute): bool
         route.kind === "home" ||
         route.kind === "getting-started" ||
         route.kind === "tokens" ||
+        route.kind === "paper" ||
         route.kind === "architecture"
       )
     case "components":
@@ -123,6 +125,7 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
           }))
     case "themes":
       return [
+        { value: "saved-presets", depth: 2, label: "Saved Presets" },
         { value: "customize", depth: 2, label: "Live Customizer" },
         { value: "export", depth: 2, label: "Export Artifacts" }
       ]
@@ -155,6 +158,14 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
       return [
         { value: "request", depth: 2, label: "Request a key" },
         { value: "claim", depth: 2, label: "One-time key" }
+      ]
+    case "paper":
+      return [
+        { value: "paper-overview", depth: 2, label: "Overview" },
+        { value: "paper-artifacts", depth: 2, label: "Import Into Paper" },
+        { value: "paper-foundations", depth: 2, label: "Foundations (143)" },
+        { value: "paper-components", depth: 2, label: "Components (85)" },
+        { value: "paper-blocks", depth: 2, label: "Page Blocks (10)" }
       ]
     case "overview":
     case "tokens":

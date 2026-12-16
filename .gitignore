@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 dist-lib/
+storybook-static/
 *.tgz
 coverage/
 .DS_Store
@@ -12,9 +13,15 @@ __pycache__/
 *.py[cod]
 marketing/drafts/
 .vercel
+.netlify
+.venv/
+.impeccable/
+_workspace/
 Python/
 loopany/**
 /.agents/skills/idea-evaluation
 /.agents/skills/idea-market-check
 /.agents/skills/idea-redteam
 /.agents/skills/idea-to-plan
+public/paper-design-system.html
+public/paper-artboards.json

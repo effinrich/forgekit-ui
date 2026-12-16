@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useThemeBuilderStyleSheet } from "../features/theme-builder/hooks"
 import {
   normalizePathname,
+  parsePathnameRoute,
   pathnameForDocsRoute,
   publicPathHashSync,
   resolveLocationRoute,
@@ -170,11 +171,22 @@ export function useDocsRoute() {
     const nextPath = pathnameForDocsRoute(next)
     const currentPath = normalizePathname(window.location.pathname)
     setRoute(next)
-    if (currentPath !== nextPath) {
-      const search = next.kind === "keys" && currentPath === "/keys" ? window.location.search : ""
-      window.history.pushState(window.history.state, "", `${nextPath}${search}${nextHash}`)
-    } else if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash
+    // Only rewrite pathname on real app paths (`/` or dedicated public routes).
+    // Storybook/Vitest Browser keep their host path (`/iframe.html`, tester URL, etc.).
+    // Prefer history.pushState over `location.hash =` so `<base target="_parent">` cannot
+    // escape the preview after aria-current already updates (CI sb-nopreview symptom).
+    const onAppPath = currentPath === "/" || parsePathnameRoute(currentPath) !== null
+    const pathForUrl = onAppPath && currentPath !== nextPath ? nextPath : currentPath
+    const search =
+      pathForUrl === currentPath
+        ? window.location.search
+        : next.kind === "keys" && currentPath === "/keys"
+          ? window.location.search
+          : ""
+    const nextUrl = `${pathForUrl}${search}${nextHash}`
+    const currentUrl = `${currentPath}${window.location.search}${window.location.hash}`
+    if (currentUrl !== nextUrl) {
+      window.history.pushState(window.history.state, "", nextUrl)
     }
     window.scrollTo({ top: 0 })
   }, [])

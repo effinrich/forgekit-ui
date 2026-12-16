@@ -39,10 +39,10 @@ This is beta. It's usable now. Try it, then [open a GitHub issue](https://github
 ### In your own app
 
 ```bash
-npm install forgekit-ui @ark-ui/react lucide-react
+npm install forgekit-ui
 ```
 
-> Peer dependencies: `react >= 19`, `react-dom >= 19`, `@ark-ui/react >= 5.40.0`, `lucide-react >= 0.546.0` (and optional `@pandacss/dev >= 2.0.0` only if your app extends `forgekitPreset` or `createForgekitPreset`).
+> Peer dependencies: `react >= 19`, `react-dom >= 19` (and optional `@pandacss/dev >= 2.0.0` only if your app extends `forgekitPreset` or `createForgekitPreset`). `@ark-ui/react` and `lucide-react` are installed automatically as direct dependencies and remain external in the ESM bundle for tree-shaking.
 
 Import the prebuilt stylesheet once in your app entry, set `data-theme="obsidian"` (or `"light"`) on `<html>`, and use prop-driven components and Page Blocks directly:
 
@@ -135,6 +135,44 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). That's the Vite docs playground (port 3000). Click a component or a Page Block and you're looking at the real kit.
 
+## Nx & Turborepo Monorepo Plugins
+
+Install ForgeKit UI as an owned **open-code workspace design system** (`packages/ui/forgekit-ui` or `libs/ui/forgekit-ui`) containing only the exported 85 components (`src/components/`) and 10 Page Blocks (`src/blocks/`) + their colocated stories, a clean 3-line `package.json#exports` map (`.`, `./blocks`, `./styles.css`), colocated Storybook (`@storybook/react-vite`), and root Chromatic TurboSnap config:
+
+```bash
+# All-In-One CLI (auto-detects nx.json or turbo.json; --arch selects default | feature-based | fsd)
+npx forgekit-ui init
+npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
+npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/forgekit-ui --all-apps
+
+# Reset or sync any individual component or block (+ story) back to upstream ForgeKit UI
+npx forgekit-ui eject button
+npx nx g forgekit-ui:eject button --no-interactive
+npx turbo gen forgekit-eject
+
+# Native Nx Generator (prompts for architecture interactively, or pass --architecture)
+npx nx g forgekit-ui:init --architecture=feature-based --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
+npx nx add nx-forgekit-ui
+
+# Turborepo @turbo/gen (registered automatically at turbo/generators/config.ts)
+npx turbo gen forgekit-init
+npx turbo gen forgekit-eject
+npx turbo gen forgekit-block
+npx turbo gen forgekit-feature
+npx turbo gen forgekit-app
+```
+
+### Architecture Presets (`--architecture default | feature-based | fsd`)
+
+- **`default`**: Leaves app folder structure untouched; installs `<packages|libs>/ui/forgekit-ui`, Storybook, Chromatic, and Panda `designSystem`.
+- **`feature-based`** ([effinrich/feature-based-skill](https://github.com/effinrich/feature-based-skill)): Vendors `.agents/skills/feature-based-architecture`, agent rules (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/*`, `.windsurf/rules/*`), `validate:arch` (`validate.mjs`), and scaffolds `<app>/src/features/<feature>/<component>/`.
+- **`fsd`** ([feature-sliced-design-skill](https://www.npmjs.com/package/feature-sliced-design-skill)): Installs `feature-sliced-design-skill` and runs `fsd-adopt`. On **Nx** (`feature-sliced-nx`), tags the UI library `fsd:layer:shared` + `fsd:domain:shared`, tags wired apps `fsd:layer:app`, and adds `<libDir>` to `fsd.nx.json#ignore`. On **Turborepo** (`feature-sliced-design`), wires `fsd.gate.json` and per-app `gate` tasks.
+
+How the Panda CSS v2 monorepo setup works:
+- `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`), keeping Panda's 35 generated `./panda/*`, `./css`, `./jsx`, and `./tokens` exports inside `node_modules/forgekit-ui`.
+- `<packages|libs>/ui/forgekit-ui` keeps a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), sets `designSystem: "forgekit-ui"` in `panda.config.ts`, and holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`)—no internal preset or studio files.
+- Consuming apps set `designSystem: "forgekit-ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically.
+
 ## CLI & Open-Code Page Blocks
 
 Scaffold any of the **10 open-code Page Blocks** directly into your codebase (with `forgekit-ui` imports pre-wired) or install the ForgeKit Agent Skill:
@@ -152,6 +190,8 @@ npx skills add effinrich/forgekit-ui
 # or via CLI:
 npx forgekit-ui init-skill --dir .agents/skills/forgekit-ui
 ```
+
+> **Note for `pnpm` users:** Importing blocks from `forgekit-ui/blocks` works with just `pnpm add forgekit-ui`. If you copy raw block source into your repo with `npx forgekit-ui add`, strict `pnpm` hoisting requires `lucide-react` (and `@ark-ui/react` for blocks that call `createListCollection`) to be listed in your app's own `package.json`.
 
 ### Included Page Blocks (10)
 
@@ -225,7 +265,21 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 | `npm run stories:watch` | Watch `src/shared/ui/` for new components and recipe variant changes |
 | `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |
 | `npm run generate:ai` | AST-extract Props APIs and regenerate `public/registry.json`, `public/block-sources.json`, `public/llms*.txt`, and `SKILL.md` |
+| `npm run paper:export` | Regenerate `public/paper-tokens.json`, `public/paper-artboards.json`, and inline-styled `public/paper-design-system.html` |
+| `npm run paper:auth` | One-time OAuth 2.0 Device Code login for Paper Hosted MCP (saves gitignored `.env.paper.session`) |
+| `npm run paper:push` | Push inline-styled artboards and tokens to a local Paper Desktop MCP server (`http://127.0.0.1:29979/mcp` or `paper mcp`) |
+| `npm run paper:push:remote` | Push all 14 artboards and 141 Theme tokens to Paper Hosted MCP (`https://mcp.paper.design`) idempotently |
+| `npm run paper:tokens` | Sync ForgeKit design tokens into the Paper Theme panel via `create_tokens` |
+| `npm run paper:sync` | Run `paper:export` then `paper:push:remote` to refresh artifacts and update the Paper canvas in one step |
 | `npm run mcp` | Start the local stdio MCP server from this repo |
+
+### Paper Canvas Sync (`paper.design`)
+
+ForgeKit UI serializes all 143 tokens, 85 components (including open overlay anatomy), and 10 Page Blocks into 14 inline-styled, `layer-name`-annotated artboards across Obsidian Dark and Alabaster Light (see [`design/PAPER.md`](design/PAPER.md) for the full guide).
+
+- **Copy and paste into Paper:** Open `/paper` (`#/docs/paper`), click **Copy Visible Artboards** (or **Copy for Paper** on any individual artboard), and paste (`Ctrl+V` / `Cmd+V`) onto your Paper canvas.
+- **Hosted Paper MCP sync:** Run `npm run paper:auth` once to authorize, then run `npm run paper:sync` whenever tokens, recipes, or blocks change. Existing populated artboards and tokens are skipped automatically, and all 14 artboards are arranged in a 7×2 Obsidian Dark / Alabaster Light matrix.
+- **Local Paper Desktop MCP sync:** With Paper Desktop open locally, run `npm run paper:push` (supports `--theme obsidian|light`, `--artboard <key>`, `--file-id <id>`, `--force-recreate`, and `--dry-run`).
 
 ### Figma Sync (`story.to.design`)
 
@@ -257,5 +311,5 @@ Yes. Import `forgekit-ui/styles.css` and the components or blocks directly. `@pa
 MIT © [Rich Tillman](https://github.com/effinrich/forgekit-ui)
 
 <!-- atlas:begin -->
-**85 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 493 downloads since 30 Nov.**
+**85 components. 10 open-code page blocks. 7 MCP tools, 4 resources. 1,291 downloads since 30 Nov.**
 <!-- atlas:end -->

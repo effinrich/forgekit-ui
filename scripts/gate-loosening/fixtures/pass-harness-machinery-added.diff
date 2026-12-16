@@ -1,0 +1,8 @@
+diff --git a/scripts/verify-gates.mjs b/scripts/verify-gates.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/verify-gates.mjs
+@@ -0,0 +1,3 @@
++export function verdict(codes) {
++  return codes.every((code) => code === 0) ? "pass" : "fail";
++}
