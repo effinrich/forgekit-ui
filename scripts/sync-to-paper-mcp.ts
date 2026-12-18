@@ -338,10 +338,15 @@ async function exchangeRefreshTokenForResource(
       expiresAtMs: Date.now() + expiresIn * 1000
     }
     writePaperSession(rootDir, refreshed)
-    writePaperSession(rootDir, {
-      ...refreshed,
-      expiresAtMs: await extractJwtExpiryMs(refreshJson.access_token, expiresIn)
-    })
+    const expiresAtMs = await extractJwtExpiryMs(refreshJson.access_token, expiresIn)
+    const current = readPaperSession(rootDir)
+    if (
+      current &&
+      current.accessToken === refreshed.accessToken &&
+      current.refreshToken === refreshed.refreshToken
+    ) {
+      writePaperSession(rootDir, { ...current, expiresAtMs })
+    }
     return refreshJson.access_token
   }
   return null
