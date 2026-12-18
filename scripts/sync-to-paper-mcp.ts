@@ -328,16 +328,20 @@ async function exchangeRefreshTokenForResource(
   const refreshJson: unknown = await refreshRes.json()
   if (refreshRes.ok && isRecord(refreshJson) && typeof refreshJson.access_token === "string") {
     const expiresIn = typeof refreshJson.expires_in === "number" ? refreshJson.expires_in : 300
-    const updated: PaperOAuthSession = {
+    const refreshed: PaperOAuthSession = {
       clientId: session.clientId,
       resource: session.resource,
       tokenEndpoint: session.tokenEndpoint,
       accessToken: refreshJson.access_token,
       refreshToken:
         typeof refreshJson.refresh_token === "string" ? refreshJson.refresh_token : refreshToken,
-      expiresAtMs: await extractJwtExpiryMs(refreshJson.access_token, expiresIn)
+      expiresAtMs: Date.now() + expiresIn * 1000
     }
-    writePaperSession(rootDir, updated)
+    writePaperSession(rootDir, refreshed)
+    writePaperSession(rootDir, {
+      ...refreshed,
+      expiresAtMs: await extractJwtExpiryMs(refreshJson.access_token, expiresIn)
+    })
     return refreshJson.access_token
   }
   return null
