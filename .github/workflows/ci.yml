@@ -37,6 +37,9 @@ jobs:
       - name: Lint & typecheck
         run: npm run lint
 
+      - name: Paper access token verification
+        run: npm run test:paper-token
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
