@@ -304,10 +304,10 @@ async function jwtHasRemainingLifetime(token: string, minRemainingMs: number): P
   if (!payload) {
     return false
   }
-  if (typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
-    return payload.exp * 1000 > Date.now() + minRemainingMs
+  if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) {
+    return false
   }
-  return true
+  return payload.exp * 1000 > Date.now() + minRemainingMs
 }
 
 async function exchangeRefreshTokenForResource(
