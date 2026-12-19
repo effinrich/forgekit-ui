@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
@@ -17,6 +18,7 @@ import { buildPaperTokenManifest } from "./export-paper-tokens.ts"
 const PAPER_REMOTE_MCP_URL = "https://mcp.paper.design"
 const PAPER_OAUTH_ISSUER = "https://login.paper.design"
 const PAPER_SESSION_FILENAME = ".env.paper.session"
+const paperAccessTokenJwks = createRemoteJWKSet(new URL(`${PAPER_OAUTH_ISSUER}/oauth2/jwks`))
 
 type PaperMcpTokenType =
   | "breakpoint"
@@ -259,24 +261,25 @@ async function startRemotePaperDeviceAuth(rootDir: string): Promise<void> {
   console.log(`Expires In: ${expiresIn}s`)
 }
 
-function parseJwtPayload(token: string): Record<string, unknown> | null {
-  const parts = token.split(".")
-  if (parts.length !== 3 || !parts[1]) {
-    return null
-  }
+export async function parseJwtPayload(
+  token: string,
+  getKey: JWTVerifyGetKey = paperAccessTokenJwks
+): Promise<Record<string, unknown> | null> {
   try {
-    const raw = Buffer.from(parts[1], "base64url").toString("utf8")
-    const parsed: unknown = JSON.parse(raw)
-    return isRecord(parsed) ? parsed : null
+    // The issuer JWKS key selects alg. Do not pass `algorithms`.
+    const { payload } = await jwtVerify(token, getKey, {
+      issuer: PAPER_OAUTH_ISSUER
+    })
+    return isRecord(payload) ? payload : null
   } catch {
     return null
   }
 }
 
-function jwtHasExpectedAudience(token: string, expectedResource: string): boolean {
-  const payload = parseJwtPayload(token)
+async function jwtHasExpectedAudience(token: string, expectedResource: string): Promise<boolean> {
+  const payload = await parseJwtPayload(token)
   if (!payload) {
-    return true
+    return false
   }
   const aud = payload.aud
   if (typeof aud === "string") {
@@ -288,20 +291,23 @@ function jwtHasExpectedAudience(token: string, expectedResource: string): boolea
   return false
 }
 
-function extractJwtExpiryMs(token: string, fallbackExpiresInSec: number): number {
-  const payload = parseJwtPayload(token)
+async function extractJwtExpiryMs(token: string, fallbackExpiresInSec: number): Promise<number> {
+  const payload = await parseJwtPayload(token)
   if (payload && typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
     return payload.exp * 1000
   }
   return Date.now() + fallbackExpiresInSec * 1000
 }
 
-function jwtHasRemainingLifetime(token: string, minRemainingMs: number): boolean {
-  const payload = parseJwtPayload(token)
-  if (payload && typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
-    return payload.exp * 1000 > Date.now() + minRemainingMs
+async function jwtHasRemainingLifetime(token: string, minRemainingMs: number): Promise<boolean> {
+  const payload = await parseJwtPayload(token)
+  if (!payload) {
+    return false
   }
-  return true
+  if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) {
+    return false
+  }
+  return payload.exp * 1000 > Date.now() + minRemainingMs
 }
 
 async function exchangeRefreshTokenForResource(
@@ -322,16 +328,25 @@ async function exchangeRefreshTokenForResource(
   const refreshJson: unknown = await refreshRes.json()
   if (refreshRes.ok && isRecord(refreshJson) && typeof refreshJson.access_token === "string") {
     const expiresIn = typeof refreshJson.expires_in === "number" ? refreshJson.expires_in : 300
-    const updated: PaperOAuthSession = {
+    const refreshed: PaperOAuthSession = {
       clientId: session.clientId,
       resource: session.resource,
       tokenEndpoint: session.tokenEndpoint,
       accessToken: refreshJson.access_token,
       refreshToken:
         typeof refreshJson.refresh_token === "string" ? refreshJson.refresh_token : refreshToken,
-      expiresAtMs: extractJwtExpiryMs(refreshJson.access_token, expiresIn)
+      expiresAtMs: Date.now() + expiresIn * 1000
     }
-    writePaperSession(rootDir, updated)
+    writePaperSession(rootDir, refreshed)
+    const expiresAtMs = await extractJwtExpiryMs(refreshJson.access_token, expiresIn)
+    const current = readPaperSession(rootDir)
+    if (
+      current &&
+      current.accessToken === refreshed.accessToken &&
+      current.refreshToken === refreshed.refreshToken
+    ) {
+      writePaperSession(rootDir, { ...current, expiresAtMs })
+    }
     return refreshJson.access_token
   }
   return null
@@ -353,8 +368,8 @@ async function resolveRemoteBearerToken(rootDir: string): Promise<string> {
   if (
     session.accessToken &&
     (!session.expiresAtMs || session.expiresAtMs > now + 90_000) &&
-    jwtHasRemainingLifetime(session.accessToken, 90_000) &&
-    jwtHasExpectedAudience(session.accessToken, session.resource)
+    (await jwtHasRemainingLifetime(session.accessToken, 90_000)) &&
+    (await jwtHasExpectedAudience(session.accessToken, session.resource))
   ) {
     return session.accessToken
   }
@@ -399,7 +414,10 @@ async function resolveRemoteBearerToken(rootDir: string): Promise<string> {
     typeof tokenJson.refresh_token === "string" ? tokenJson.refresh_token : undefined
 
   // WorkOS AuthKit device_code exchange sets aud to client_id; refresh_token grant binds aud to resource.
-  if (!jwtHasExpectedAudience(tokenJson.access_token, session.resource) && deviceRefreshToken) {
+  if (
+    !(await jwtHasExpectedAudience(tokenJson.access_token, session.resource)) &&
+    deviceRefreshToken
+  ) {
     const resourceScoped = await exchangeRefreshTokenForResource(
       session,
       deviceRefreshToken,
