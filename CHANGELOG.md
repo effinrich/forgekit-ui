@@ -4,6 +4,18 @@ All notable changes to `forgekit-ui` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-23
+
+### Fixed
+
+- **Consuming app styles (Nx + Turborepo)**: `init --app` / `wire-app` now add `pandacss()` from `@pandacss/vite` to `vite.config.mts` / `.ts` / `.js` (idempotent) and declare `@layer reset, base, tokens, recipes, utilities` in the app stylesheet so `nx serve` / `nx build` emit ForgeKit CSS. Previously the generator wrote `panda.config.ts` and codegen scripts but left Vite unwired, so apps rendered unstyled.
+- **`nx g forgekit-ui:feature` positional args**: the second argv binds to `component` (`nx g forgekit-ui:feature billing invoice-table --app=apps/web`). `--component` still works.
+- **`turbo gen forgekit-feature`**: partial `--args` no longer crashes with `ERR_USE_AFTER_CLOSE`. `npx turbo gen forgekit-feature --args billing invoice-table` defaults the app to `apps/web`; ` --args apps/web billing invoice-table` still works.
+
+### Changed
+
+- **Release lockstep**: `forgekit-ui` and `nx-forgekit-ui` now share version `0.2.2`. Publish both with `npm run release:npm` (or `npm run release:npm -- --dry-run`).
+
 ## [0.2.1] - 2026-12-13
 
 ### Fixed

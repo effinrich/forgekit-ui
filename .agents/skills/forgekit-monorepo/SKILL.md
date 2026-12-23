@@ -38,10 +38,11 @@ npx turbo gen forgekit-eject
 
 # Scaffold an open-code Page Block or a Feature-Based component folder into an app
 npx nx g forgekit-ui:block --block=ai-chat-workspace --directory=apps/web/src/components/blocks --no-interactive
-npx nx g forgekit-ui:feature --feature=billing --component=invoice-table --app=apps/web --no-interactive
+npx nx g forgekit-ui:feature billing invoice-table --app=apps/web --no-interactive
 npx forgekit-ui add-feature billing invoice-table --app apps/web
 npx turbo gen forgekit-block
-npx turbo gen forgekit-feature
+npx turbo gen forgekit-feature --args billing invoice-table
+npx turbo gen forgekit-feature --args apps/web billing invoice-table
 ```
 
 ## 1b. Application Architecture Modes (`--architecture`)

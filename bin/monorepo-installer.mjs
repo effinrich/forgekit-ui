@@ -40,6 +40,16 @@ function resolveForgekitPkgRoot() {
 
 const pkgRoot = resolveForgekitPkgRoot();
 
+function defaultForgekitSpec() {
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(pkgRoot, 'package.json'), 'utf8'));
+    if (pkg?.version) return `^${pkg.version}`;
+  } catch {
+    // ignore
+  }
+  return '^0.2.2';
+}
+
 function normalizeRelPath(p) {
   return String(p || '')
     .replace(/\\/g, '/')
@@ -486,7 +496,7 @@ function buildLibraryPackageJson({
   packageName,
   libDir,
   rootDeps = {},
-  forgekitSpec = '^0.2.1',
+  forgekitSpec = defaultForgekitSpec(),
 }) {
   const relRoot = path.posix.relative(libDir, '.') || '.';
   const pick = (pkg, fallback) => rootDeps[pkg] || fallback;
@@ -649,6 +659,8 @@ import { Button, Card } from "${packageName}"
 import { AiChatWorkspace } from "${packageName}/blocks"
 \`\`\`
 
+\`init --app\` / \`wire-app\` add \`pandacss()\` from \`@pandacss/vite\` to the app Vite config (\`vite.config.mts\` / \`.ts\`) and declare Panda CSS layers in the app stylesheet. The plugin injects generated CSS during \`dev\` and \`build\`.
+
 If an app does **not** run Panda CSS, import the prebuilt stylesheet instead:
 
 \`\`\`ts
@@ -766,7 +778,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 `;
 }
 
-function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = '^0.2.1' }) {
+function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = defaultForgekitSpec() }) {
   const turboJson = readTreeJson(tree, 'turbo.json') || {
     $schema: 'https://turbo.build/schema.json',
     tasks: {},
@@ -831,6 +843,229 @@ function configureTurboWorkspace(tree, { libDir, packageName, forgekitSpec = '^0
   }
 }
 
+export const VITE_CONFIG_FILES = [
+  'vite.config.mts',
+  'vite.config.ts',
+  'vite.config.mjs',
+  'vite.config.js',
+  'vite.config.cts',
+  'vite.config.cjs',
+];
+
+const APP_CSS_CANDIDATES = [
+  'src/styles.css',
+  'src/index.css',
+  'src/global.css',
+  'src/globals.css',
+  'src/app/globals.css',
+  'src/app/global.css',
+  'styles.css',
+];
+
+const APP_ENTRY_CANDIDATES = [
+  'src/main.tsx',
+  'src/main.jsx',
+  'src/main.ts',
+  'src/main.js',
+  'src/index.tsx',
+  'src/index.jsx',
+  'src/app/layout.tsx',
+  'src/app/layout.jsx',
+  'src/app.tsx',
+  'src/App.tsx',
+];
+
+const PANDA_CSS_LAYER = '@layer reset, base, tokens, recipes, utilities;';
+
+function findExistingTreeFile(tree, appDir, names) {
+  for (const name of names) {
+    const rel = `${appDir}/${name}`;
+    if (tree.exists(rel)) return rel;
+  }
+  return null;
+}
+
+function isEsmImportLine(trimmed) {
+  return (
+    trimmed.startsWith('import ') ||
+    trimmed.startsWith('import{') ||
+    trimmed.startsWith('import type')
+  );
+}
+
+function insertAfterLastImport(source, statement) {
+  const lines = source.split('\n');
+  let lastImport = -1;
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+    if (isEsmImportLine(trimmed)) {
+      let end = i;
+      const complete =
+        lines[i].includes(';') || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(lines[i]);
+      if (!complete) {
+        while (end + 1 < lines.length && /^\s/.test(lines[end + 1]) && lines[end + 1].trim() !== '') {
+          end += 1;
+          if (lines[end].includes(';')) break;
+        }
+      }
+      lastImport = end;
+      i = end;
+    } else if (/^(?:const|let|var)\s+.*=\s*require\s*\(/.test(trimmed)) {
+      lastImport = i;
+    }
+  }
+  const line = statement.replace(/\n+$/, '');
+  if (lastImport >= 0) {
+    lines.splice(lastImport + 1, 0, line);
+    return lines.join('\n');
+  }
+  let insertAt = 0;
+  while (
+    insertAt < lines.length &&
+    (lines[insertAt].startsWith('///') ||
+      lines[insertAt].startsWith('//') ||
+      lines[insertAt].trim() === '')
+  ) {
+    insertAt += 1;
+  }
+  lines.splice(insertAt, 0, line);
+  return lines.join('\n');
+}
+
+function insertPandaVitePluginCall(source) {
+  if (/\bpandacss\s*\(/.test(source)) return source;
+  const pluginsIdx = source.search(/\bplugins\s*:\s*\[/);
+  if (pluginsIdx === -1) {
+    const objectOpen = source.search(
+      /defineConfig\s*\(\s*(?:(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>\s*\(\s*)?\{/
+    );
+    if (objectOpen !== -1) {
+      const brace = source.indexOf('{', objectOpen);
+      if (brace !== -1) {
+        return `${source.slice(0, brace + 1)}\n  plugins: [pandacss()],${source.slice(brace + 1)}`;
+      }
+    }
+    return source;
+  }
+  const bracket = source.indexOf('[', pluginsIdx);
+  const after = source.slice(bracket + 1);
+  if (/^\s*\]/.test(after)) {
+    return `${source.slice(0, bracket + 1)}pandacss()${after}`;
+  }
+  const wsMatch = after.match(/^(\s*)/);
+  const ws = wsMatch ? wsMatch[1] : '';
+  if (ws.includes('\n')) {
+    return `${source.slice(0, bracket + 1)}${ws}pandacss(),${after}`;
+  }
+  return `${source.slice(0, bracket + 1)}pandacss(), ${after.replace(/^\s*/, '')}`;
+}
+
+export function wireVitePandaPlugin(tree, appDir) {
+  const configPath = findExistingTreeFile(tree, appDir, VITE_CONFIG_FILES);
+  if (!configPath) return null;
+  let source = readTreeText(tree, configPath) || '';
+  const hadImport = /@pandacss\/vite/.test(source);
+  const hadCall = /\bpandacss\s*\(/.test(source);
+  if (hadImport && hadCall) return configPath;
+
+  if (!hadImport) {
+    const isCjs = configPath.endsWith('.cjs') || /(?:^|\n)\s*(?:const|let|var)\s+\w+\s*=\s*require\s*\(/.test(
+      source
+    );
+    const importLine = isCjs
+      ? "const pandacss = require('@pandacss/vite').default ?? require('@pandacss/vite');"
+      : "import pandacss from '@pandacss/vite';";
+    source = insertAfterLastImport(source, importLine);
+  }
+  if (!hadCall) {
+    source = insertPandaVitePluginCall(source);
+  }
+  tree.write(configPath, source);
+  return /\bpandacss\s*\(/.test(source) ? configPath : null;
+}
+
+function insertPandaLayer(css) {
+  if (/@layer\s+reset\s*,\s*base\s*,\s*tokens\s*,\s*recipes\s*,\s*utilities/.test(css)) {
+    return css;
+  }
+  const stripped = css.replace(/^\uFEFF/, '');
+  const leading = stripped.match(
+    /^(?:\s*(?:@charset[^;]+;|@import\s+[^;]+;|@layer\s+[^;{]+;)\s*)*/
+  );
+  if (leading && leading[0]) {
+    return `${leading[0]}${PANDA_CSS_LAYER}\n${stripped.slice(leading[0].length)}`;
+  }
+  return `${PANDA_CSS_LAYER}\n\n${stripped}`;
+}
+
+function cssImportPathFromEntry(entryPath, cssPath) {
+  const rel = path.posix.relative(path.posix.dirname(entryPath), cssPath);
+  return rel.startsWith('.') ? rel : `./${rel}`;
+}
+
+function findImportedStylesheet(tree, entryPath) {
+  const src = readTreeText(tree, entryPath) || '';
+  const match = src.match(/import\s+['"](\.[^'"]+\.css)['"]/);
+  if (!match) return null;
+  const resolved = path.posix.normalize(
+    `${path.posix.dirname(entryPath)}/${match[1].replace(/^\.\//, '')}`
+  );
+  return tree.exists(resolved) ? resolved : null;
+}
+
+function ensureCssImportedInEntry(tree, entryPath, importPath) {
+  let src = readTreeText(tree, entryPath) || '';
+  const normalized = importPath.replace(/\\/g, '/');
+  if (src.includes(normalized)) return;
+  src = insertAfterLastImport(src, `import '${normalized}';`);
+  tree.write(entryPath, src);
+}
+
+export function wireAppPandaStyles(tree, appDir) {
+  const entryPath = findExistingTreeFile(tree, appDir, APP_ENTRY_CANDIDATES);
+  let cssPath =
+    (entryPath ? findImportedStylesheet(tree, entryPath) : null) ||
+    findExistingTreeFile(tree, appDir, APP_CSS_CANDIDATES);
+
+  if (!cssPath) {
+    if (!entryPath) return null;
+    cssPath = `${appDir}/src/styles.css`;
+    tree.write(cssPath, `${PANDA_CSS_LAYER}\n`);
+    ensureCssImportedInEntry(tree, entryPath, cssImportPathFromEntry(entryPath, cssPath));
+  } else {
+    const css = insertPandaLayer(readTreeText(tree, cssPath) || '');
+    tree.write(cssPath, css);
+    if (entryPath) {
+      const rel = cssImportPathFromEntry(entryPath, cssPath);
+      const entrySrc = readTreeText(tree, entryPath) || '';
+      if (!/\.css['"]/.test(entrySrc)) {
+        ensureCssImportedInEntry(tree, entryPath, rel);
+      }
+    }
+  }
+  return cssPath;
+}
+
+function wirePostcssJsConfig(tree, appDir) {
+  const candidates = [
+    'postcss.config.js',
+    'postcss.config.cjs',
+    'postcss.config.mjs',
+    'postcss.config.ts',
+  ];
+  const postcssPath = findExistingTreeFile(tree, appDir, candidates);
+  if (!postcssPath) return;
+  const raw = readTreeText(tree, postcssPath) || '';
+  if (/@pandacss\/(?:dev\/)?postcss/.test(raw)) return;
+  if (/\bplugins\s*:\s*\{/.test(raw)) {
+    const updated = raw.replace(
+      /(\bplugins\s*:\s*\{)/,
+      `$1\n    '@pandacss/dev/postcss': {},`
+    );
+    tree.write(postcssPath, updated);
+  }
+}
+
 export function discoverReactApps(tree, libDir) {
   const apps = [];
   if (!tree.exists('apps')) return apps;
@@ -854,7 +1089,7 @@ export function discoverReactApps(tree, libDir) {
 
 export function wireConsumingApp(
   tree,
-  { appDir, libDir, packageName, packageManager, monorepo, forgekitSpec = '^0.2.1' }
+  { appDir, libDir, packageName, packageManager, monorepo, forgekitSpec = defaultForgekitSpec() }
 ) {
   const normApp = normalizeRelPath(appDir);
   const resolvedMono =
@@ -874,9 +1109,7 @@ export function wireConsumingApp(
     appPkg.devDependencies ??= {};
     appPkg.devDependencies['@pandacss/dev'] ??= '^2.7.0';
     if (
-      tree.exists(`${normApp}/vite.config.ts`) ||
-      tree.exists(`${normApp}/vite.config.mts`) ||
-      tree.exists(`${normApp}/vite.config.js`) ||
+      findExistingTreeFile(tree, normApp, VITE_CONFIG_FILES) ||
       appPkg.devDependencies.vite ||
       appPkg.dependencies.vite
     ) {
@@ -1006,6 +1239,10 @@ export default defineConfig({
     }
     tree.write(pandaConfigPath, existing);
   }
+
+  wirePostcssJsConfig(tree, normApp);
+  wireVitePandaPlugin(tree, normApp);
+  wireAppPandaStyles(tree, normApp);
 }
 
 export function ejectForgekitItemIntoTree(

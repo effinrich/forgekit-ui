@@ -100,6 +100,21 @@ test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and r
     path.join(wsDir, 'apps/web/project.json'),
     JSON.stringify({ name: 'web', projectType: 'application', sourceRoot: 'apps/web/src' }, null, 2)
   );
+  writeFileSync(
+    path.join(wsDir, 'apps/web/vite.config.mts'),
+    `import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig(() => ({
+  plugins: [react()],
+}));
+`
+  );
+  writeFileSync(
+    path.join(wsDir, 'apps/web/src/main.tsx'),
+    `import './styles.css';\n`
+  );
+  writeFileSync(path.join(wsDir, 'apps/web/src/styles.css'), 'body { margin: 0; }\n');
 
   run('npm', ['install', '--no-audit', '--no-fund'], wsDir);
 
@@ -136,6 +151,25 @@ test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and r
     wsDir
   );
 
+  run(
+    'npx',
+    [
+      'nx',
+      'g',
+      'nx-forgekit-ui:feature',
+      'payments',
+      'invoice-table',
+      '--app=apps/web',
+      '--skipFormat',
+      '--no-interactive',
+    ],
+    wsDir
+  );
+  assert.ok(
+    existsSync(path.join(wsDir, 'apps/web/src/features/payments/invoice-table/invoice-table.tsx')),
+    'Expected positional feature+component args to scaffold invoice-table'
+  );
+
   // 4. Query real Nx project graph via `nx show project`
   const projectJsonRaw = run(
     'npx',
@@ -153,6 +187,14 @@ test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and r
   assert.deepEqual(Object.keys(libPkg.exports), ['.', './blocks', './styles.css']);
   assert.ok(existsSync(path.join(wsDir, 'libs/ui/forgekit-ui/src/components/button/button.tsx')));
   assert.ok(existsSync(path.join(wsDir, 'libs/ui/forgekit-ui/src/blocks/ai-chat-workspace/ai-chat-workspace.tsx')));
+  assert.match(
+    readFileSync(path.join(wsDir, 'apps/web/vite.config.mts'), 'utf8'),
+    /plugins:\s*\[pandacss\(\)/
+  );
+  assert.match(
+    readFileSync(path.join(wsDir, 'apps/web/src/styles.css'), 'utf8'),
+    /@layer reset, base, tokens, recipes, utilities;/
+  );
 
   const archOut = execFileSync(
     process.execPath,
@@ -160,6 +202,7 @@ test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and r
       path.join(wsDir, '.agents/skills/feature-based-architecture/scripts/validate.mjs'),
       path.join(wsDir, 'apps/web/src/features/overview'),
       path.join(wsDir, 'apps/web/src/features/billing'),
+      path.join(wsDir, 'apps/web/src/features/payments'),
     ],
     { cwd: wsDir, encoding: 'utf8' }
   );

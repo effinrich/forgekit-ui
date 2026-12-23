@@ -891,6 +891,11 @@ npx forgekit-ui init --monorepo turbo --arch feature-based --dir packages/ui/for
 # Native Nx generators (AIO or standalone nx-forgekit-ui plugin; prompts for default | feature-based | fsd interactively)
 npx nx g forgekit-ui:init --architecture=fsd --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
 npx nx add nx-forgekit-ui
+npx nx g forgekit-ui:feature billing invoice-table --app=apps/web --no-interactive
+
+# Turborepo @turbo/gen
+npx turbo gen forgekit-feature --args billing invoice-table
+npx turbo gen forgekit-feature --args apps/web billing invoice-table
 
 # Individual Page Blocks & Agent Skill
 npx forgekit-ui list
@@ -902,7 +907,7 @@ npx forgekit-ui init-skill
 
 - \`forgekit-ui\` on npm runs \`panda lib\` at publish time (\`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}\`), keeping Panda's generated \`./panda/*\`, \`./css\`, \`./jsx\`, and \`./tokens\` exports inside \`node_modules/forgekit-ui\`.
 - \`<packages|libs>/ui/forgekit-ui\` sets \`designSystem: "forgekit-ui"\` in \`panda.config.ts\`, holds only the exported components (\`src/components/*\`) and blocks (\`src/blocks/*\`) + stories, and keeps a clean 3-line \`package.json#exports\` (\`.\`, \`./blocks\`, \`./styles.css\`).
-- Consuming apps set \`designSystem: "forgekit-ui"\` in \`panda.config.ts\` and include \`<relToLib>/src/**/*.{ts,tsx}\` so local edits extract automatically without listing \`"forgekit-ui"\` in \`include\`.
+- Consuming apps set \`designSystem: "forgekit-ui"\` in \`panda.config.ts\` and include \`<relToLib>/src/**/*.{ts,tsx}\` so local edits extract automatically without listing \`"forgekit-ui"\` in \`include\`. \`init --app\` adds \`pandacss()\` to the app Vite config and Panda CSS layers to the app stylesheet.
 - Storybook lives colocated at \`<packages|libs>/ui/forgekit-ui/.storybook\` (\`@storybook/react-vite\`), stories import sibling modules (\`./button\`), and Chromatic config lives at the monorepo root (\`chromatic.config.json\` with \`onlyChanged: true\` and \`exitOnceUploaded: true\`).
 
 ## Component Inventory (${COMPONENT_REGISTRY.length} Components)

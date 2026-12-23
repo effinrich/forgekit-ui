@@ -1,6 +1,6 @@
 {
   "name": "forgekit-ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Pure Ark UI v5 + Panda CSS v2 React component kit (85 components + 10 open-code Page Blocks including AI interfaces) with dual semantic themes, zero inline styles, CLI scaffolding, registry.json, and native MCP tooling.",
   "homepage": "https://github.com/effinrich/forgekit-ui#readme",
   "bugs": {
@@ -134,6 +134,7 @@
     "build:vercel": "npm run panda:css && npm run build && storybook build -o dist/storybook",
     "build:lib": "npm run panda:css && panda codegen -c panda.lib.config.ts && vite build --config vite.lib.config.ts && node scripts/build-lib-types.mjs && panda lib -c panda.lib.config.ts --outdir dist-lib --files \"./**/*.js\"",
     "prepublishOnly": "npm run build:lib",
+    "release:npm": "node scripts/publish-packages.mjs",
     "pack:check": "npm run build:lib && npm pack --dry-run",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-lib server.js storybook-static",

@@ -83,6 +83,8 @@ Examples:
   npx forgekit-ui init --monorepo nx --arch fsd --dir libs/ui/forgekit-ui --app apps/web
   npx forgekit-ui init --monorepo turbo --arch feature-based --all-apps
   npx forgekit-ui add-feature billing invoice-table --app apps/web
+  npx nx g forgekit-ui:feature billing invoice-table --app=apps/web --no-interactive
+  npx turbo gen forgekit-feature --args billing invoice-table
   npx forgekit-ui wire-app apps/admin
   npx forgekit-ui add ai-chat-workspace --dir apps/web/src/components/blocks
 `);
