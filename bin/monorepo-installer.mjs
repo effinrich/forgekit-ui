@@ -961,7 +961,7 @@ export function wireVitePandaPlugin(tree, appDir) {
   if (hadImport && hadCall) return configPath;
 
   if (!hadImport) {
-    const isCjs = /\.cjs$/.test(configPath) || /(?:^|\n)\s*(?:const|let|var)\s+\w+\s*=\s*require\s*\(/.test(
+    const isCjs = configPath.endsWith('.cjs') || /(?:^|\n)\s*(?:const|let|var)\s+\w+\s*=\s*require\s*\(/.test(
       source
     );
     const importLine = isCjs
