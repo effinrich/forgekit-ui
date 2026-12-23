@@ -10,8 +10,13 @@ import { fileURLToPath } from 'node:url';
 import {
   createFsTree,
   installForgekitMonorepo,
+  wireConsumingApp,
 } from '../../../bin/monorepo-installer.mjs';
-import { registerForgekitGenerators } from '../../../bin/turbo-generator.mjs';
+import {
+  parseTurboGenArgs,
+  registerForgekitGenerators,
+  resolveForgekitFeatureAnswers,
+} from '../../../bin/turbo-generator.mjs';
 
 const require = createRequire(import.meta.url);
 const pluginPkgDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,6 +68,32 @@ test('nx-forgekit-ui init generator scaffolds libs/ui/forgekit-ui, nx.json ^code
       2
     )
   );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/vite.config.mts'),
+    `import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig(() => ({
+  plugins: [react()],
+}));
+`
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/src/main.tsx'),
+    `import { StrictMode } from 'react';
+import * as ReactDOM from 'react-dom/client';
+import App from './app/app';
+import './styles.css';
+
+const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
+root.render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+`
+  );
+  writeFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), `body { margin: 0; }\n`);
   // Pre-seed a broken include with forgekit-ui to verify automatic design_system_in_include cleanup
   writeFileSync(
     path.join(tmpDir, 'apps/web/panda.config.ts'),
@@ -166,6 +197,13 @@ export default defineConfig({
   assert.match(appPanda, /designSystem:\s*"forgekit-ui"/);
   assert.doesNotMatch(appPanda, /include:\s*\[[^\]]*forgekit-ui["']/);
 
+  const viteCfg = readFileSync(path.join(tmpDir, 'apps/web/vite.config.mts'), 'utf8');
+  assert.match(viteCfg, /from ['"]@pandacss\/vite['"]/);
+  assert.match(viteCfg, /plugins:\s*\[pandacss\(\)/);
+  const stylesCss = readFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), 'utf8');
+  assert.match(stylesCss, /@layer reset, base, tokens, recipes, utilities;/);
+  assert.match(readFileSync(path.join(tmpDir, 'apps/web/src/main.tsx'), 'utf8'), /styles\.css/);
+
   // Verify idempotent second run preserves valid designSystem in apps/web/panda.config.ts
   await nxPlugin.initGenerator(tree, {
     app: 'apps/web',
@@ -179,6 +217,9 @@ export default defineConfig({
     'utf8'
   );
   assert.match(appPandaAfterRerun, /designSystem:\s*"forgekit-ui"/);
+  const viteAfterRerun = readFileSync(path.join(tmpDir, 'apps/web/vite.config.mts'), 'utf8');
+  assert.equal([...viteAfterRerun.matchAll(/@pandacss\/vite/g)].length, 1);
+  assert.equal([...viteAfterRerun.matchAll(/pandacss\(/g)].length, 1);
 
   // Test block generator
   await nxPlugin.blockGenerator(tree, {
@@ -243,6 +284,14 @@ test('Turborepo installer + @turbo/gen registers generators and configures turbo
     path.join(tmpDir, 'apps/web/package.json'),
     JSON.stringify({ name: '@studio/web', dependencies: { react: '^19.2.0' } }, null, 2)
   );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/vite.config.ts'),
+    `import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nexport default defineConfig({ plugins: [react()] })\n`
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/src/main.tsx'),
+    `import { createRoot } from 'react-dom/client'\nimport App from './App'\ncreateRoot(document.getElementById('root')!).render(<App />)\n`
+  );
 
   const tree = createFsTree(tmpDir);
   const summary = installForgekitMonorepo(tree, {
@@ -266,6 +315,13 @@ test('Turborepo installer + @turbo/gen registers generators and configures turbo
   assert.ok(turboJson.tasks.typecheck.dependsOn.includes('transit'));
   assert.ok(turboJson.tasks.typecheck.dependsOn.includes('^codegen'));
   assert.ok(existsSync(path.join(tmpDir, 'turbo/generators/config.ts')));
+  const turboVite = readFileSync(path.join(tmpDir, 'apps/web/vite.config.ts'), 'utf8');
+  assert.match(turboVite, /from ['"]@pandacss\/vite['"]/);
+  assert.match(turboVite, /plugins:\s*\[pandacss\(\)/);
+  assert.match(
+    readFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), 'utf8'),
+    /@layer reset, base, tokens, recipes, utilities;/
+  );
 
   // Verify @turbo/gen Plop registration contract
   const registered = new Map();
@@ -445,4 +501,160 @@ test('CLI --dry-run previews Nx install without writing files to disk', (t) => {
 
   assert.match(out, /\[dry-run\] ForgeKit UI \(nx, arch: fsd\) -> packages\/ui\/forgekit-ui/);
   assert.equal(existsSync(path.join(tmpDir, 'packages/ui/forgekit-ui')), false);
+});
+
+test('forgekit-ui and nx-forgekit-ui versions stay in lockstep', () => {
+  const core = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  const plugin = JSON.parse(readFileSync(path.join(pluginPkgDir, 'package.json'), 'utf8'));
+  const rootGenerators = JSON.parse(readFileSync(path.join(repoRoot, 'generators.json'), 'utf8'));
+  const pluginGenerators = JSON.parse(
+    readFileSync(path.join(pluginPkgDir, 'generators.json'), 'utf8')
+  );
+  assert.equal(plugin.version, core.version);
+  assert.equal(plugin.dependencies['forgekit-ui'], `^${core.version}`);
+  assert.equal(rootGenerators.version, core.version);
+  assert.equal(pluginGenerators.version, core.version);
+});
+
+test('feature generator schema binds the second positional to component', () => {
+  for (const schemaPath of [
+    path.join(repoRoot, 'generators/feature/schema.json'),
+    path.join(pluginPkgDir, 'src/generators/feature/schema.json'),
+  ]) {
+    const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+    assert.deepEqual(schema.properties.feature.$default, { $source: 'argv', index: 0 });
+    assert.deepEqual(schema.properties.component.$default, { $source: 'argv', index: 1 });
+  }
+});
+
+test('wireConsumingApp patches Nx-style vite.config.mts and is idempotent', (t) => {
+  const tmpDir = makeTempWorkspace('vite-wire');
+  t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
+
+  mkdirSync(path.join(tmpDir, 'apps/web/src'), { recursive: true });
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/package.json'),
+    JSON.stringify({ name: '@acme/web', dependencies: { react: '^19.0.0' } }, null, 2)
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/vite.config.mts'),
+    `/// <reference types='vitest' />
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+
+export default defineConfig(() => ({
+  root: import.meta.dirname,
+  plugins: [react(), nxViteTsPaths()],
+}));
+`
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/src/main.tsx'),
+    `import App from './app/app';\nimport './styles.css';\n`
+  );
+  writeFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), ':root { color: black; }\n');
+
+  const tree = createFsTree(tmpDir);
+  wireConsumingApp(tree, {
+    appDir: 'apps/web',
+    libDir: 'libs/ui/forgekit-ui',
+    packageName: '@acme/forgekit-ui',
+    packageManager: 'npm',
+    monorepo: 'nx',
+  });
+  wireConsumingApp(tree, {
+    appDir: 'apps/web',
+    libDir: 'libs/ui/forgekit-ui',
+    packageName: '@acme/forgekit-ui',
+    packageManager: 'npm',
+    monorepo: 'nx',
+  });
+
+  const viteCfg = readFileSync(path.join(tmpDir, 'apps/web/vite.config.mts'), 'utf8');
+  assert.equal([...viteCfg.matchAll(/from ['"]@pandacss\/vite['"]/g)].length, 1);
+  assert.match(viteCfg, /plugins:\s*\[pandacss\(\),\s*react\(\)/);
+  assert.match(
+    readFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), 'utf8'),
+    /@layer reset, base, tokens, recipes, utilities;/
+  );
+});
+
+test('turbo gen forgekit-feature accepts feature+component --args without prompting', async () => {
+  const registered = new Map();
+  registerForgekitGenerators({
+    setGenerator(name, config) {
+      registered.set(name, config);
+    },
+  });
+  const gen = registered.get('forgekit-feature');
+  assert.equal(typeof gen.prompts, 'function');
+
+  assert.deepEqual(
+    parseTurboGenArgs(['node', 'turbo', 'gen', 'forgekit-feature', '--args', 'billing', 'invoice-table']),
+    ['billing', 'invoice-table']
+  );
+  assert.deepEqual(
+    parseTurboGenArgs([
+      'node',
+      '/path/to/gen',
+      'raw',
+      'run',
+      '--json',
+      JSON.stringify({
+        generator_name: 'forgekit-feature',
+        config: null,
+        root: null,
+        args: ['billing', 'invoice-table'],
+      }),
+    ]),
+    ['billing', 'invoice-table']
+  );
+  assert.deepEqual(
+    resolveForgekitFeatureAnswers(
+      {},
+      ['node', 'turbo', 'gen', 'x', '--args', 'billing', 'invoice-table']
+    ),
+    { appDir: 'apps/web', feature: 'billing', component: 'invoice-table' }
+  );
+  assert.deepEqual(
+    resolveForgekitFeatureAnswers(
+      {},
+      ['node', 'turbo', 'gen', 'x', '--args', 'apps/web', 'billing', 'invoice-table']
+    ),
+    { appDir: 'apps/web', feature: 'billing', component: 'invoice-table' }
+  );
+  assert.deepEqual(
+    resolveForgekitFeatureAnswers({}, ['node', 'turbo', 'gen', 'x', '--args', 'billing']),
+    { appDir: 'apps/web', feature: 'billing', component: 'billing' }
+  );
+
+  const prevArgv = process.argv;
+  try {
+    process.argv = ['node', 'turbo', 'gen', 'forgekit-feature', '--args', 'billing', 'invoice-table'];
+    const answers = await gen.prompts({});
+    assert.equal(answers.feature, 'billing');
+    assert.equal(answers.component, 'invoice-table');
+    assert.equal(answers.appDir, 'apps/web');
+
+    process.argv = [
+      'node',
+      '/path/to/gen',
+      'raw',
+      'run',
+      '--json',
+      JSON.stringify({
+        generator_name: 'forgekit-feature',
+        config: null,
+        root: null,
+        args: ['billing', 'invoice-table'],
+      }),
+    ];
+    const fromJson = await gen.prompts({});
+    assert.equal(fromJson.feature, 'billing');
+    assert.equal(fromJson.component, 'invoice-table');
+    assert.equal(fromJson.appDir, 'apps/web');
+  } finally {
+    process.argv = prevArgv;
+  }
 });

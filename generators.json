@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/schema",
   "name": "forgekit-ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "generators": {
     "init": {
       "factory": "./generators/init/generator.cjs",

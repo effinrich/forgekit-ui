@@ -12,6 +12,151 @@ import {
   wireConsumingApp,
 } from './monorepo-installer.mjs';
 
+function readFlagValue(argv, flag) {
+  const eq = `${flag}=`;
+  const idx = argv.findIndex((arg) => arg === flag || arg.startsWith(eq));
+  if (idx === -1) return null;
+  const head = argv[idx];
+  if (head.startsWith(eq) && head.length > eq.length) return head.slice(eq.length);
+  return argv[idx + 1] ?? null;
+}
+
+/**
+ * Turbo's rust CLI rewrites `turbo gen <name> --args a b` as
+ * `gen raw run --json '{"generator_name":"...","args":["a","b"]}'`.
+ * Direct `--args` still works when @turbo/gen is invoked by hand.
+ */
+export function parseTurboGenArgs(argv = process.argv) {
+  const idx = argv.findIndex((arg) => arg === '--args' || arg.startsWith('--args='));
+  if (idx !== -1) {
+    const out = [];
+    const head = argv[idx];
+    if (head.startsWith('--args=') && head.length > '--args='.length) {
+      out.push(head.slice('--args='.length));
+    }
+    for (let i = idx + 1; i < argv.length; i += 1) {
+      const arg = argv[i];
+      if (arg === '--') continue;
+      if (arg.startsWith('-')) break;
+      out.push(arg);
+    }
+    if (out.length > 0) return out;
+  }
+
+  const jsonRaw = readFlagValue(argv, '--json');
+  if (!jsonRaw) return [];
+  try {
+    const parsed = JSON.parse(jsonRaw);
+    return Array.isArray(parsed?.args) ? parsed.args.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function looksLikeAppDir(value) {
+  const v = String(value || '')
+    .trim()
+    .replace(/\\/g, '/');
+  if (!v) return false;
+  return v.includes('/') || /^(apps|packages|libs)($|[-_])/i.test(v);
+}
+
+export function resolveForgekitFeatureAnswers(raw = {}, argv = process.argv) {
+  const turboArgs = parseTurboGenArgs(argv);
+  const fromFields = [raw.appDir, raw.feature, raw.component]
+    .map((v) => String(v || '').trim())
+    .filter(Boolean);
+  const values = turboArgs.length > 0 ? turboArgs : fromFields;
+
+  let appDir = String(raw.appDir || '').trim();
+  let feature = String(raw.feature || '').trim();
+  let component = String(raw.component || '').trim();
+
+  if (values.length > 0) {
+    if (looksLikeAppDir(values[0])) {
+      appDir = values[0];
+      feature = values[1] || feature;
+      component = values[2] || component;
+    } else {
+      feature = values[0] || feature;
+      if (values.length >= 3 && looksLikeAppDir(values[2])) {
+        component = values[1] || component;
+        appDir = values[2];
+      } else if (values.length === 2 && looksLikeAppDir(values[1])) {
+        appDir = values[1];
+      } else {
+        component = values[1] || component;
+        if (values[2]) appDir = values[2];
+      }
+    }
+  }
+
+  return {
+    appDir: appDir || 'apps/web',
+    feature,
+    component: component || feature,
+  };
+}
+
+const FEATURE_ARGS_USAGE =
+  'Usage:\n' +
+  '  npx turbo gen forgekit-feature --args billing invoice-table\n' +
+  '  npx turbo gen forgekit-feature --args apps/web billing invoice-table';
+
+async function collectForgekitFeatureAnswers(inquirerOrCtx = {}) {
+  const existing = inquirerOrCtx.answers && typeof inquirerOrCtx.answers === 'object'
+    ? inquirerOrCtx.answers
+    : {};
+  const turboArgs = parseTurboGenArgs();
+  if (turboArgs.length > 0) {
+    const resolved = resolveForgekitFeatureAnswers(existing);
+    if (!resolved.feature) {
+      throw new Error(`Missing feature name. ${FEATURE_ARGS_USAGE}`);
+    }
+    return resolved;
+  }
+
+  const prompt =
+    typeof inquirerOrCtx.prompt === 'function'
+      ? inquirerOrCtx.prompt.bind(inquirerOrCtx)
+      : typeof inquirerOrCtx === 'function'
+        ? inquirerOrCtx
+        : inquirerOrCtx.prompt
+          ? inquirerOrCtx.prompt
+          : null;
+
+  if (!process.stdin.isTTY || typeof prompt !== 'function') {
+    const resolved = resolveForgekitFeatureAnswers(existing);
+    if (!resolved.feature) {
+      throw new Error(
+        `turbo gen forgekit-feature needs a TTY or --args. ${FEATURE_ARGS_USAGE}`
+      );
+    }
+    return resolved;
+  }
+
+  const prompted = await prompt([
+    {
+      type: 'input',
+      name: 'feature',
+      message: 'Feature name (kebab-case, e.g. billing):',
+    },
+    {
+      type: 'input',
+      name: 'component',
+      message: 'Component name (kebab-case, leave blank to match feature name):',
+      default: '',
+    },
+    {
+      type: 'input',
+      name: 'appDir',
+      message: 'Target application directory:',
+      default: 'apps/web',
+    },
+  ]);
+  return resolveForgekitFeatureAnswers({ ...existing, ...prompted }, []);
+}
+
 /**
  * Registers ForgeKit UI generators (`forgekit-init`, `forgekit-app`, `forgekit-block`)
  * onto a Turborepo `@turbo/gen` Plop instance (`turbo/generators/config.ts`).
@@ -154,34 +299,20 @@ export function registerForgekitGenerators(plop, defaults = {}) {
   plop.setGenerator('forgekit-feature', {
     description:
       'Scaffold a feature-based architecture component folder (<app>/src/features/<feature>/<component>/)',
-    prompts: [
-      {
-        type: 'input',
-        name: 'appDir',
-        message: 'Target application directory:',
-        default: 'apps/web',
-      },
-      {
-        type: 'input',
-        name: 'feature',
-        message: 'Feature name (kebab-case, e.g. billing):',
-      },
-      {
-        type: 'input',
-        name: 'component',
-        message: 'Component name (kebab-case, leave blank to match feature name):',
-        default: '',
-      },
-    ],
+    prompts: collectForgekitFeatureAnswers,
     actions: [
       function addFeatureAction(answers) {
+        const resolved = resolveForgekitFeatureAnswers(answers);
+        if (!resolved.feature) {
+          throw new Error(`Missing feature name. ${FEATURE_ARGS_USAGE}`);
+        }
         const rootDir = answers?.turbo?.paths?.root || process.cwd();
         const tree = createFsTree(rootDir);
         const packageName = resolvePackageName(tree, defaults.packageName);
         const result = scaffoldFeatureIntoTree(tree, {
-          appDir: answers.appDir,
-          feature: answers.feature,
-          component: answers.component || undefined,
+          appDir: resolved.appDir,
+          feature: resolved.feature,
+          component: resolved.component,
           packageName,
         });
         return `Scaffolded ${result.componentName} -> ${result.basePath}/`;

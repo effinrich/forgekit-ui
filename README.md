@@ -153,12 +153,14 @@ npx turbo gen forgekit-eject
 # Native Nx Generator (prompts for architecture interactively, or pass --architecture)
 npx nx g forgekit-ui:init --architecture=feature-based --directory=libs/ui/forgekit-ui --app=apps/web --no-interactive
 npx nx add nx-forgekit-ui
+npx nx g forgekit-ui:feature billing invoice-table --app=apps/web --no-interactive
 
 # Turborepo @turbo/gen (registered automatically at turbo/generators/config.ts)
 npx turbo gen forgekit-init
 npx turbo gen forgekit-eject
 npx turbo gen forgekit-block
-npx turbo gen forgekit-feature
+npx turbo gen forgekit-feature --args billing invoice-table
+npx turbo gen forgekit-feature --args apps/web billing invoice-table
 npx turbo gen forgekit-app
 ```
 
@@ -171,7 +173,7 @@ npx turbo gen forgekit-app
 How the Panda CSS v2 monorepo setup works:
 - `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`), keeping Panda's 35 generated `./panda/*`, `./css`, `./jsx`, and `./tokens` exports inside `node_modules/forgekit-ui`.
 - `<packages|libs>/ui/forgekit-ui` keeps a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), sets `designSystem: "forgekit-ui"` in `panda.config.ts`, and holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`)—no internal preset or studio files.
-- Consuming apps set `designSystem: "forgekit-ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically.
+- Consuming apps set `designSystem: "forgekit-ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically. `init --app` also adds `pandacss()` to the app Vite config and Panda CSS layers to the app stylesheet.
 
 ## CLI & Open-Code Page Blocks
 
@@ -257,6 +259,7 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 | `npm run build:vercel` | Build docs (`dist/`) + static Storybook 11 (`dist/storybook/`) for Vercel & `story.to.design` |
 | `npm run build:lib` | Build publishable `forgekit-ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
 | `npm run pack:check` | Run `build:lib` and preview exact npm tarball contents (`npm pack --dry-run`) |
+| `npm run release:npm` | Publish `forgekit-ui` then `nx-forgekit-ui` at the same version (owner-only; add `-- --dry-run` to preview) |
 | `npm run panda:css` | Extract atomic CSS into `src/styles/panda.css` |
 | `npm run lint` | Run `oxlint --deny-warnings` and `tsc --noEmit` |
 | `npm run format:check` | Verify `oxfmt` formatting |

@@ -15,7 +15,12 @@
     },
     "component": {
       "type": "string",
-      "description": "Component folder name in kebab-case (defaults to feature name)."
+      "description": "Component folder name in kebab-case (defaults to feature name).",
+      "$default": {
+        "$source": "argv",
+        "index": 1
+      },
+      "x-prompt": "Component name (kebab-case, leave blank to match feature name):"
     },
     "app": {
       "type": "string",

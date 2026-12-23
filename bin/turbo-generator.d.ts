@@ -6,6 +6,19 @@ export interface ForgekitTurboGeneratorDefaults {
   skipCodegen?: boolean;
 }
 
+export interface ForgekitFeatureAnswers {
+  appDir: string;
+  feature: string;
+  component: string;
+}
+
+export declare function parseTurboGenArgs(argv?: string[]): string[];
+export declare function looksLikeAppDir(value: string | undefined): boolean;
+export declare function resolveForgekitFeatureAnswers(
+  raw?: Partial<ForgekitFeatureAnswers> & Record<string, unknown>,
+  argv?: string[]
+): ForgekitFeatureAnswers;
+
 export interface TurboPlopApi {
   setGenerator(name: string, config: Record<string, unknown>): unknown;
 }
