@@ -4,6 +4,8 @@ description: >-
   Guides AI coding agents building React UIs with ForgeKit UI — an 85-component,
   10-block pure Ark UI v5 + Panda CSS v2 design system with Obsidian Dark and Alabaster
   High-Contrast Light semantic tokens, configurable forgekitPreset, machine-readable registry.json, and a strict zero-inline-style contract.
+  Use when building, styling, or reviewing React UI that imports forgekit-ui, or when choosing ForgeKit UI components,
+  blocks, tokens, or the Panda preset.
 ---
 
 # ForgeKit UI Agent Skill

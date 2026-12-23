@@ -2,7 +2,7 @@
 name: forgekit-monorepo
 description: >-
   Install, wire, and troubleshoot ForgeKit UI as an open-code Panda CSS v2 design-system package
-  (<packages|libs>/ui/forgekit-ui) with colocated Storybook and Chromatic in Nx and Turborepo monorepos.
+  (packages/ui/forgekit-ui or libs/ui/forgekit-ui) with colocated Storybook and Chromatic in Nx and Turborepo monorepos.
   Use when scaffolding ForgeKit UI in Nx or Turborepo, running forgekit-ui init / nx-forgekit-ui generators /
   turbo gen, wiring apps with Panda CSS v2 designSystem, or debugging panda lib monorepo errors.
 ---
