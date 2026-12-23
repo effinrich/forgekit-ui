@@ -2,7 +2,7 @@
   "$schema": "https://forgekit-ui.dev/schemas/registry.v1.json",
   "name": "forgekit-ui",
   "repository": "https://github.com/effinrich/forgekit-ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "engine": {
     "primitives": "@ark-ui/react@5.40.1",
     "styling": "@pandacss/dev@2.6.0",
