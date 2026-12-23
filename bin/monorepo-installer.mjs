@@ -885,26 +885,32 @@ function findExistingTreeFile(tree, appDir, names) {
   return null;
 }
 
+function isEsmImportLine(trimmed) {
+  return (
+    trimmed.startsWith('import ') ||
+    trimmed.startsWith('import{') ||
+    trimmed.startsWith('import type')
+  );
+}
+
 function insertAfterLastImport(source, statement) {
   const lines = source.split('\n');
   let lastImport = -1;
   for (let i = 0; i < lines.length; i += 1) {
     const trimmed = lines[i].trim();
-    if (
-      trimmed.startsWith('import ') ||
-      trimmed.startsWith('import{') ||
-      trimmed.startsWith('import type')
-    ) {
+    if (isEsmImportLine(trimmed)) {
       let end = i;
-      while (end < lines.length && !lines[end].includes(';')) {
-        end += 1;
+      const complete =
+        lines[i].includes(';') || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(lines[i]);
+      if (!complete) {
+        while (end + 1 < lines.length && /^\s/.test(lines[end + 1]) && lines[end + 1].trim() !== '') {
+          end += 1;
+          if (lines[end].includes(';')) break;
+        }
       }
-      lastImport = Math.min(end, lines.length - 1);
-      i = lastImport;
-    } else if (
-      /^(?:const|let|var)\s+.*=\s*require\s*\(/.test(trimmed) ||
-      /^const\s+.*=\s*require\s*\(/.test(trimmed)
-    ) {
+      lastImport = end;
+      i = end;
+    } else if (/^(?:const|let|var)\s+.*=\s*require\s*\(/.test(trimmed)) {
       lastImport = i;
     }
   }
@@ -930,7 +936,9 @@ function insertPandaVitePluginCall(source) {
   if (/\bpandacss\s*\(/.test(source)) return source;
   const pluginsIdx = source.search(/\bplugins\s*:\s*\[/);
   if (pluginsIdx === -1) {
-    const objectOpen = source.search(/defineConfig\s*\(\s*(?:\(\s*\)\s*=>\s*)?\(\s*\{/);
+    const objectOpen = source.search(
+      /defineConfig\s*\(\s*(?:(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>\s*\(\s*)?\{/
+    );
     if (objectOpen !== -1) {
       const brace = source.indexOf('{', objectOpen);
       if (brace !== -1) {
@@ -965,7 +973,7 @@ export function wireVitePandaPlugin(tree, appDir) {
       source
     );
     const importLine = isCjs
-      ? "const pandacss = require('@pandacss/vite');"
+      ? "const pandacss = require('@pandacss/vite').default ?? require('@pandacss/vite');"
       : "import pandacss from '@pandacss/vite';";
     source = insertAfterLastImport(source, importLine);
   }
@@ -973,7 +981,21 @@ export function wireVitePandaPlugin(tree, appDir) {
     source = insertPandaVitePluginCall(source);
   }
   tree.write(configPath, source);
-  return configPath;
+  return /\bpandacss\s*\(/.test(source) ? configPath : null;
+}
+
+function insertPandaLayer(css) {
+  if (/@layer\s+reset\s*,\s*base\s*,\s*tokens\s*,\s*recipes\s*,\s*utilities/.test(css)) {
+    return css;
+  }
+  const stripped = css.replace(/^\uFEFF/, '');
+  const leading = stripped.match(
+    /^(?:\s*(?:@charset[^;]+;|@import\s+[^;]+;|@layer\s+[^;{]+;)\s*)*/
+  );
+  if (leading && leading[0]) {
+    return `${leading[0]}${PANDA_CSS_LAYER}\n${stripped.slice(leading[0].length)}`;
+  }
+  return `${PANDA_CSS_LAYER}\n\n${stripped}`;
 }
 
 function cssImportPathFromEntry(entryPath, cssPath) {
@@ -999,11 +1021,11 @@ function ensureCssImportedInEntry(tree, entryPath, importPath) {
   tree.write(entryPath, src);
 }
 
-export function wireAppPandaStyles(tree, appDir, { hasVitePlugin = false } = {}) {
+export function wireAppPandaStyles(tree, appDir) {
   const entryPath = findExistingTreeFile(tree, appDir, APP_ENTRY_CANDIDATES);
   let cssPath =
-    findExistingTreeFile(tree, appDir, APP_CSS_CANDIDATES) ||
-    (entryPath ? findImportedStylesheet(tree, entryPath) : null);
+    (entryPath ? findImportedStylesheet(tree, entryPath) : null) ||
+    findExistingTreeFile(tree, appDir, APP_CSS_CANDIDATES);
 
   if (!cssPath) {
     if (!entryPath) return null;
@@ -1011,23 +1033,7 @@ export function wireAppPandaStyles(tree, appDir, { hasVitePlugin = false } = {})
     tree.write(cssPath, `${PANDA_CSS_LAYER}\n`);
     ensureCssImportedInEntry(tree, entryPath, cssImportPathFromEntry(entryPath, cssPath));
   } else {
-    let css = readTreeText(tree, cssPath) || '';
-    if (!/@layer\s+reset\s*,\s*base\s*,\s*tokens\s*,\s*recipes\s*,\s*utilities/.test(css)) {
-      css = `${PANDA_CSS_LAYER}\n\n${css.replace(/^\uFEFF/, '')}`;
-    }
-    if (!hasVitePlugin) {
-      const fromCssToSystem = path.posix.relative(
-        path.posix.dirname(cssPath),
-        `${appDir}/styled-system/styles.css`
-      );
-      const importStmt = `@import "${fromCssToSystem}";`;
-      if (!css.includes('styled-system/styles.css')) {
-        css = css.replace(PANDA_CSS_LAYER, `${PANDA_CSS_LAYER}\n${importStmt}`);
-        if (!css.includes('styled-system/styles.css')) {
-          css = `${importStmt}\n${css}`;
-        }
-      }
-    }
+    const css = insertPandaLayer(readTreeText(tree, cssPath) || '');
     tree.write(cssPath, css);
     if (entryPath) {
       const rel = cssImportPathFromEntry(entryPath, cssPath);
@@ -1235,8 +1241,8 @@ export default defineConfig({
   }
 
   wirePostcssJsConfig(tree, normApp);
-  const viteConfigPath = wireVitePandaPlugin(tree, normApp);
-  wireAppPandaStyles(tree, normApp, { hasVitePlugin: Boolean(viteConfigPath) });
+  wireVitePandaPlugin(tree, normApp);
+  wireAppPandaStyles(tree, normApp);
 }
 
 export function ejectForgekitItemIntoTree(

@@ -580,6 +580,102 @@ export default defineConfig(() => ({
   );
 });
 
+test('wireConsumingApp handles object defineConfig, imported CSS, and @import order', (t) => {
+  const tmpDir = makeTempWorkspace('vite-edge');
+  t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
+
+  mkdirSync(path.join(tmpDir, 'apps/web/src'), { recursive: true });
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/package.json'),
+    JSON.stringify({ name: '@acme/web', dependencies: { react: '^19.0.0' } }, null, 2)
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/vite.config.ts'),
+    `import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  server: { port: 3000 },
+})
+`
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/src/main.tsx'),
+    `import { createRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
+createRoot(document.getElementById('root')!).render(<App />)
+`
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/web/src/index.css'),
+    `@import './reset.css';\n\n:root { color: black; }\n`
+  );
+  writeFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), '/* unused */\n');
+
+  const tree = createFsTree(tmpDir);
+  wireConsumingApp(tree, {
+    appDir: 'apps/web',
+    libDir: 'packages/ui/forgekit-ui',
+    packageName: '@acme/forgekit-ui',
+    packageManager: 'npm',
+    monorepo: 'turbo',
+  });
+
+  const viteCfg = readFileSync(path.join(tmpDir, 'apps/web/vite.config.ts'), 'utf8');
+  assert.match(viteCfg, /from ['"]@pandacss\/vite['"]/);
+  assert.match(viteCfg, /plugins:\s*\[pandacss\(\)\]/);
+  assert.doesNotMatch(viteCfg, /loadEnv/);
+  const importIdx = viteCfg.indexOf("from '@pandacss/vite'");
+  const exportIdx = viteCfg.indexOf('export default');
+  assert.ok(importIdx !== -1 && importIdx < exportIdx);
+
+  const indexCss = readFileSync(path.join(tmpDir, 'apps/web/src/index.css'), 'utf8');
+  assert.match(indexCss, /^@import '\.\/reset\.css';/);
+  assert.match(indexCss, /@layer reset, base, tokens, recipes, utilities;/);
+  assert.ok(indexCss.indexOf('@import') < indexCss.indexOf('@layer'));
+  assert.doesNotMatch(indexCss, /styled-system\/styles\.css/);
+  assert.equal(
+    readFileSync(path.join(tmpDir, 'apps/web/src/styles.css'), 'utf8').trim(),
+    '/* unused */'
+  );
+
+  mkdirSync(path.join(tmpDir, 'apps/admin/src'), { recursive: true });
+  writeFileSync(
+    path.join(tmpDir, 'apps/admin/package.json'),
+    JSON.stringify({ name: '@acme/admin' }, null, 2)
+  );
+  writeFileSync(
+    path.join(tmpDir, 'apps/admin/vite.config.ts'),
+    `import { defineConfig, loadEnv } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig(() => {
+  const env = loadEnv('development', process.cwd(), '')
+  return { plugins: [react()], define: { 'process.env': env } }
+})
+`
+  );
+  writeFileSync(path.join(tmpDir, 'apps/admin/src/main.tsx'), `import './styles.css'\n`);
+  writeFileSync(path.join(tmpDir, 'apps/admin/src/styles.css'), ':root {}\n');
+  const adminTree = createFsTree(tmpDir);
+  wireConsumingApp(adminTree, {
+    appDir: 'apps/admin',
+    libDir: 'packages/ui/forgekit-ui',
+    packageName: '@acme/forgekit-ui',
+    packageManager: 'npm',
+    monorepo: 'turbo',
+  });
+  const adminVite = readFileSync(path.join(tmpDir, 'apps/admin/vite.config.ts'), 'utf8');
+  assert.match(adminVite, /from ['"]@pandacss\/vite['"]/);
+  const pandaImportLine = adminVite
+    .split('\n')
+    .findIndex((line) => line.includes('@pandacss/vite'));
+  const exportLine = adminVite.split('\n').findIndex((line) => line.startsWith('export default'));
+  assert.ok(pandaImportLine >= 0 && pandaImportLine < exportLine);
+  assert.match(adminVite, /plugins:\s*\[pandacss\(\),\s*react\(\)/);
+});
+
 test('turbo gen forgekit-feature accepts feature+component --args without prompting', async () => {
   const registered = new Map();
   registerForgekitGenerators({
@@ -627,6 +723,20 @@ test('turbo gen forgekit-feature accepts feature+component --args without prompt
   assert.deepEqual(
     resolveForgekitFeatureAnswers({}, ['node', 'turbo', 'gen', 'x', '--args', 'billing']),
     { appDir: 'apps/web', feature: 'billing', component: 'billing' }
+  );
+  assert.deepEqual(
+    resolveForgekitFeatureAnswers(
+      {},
+      ['node', 'turbo', 'gen', 'x', '--args', 'billing', 'invoice-table', 'apps/web']
+    ),
+    { appDir: 'apps/web', feature: 'billing', component: 'invoice-table' }
+  );
+  assert.deepEqual(
+    resolveForgekitFeatureAnswers(
+      { appDir: 'web', feature: 'billing', component: 'invoice-table' },
+      ['node', 'turbo', 'gen', 'forgekit-feature']
+    ),
+    { appDir: 'web', feature: 'billing', component: 'invoice-table' }
   );
 
   const prevArgv = process.argv;

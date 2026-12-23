@@ -63,16 +63,12 @@ export function looksLikeAppDir(value) {
 
 export function resolveForgekitFeatureAnswers(raw = {}, argv = process.argv) {
   const turboArgs = parseTurboGenArgs(argv);
-  const fromFields = [raw.appDir, raw.feature, raw.component]
-    .map((v) => String(v || '').trim())
-    .filter(Boolean);
-  const values = turboArgs.length > 0 ? turboArgs : fromFields;
-
   let appDir = String(raw.appDir || '').trim();
   let feature = String(raw.feature || '').trim();
   let component = String(raw.component || '').trim();
 
-  if (values.length > 0) {
+  if (turboArgs.length > 0) {
+    const values = turboArgs.map((v) => String(v || '').trim()).filter(Boolean);
     if (looksLikeAppDir(values[0])) {
       appDir = values[0];
       feature = values[1] || feature;
