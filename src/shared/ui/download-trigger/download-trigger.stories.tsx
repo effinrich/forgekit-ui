@@ -12,7 +12,7 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const SAMPLE_JSON = JSON.stringify({ preset: "obsidianPreset", components: 84 }, null, 2)
+const SAMPLE_JSON = JSON.stringify({ preset: "obsidianPreset", components: 85 }, null, 2)
 
 export const ExportPresetJson: Story = {
   render: () => (

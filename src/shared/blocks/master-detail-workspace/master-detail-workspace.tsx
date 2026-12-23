@@ -51,7 +51,7 @@ const DEFAULT_QUEUE_ITEMS: readonly MasterDetailItem[] = [
   },
   {
     id: "pr-419",
-    title: "Wire local stdio MCP server tools for 84 primitives",
+    title: "Wire local stdio MCP server tools for 85 primitives",
     author: "rich.t",
     status: "review",
     summary: "Registers list_components, get_component, search_components, and get_tokens.",

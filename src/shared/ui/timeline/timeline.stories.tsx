@@ -60,7 +60,7 @@ export const ReleaseMilestoneTimeline: Story = {
             <Timeline.Description>
               Added Tour, AngleSlider, DateInput, SignaturePad, ImageCropper, Timer, and Marquee.
             </Timeline.Description>
-            <Timeline.Meta>v3.0 · 84 components</Timeline.Meta>
+            <Timeline.Meta>v3.0 · 85 components</Timeline.Meta>
           </Timeline.Content>
         </Timeline.Item>
       </Timeline.Root>
@@ -69,6 +69,6 @@ export const ReleaseMilestoneTimeline: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText("Tier 1 — Core Interactive Primitives")).toBeInTheDocument()
-    await expect(canvas.getByText("v3.0 · 84 components")).toBeInTheDocument()
+    await expect(canvas.getByText("v3.0 · 85 components")).toBeInTheDocument()
   }
 }

@@ -1,8 +1,15 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Check, Copy, Download } from "lucide-react"
 import { css } from "styled-system/css"
 import { Card, Clipboard, Code, DownloadTrigger, Table, Tabs } from "../../../shared/ui"
 import { FORGEKIT_MCP_TOOLS, IDE_MCP_CONFIGS, UPSTREAM_LINKS } from "../consts"
+import {
+  GENERATED_ARTIFACTS,
+  isArtifactId,
+  useGeneratedArtifacts,
+  type ArtifactId,
+  type ArtifactLoadState
+} from "../hooks"
 
 const pageStack = css({ display: "flex", flexDirection: "column", gap: "8" })
 const headerBlock = css({
@@ -63,70 +70,6 @@ const preBlock = css({
 const iconSm = css({ h: "3.5", w: "3.5" })
 const iconAccent = css({ h: "3.5", w: "3.5", color: "accent.hover" })
 
-const GENERATED_ARTIFACTS = [
-  {
-    id: "registry",
-    label: "registry.json",
-    fileName: "registry.json",
-    pathHint: "/registry.json · forgekit://registry · Machine-readable schemas & variants",
-    mimeType: "application/json",
-    url: "/registry.json"
-  },
-  {
-    id: "skill",
-    label: "SKILL.md",
-    fileName: "SKILL.md",
-    pathHint: "/SKILL.md · forgekit://skill",
-    mimeType: "text/markdown",
-    url: "/SKILL.md"
-  },
-  {
-    id: "llms",
-    label: "llms.txt",
-    fileName: "llms.txt",
-    pathHint: "/llms.txt · forgekit://llms",
-    mimeType: "text/plain",
-    url: "/llms.txt"
-  },
-  {
-    id: "llms-full",
-    label: "llms-full.txt",
-    fileName: "llms-full.txt",
-    pathHint: "/llms-full.txt · Full 85-component API & token manual",
-    mimeType: "text/plain",
-    url: "/llms-full.txt"
-  }
-] as const
-
-type ArtifactId = (typeof GENERATED_ARTIFACTS)[number]["id"]
-
-type ArtifactLoadState = {
-  status: "loading" | "ready" | "error"
-  content: string
-  error: string | null
-}
-
-function initialArtifactStates(): Record<ArtifactId, ArtifactLoadState> {
-  return {
-    registry: { status: "loading", content: "", error: null },
-    skill: { status: "loading", content: "", error: null },
-    llms: { status: "loading", content: "", error: null },
-    "llms-full": { status: "loading", content: "", error: null }
-  }
-}
-
-function isArtifactId(value: string): value is ArtifactId {
-  return GENERATED_ARTIFACTS.some((artifact) => artifact.id === value)
-}
-
-async function fetchArtifactText(url: string): Promise<string> {
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`)
-  }
-  return response.text()
-}
-
 function artifactPreviewText(state: ArtifactLoadState): string {
   switch (state.status) {
     case "loading":
@@ -141,44 +84,8 @@ function artifactPreviewText(state: ArtifactLoadState): string {
 }
 
 export function AiMcpView() {
-  const [artifactStates, setArtifactStates] =
-    useState<Record<ArtifactId, ArtifactLoadState>>(initialArtifactStates)
+  const artifactStates = useGeneratedArtifacts()
   const [activeArtifactId, setActiveArtifactId] = useState<ArtifactId>("registry")
-
-  useEffect(() => {
-    let cancelled = false
-
-    void Promise.all(
-      GENERATED_ARTIFACTS.map(async (artifact) => {
-        try {
-          const content = await fetchArtifactText(artifact.url)
-          if (cancelled) {
-            return
-          }
-          setArtifactStates((prev) => ({
-            ...prev,
-            [artifact.id]: { status: "ready", content, error: null }
-          }))
-        } catch (error: unknown) {
-          if (cancelled) {
-            return
-          }
-          const message =
-            error instanceof Error && error.message
-              ? `Failed to load ${artifact.url}: ${error.message}`
-              : `Failed to load ${artifact.url}`
-          setArtifactStates((prev) => ({
-            ...prev,
-            [artifact.id]: { status: "error", content: "", error: message }
-          }))
-        }
-      })
-    )
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   return (
     <div className={pageStack}>

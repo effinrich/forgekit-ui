@@ -65,7 +65,7 @@ const slides = [
 
 const tokenJson = {
   brand: "ForgeKit UI",
-  components: 84,
+  components: 85,
   inlineStyles: 0,
   themes: { obsidian: "#090C10", light: "#F8FAFC" }
 }
@@ -221,7 +221,7 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
       <Stat.Root>
         <Stat.Label>ForgeKit Components</Stat.Label>
         <Stat.ValueRow>
-          <Stat.ValueText>84</Stat.ValueText>
+          <Stat.ValueText>85</Stat.ValueText>
           <Stat.Trend data-trend="up">
             <TrendingUp className={iconXs} aria-hidden="true" />
             +14
@@ -351,7 +351,7 @@ export const DATA_DISPLAY_PREVIEWS: Record<string, () => ReactNode> = {
             <Timeline.Line data-slot="line" />
           </Timeline.Connector>
           <Timeline.Content>
-            <Timeline.Title>84-Component Parity</Timeline.Title>
+            <Timeline.Title>85-Component Parity</Timeline.Title>
             <Timeline.Description>
               All interactive Ark UI v5 primitives wrapped.
             </Timeline.Description>

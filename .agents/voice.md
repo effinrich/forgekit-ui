@@ -21,6 +21,7 @@ Use this spec when drafting social posts, changelogs, release notes, or README c
 - **Plain vocabulary with sharp visual phrases.** Natural idioms ("gumming up the code", "stuck in the classname weeds", "rough spots", "a ton of startup experience", "the Storybook guys", "roughly a year") over corporate buzzwords or Twitter clichés ("vibes").
 - **Natural transitions & mid-clause qualifiers.** Prefer conversational phrasing ("Prior to this, ...", "As far as theming is concerned, ...") and mid-clause `"however"` / `"regardless"` ("Regardless, finding...", "Need to push much harder however, ...") over stiff newsletter transitions ("On the theming side, ...", "However, I need to...").
 - **Inline parenthetical self-edits & subject-drop closers (casual/1:1 register).** In casual replies and DMs, Rich qualifies words inline in parentheses ("very (super) senior engineer") and drops `"I"` on closing action notes ("Need to push much harder however...").
+- **Concrete contrast against bloated incumbents + crisp positioning closer.** Frame why a product exists by naming the exact friction in existing tools ("doesn't push, shame or badger", "heavy with graphs, charts and options, which users who need utilitarian value only find overwhelming and slow to navigate"), mention plain build context when real ("started one morning with a thought about my old job, and the app was done in 5-6 hours"), and close with a short 5–6 word positioning line ("Till is the minimalists finance app.").
 
 ## Hard Never List
 
@@ -80,3 +81,9 @@ Standard release set: **LinkedIn**, **X**, **Bluesky**, **Reddit (`r/reactjs`)**
 
 ### Anchor 4 — Candid Origin & Community Context (Email / DM)
 > Growing ForgeKit is aimed at my job hunt, but also is a real product that fulfills a need as it replaces an older, very similar project named Park UI. The maintainer of that repo hasn't updated in roughly a year, so I built my own and presented to the community on discord as the replacement. Need to push much harder however, outside of LinkedIn and within LinkedIn.
+
+### Anchor 5 — Product Update (Mobile Apps / Side Projects)
+> Recently I've pushed 2 React Native apps to Testflight. The first is called Hira, it is a task manager for those of us with ADHD. Unlike standard task apps Hira doesn't push, shame or badger user's with notifications. Users can choose the tasks they want to do based on percieved effor. A major feature is the "brain dump", which allows users to dump out a stressful, backed up list of tasks, and Hira's AI agent turns them into actionable, checkable tasks.
+>
+> The other app is iOS only and started one morning with a thought about my old job, and the app was done in 5-6 hours. It's a simple tip tracking app for high volume food and beverage workers. The existing apps are heavy with graphs, charts and options, which users who need utilitarian value only find overwhelming and slow to navigate. Till is the minimalists finance app.
+

@@ -111,7 +111,7 @@ function SidebarNavPreview() {
           <SidebarNav.GroupLabel>Documentation</SidebarNav.GroupLabel>
           <SidebarNav.List>
             {[
-              { id: "components", label: "Components", count: "84" },
+              { id: "components", label: "Components", count: "85" },
               { id: "themes", label: "Theme Builder", count: "4" },
               { id: "ai", label: "AI & MCP Hub", count: "3" }
             ].map((item) => (

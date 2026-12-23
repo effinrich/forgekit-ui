@@ -18,7 +18,7 @@ const STEPS: TourStepDetails[] = [
     id: "welcome",
     type: "dialog",
     title: "Welcome to ForgeKit UI",
-    description: "84 pure Ark UI v5 + Panda CSS v2 components with zero inline styles.",
+    description: "85 pure Ark UI v5 + Panda CSS v2 components with zero inline styles.",
     actions: [{ label: "Next", action: "next" }]
   },
   {

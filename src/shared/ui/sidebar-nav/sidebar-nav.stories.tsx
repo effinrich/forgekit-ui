@@ -38,7 +38,7 @@ export const GroupedSectionNavigation: Story = {
             <SidebarNav.Item>
               <SidebarNav.Link href="#components">
                 <span>Components</span>
-                <SidebarNav.Badge>84</SidebarNav.Badge>
+                <SidebarNav.Badge>85</SidebarNav.Badge>
               </SidebarNav.Link>
             </SidebarNav.Item>
           </SidebarNav.List>

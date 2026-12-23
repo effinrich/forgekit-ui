@@ -72,7 +72,7 @@ const selectCollection = createSelectCollection({ items: selectItems })
 const searchOptions = [
   { label: "Ark UI v5", value: "ark", description: "Accessible Zag.js state machines" },
   { label: "Panda CSS v2", value: "panda", description: "Zero-runtime static atomic CSS" },
-  { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 84 recipes" }
+  { label: "ForgeKit MCP", value: "mcp", description: "Local stdio server for 85 recipes" }
 ]
 
 const comboItems = [
@@ -285,7 +285,7 @@ export const FORMS_PREVIEWS: Record<string, () => ReactNode> = {
   ),
   "number-input": () => (
     <div className={boxSm}>
-      <NumberInput.Root defaultValue="84" min={1} max={200}>
+      <NumberInput.Root defaultValue="85" min={1} max={200}>
         <NumberInput.Label>Component Count</NumberInput.Label>
         <NumberInput.Control>
           <NumberInput.Input />

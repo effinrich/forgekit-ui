@@ -33,7 +33,7 @@ function DismissibleBannerDemo() {
         <Banner.Content>
           <Banner.Title>ForgeKit UI v0.1</Banner.Title>
           <Banner.Description>
-            84 pure Ark UI v5 + Panda CSS v2 components ready.
+            85 pure Ark UI v5 + Panda CSS v2 components ready.
           </Banner.Description>
         </Banner.Content>
       </div>

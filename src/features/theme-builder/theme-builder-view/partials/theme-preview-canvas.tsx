@@ -135,7 +135,7 @@ export function ThemePreviewCanvas({
           <Stat.Root>
             <Stat.Label>Components Covered</Stat.Label>
             <Stat.ValueRow>
-              <Stat.ValueText>84</Stat.ValueText>
+              <Stat.ValueText>85</Stat.ValueText>
               <Stat.Trend data-trend="up">
                 <TrendingUp className={iconXs} aria-hidden="true" />
                 100%

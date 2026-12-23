@@ -45,7 +45,7 @@ const tourSteps: TourStepDetails[] = [
     id: "welcome",
     type: "dialog",
     title: "ForgeKit Guided Tour",
-    description: "Walk through 84 Ark UI v5 + Panda CSS v2 components with zero inline styles.",
+    description: "Walk through 85 Ark UI v5 + Panda CSS v2 components with zero inline styles.",
     actions: [{ label: "Next", action: "next" }]
   },
   {
@@ -168,7 +168,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         <Dialog.Content>
           <Dialog.Title>Preset Verification</Dialog.Title>
           <Dialog.Description>
-            All 84 ForgeKit components compile cleanly under Panda CSS v2 without inline styles.
+            All 85 ForgeKit components compile cleanly under Panda CSS v2 without inline styles.
           </Dialog.Description>
           <Dialog.CloseTrigger aria-label="Close dialog">
             <X className={iconMd} aria-hidden="true" />
@@ -271,7 +271,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         onClick={() =>
           previewToaster.create({
             title: "Recipe verified",
-            description: "Zero inline styles detected across 84 ForgeKit components.",
+            description: "Zero inline styles detected across 85 ForgeKit components.",
             type: "success"
           })
         }
@@ -299,7 +299,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         </Alert.Icon>
         <Alert.Content>
           <Alert.Title>Style lint clean</Alert.Title>
-          <Alert.Description>Zero inline styles across all 84 components.</Alert.Description>
+          <Alert.Description>Zero inline styles across all 85 components.</Alert.Description>
         </Alert.Content>
       </Alert.Root>
     </div>
@@ -337,7 +337,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
         <Banner.Content>
           <Banner.Title>ForgeKit UI v1.3</Banner.Title>
           <Banner.Description>
-            84 Ark UI v5 + Panda CSS v2 components + MCP server.
+            85 Ark UI v5 + Panda CSS v2 components + MCP server.
           </Banner.Description>
         </Banner.Content>
       </Banner.Root>
@@ -358,7 +358,7 @@ export const OVERLAYS_PREVIEWS: Record<string, () => ReactNode> = {
             </Sheet.Description>
           </Sheet.Header>
           <Sheet.Body>
-            Includes Obsidian dark, Alabaster light, keyframes, and all 84 slot recipes.
+            Includes Obsidian dark, Alabaster light, keyframes, and all 85 slot recipes.
           </Sheet.Body>
           <Sheet.Footer>
             <Sheet.CloseTrigger aria-label="Close action sheet">
