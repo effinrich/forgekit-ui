@@ -1,15 +1,15 @@
 import path from 'node:path';
 import {
-  createFsTree,
-  detectPackageManager,
-  ejectForgekitItemIntoTree,
-  installForgekitMonorepo,
-  loadBlockSources,
-  resolvePackageName,
-  runPostInstallSetup,
-  scaffoldBlockIntoTree,
-  scaffoldFeatureIntoTree,
-  wireConsumingApp,
+    createFsTree,
+    detectPackageManager,
+    ejectForgekitItemIntoTree,
+    installForgekitMonorepo,
+    loadBlockSources,
+    resolvePackageName,
+    runPostInstallSetup,
+    scaffoldBlockIntoTree,
+    scaffoldFeatureIntoTree,
+    wireConsumingApp,
 } from './monorepo-installer.mjs';
 
 function readFlagValue(argv, flag) {
@@ -255,7 +255,7 @@ export function registerForgekitGenerators(plop, defaults = {}) {
           packageManager,
           monorepo: 'turbo',
         });
-        return `Wired ${answers.appDir} -> designSystem: "forgekit-ui" (${packageName})`;
+        return `Wired ${answers.appDir} -> designSystem: "@forgekit/ui" (${packageName})`;
       },
     ],
   });

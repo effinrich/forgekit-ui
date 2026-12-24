@@ -195,8 +195,8 @@ npx turbo gen forgekit-app
 
 How the Panda CSS v2 monorepo setup works:
 - `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`), keeping Panda's 35 generated `./panda/*`, `./css`, `./jsx`, and `./tokens` exports inside `node_modules/forgekit-ui`.
-- `<packages|libs>/ui/forgekit-ui` keeps a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), sets `designSystem: "forgekit-ui"` in `panda.config.ts`, and holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`)—no internal preset or studio files.
-- Consuming apps set `designSystem: "forgekit-ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically. `init --app` also adds `pandacss()` to the app Vite config and Panda CSS layers to the app stylesheet.
+- `<packages|libs>/ui/forgekit-ui` keeps a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), sets `designSystem: "@forgekit/ui"` in `panda.config.ts`, and holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`)—no internal preset or studio files.
+- Consuming apps set `designSystem: "@forgekit/ui"` in `panda.config.ts` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically. `init --app` also adds `pandacss()` to the app Vite config and Panda CSS layers to the app stylesheet.
 
 ## CLI & Open-Code Page Blocks
 
