@@ -1,11 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { chromium } from "playwright"
-import { createElement } from "react"
-import { renderToStaticMarkup } from "react-dom/server"
-import { transformWithOxc } from "vite"
-import { PaperDesignCanvas } from "../../src/shared/paper/paper-design-canvas.tsx"
+import type { BrowserType } from "playwright"
 import {
   type SerializePaperElementOptions,
   getPaperArtboardLabel
@@ -17,7 +13,6 @@ import type {
   PaperTokenManifest
 } from "../../src/shared/paper/types.ts"
 import type { ThemeMode } from "../../src/shared/types/design-system.ts"
-import { buildPaperTokenManifest } from "../export-paper-tokens.ts"
 import { SEMANTIC_SLOTS, type BrandSpec, type SemanticSlot } from "./schema.ts"
 
 declare global {
@@ -67,10 +62,18 @@ function escapeHtml(raw: string): string {
 
 function resolveForgekitRoot(override?: string): string {
   if (override) return path.resolve(override)
-  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const fromModule = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  if (existsSync(path.join(fromModule, "public/kit-sources.json"))) {
+    return fromModule
+  }
+  const fromCwd = process.cwd()
+  if (existsSync(path.join(fromCwd, "public/kit-sources.json"))) {
+    return fromCwd
+  }
+  return fromModule
 }
 
-function resolveChromiumExecutablePath(): string | undefined {
+function resolveChromiumExecutablePath(chromium: BrowserType): string | undefined {
   const fromEnv = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
   if (fromEnv && existsSync(fromEnv)) return fromEnv
 
@@ -141,11 +144,21 @@ function buildBrandScopeOverrideCss(brandSpec: BrandSpec): string {
   ].join("\n")
 }
 
+function loadBasePaperTokenManifest(pkgRoot?: string): PaperTokenManifest {
+  const root = resolveForgekitRoot(pkgRoot)
+  const manifestPath = path.join(root, "public/paper-tokens.json")
+  if (!existsSync(manifestPath)) {
+    throw new Error(`ForgeKit paper-tokens.json not found at ${manifestPath}`)
+  }
+  return JSON.parse(readFileSync(manifestPath, "utf8")) as PaperTokenManifest
+}
+
 export function buildBrandedPaperTokenManifest(
   brandSpec: BrandSpec,
-  packageName: string
+  packageName: string,
+  pkgRoot?: string
 ): PaperTokenManifest {
-  const base = buildPaperTokenManifest().manifest
+  const base = loadBasePaperTokenManifest(pkgRoot)
 
   const slotSet = new Set<string>(SEMANTIC_SLOTS)
   const applyBrandOverrides = (entry: PaperTokenEntry): PaperTokenEntry => {
@@ -256,6 +269,32 @@ async function renderBrandedPaperArtboards(
   const pandaCssPath = path.resolve(pkgRoot, "src/styles/panda.css")
   const serializerPath = path.resolve(pkgRoot, "src/shared/paper/serialize-paper-html.ts")
 
+  const playwrightSpec = "playwright"
+  const reactSpec = "react"
+  const reactDomServerSpec = "react-dom/server"
+  const viteSpec = "vite"
+  const canvasSpec = "../../src/shared/paper/paper-design-canvas.tsx"
+
+  const [pwMod, reactMod, reactDomServerMod, viteMod, canvasMod] = (await Promise.all([
+    import(playwrightSpec),
+    import(reactSpec),
+    import(reactDomServerSpec),
+    import(viteSpec),
+    import(canvasSpec)
+  ])) as [
+    typeof import("playwright"),
+    typeof import("react"),
+    typeof import("react-dom/server"),
+    typeof import("vite"),
+    typeof import("../../src/shared/paper/paper-design-canvas.tsx")
+  ]
+
+  const { chromium } = pwMod
+  const { createElement } = reactMod
+  const { renderToStaticMarkup } = reactDomServerMod
+  const { transformWithOxc } = viteMod
+  const { PaperDesignCanvas } = canvasMod
+
   const baseTokensCss = existsSync(tokensCssPath) ? readFileSync(tokensCssPath, "utf8") : ""
   const pandaCss = readFileSync(pandaCssPath, "utf8")
   const serializerTs = readFileSync(serializerPath, "utf8")
@@ -308,7 +347,7 @@ async function renderBrandedPaperArtboards(
     "</html>"
   ].join("\n")
 
-  const executablePath = resolveChromiumExecutablePath()
+  const executablePath = resolveChromiumExecutablePath(chromium)
   const browser = await chromium.launch({
     headless: true,
     ...(executablePath
@@ -416,7 +455,7 @@ export async function buildPaperDeliverableFiles(
   const pkgRoot = resolveForgekitRoot(options.pkgRoot)
   const renderArtboards = options.renderArtboards ?? true
 
-  const tokenManifest = buildBrandedPaperTokenManifest(brandSpec, packageName)
+  const tokenManifest = buildBrandedPaperTokenManifest(brandSpec, packageName, pkgRoot)
   files.set("design/paper/paper-tokens.json", `${JSON.stringify(tokenManifest, null, 2)}\n`)
 
   let artboardSummary: Array<{ id: string; mcpArtboardName: string; width: number; height: number }> = []

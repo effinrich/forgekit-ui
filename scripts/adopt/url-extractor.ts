@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from "node:fs"
 import path from "node:path"
-import { chromium, type CDPSession, type Page } from "playwright"
+import type { Browser, BrowserType, CDPSession, Page } from "playwright"
 import {
   auditAndRepairMode,
   compositeOver,
@@ -30,6 +30,7 @@ export interface UrlExtractOptions {
   allowLocal?: boolean
   timeoutMs?: number
   lookup?: DnsLookupFn
+  preferHttpFallback?: boolean
 }
 
 interface ProbeInfo {
@@ -783,7 +784,7 @@ async function captureForColorScheme(
   }
 }
 
-function resolveChromiumExecutablePath(): string | undefined {
+function resolveChromiumExecutablePath(chromium: BrowserType): string | undefined {
   const fromEnv = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
   if (fromEnv && existsSync(fromEnv)) return fromEnv
 
@@ -820,6 +821,440 @@ function resolveChromiumExecutablePath(): string | undefined {
   return undefined
 }
 
+const MAX_HTTP_HTML_BYTES = 1_500_000
+const MAX_HTTP_CSS_BYTES = 1_000_000
+const MAX_HTTP_STYLESHEETS = 4
+const MAX_HTTP_REDIRECTS = 3
+
+async function fetchSafeText(
+  rawUrl: string,
+  options: {
+    allowLocal?: boolean
+    lookup?: DnsLookupFn
+    timeoutMs: number
+    maxBytes: number
+    accept: string
+  }
+): Promise<{ finalUrl: URL; text: string }> {
+  let currentUrl = await assertSafePublicUrl(rawUrl, {
+    allowLocal: options.allowLocal,
+    lookup: options.lookup
+  })
+
+  for (let hop = 0; hop <= MAX_HTTP_REDIRECTS; hop += 1) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), options.timeoutMs)
+    try {
+      const response = await fetch(currentUrl.toString(), {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          Accept: options.accept,
+          "User-Agent": "ForgeKit-Adopt-Extractor/1.0 (+https://ui.forgekit.cloud)"
+        }
+      })
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get("location")
+        if (!location || hop === MAX_HTTP_REDIRECTS) {
+          throw new Error(`Too many redirects while fetching ${currentUrl.hostname}`)
+        }
+        const nextResolved = new URL(location, currentUrl).toString()
+        currentUrl = await assertSafePublicUrl(nextResolved, {
+          allowLocal: options.allowLocal,
+          lookup: options.lookup
+        })
+        continue
+      }
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} fetching ${currentUrl.hostname}`)
+      }
+
+      const contentLength = Number.parseInt(response.headers.get("content-length") ?? "0", 10)
+      if (Number.isFinite(contentLength) && contentLength > options.maxBytes) {
+        throw new Error(`Response exceeded ${options.maxBytes} byte limit`)
+      }
+
+      const reader = response.body?.getReader()
+      if (!reader) {
+        return { finalUrl: currentUrl, text: await response.text() }
+      }
+      const chunks: Uint8Array[] = []
+      let total = 0
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        if (value) {
+          total += value.byteLength
+          if (total > options.maxBytes) {
+            await reader.cancel()
+            break
+          }
+          chunks.push(value)
+        }
+      }
+      const text = Buffer.concat(chunks.map((c) => Buffer.from(c))).toString("utf8")
+      return { finalUrl: currentUrl, text }
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  throw new Error(`Unable to fetch ${rawUrl}`)
+}
+
+function extractCssFromHtml(html: string, baseUrl: URL): {
+  inlineCss: string
+  stylesheetUrls: string[]
+  themeColorHex?: string
+} {
+  const inlineBlocks: string[] = []
+  const styleRegex = /<style\b[^>]*>([\s\S]*?)<\/style>/gi
+  for (const match of html.matchAll(styleRegex)) {
+    if (match[1]) inlineBlocks.push(match[1])
+  }
+
+  const stylesheetUrls: string[] = []
+  const linkRegex = /<link\b[^>]*>/gi
+  for (const match of html.matchAll(linkRegex)) {
+    const tag = match[0]
+    if (!/\brel\s*=\s*["']?[^"'>]*stylesheet/i.test(tag)) continue
+    const hrefMatch = /\bhref\s*=\s*["']([^"']+)["']/i.exec(tag)
+    if (!hrefMatch?.[1]) continue
+    try {
+      const resolved = new URL(hrefMatch[1], baseUrl)
+      if (resolved.protocol === "http:" || resolved.protocol === "https:") {
+        stylesheetUrls.push(resolved.toString())
+      }
+    } catch {
+      // Ignore malformed href
+    }
+    if (stylesheetUrls.length >= MAX_HTTP_STYLESHEETS) break
+  }
+
+  let themeColorHex: string | undefined
+  const metaRegex = /<meta\b[^>]*>/gi
+  for (const match of html.matchAll(metaRegex)) {
+    const tag = match[0]
+    if (!/\bname\s*=\s*["']theme-color["']/i.test(tag)) continue
+    const contentMatch = /\bcontent\s*=\s*["']([^"']+)["']/i.exec(tag)
+    if (contentMatch?.[1]) {
+      const parsed = parseCssColor(contentMatch[1])
+      const hex = normalizeHex(contentMatch[1])
+      if (parsed && parsed.a > 0.2 && hex) {
+        themeColorHex = hex
+        break
+      }
+    }
+  }
+
+  return { inlineCss: inlineBlocks.join("\n"), stylesheetUrls, themeColorHex }
+}
+
+function buildModeFromCssCorpus(
+  cssCorpus: string,
+  themeColorHex?: string
+): {
+  detectedKind: "dark" | "light"
+  tokens: ModeTokens
+  customerAliases: Record<string, SemanticSlot>
+  typography: { display: string; heading: string; sans: string; mono: string }
+  radii: { xs: string; sm: string; md: string; lg: string }
+} {
+  const slotHits = new Map<SemanticSlot, { hex: string; sourceVar?: string; confidence: number }>()
+  const customerAliases: Record<string, SemanticSlot> = {}
+  const declaredVars = new Map<string, string>()
+
+  const varRegex = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;}\n]{1,120})/g
+  for (const match of cssCorpus.matchAll(varRegex)) {
+    const varName = match[1]
+    const rawVal = match[2].trim()
+    if (!declaredVars.has(varName) && rawVal) {
+      declaredVars.set(varName, rawVal)
+    }
+  }
+
+  for (const [varName, rawVal] of declaredVars) {
+    const matchedSlot = matchCssVarToSlot(varName)
+    if (!matchedSlot) continue
+    const resolvedVal = resolveCssVarChain(rawVal, declaredVars)
+    const parsed = parseCssColor(resolvedVal)
+    const hex = normalizeHex(resolvedVal)
+    if (!parsed || parsed.a < 0.2 || !hex) continue
+    const existing = slotHits.get(matchedSlot.slot)
+    if (!existing || matchedSlot.confidence > existing.confidence) {
+      slotHits.set(matchedSlot.slot, {
+        hex,
+        sourceVar: varName,
+        confidence: matchedSlot.confidence
+      })
+      customerAliases[varName] = matchedSlot.slot
+    }
+  }
+
+  // Fallback scan on body/html background & text colors + vibrant accent colors
+  const bodyBlockRegex = /(?:^|[\s,}])(?:body|html)\s*\{([^}]{1,1500})\}/gi
+  for (const match of cssCorpus.matchAll(bodyBlockRegex)) {
+    const block = match[1] ?? ""
+    if (!slotHits.has("bg.canvas")) {
+      const bodyBgVal = /background(?:-color)?\s*:\s*([^;}\n]+)/i.exec(block)?.[1]
+      if (bodyBgVal) {
+        const resolved = resolveCssVarChain(bodyBgVal.trim(), declaredVars)
+        const parsed = parseCssColor(resolved)
+        const hex = normalizeHex(resolved)
+        if (parsed && parsed.a > 0.5 && hex) {
+          slotHits.set("bg.canvas", { hex, confidence: 0.78 })
+        }
+      }
+    }
+    if (!slotHits.has("fg.default")) {
+      const bodyFgVal = /(?:^|[;\s])color\s*:\s*([^;}\n]+)/i.exec(block)?.[1]
+      if (bodyFgVal) {
+        const resolved = resolveCssVarChain(bodyFgVal.trim(), declaredVars)
+        const parsed = parseCssColor(resolved)
+        const hex = normalizeHex(resolved)
+        if (parsed && parsed.a > 0.5 && hex) {
+          slotHits.set("fg.default", { hex, confidence: 0.78 })
+        }
+      }
+    }
+  }
+
+  // Extract vibrant accent color from button/link rules, <meta name="theme-color">, or most frequent saturated hex
+  if (!slotHits.has("accent.default")) {
+    const ctaBlock =
+      /(?:button|\.btn|\.button|a\b|\[class\*=["']primary["']\])[^{]*\{([^}]{1,1000})\}/i.exec(
+        cssCorpus
+      )?.[1] ?? ""
+    const ctaColor =
+      /background(?:-color)?\s*:\s*([^;}\n]+)/i.exec(ctaBlock)?.[1] ??
+      /(?:^|[;\s])color\s*:\s*([^;}\n]+)/i.exec(ctaBlock)?.[1]
+    const resolvedCta = ctaColor ? resolveCssVarChain(ctaColor.trim(), declaredVars) : ""
+    const parsedCta = resolvedCta ? parseCssColor(resolvedCta) : null
+    const ctaHex = resolvedCta ? normalizeHex(resolvedCta) : null
+    const ctaChroma = parsedCta
+      ? Math.max(parsedCta.r, parsedCta.g, parsedCta.b) - Math.min(parsedCta.r, parsedCta.g, parsedCta.b)
+      : 0
+    if (parsedCta && parsedCta.a > 0.5 && ctaHex && ctaChroma >= 35) {
+      slotHits.set("accent.default", { hex: ctaHex, confidence: 0.74 })
+    } else if (themeColorHex) {
+      slotHits.set("accent.default", { hex: themeColorHex, confidence: 0.76 })
+    } else {
+      // Pick the most frequent saturated hex literal in stylesheets as the primary brand accent
+      const hexCounts = new Map<string, number>()
+      const hexMatches = cssCorpus.match(/#[0-9a-fA-F]{6}\b/g) ?? []
+      for (const candidate of hexMatches) {
+        const parsed = parseCssColor(candidate)
+        const hex = normalizeHex(candidate)
+        if (!parsed || !hex) continue
+        const max = Math.max(parsed.r, parsed.g, parsed.b)
+        const min = Math.min(parsed.r, parsed.g, parsed.b)
+        if (max - min >= 55 && hex !== "#FFFFFF" && hex !== "#000000") {
+          hexCounts.set(hex, (hexCounts.get(hex) ?? 0) + 1)
+        }
+      }
+      let bestHex: string | null = null
+      let bestCount = 0
+      for (const [hex, count] of hexCounts) {
+        if (count > bestCount) {
+          bestCount = count
+          bestHex = hex
+        }
+      }
+      if (bestHex) {
+        slotHits.set("accent.default", { hex: bestHex, confidence: 0.7 })
+      }
+    }
+  }
+
+  const rawCanvas = slotHits.get("bg.canvas")?.hex ?? (themeColorHex && isDarkHex(themeColorHex) ? themeColorHex : "#FFFFFF")
+  const detectedKind: "dark" | "light" = isDarkHex(rawCanvas) ? "dark" : "light"
+  const isDark = detectedKind === "dark"
+
+  const bgCanvas = rawCanvas
+  const bgPanel =
+    slotHits.get("bg.panel")?.hex ?? (isDark ? shiftLightness(bgCanvas, 0.04) : "#FFFFFF")
+  const bgSubtle =
+    slotHits.get("bg.subtle")?.hex ?? (isDark ? shiftLightness(bgPanel, 0.04) : "#F1F5F9")
+  const bgMuted =
+    slotHits.get("bg.muted")?.hex ?? (isDark ? shiftLightness(bgSubtle, 0.04) : "#E2E8F0")
+
+  const fgStrong = slotHits.get("fg.strong")?.hex ?? (isDark ? "#F8FAFC" : "#090C10")
+  const fgDefault = slotHits.get("fg.default")?.hex ?? (isDark ? "#E6EDF3" : "#0F172A")
+  const fgMuted = slotHits.get("fg.muted")?.hex ?? (isDark ? "#94A3B8" : "#475569")
+  const fgSubtle = slotHits.get("fg.subtle")?.hex ?? (isDark ? "#738190" : "#64748B")
+
+  const borderDefault = slotHits.get("border.default")?.hex ?? (isDark ? "#222B36" : "#CBD5E1")
+  const borderSubtle =
+    slotHits.get("border.subtle")?.hex ??
+    (isDark ? shiftLightness(borderDefault, -0.04) : "#E2E8F0")
+  const borderStrong =
+    slotHits.get("border.strong")?.hex ??
+    (isDark ? shiftLightness(borderDefault, 0.08) : "#94A3B8")
+
+  const accentDefault = slotHits.get("accent.default")?.hex ?? (isDark ? "#10B981" : "#047857")
+  const accentHover =
+    slotHits.get("accent.hover")?.hex ??
+    (isDark ? shiftLightness(accentDefault, 0.08) : shiftLightness(accentDefault, -0.07))
+  const accentFg =
+    slotHits.get("accent.fg")?.hex ??
+    (relativeLuminanceFromHex(accentDefault) > 0.34 ? "#090C10" : "#FFFFFF")
+  const parsedAccent = parseCssColor(accentDefault)
+  const accentSubtleHex = compositeOver(
+    parsedAccent ? { ...parsedAccent, a: isDark ? 0.14 : 0.1 } : { r: 16, g: 185, b: 129, a: 0.14 },
+    bgPanel
+  )
+
+  const build = (slot: SemanticSlot, hex: string, cssValue?: string) => {
+    const hit = slotHits.get(slot)
+    return makeToken(slot, hex, {
+      sourceVar: hit?.sourceVar,
+      cssValue,
+      confidence: hit?.confidence ?? 0.65
+    })
+  }
+
+  const tokens: ModeTokens = {
+    "bg.canvas": build("bg.canvas", bgCanvas),
+    "bg.panel": build("bg.panel", bgPanel),
+    "bg.subtle": build("bg.subtle", bgSubtle),
+    "bg.muted": build("bg.muted", bgMuted),
+    "fg.strong": build("fg.strong", fgStrong),
+    "fg.default": build("fg.default", fgDefault),
+    "fg.muted": build("fg.muted", fgMuted),
+    "fg.subtle": build("fg.subtle", fgSubtle),
+    "border.subtle": build("border.subtle", borderSubtle),
+    "border.default": build("border.default", borderDefault),
+    "border.strong": build("border.strong", borderStrong),
+    "accent.default": build("accent.default", accentDefault),
+    "accent.hover": build("accent.hover", accentHover),
+    "accent.subtle": build(
+      "accent.subtle",
+      accentSubtleHex,
+      rgbaSubtleString(accentDefault, isDark ? 0.14 : 0.1)
+    ),
+    "accent.fg": build("accent.fg", accentFg)
+  }
+
+  const fontMatch = /font-family\s*:\s*([^;}\n]{3,120})/i.exec(cssCorpus)?.[1]
+  const sansFont = sanitizeFontFamily(
+    fontMatch,
+    "'Public Sans', ui-sans-serif, system-ui, sans-serif"
+  )
+  const monoMatch = /--font-mono\s*:\s*([^;}\n]{3,120})/i.exec(cssCorpus)?.[1]
+  const monoFont = sanitizeFontFamily(
+    monoMatch,
+    "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  )
+
+  const radiusMatch = /border-radius\s*:\s*(\d+(?:\.\d+)?px)/i.exec(cssCorpus)?.[1]
+  const mdPx = radiusMatch ? Number.parseFloat(radiusMatch) : 6
+  const radii =
+    Number.isFinite(mdPx) && mdPx <= 1
+      ? { xs: "0px", sm: "0px", md: "0px", lg: "0px" }
+      : Number.isFinite(mdPx) && mdPx >= 10
+        ? { xs: "4px", sm: "6px", md: "10px", lg: "14px" }
+        : { xs: "2px", sm: "4px", md: `${Math.round(mdPx || 6)}px`, lg: "8px" }
+
+  return {
+    detectedKind,
+    tokens,
+    customerAliases,
+    typography: {
+      display: sansFont,
+      heading: sansFont,
+      sans: sansFont,
+      mono: monoFont
+    },
+    radii
+  }
+}
+
+export async function extractBrandFromUrlHttp(
+  rawUrl: string,
+  options: UrlExtractOptions = {}
+): Promise<{
+  brandSpec: BrandSpec
+  inventory: InventoryReport
+  contrastAudit: ContrastAuditEntry[]
+}> {
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const { finalUrl, text: html } = await fetchSafeText(rawUrl, {
+    allowLocal: options.allowLocal,
+    lookup: options.lookup,
+    timeoutMs: Math.min(timeoutMs, 10_000),
+    maxBytes: MAX_HTTP_HTML_BYTES,
+    accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1"
+  })
+
+  const { inlineCss, stylesheetUrls, themeColorHex } = extractCssFromHtml(html, finalUrl)
+
+  const externalStyles = await Promise.all(
+    stylesheetUrls.map(async (sheetUrl) => {
+      try {
+        const res = await fetchSafeText(sheetUrl, {
+          allowLocal: options.allowLocal,
+          lookup: options.lookup,
+          timeoutMs: Math.min(timeoutMs, 6_000),
+          maxBytes: MAX_HTTP_CSS_BYTES,
+          accept: "text/css,*/*;q=0.1"
+        })
+        return res.text
+      } catch {
+        return ""
+      }
+    })
+  )
+
+  const cssCorpus = [inlineCss, ...externalStyles].join("\n")
+  const captured = buildModeFromCssCorpus(cssCorpus, themeColorHex)
+
+  const darkTokens =
+    captured.detectedKind === "dark"
+      ? captured.tokens
+      : deriveCompanionMode(captured.tokens, "dark")
+  const lightTokens =
+    captured.detectedKind === "light"
+      ? captured.tokens
+      : deriveCompanionMode(captured.tokens, "light")
+
+  const auditedDark = auditAndRepairMode(darkTokens, "dark")
+  const auditedLight = auditAndRepairMode(lightTokens, "light")
+
+  const brandSpec = BrandSpecSchema.parse({
+    version: 1,
+    source: {
+      kind: "url",
+      value: finalUrl.toString(),
+      capturedAt: new Date().toISOString(),
+      nativeModes: [captured.detectedKind]
+    },
+    modes: {
+      dark: auditedDark.mode,
+      light: auditedLight.mode
+    },
+    typography: captured.typography,
+    radii: captured.radii,
+    shadows: {
+      elevated: "0 12px 32px rgba(0, 0, 0, 0.32)"
+    },
+    customerAliases: captured.customerAliases
+  })
+
+  return {
+    brandSpec,
+    inventory: {
+      detectedLibraries: [],
+      filesScanned: 1 + externalStyles.filter(Boolean).length,
+      matched: [],
+      gaps: []
+    },
+    contrastAudit: [...auditedDark.audit, ...auditedLight.audit]
+  }
+}
+
 export async function extractBrandFromUrl(
   rawUrl: string,
   options: UrlExtractOptions = {}
@@ -832,18 +1267,31 @@ export async function extractBrandFromUrl(
     allowLocal: options.allowLocal,
     lookup: options.lookup
   })
-  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
-  const executablePath = resolveChromiumExecutablePath()
 
-  const browser = await chromium.launch({
-    headless: true,
-    ...(executablePath
-      ? {
-          executablePath,
-          args: ["--no-sandbox", "--disable-setuid-sandbox"]
-        }
-      : {})
-  })
+  if (options.preferHttpFallback || process.env.VERCEL === "1") {
+    return extractBrandFromUrlHttp(safeUrl.toString(), options)
+  }
+
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
+
+  let browser: Browser
+  try {
+    const playwrightModule = "playwright"
+    const pw = (await import(playwrightModule)) as typeof import("playwright")
+    const executablePath = resolveChromiumExecutablePath(pw.chromium)
+    browser = await pw.chromium.launch({
+      headless: true,
+      ...(executablePath
+        ? {
+            executablePath,
+            args: ["--no-sandbox", "--disable-setuid-sandbox"]
+          }
+        : {})
+    })
+  } catch {
+    // Serverless runtimes (e.g. Vercel Functions) do not bundle Chromium; fall back to SSRF-safe HTTP/CSS extraction.
+    return extractBrandFromUrlHttp(safeUrl.toString(), options)
+  }
   try {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 }

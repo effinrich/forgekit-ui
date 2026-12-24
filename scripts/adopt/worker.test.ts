@@ -1,10 +1,16 @@
 import assert from "node:assert/strict"
-import { createServer, type Server } from "node:http"
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http"
 import type { AddressInfo } from "node:net"
 import { describe, it } from "node:test"
 import { buildMigrationManifest } from "./migration-planner.ts"
 import { SEMANTIC_SLOTS, type BrandSpec, type InventoryReport, type ModeTokens } from "./schema.ts"
-import { SlidingWindowRateLimiter, createAdoptApiHandler } from "./worker-server.ts"
+import { extractBrandFromUrlHttp } from "./url-extractor.ts"
+import { UrlGuardError } from "./url-guard.ts"
+import {
+  SlidingWindowRateLimiter,
+  createAdoptApiHandler,
+  createVercelAdoptRouteHandler
+} from "./worker-server.ts"
 import { readZipEntries } from "./zip.ts"
 
 function makeModeTokens(overrides: Partial<Record<(typeof SEMANTIC_SLOTS)[number], string>>): ModeTokens {
@@ -296,5 +302,109 @@ describe("Phase D adopt worker & migration planner", () => {
       assert.equal(body.manifest.totalWaves, 4)
       assert.equal(body.manifest.packageName, "@acme/ui")
     })
+  })
+
+  it("extracts brand tokens via serverless HTTP/CSS fallback and blocks unsafe redirect schemes", async () => {
+    const fixtureServer: Server = createServer((req, res) => {
+      if (req.url === "/theme.css") {
+        res.writeHead(200, { "Content-Type": "text/css; charset=utf-8" })
+        res.end(`
+          :root {
+            --brand-bg: #0A101E;
+            --brand-surface: #121B2E;
+            --brand-text: #F1F5F9;
+            --brand-accent: #635BFF;
+            --font-mono: 'JetBrains Mono', monospace;
+          }
+          body {
+            background-color: #0A101E;
+            color: #F1F5F9;
+            font-family: 'Inter', system-ui, sans-serif;
+          }
+          button {
+            border-radius: 8px;
+          }
+        `)
+        return
+      }
+      if (req.url === "/bad-redirect") {
+        res.writeHead(302, { Location: "file:///etc/passwd" })
+        res.end()
+        return
+      }
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" })
+      res.end(`<!doctype html>
+        <html>
+          <head>
+            <meta name="theme-color" content="#635BFF" />
+            <link rel="stylesheet" href="/theme.css" />
+          </head>
+          <body><h1>Ledger</h1></body>
+        </html>`)
+    })
+
+    await new Promise<void>((resolve) => fixtureServer.listen(0, "127.0.0.1", resolve))
+    const { port } = fixtureServer.address() as AddressInfo
+
+    try {
+      const extracted = await extractBrandFromUrlHttp(`http://127.0.0.1:${port}/`, {
+        allowLocal: true
+      })
+      assert.equal(extracted.brandSpec.modes.dark["bg.canvas"].resolvedHex, "#0A101E")
+      assert.equal(extracted.brandSpec.modes.dark["accent.default"].resolvedHex, "#635BFF")
+      assert.equal(extracted.brandSpec.customerAliases["--brand-accent"], "accent.default")
+      assert.equal(extracted.inventory.filesScanned, 2)
+      assert.ok(extracted.contrastAudit.length > 0)
+
+      await assert.rejects(
+        () =>
+          extractBrandFromUrlHttp(`http://127.0.0.1:${port}/bad-redirect`, {
+            allowLocal: true
+          }),
+        (err: unknown) => err instanceof UrlGuardError && err.code === "DISALLOWED_SCHEME"
+      )
+    } finally {
+      await new Promise<void>((resolve) => fixtureServer.close(() => resolve()))
+    }
+  })
+
+  it("handles Vercel serverless pre-parsed req.body and rejects non-http checkout URLs", async () => {
+    const routeHandler = createVercelAdoptRouteHandler("/api/adopt/checkout")
+
+    const invoke = async (body: unknown) => {
+      let statusCode = 0
+      let responseBody = ""
+      const mockReq = {
+        method: "POST",
+        url: "/checkout",
+        headers: { "x-forwarded-for": "198.51.100.42" },
+        socket: { remoteAddress: "198.51.100.42" },
+        body
+      } as unknown as IncomingMessage
+      const mockRes = {
+        writeHead(code: number) {
+          statusCode = code
+          return mockRes
+        },
+        end(chunk?: unknown) {
+          responseBody = typeof chunk === "string" ? chunk : Buffer.isBuffer(chunk) ? chunk.toString("utf8") : ""
+        }
+      } as unknown as ServerResponse
+
+      await routeHandler(mockReq, mockRes)
+      return { statusCode, data: JSON.parse(responseBody) as Record<string, unknown> }
+    }
+
+    const okResp = await invoke({ tier: "pro-export", packageName: "@ledger/ui" })
+    assert.equal(okResp.statusCode, 200)
+    assert.equal(okResp.data.mode, "unconfigured")
+
+    const badUrlResp = await invoke({
+      tier: "pro-export",
+      packageName: "@ledger/ui",
+      successUrl: "javascript:alert(1)"
+    })
+    assert.equal(badUrlResp.statusCode, 400)
+    assert.equal(badUrlResp.data.error, "INVALID_REQUEST")
   })
 })

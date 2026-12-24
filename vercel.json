@@ -35,6 +35,11 @@
     "api/**/*.py": {
       "includeFiles": "{forgekit_api/**,public/registry.json,src/shared/ui/**,src/shared/blocks/**}",
       "excludeFiles": "{node_modules/**,Python/**,.venv/**,storybook-static/**,dist/**,dist-lib/**}"
+    },
+    "api/adopt/*.ts": {
+      "maxDuration": 30,
+      "includeFiles": "{public/kit-sources.json,public/paper-tokens.json,package.json}",
+      "excludeFiles": "{node_modules/playwright/**,node_modules/playwright-core/**,node_modules/@pandacss/**,node_modules/storybook/**,node_modules/@storybook/**,node_modules/vite/**,Python/**,.venv/**,storybook-static/**,dist/**,dist-lib/**}"
     }
   },
   "rewrites": [

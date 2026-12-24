@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { z } from "zod"
 import { getPresetSlug } from "../../src/shared/theme/theme-presets.ts"
@@ -23,6 +24,12 @@ import { createDeterministicZip } from "./zip.ts"
 
 const MAX_REQUEST_BODY_BYTES = 256 * 1024
 
+const HttpUrlSchema = z
+  .string()
+  .trim()
+  .url()
+  .refine((val) => /^https?:\/\//i.test(val), "URL must use http or https scheme")
+
 const ExtractRequestSchema = z.object({
   url: z.string().trim().min(4).max(2048),
   packageName: z
@@ -32,7 +39,7 @@ const ExtractRequestSchema = z.object({
     .max(80)
     .regex(/^@?[a-z0-9._/-]+$/i, "Invalid package name")
     .default("forgekit-ui"),
-  baseUrl: z.string().trim().url().optional()
+  baseUrl: HttpUrlSchema.optional()
 })
 
 const PackageRequestSchema = z.object({
@@ -54,8 +61,8 @@ const PackageRequestSchema = z.object({
 const CheckoutRequestSchema = z.object({
   tier: z.enum(["pro-export", "team-migration"]).default("pro-export"),
   packageName: z.string().trim().min(1).max(80).default("forgekit-ui"),
-  successUrl: z.string().url().optional(),
-  cancelUrl: z.string().url().optional()
+  successUrl: HttpUrlSchema.optional(),
+  cancelUrl: HttpUrlSchema.optional()
 })
 
 const MigrationPlanRequestSchema = z.object({
@@ -123,6 +130,28 @@ function sendJson(res: ServerResponse, status: number, payload: unknown, extraHe
 }
 
 async function readJsonBody(req: IncomingMessage): Promise<unknown> {
+  const preParsed = (req as IncomingMessage & { body?: unknown }).body
+  if (preParsed !== undefined) {
+    if (typeof preParsed === "string") {
+      if (Buffer.byteLength(preParsed, "utf8") > MAX_REQUEST_BODY_BYTES) {
+        throw new Error("PAYLOAD_TOO_LARGE")
+      }
+      return preParsed.trim() ? (JSON.parse(preParsed) as unknown) : {}
+    }
+    if (Buffer.isBuffer(preParsed)) {
+      if (preParsed.byteLength > MAX_REQUEST_BODY_BYTES) {
+        throw new Error("PAYLOAD_TOO_LARGE")
+      }
+      const text = preParsed.toString("utf8").trim()
+      return text ? (JSON.parse(text) as unknown) : {}
+    }
+    const serialized = JSON.stringify(preParsed)
+    if (Buffer.byteLength(serialized, "utf8") > MAX_REQUEST_BODY_BYTES) {
+      throw new Error("PAYLOAD_TOO_LARGE")
+    }
+    return preParsed
+  }
+
   const chunks: Buffer[] = []
   let totalBytes = 0
 
@@ -140,6 +169,13 @@ async function readJsonBody(req: IncomingMessage): Promise<unknown> {
   return JSON.parse(raw) as unknown
 }
 
+function constantTimeMatch(candidate: string, expected: string): boolean {
+  const a = Buffer.from(candidate, "utf8")
+  const b = Buffer.from(expected, "utf8")
+  if (a.length !== b.length) return false
+  return timingSafeEqual(a, b)
+}
+
 function isProExportAuthorized(req: IncomingMessage, configuredToken?: string): boolean {
   if (!configuredToken) return true
   const headerToken = req.headers["x-forgekit-export-token"]
@@ -148,7 +184,13 @@ function isProExportAuthorized(req: IncomingMessage, configuredToken?: string): 
     typeof authHeader === "string" && authHeader.startsWith("Bearer ")
       ? authHeader.slice("Bearer ".length).trim()
       : ""
-  return headerToken === configuredToken || bearer === configuredToken
+  if (typeof headerToken === "string" && constantTimeMatch(headerToken, configuredToken)) {
+    return true
+  }
+  if (bearer && constantTimeMatch(bearer, configuredToken)) {
+    return true
+  }
+  return false
 }
 
 export function createAdoptApiHandler(options: AdoptWorkerOptions = {}) {
@@ -443,5 +485,23 @@ export function createAdoptApiHandler(options: AdoptWorkerOptions = {}) {
 
     sendJson(res, 404, { error: "NOT_FOUND", message: `Unknown adopt route: ${pathname}` })
     return true
+  }
+}
+
+let sharedVercelHandler: ReturnType<typeof createAdoptApiHandler> | null = null
+
+export function createVercelAdoptRouteHandler(routePath: string) {
+  return async function vercelAdoptHandler(
+    req: IncomingMessage,
+    res: ServerResponse
+  ): Promise<void> {
+    if (!sharedVercelHandler) {
+      sharedVercelHandler = createAdoptApiHandler()
+    }
+    const rawUrl = req.url ?? ""
+    if (!rawUrl.startsWith("/api/adopt")) {
+      req.url = routePath
+    }
+    await sharedVercelHandler(req, res)
   }
 }

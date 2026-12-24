@@ -48,7 +48,15 @@ interface KitSourcesManifest {
 
 function resolveForgekitRoot(override?: string): string {
   if (override) return path.resolve(override)
-  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const fromModule = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  if (existsSync(path.join(fromModule, "public/kit-sources.json"))) {
+    return fromModule
+  }
+  const fromCwd = process.cwd()
+  if (existsSync(path.join(fromCwd, "public/kit-sources.json"))) {
+    return fromCwd
+  }
+  return fromModule
 }
 
 function loadKitSources(pkgRoot: string): KitSourcesManifest {
