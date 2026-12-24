@@ -81,49 +81,105 @@ export function useTheme() {
   return { theme, setTheme, toggleTheme }
 }
 
-function loadInitialThemeConfig(): ThemeBuilderConfig {
+const STRICT_HEX_RE = /^#[0-9A-Fa-f]{6}$/
+const SAFE_PKG_RE = /^[@a-zA-Z0-9._/-]{1,80}$/
+
+function parseThemeConfigFromLocation(base: ThemeBuilderConfig): ThemeBuilderConfig | null {
   try {
-    const raw = window.localStorage.getItem(THEME_BUILDER_STORAGE_KEY)
-    if (!raw) return DEFAULT_THEME_CONFIG
-    const parsed: unknown = JSON.parse(raw)
-    if (!isRecord(parsed)) {
-      return DEFAULT_THEME_CONFIG
+    const hash = window.location.hash
+    const qIndex = hash.indexOf("?")
+    const rawQuery = qIndex !== -1 ? hash.slice(qIndex + 1) : window.location.search.replace(/^\?/, "")
+    if (!rawQuery) return null
+    const params = new URLSearchParams(rawQuery)
+    const neutralParam = params.get("neutral")
+    const accentParam = params.get("accent")
+    const hexParam = params.get("customAccentHex")
+    const radiusParam = params.get("radius")
+    const typographyParam = params.get("typography")
+    const pkgParam = params.get("pkg")
+
+    if (!neutralParam && !accentParam && !hexParam && !radiusParam && !typographyParam && !pkgParam) {
+      return null
     }
+
+    const normalizedHex = hexParam
+      ? hexParam.startsWith("#")
+        ? hexParam
+        : `#${hexParam}`
+      : null
+
     return {
-      neutral: isNeutralPresetId(parsed.neutral) ? parsed.neutral : DEFAULT_THEME_CONFIG.neutral,
-      accent: isAccentPresetId(parsed.accent) ? parsed.accent : DEFAULT_THEME_CONFIG.accent,
+      ...base,
+      neutral: isNeutralPresetId(neutralParam) ? neutralParam : base.neutral,
+      accent: isAccentPresetId(accentParam) ? accentParam : base.accent,
       customAccentHex:
-        typeof parsed.customAccentHex === "string"
-          ? parsed.customAccentHex
-          : DEFAULT_THEME_CONFIG.customAccentHex,
-      radius: isRadiusScaleId(parsed.radius) ? parsed.radius : DEFAULT_THEME_CONFIG.radius,
-      typography: isTypographyPresetId(parsed.typography)
-        ? parsed.typography
-        : DEFAULT_THEME_CONFIG.typography,
-      applyGlobally:
-        typeof parsed.applyGlobally === "boolean"
-          ? parsed.applyGlobally
-          : DEFAULT_THEME_CONFIG.applyGlobally,
-      packageName:
-        typeof parsed.packageName === "string"
-          ? parsed.packageName
-          : DEFAULT_THEME_CONFIG.packageName,
-      includeLightTheme:
-        typeof parsed.includeLightTheme === "boolean"
-          ? parsed.includeLightTheme
-          : DEFAULT_THEME_CONFIG.includeLightTheme,
-      enforceZeroInlineStyles:
-        typeof parsed.enforceZeroInlineStyles === "boolean"
-          ? parsed.enforceZeroInlineStyles
-          : DEFAULT_THEME_CONFIG.enforceZeroInlineStyles
+        normalizedHex && STRICT_HEX_RE.test(normalizedHex)
+          ? normalizedHex.toUpperCase()
+          : base.customAccentHex,
+      radius: isRadiusScaleId(radiusParam) ? radiusParam : base.radius,
+      typography: isTypographyPresetId(typographyParam) ? typographyParam : base.typography,
+      packageName: pkgParam && SAFE_PKG_RE.test(pkgParam) ? pkgParam : base.packageName
     }
   } catch {
-    return DEFAULT_THEME_CONFIG
+    return null
   }
+}
+
+function loadInitialThemeConfig(): ThemeBuilderConfig {
+  let base = DEFAULT_THEME_CONFIG
+  try {
+    const raw = window.localStorage.getItem(THEME_BUILDER_STORAGE_KEY)
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw)
+      if (isRecord(parsed)) {
+        base = {
+          neutral: isNeutralPresetId(parsed.neutral) ? parsed.neutral : DEFAULT_THEME_CONFIG.neutral,
+          accent: isAccentPresetId(parsed.accent) ? parsed.accent : DEFAULT_THEME_CONFIG.accent,
+          customAccentHex:
+            typeof parsed.customAccentHex === "string"
+              ? parsed.customAccentHex
+              : DEFAULT_THEME_CONFIG.customAccentHex,
+          radius: isRadiusScaleId(parsed.radius) ? parsed.radius : DEFAULT_THEME_CONFIG.radius,
+          typography: isTypographyPresetId(parsed.typography)
+            ? parsed.typography
+            : DEFAULT_THEME_CONFIG.typography,
+          applyGlobally:
+            typeof parsed.applyGlobally === "boolean"
+              ? parsed.applyGlobally
+              : DEFAULT_THEME_CONFIG.applyGlobally,
+          packageName:
+            typeof parsed.packageName === "string"
+              ? parsed.packageName
+              : DEFAULT_THEME_CONFIG.packageName,
+          includeLightTheme:
+            typeof parsed.includeLightTheme === "boolean"
+              ? parsed.includeLightTheme
+              : DEFAULT_THEME_CONFIG.includeLightTheme,
+          enforceZeroInlineStyles:
+            typeof parsed.enforceZeroInlineStyles === "boolean"
+              ? parsed.enforceZeroInlineStyles
+              : DEFAULT_THEME_CONFIG.enforceZeroInlineStyles
+        }
+      }
+    }
+  } catch {
+    base = DEFAULT_THEME_CONFIG
+  }
+  return parseThemeConfigFromLocation(base) ?? base
 }
 
 export function useThemeBuilderConfig(isThemeBuilderRoute: boolean) {
   const [config, setConfig] = useState<ThemeBuilderConfig>(loadInitialThemeConfig)
+
+  useEffect(() => {
+    const applyFromHash = () => {
+      setConfig((prev) => parseThemeConfigFromLocation(prev) ?? prev)
+    }
+    window.addEventListener("hashchange", applyFromHash)
+    return () => {
+      window.removeEventListener("hashchange", applyFromHash)
+    }
+  }, [])
 
   useEffect(() => {
     try {

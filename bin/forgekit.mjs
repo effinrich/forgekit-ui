@@ -63,6 +63,7 @@ Usage:
   forgekit-ui list [--components]               List all 10 Page Blocks (or 85 components)
   forgekit-ui add <block-id> [--dir <path>]     Copy an open-code Page Block into an app directory
   forgekit-ui init-skill [--dir <path>]         Install SKILL.md for AI coding agents
+  forgekit-ui adopt --url <url> | --repo <dir>  Extract brand tokens, WCAG-safe preset, and component inventory
   forgekit-ui mcp                               Launch the local ForgeKit stdio MCP server
 
 Init Options:
@@ -359,6 +360,28 @@ function cmdMcp() {
   });
 }
 
+function cmdAdopt(args) {
+  const adoptScript = path.join(pkgRoot, 'scripts/adopt/cli.ts');
+  if (!existsSync(adoptScript)) {
+    console.error('Brand adoption CLI script not found in this installation.');
+    process.exit(1);
+  }
+  const localTsx = path.join(pkgRoot, 'node_modules/tsx/dist/cli.mjs');
+  const child = existsSync(localTsx)
+    ? spawn(process.execPath, [localTsx, adoptScript, ...args], {
+        cwd: process.cwd(),
+        stdio: 'inherit',
+      })
+    : spawn('npx', ['tsx', adoptScript, ...args], {
+        cwd: process.cwd(),
+        stdio: 'inherit',
+        shell: process.platform === 'win32',
+      });
+  child.on('exit', (code) => {
+    process.exit(code ?? 0);
+  });
+}
+
 const [command, ...rest] = process.argv.slice(2);
 
 if (!command || command === '--help' || command === '-h' || command === 'help') {
@@ -388,6 +411,9 @@ try {
       break;
     case 'init-skill':
       cmdInitSkill(rest);
+      break;
+    case 'adopt':
+      cmdAdopt(rest);
       break;
     case 'mcp':
       cmdMcp();

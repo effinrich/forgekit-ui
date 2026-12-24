@@ -15,7 +15,9 @@ function isComponentCategory(value: string): value is ComponentCategory {
 }
 
 export function parseDocsHash(rawHash: string): DocsRoute {
-  const cleaned = rawHash.replace(/^#\/?/, "").trim()
+  const withoutHash = rawHash.replace(/^#\/?/, "").trim()
+  const queryIdx = withoutHash.indexOf("?")
+  const cleaned = (queryIdx === -1 ? withoutHash : withoutHash.slice(0, queryIdx)).trim()
   if (!cleaned || cleaned === "docs") {
     return { kind: "home" }
   }
