@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://ui.forgekit.cloud"><strong>Live Docs &amp; Theme Builder</strong></a> ·
+  <a href="https://ui.forgekit.cloud/#/docs/adopt"><strong>Adopt Your Brand</strong></a> ·
   <a href="https://ui.forgekit.cloud/storybook/"><strong>Storybook</strong></a> ·
   <a href="https://ui.forgekit.cloud/#/community"><strong>Suggestion Board</strong></a> ·
   <a href="https://github.com/effinrich/forgekit-ui/blob/main/CHANGELOG.md"><strong>Changelog</strong></a> ·
@@ -133,7 +134,29 @@ npm run panda:css
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). That's the Vite docs playground (port 3000). Click a component or a Page Block and you're looking at the real kit.
+Open [http://localhost:3000](http://localhost:3000). That starts `server.ts` on port 3000 (Vite docs playground + `/api/adopt/*` worker). Click a component, open **Adopt Your Brand** (`#/docs/adopt`), or preview a Page Block to inspect the live kit.
+
+## Adopt Your Brand & Incremental Migration
+
+Turn any existing product URL, CSS token sheet, or frontend repository (Tailwind/shadcn, MUI, Chakra) into a branded, zero-inline-style ForgeKit UI kit in minutes. Try it live at **[ui.forgekit.cloud/#/docs/adopt](https://ui.forgekit.cloud/#/docs/adopt)** or run the CLI locally:
+
+```bash
+# Inspect a public URL, audit WCAG 2.1 AA contrast, and emit Theme Builder + token artifacts
+npx forgekit-ui adopt --url https://your-product.com --package @acme/ui
+
+# Scan an existing repo and package a deterministic branded kit ZIP (Vite/Next/Nx/Turbo + Figma + Paper)
+npx forgekit-ui adopt --repo ./my-app --package @acme/ui --format zip --framework vite --design figma,paper
+
+# Synthesize missing custom components in an isolated Chromium sandbox (--private-only keeps them local)
+npx forgekit-ui adopt --repo ./my-app --package @acme/ui --format zip --synthesize-gaps --private-only
+```
+
+What the pipeline produces (see [`specs/brand-adoption-tech-spec.md`](specs/brand-adoption-tech-spec.md) for the full technical specification):
+
+- **True Computed Brand Extraction (CDP + OKLCH):** Captures rendered colors, originating CSS custom property names, forced `:hover`/`:focus-visible` states, typography, and radii across Dark and Light modes, automatically repairing any WCAG 2.1 AA contrast failures (< 4.5:1).
+- **Branded Kit ZIP & Design Deliverables:** Packages all 85 components, 10 Page Blocks, `src/brand/brand.preset.ts`, `src/styles/brand-tokens.css`, Storybook 11, Figma Variables JSON, and Paper.design artboards—verified against a real consuming Vite + Panda CSS build.
+- **Custom Gap Component Synthesis:** Detects UI patterns missing from ForgeKit, synthesizes Panda `sva` + Ark UI components verified in an isolated Chromium sandbox (`oxlint`, `tsc`, `panda cssgen`, interactive `play` + a11y checks), and enforces clean-room / `--private-only` boundaries.
+- **Four-Wave Migration PR Planner:** Groups matched components into dependency-ordered PR waves (Leaf Primitives -> Form Controls -> Navigation & Overlays -> Page Blocks & Synthesized Gaps) with a ready-to-commit `.github/workflows/forgekit-migration.yml` verification gate.
 
 ## Nx & Turborepo Monorepo Plugins
 
@@ -254,7 +277,8 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start Vite docs & playground server on port 3000 |
+| `npm run dev` | Start Node + Vite docs & `/api/adopt/*` worker server on port 3000 (`server.ts`) |
+| `npm start` | Serve production `dist/` + `/api/adopt/*` worker on port 3000 (`server.ts`) |
 | `npm run build` | Production docs build (`dist/`) |
 | `npm run build:vercel` | Build docs (`dist/`) + static Storybook 11 (`dist/storybook/`) for Vercel & `story.to.design` |
 | `npm run build:lib` | Build publishable `forgekit-ui` ESM bundle, `.d.ts` declarations, and `styles.css` (`dist-lib/`) |
@@ -264,6 +288,8 @@ Pair the ForgeKit UI stdio MCP server (`list_components`, `get_component`, `sear
 | `npm run lint` | Run `oxlint --deny-warnings` and `tsc --noEmit` |
 | `npm run format:check` | Verify `oxfmt` formatting |
 | `npm run validate:arch` | Enforce feature-module architecture boundaries |
+| `npm run adopt` | Run the Brand Adoption CLI (`scripts/adopt/cli.ts`) locally |
+| `npm run test:adopt` | Run all 37 Brand Adoption tests (Phases A–D: extraction, ZIP packaging, synthesis, HTTP worker) |
 | `npm run stories:sync` | Scaffold missing starter `.stories.tsx` files & sync auto-generated variant companions |
 | `npm run stories:watch` | Watch `src/shared/ui/` for new components and recipe variant changes |
 | `npm run test:browser` | Execute all Storybook `play` tests in headless Chromium |

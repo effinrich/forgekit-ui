@@ -13,6 +13,8 @@ import {
 } from "./serializers.ts"
 import { createDeterministicZip, normalizeZipEntryPath } from "./zip.ts"
 
+import type { SynthesisBundle } from "./synthesizer.ts"
+
 export type DeliverableFormat = "dir" | "zip" | "repo"
 export type TargetFramework = "react" | "vite" | "next" | "nx" | "turbo"
 export type DesignDeliverableTarget = "paper" | "figma"
@@ -25,6 +27,8 @@ export interface PackageBrandedKitOptions {
   designTargets: DesignDeliverableTarget[]
   renderPaperArtboards?: boolean
   pkgRoot?: string
+  synthesisBundle?: SynthesisBundle
+  upstreamPrFiles?: Map<string, string>
 }
 
 export interface PackagedDeliverableResult {
@@ -443,6 +447,56 @@ export async function buildBrandedKitFileMap(
   files.set("adopt/tokens.css", brandTokensCss)
   files.set("adopt/report.md", reportMd)
 
+  // 6b. Verified synthesized custom components (Phase C)
+  if (result.synthesized && result.synthesized.length > 0) {
+    files.set(
+      "adopt/synthesized-report.json",
+      `${JSON.stringify(result.synthesized, null, 2)}\n`
+    )
+  }
+
+  if (options.synthesisBundle) {
+    for (const [relPath, content] of options.synthesisBundle.verifiedFiles) {
+      files.set(normalizeZipEntryPath(relPath), content)
+    }
+
+    if (options.synthesisBundle.verifiedComponentExports.length > 0) {
+      const currentCompIndex = files.get("src/components/index.ts") ?? ""
+      const extraLines = options.synthesisBundle.verifiedComponentExports
+        .filter((exp) => !currentCompIndex.includes(`./${exp.kebabId}/${exp.kebabId}`))
+        .map(
+          (exp) =>
+            `export { ${exp.componentName}, ${exp.recipeName}, type ${exp.componentName}Props, type ${exp.componentName}RootProps } from "./${exp.kebabId}/${exp.kebabId}"`
+        )
+      if (extraLines.length > 0) {
+        files.set(
+          "src/components/index.ts",
+          `${currentCompIndex.trimEnd()}\n${extraLines.join("\n")}\n`
+        )
+      }
+    }
+
+    if (options.synthesisBundle.verifiedBlockExports.length > 0) {
+      const currentBlockIndex = files.get("src/blocks/index.ts") ?? ""
+      const extraLines = options.synthesisBundle.verifiedBlockExports
+        .filter((exp) => !currentBlockIndex.includes(`./${exp.kebabId}/${exp.kebabId}`))
+        .map((exp) => `export * from "./${exp.kebabId}/${exp.kebabId}"`)
+      if (extraLines.length > 0) {
+        files.set(
+          "src/blocks/index.ts",
+          `${currentBlockIndex.trimEnd()}\n${extraLines.join("\n")}\n`
+        )
+      }
+    }
+  }
+
+  // Emit clean-room upstream PR drafts ONLY when privateOnly is not enabled
+  if (!result.privateOnly && options.upstreamPrFiles && options.upstreamPrFiles.size > 0) {
+    for (const [relPath, content] of options.upstreamPrFiles) {
+      files.set(normalizeZipEntryPath(relPath), content)
+    }
+  }
+
   // 7. Design-system deliverables (Paper and/or Figma)
   if (options.designTargets.includes("figma")) {
     const figmaFiles = buildFigmaDeliverableFiles(result.brandSpec, options.packageName)
@@ -492,7 +546,9 @@ export async function packageBrandedKit(
     framework: options.framework,
     designTargets: options.designTargets,
     renderPaperArtboards: options.renderPaperArtboards,
-    pkgRoot: options.pkgRoot
+    pkgRoot: options.pkgRoot,
+    synthesisBundle: options.synthesisBundle,
+    upstreamPrFiles: options.upstreamPrFiles
   })
 
   const fileList = Array.from(fileMap.keys())

@@ -146,11 +146,94 @@ export const ContrastAuditEntrySchema = z.object({
 
 export type ContrastAuditEntry = z.infer<typeof ContrastAuditEntrySchema>
 
+export const ComponentArchetypeSchema = z.enum([
+  "interactive-control",
+  "input-control",
+  "overlay",
+  "navigation",
+  "data-display",
+  "layout-block"
+])
+
+export type ComponentArchetype = z.infer<typeof ComponentArchetypeSchema>
+
+export const PropDefinitionSchema = z.object({
+  type: z.string().min(1),
+  required: z.boolean(),
+  defaultValue: z.string().optional(),
+  description: z.string().min(1)
+})
+
+export type PropDefinition = z.infer<typeof PropDefinitionSchema>
+
+export const SynthesizedComponentSpecSchema = z.object({
+  id: z.string().min(1),
+  componentName: z.string().min(1),
+  archetype: ComponentArchetypeSchema,
+  slots: z.array(z.string().min(1)).min(1),
+  variants: z.record(z.string(), z.array(z.string().min(1))),
+  propsSchema: z.record(z.string(), PropDefinitionSchema),
+  controlledBindings: z.array(
+    z.object({
+      valueProp: z.string().min(1),
+      defaultValueProp: z.string().min(1),
+      onChangeProp: z.string().min(1)
+    })
+  ),
+  ariaContract: z.array(z.string().min(1)).min(1),
+  arkPrimitiveCandidate: z.string().min(1).optional(),
+  semanticTokensUsed: z.array(SemanticSlotSchema).min(1)
+})
+
+export type SynthesizedComponentSpec = z.infer<typeof SynthesizedComponentSpecSchema>
+
+export const CleanRoomCandidateSchema = z.object({
+  genericName: z.string().min(1),
+  genericId: z.string().min(1),
+  archetype: ComponentArchetypeSchema,
+  slots: z.array(z.string().min(1)).min(1),
+  propsSchema: z.record(z.string(), PropDefinitionSchema),
+  ariaContract: z.array(z.string().min(1)).min(1),
+  semanticTokensUsed: z.array(SemanticSlotSchema).min(1),
+  leakageCheckPassed: z.boolean(),
+  leakageFindings: z.array(z.string()),
+  genericReviewChecklist: z.array(z.string().min(1)).min(1)
+})
+
+export type CleanRoomCandidate = z.infer<typeof CleanRoomCandidateSchema>
+
+export const SynthesizedVerificationSchema = z.object({
+  pandaCssgen: z.boolean(),
+  oxlint: z.boolean(),
+  tsc: z.boolean(),
+  storybookPlay: z.boolean(),
+  a11yViolations: z.number().int().nonnegative()
+})
+
+export type SynthesizedVerification = z.infer<typeof SynthesizedVerificationSchema>
+
+export const SynthesizedComponentResultSchema = z.object({
+  gapId: z.string().min(1),
+  componentName: z.string().min(1),
+  kebabId: z.string().min(1),
+  classification: GapClassificationSchema,
+  status: z.enum(["verified", "failed-partial"]),
+  files: z.array(z.string()),
+  spec: SynthesizedComponentSpecSchema,
+  verification: SynthesizedVerificationSchema,
+  failureReasons: z.array(z.string()),
+  cleanRoomCandidate: CleanRoomCandidateSchema.optional()
+})
+
+export type SynthesizedComponentResult = z.infer<typeof SynthesizedComponentResultSchema>
+
 export const AdoptResultSchema = z.object({
   brandSpec: BrandSpecSchema,
   inventory: InventoryReportSchema,
   contrastAudit: z.array(ContrastAuditEntrySchema),
-  themeBuilderUrl: z.string().url()
+  themeBuilderUrl: z.string().url(),
+  privateOnly: z.boolean().optional(),
+  synthesized: z.array(SynthesizedComponentResultSchema).optional()
 })
 
 export type AdoptResult = z.infer<typeof AdoptResultSchema>

@@ -129,7 +129,8 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
     "build": "vite build",
     "build:vercel": "npm run panda:css && npm run build && storybook build -o dist/storybook",
     "build:lib": "npm run panda:css && panda codegen -c panda.lib.config.ts && vite build --config vite.lib.config.ts && node scripts/build-lib-types.mjs && panda lib -c panda.lib.config.ts --outdir dist-lib --files \"./**/*.js\"",
@@ -164,7 +165,7 @@
     "paper:sync": "npm run paper:export && npm run paper:push:remote",
     "generate:ai": "tsx scripts/generate-ai-artifacts.ts",
     "adopt": "tsx scripts/adopt/cli.ts",
-    "test:adopt": "tsx --test scripts/adopt/adopt.test.ts scripts/adopt/packager.test.ts",
+    "test:adopt": "tsx --test scripts/adopt/adopt.test.ts scripts/adopt/packager.test.ts scripts/adopt/synthesizer.test.ts scripts/adopt/worker.test.ts",
     "mcp": "tsx scripts/mcp-server.ts"
   },
   "dependencies": {

@@ -45,6 +45,9 @@ export function parseDocsHash(rawHash: string): DocsRoute {
   if (cleaned === "themes" || cleaned === "docs/themes") {
     return { kind: "themes" }
   }
+  if (cleaned === "adopt" || cleaned === "docs/adopt") {
+    return { kind: "adopt" }
+  }
   if (cleaned === "ai-mcp" || cleaned === "docs/ai-mcp") {
     return { kind: "ai-mcp" }
   }
@@ -112,6 +115,8 @@ export function serializeDocsRoute(route: DocsRoute): string {
       return "#/docs/api"
     case "keys":
       return "#/keys"
+    case "adopt":
+      return "#/docs/adopt"
     default: {
       const exhaustiveCheck: never = route
       return exhaustiveCheck
@@ -123,7 +128,8 @@ const PUBLIC_PATH_ROUTES: ReadonlyArray<{ path: string; route: DocsRoute }> = [
   { path: "/pricing", route: { kind: "pricing" } },
   { path: "/docs/api", route: { kind: "docs-api" } },
   { path: "/keys", route: { kind: "keys" } },
-  { path: "/paper", route: { kind: "paper" } }
+  { path: "/paper", route: { kind: "paper" } },
+  { path: "/adopt", route: { kind: "adopt" } }
 ]
 
 export function normalizePathname(pathname: string): string {
@@ -153,6 +159,8 @@ export function pathnameForDocsRoute(route: DocsRoute): string {
       return "/keys"
     case "paper":
       return "/paper"
+    case "adopt":
+      return "/adopt"
     case "home":
     case "getting-started":
     case "overview":

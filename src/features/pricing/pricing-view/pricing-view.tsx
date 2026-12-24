@@ -135,6 +135,9 @@ export function PricingView({ onNavigate }: PricingViewProps) {
           <Button variant="solid" size="sm" onClick={() => onNavigate({ kind: "keys" })}>
             Get an API key
           </Button>
+          <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "adopt" })}>
+            Brand Adoption &amp; Kit Export Tiers
+          </Button>
           <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "docs-api" })}>
             Read the API docs
           </Button>

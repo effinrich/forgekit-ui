@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { attachCleanRoomCandidates } from "./clean-room.ts"
 import {
   packageBrandedKit,
   type DeliverableFormat,
@@ -17,6 +18,7 @@ import {
   serializePandaPresetTs,
   serializeTokensCss
 } from "./serializers.ts"
+import { synthesizeAndVerifyGaps, type SynthesisBundle } from "./synthesizer.ts"
 import { extractBrandFromUrl } from "./url-extractor.ts"
 
 export interface AdoptCliOptions {
@@ -32,6 +34,10 @@ export interface AdoptCliOptions {
   framework: TargetFramework
   designTargets: DesignDeliverableTarget[]
   renderPaperArtboards: boolean
+  synthesizeGaps: boolean
+  privateOnly: boolean
+  maxGaps: number
+  skipSynthBrowser: boolean
 }
 
 const VALID_FORMATS = new Set<DeliverableFormat>(["dir", "zip", "repo"])
@@ -91,6 +97,15 @@ export function parseAdoptArgs(args: string[]): AdoptCliOptions {
   const rawDesign = getFlagValue(args, "--design")
   const designTargets = parseDesignTargets(rawDesign)
   const renderPaperArtboards = !args.includes("--skip-paper-render")
+  const synthesizeGaps = args.includes("--synthesize-gaps")
+  const privateOnly = args.includes("--private-only")
+  const skipSynthBrowser = args.includes("--skip-synth-browser")
+
+  const rawMaxGaps = getFlagValue(args, "--max-gaps")
+  const maxGaps = rawMaxGaps ? Number.parseInt(rawMaxGaps, 10) : 5
+  if (!Number.isFinite(maxGaps) || maxGaps < 1 || maxGaps > 25) {
+    throw new Error(`Invalid --max-gaps "${rawMaxGaps}". Expected an integer between 1 and 25.`)
+  }
 
   const packageKit =
     args.includes("--package") ||
@@ -110,7 +125,11 @@ export function parseAdoptArgs(args: string[]): AdoptCliOptions {
     format,
     framework,
     designTargets,
-    renderPaperArtboards
+    renderPaperArtboards,
+    synthesizeGaps,
+    privateOnly,
+    maxGaps,
+    skipSynthBrowser
   }
 }
 
@@ -136,6 +155,11 @@ Packaging Options (Phase B):
   --framework <target>        Framework layout: react | vite | next | nx | turbo (default: react)
   --design <targets>          Include design-system deliverables: paper, figma, paper,figma, all, or none
   --skip-paper-render         Emit Paper tokens & sync manifest without launching Chromium artboard rendering
+
+Missing-Component Synthesis Options (Phase C):
+  --synthesize-gaps           Synthesize and sandbox-verify detected missing reusable components
+  --private-only              Disable clean-room upstream candidate & draft PR generation completely
+  --max-gaps <n>              Maximum reusable missing components to synthesize (1-25, default: 5)
   --help, -h                  Show this help message
 `)
 }
@@ -157,7 +181,8 @@ export function writeConfinedFile(baseDir: string, fileName: string, content: st
 export function writeAdoptArtifacts(
   outDir: string,
   result: AdoptResult,
-  packageName: string
+  packageName: string,
+  extraFiles?: Map<string, string>
 ): string[] {
   const baseDir = path.resolve(outDir)
   mkdirSync(baseDir, { recursive: true })
@@ -170,6 +195,16 @@ export function writeAdoptArtifacts(
     ["tokens.css", serializeTokensCss(result.brandSpec, packageName)],
     ["report.md", serializeMarkdownReport(result, packageName)]
   ]
+
+  if (result.synthesized && result.synthesized.length > 0) {
+    files.push(["synthesized-report.json", `${JSON.stringify(result.synthesized, null, 2)}\n`])
+  }
+
+  if (extraFiles) {
+    for (const [relPath, content] of extraFiles) {
+      files.push([relPath, content])
+    }
+  }
 
   return files.map(([name, body]) => writeConfinedFile(baseDir, name, body))
 }
@@ -198,11 +233,38 @@ export async function runAdopt(
     options.baseUrl
   )
 
+  const privateOnly = Boolean(options.privateOnly)
+  let synthesisBundle: SynthesisBundle | undefined
+  let upstreamPrFiles: Map<string, string> | undefined
+  let synthesizedResults = undefined
+
+  if (options.synthesizeGaps && extracted.inventory.gaps.length > 0) {
+    synthesisBundle = await synthesizeAndVerifyGaps(extracted.inventory.gaps, {
+      brandSpec: extracted.brandSpec,
+      packageName: options.packageName,
+      maxGaps: options.maxGaps ?? 5,
+      skipBrowserCheck: options.skipSynthBrowser ?? false
+    })
+    const cleanRoom = attachCleanRoomCandidates(
+      synthesisBundle.results,
+      extracted.inventory.gaps,
+      {
+        brandSpec: extracted.brandSpec,
+        packageName: options.packageName,
+        privateOnly
+      }
+    )
+    synthesizedResults = cleanRoom.synthesized
+    upstreamPrFiles = cleanRoom.upstreamPrFiles
+  }
+
   const result = AdoptResultSchema.parse({
     brandSpec: extracted.brandSpec,
     inventory: extracted.inventory,
     contrastAudit: extracted.contrastAudit,
-    themeBuilderUrl
+    themeBuilderUrl,
+    ...(privateOnly ? { privateOnly: true } : {}),
+    ...(synthesizedResults ? { synthesized: synthesizedResults } : {})
   })
 
   if (options.packageKit) {
@@ -215,13 +277,27 @@ export async function runAdopt(
       format: options.format ?? "dir",
       framework: options.framework ?? "react",
       designTargets: options.designTargets ?? [],
-      renderPaperArtboards: options.renderPaperArtboards ?? true
+      renderPaperArtboards: options.renderPaperArtboards ?? true,
+      synthesisBundle,
+      upstreamPrFiles
     })
     return { result, writtenFiles: [packaged.outputPath], packaged }
   }
 
+  const looseExtras = new Map<string, string>()
+  if (synthesisBundle) {
+    for (const [relPath, content] of synthesisBundle.verifiedFiles) {
+      looseExtras.set(relPath, content)
+    }
+  }
+  if (!privateOnly && upstreamPrFiles) {
+    for (const [relPath, content] of upstreamPrFiles) {
+      looseExtras.set(relPath, content)
+    }
+  }
+
   const writtenFiles = options.outDir
-    ? writeAdoptArtifacts(options.outDir, result, options.packageName)
+    ? writeAdoptArtifacts(options.outDir, result, options.packageName, looseExtras)
     : []
 
   return { result, writtenFiles }
@@ -263,6 +339,15 @@ async function main(): Promise<void> {
   console.log(
     `  Inventory:    ${result.inventory.matched.length} matched, ${result.inventory.gaps.length} gap(s) (${upstreamGaps} reusable synthesis candidates)`
   )
+  if (result.synthesized && result.synthesized.length > 0) {
+    const verifiedCount = result.synthesized.filter((s) => s.status === "verified").length
+    const cleanRoomCount = result.synthesized.filter(
+      (s) => s.cleanRoomCandidate?.leakageCheckPassed
+    ).length
+    console.log(
+      `  Synthesized:  ${verifiedCount}/${result.synthesized.length} verified (${result.privateOnly ? "private-only" : `${cleanRoomCount} clean-room upstream candidate(s)`})`
+    )
+  }
   console.log(`  Preview URL:  ${result.themeBuilderUrl}`)
 
   if (packaged) {

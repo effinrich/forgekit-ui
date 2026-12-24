@@ -45,6 +45,9 @@ import {
   topNavStyles
 } from "./app-styles"
 
+const AdoptView = lazy(() =>
+  import("../features/adopt/adopt-view/adopt-view").then((m) => ({ default: m.AdoptView }))
+)
 const AiMcpView = lazy(() =>
   import("../features/ai-mcp/ai-mcp-view/ai-mcp-view").then((m) => ({ default: m.AiMcpView }))
 )
@@ -122,7 +125,8 @@ export default function App() {
     route.kind === "blocks" ||
     route.kind === "themes" ||
     route.kind === "tokens" ||
-    route.kind === "paper"
+    route.kind === "paper" ||
+    route.kind === "adopt"
 
   const commandActions = useMemo<CommandPaletteAction[]>(() => {
     const guideActions: CommandPaletteAction[] = SIDEBAR_GUIDE_ITEMS.map((guide) => ({
@@ -355,6 +359,15 @@ export default function App() {
                 {route.kind === "architecture" && <ArchitectureView />}
                 {route.kind === "themes" && (
                   <ThemeBuilderView config={themeConfig} onChange={setThemeConfig} />
+                )}
+                {route.kind === "adopt" && (
+                  <AdoptView
+                    onNavigate={handleNavigate}
+                    onApplyTheme={(next) => {
+                      setThemeConfig(next)
+                      handleNavigate({ kind: "themes" })
+                    }}
+                  />
                 )}
                 {route.kind === "paper" && <PaperView onNavigate={handleNavigate} />}
                 {route.kind === "ai-mcp" && <AiMcpView />}

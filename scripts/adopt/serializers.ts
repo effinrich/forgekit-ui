@@ -363,5 +363,43 @@ export function serializeMarkdownReport(result: AdoptResult, packageName = "forg
     lines.push("")
   }
 
+  if (result.synthesized && result.synthesized.length > 0) {
+    const verified = result.synthesized.filter((s) => s.status === "verified")
+    const failed = result.synthesized.filter((s) => s.status === "failed-partial")
+    lines.push(
+      "## Synthesized Custom Components",
+      "",
+      `- **Mode:** ${result.privateOnly ? "Private-Only (zero upstream candidates emitted)" : "Standard (clean-room generic candidates eligible for gated upstream PR)"}`,
+      `- **Verified & Bundled:** ${verified.length}`,
+      `- **Failed Verification (Excluded):** ${failed.length}`,
+      "",
+      "| Component | Archetype | Status | Panda CSS | oxlint | tsc | Chromium Play | A11y Violations | Upstream Candidate |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+    )
+    for (const item of result.synthesized) {
+      const upstreamStatus = result.privateOnly
+        ? "disabled (private-only)"
+        : item.cleanRoomCandidate
+          ? item.cleanRoomCandidate.leakageCheckPassed
+            ? `clean-room (\`${item.cleanRoomCandidate.genericName}\`)`
+            : "blocked (leakage check)"
+          : "none"
+      lines.push(
+        `| \`${item.componentName}\` | \`${item.spec.archetype}\` | \`${item.status}\` | ${item.verification.pandaCssgen ? "pass" : "fail"} | ${item.verification.oxlint ? "pass" : "fail"} | ${item.verification.tsc ? "pass" : "fail"} | ${item.verification.storybookPlay ? "pass" : "fail"} | ${item.verification.a11yViolations} | ${upstreamStatus} |`
+      )
+    }
+    lines.push("")
+
+    if (failed.length > 0) {
+      lines.push("### Partial Report (Components Excluded After Verification Failure)", "")
+      for (const item of failed) {
+        lines.push(
+          `- **\`${item.componentName}\`** (\`${item.gapId}\`): ${item.failureReasons.join(" | ") || "Failed sandbox verification."}`
+        )
+      }
+      lines.push("")
+    }
+  }
+
   return lines.join("\n")
 }

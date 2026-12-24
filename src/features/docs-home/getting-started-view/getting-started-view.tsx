@@ -136,14 +136,49 @@ export function GettingStartedView({ onNavigate }: GettingStartedViewProps) {
         </pre>
       </section>
 
+      <section id="adopt-brand" className={stepSection}>
+        <h2 className={stepTitle}>04. Adopt an Existing Brand (URL or Repo)</h2>
+        <p className={prose}>
+          Already have a live product or existing design system? Extract computed colors, CSS
+          variable names, radii, and typography from a URL or repo, repair WCAG 2.1 AA contrast,
+          synthesize missing custom components, and package a branded ForgeKit ZIP (with Figma
+          Variables and Paper artboards) in one command.
+        </p>
+        <Clipboard.Root value="npx forgekit-ui adopt --url https://your-product.com --package @acme/ui --format zip --design figma,paper">
+          <Clipboard.Control>
+            <Clipboard.Input readOnly />
+            <Clipboard.Trigger aria-label="Copy adopt CLI command">
+              <Clipboard.Indicator
+                copied={
+                  <>
+                    <Check className={iconAccent} aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                }
+              >
+                <Copy className={iconSm} aria-hidden="true" />
+                <span>Copy</span>
+              </Clipboard.Indicator>
+            </Clipboard.Trigger>
+          </Clipboard.Control>
+        </Clipboard.Root>
+      </section>
+
       <div className={footerRow}>
         <Button
           variant="solid"
           size="sm"
+          onClick={() => onNavigate({ kind: "adopt" })}
+        >
+          <span>Open Adopt Your Brand</span>
+          <ArrowRight className={iconSm} aria-hidden="true" />
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
           onClick={() => onNavigate({ kind: "component", componentId: "button" })}
         >
-          <span>Explore Button Component</span>
-          <ArrowRight className={iconSm} aria-hidden="true" />
+          Explore Button Component
         </Button>
         <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "themes" })}>
           Customize in Theme Builder

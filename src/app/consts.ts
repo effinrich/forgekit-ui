@@ -52,6 +52,7 @@ export const SIDEBAR_GUIDE_ITEMS: SidebarGuideItem[] = [
   { id: "paper", label: "Paper Design System", route: { kind: "paper" }, badge: "New" },
   { id: "architecture", label: "Preset & Recipes", route: { kind: "architecture" } },
   { id: "themes", label: "Theme Builder", route: { kind: "themes" } },
+  { id: "adopt", label: "Adopt Your Brand", route: { kind: "adopt" }, badge: "New" },
   { id: "ai-mcp", label: "AI, Skills & MCP", route: { kind: "ai-mcp" } },
   { id: "community", label: "Suggestions & Discord", route: { kind: "community" }, badge: "New" },
   { id: "docs-api", label: "HTTP API", route: { kind: "docs-api" } },
@@ -74,7 +75,7 @@ export function isTopNavActive(itemId: TopNavItem["id"], route: DocsRoute): bool
     case "blocks":
       return route.kind === "blocks"
     case "themes":
-      return route.kind === "themes"
+      return route.kind === "themes" || route.kind === "adopt"
     case "ai-mcp":
       return route.kind === "ai-mcp"
     case "community":
@@ -106,7 +107,8 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
       return [
         { value: "install", depth: 2, label: "01. Install Dependencies" },
         { value: "preset", depth: 2, label: "02. Panda Preset" },
-        { value: "theming", depth: 2, label: "03. Dual-Theme Switching" }
+        { value: "theming", depth: 2, label: "03. Dual-Theme Switching" },
+        { value: "adopt-brand", depth: 2, label: "04. Adopt an Existing Brand" }
       ]
     case "component":
       return [
@@ -151,7 +153,8 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
     case "docs-api":
       return [
         { value: "auth", depth: 2, label: "Authentication" },
-        { value: "endpoints", depth: 2, label: "Endpoints" },
+        { value: "endpoints", depth: 2, label: "Catalog Endpoints (/api/v1)" },
+        { value: "adopt-api", depth: 2, label: "Brand Adoption API (/api/adopt)" },
         { value: "limits", depth: 2, label: "Limits" }
       ]
     case "keys":
@@ -166,6 +169,14 @@ export function getTocItemsForRoute(route: DocsRoute): DocsTocItem[] {
         { value: "paper-foundations", depth: 2, label: "Foundations (143)" },
         { value: "paper-components", depth: 2, label: "Components (85)" },
         { value: "paper-blocks", depth: 2, label: "Page Blocks (10)" }
+      ]
+    case "adopt":
+      return [
+        { value: "adopt-extract", depth: 2, label: "Extract Brand" },
+        { value: "adopt-tokens", depth: 2, label: "Tokens & Contrast" },
+        { value: "adopt-package", depth: 2, label: "Branded Kit Export" },
+        { value: "adopt-migration", depth: 2, label: "GitHub App Migration" },
+        { value: "adopt-tiers", depth: 2, label: "Plans & Packaging" }
       ]
     case "overview":
     case "tokens":

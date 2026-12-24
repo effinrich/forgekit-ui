@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy, Cpu, Layers, Palette } from "lucide-react"
+import { ArrowRight, Check, Copy, Cpu, Layers, Palette, Sparkles } from "lucide-react"
 import { css } from "styled-system/css"
 import { CATALOG_CATEGORIES, COMPONENT_REGISTRY } from "../../../shared/catalog/component-registry"
 import type { DocsRoute } from "../../../shared/types/design-system"
@@ -74,7 +74,7 @@ const sectionTitle = css({
 })
 const featureGrid = css({
   display: "grid",
-  gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+  gridTemplateColumns: { base: "1fr", md: "repeat(2, minmax(0, 1fr))" },
   gap: "4"
 })
 const categoryGrid = css({
@@ -149,7 +149,7 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
         <p className={heroLead}>
           An open-code React component library pairing Ark UI v5 headless state machines with
           statically extracted Panda CSS v2 recipes, dual Obsidian Dark &amp; Alabaster Light
-          semantic tokens, a live Theme Builder, and first-class MCP + Agent Skill support.
+          semantic tokens, URL-to-branded-kit adoption, and first-class MCP + Agent Skill support.
         </p>
 
         <div className={ctaRow}>
@@ -157,17 +157,21 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
             <span>Browse Components</span>
             <ArrowRight className={iconSm} aria-hidden="true" />
           </Button>
+          <Button variant="outline" size="md" onClick={() => onNavigate({ kind: "adopt" })}>
+            <Sparkles className={iconSm} aria-hidden="true" />
+            <span>Adopt Your Brand</span>
+          </Button>
           <Button variant="ghost" size="md" onClick={() => onNavigate({ kind: "blocks" })}>
             <Layers className={iconSm} aria-hidden="true" />
             <span>Page Blocks (10)</span>
           </Button>
           <Button variant="ghost" size="md" onClick={() => onNavigate({ kind: "themes" })}>
             <Palette className={iconSm} aria-hidden="true" />
-            <span>Open Theme Builder</span>
+            <span>Theme Builder</span>
           </Button>
           <Button variant="ghost" size="md" onClick={() => onNavigate({ kind: "ai-mcp" })}>
             <Cpu className={iconSm} aria-hidden="true" />
-            <span>AI &amp; MCP Setup</span>
+            <span>AI &amp; MCP</span>
           </Button>
         </div>
 
@@ -214,18 +218,18 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
         <Stat.Root>
           <Stat.Label>Page Blocks</Stat.Label>
           <Stat.ValueRow>
-            <Stat.ValueText>8</Stat.ValueText>
+            <Stat.ValueText>10</Stat.ValueText>
             <Stat.Unit>open-code</Stat.Unit>
           </Stat.ValueRow>
-          <Stat.HelpText>Shells, auth, wizards &amp; SaaS</Stat.HelpText>
+          <Stat.HelpText>Shells, auth, SaaS &amp; AI</Stat.HelpText>
         </Stat.Root>
         <Stat.Root>
           <Stat.Label>MCP Tools</Stat.Label>
           <Stat.ValueRow>
-            <Stat.ValueText>6</Stat.ValueText>
+            <Stat.ValueText>7</Stat.ValueText>
             <Stat.Unit>stdio</Stat.Unit>
           </Stat.ValueRow>
-          <Stat.HelpText>Components, blocks &amp; tokens</Stat.HelpText>
+          <Stat.HelpText>Components, blocks, tokens &amp; lint</Stat.HelpText>
         </Stat.Root>
       </section>
 
@@ -268,6 +272,26 @@ export function DocsHomeView({ onNavigate }: DocsHomeViewProps) {
             <Card.Footer>
               <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "themes" })}>
                 Customize Theme
+              </Button>
+            </Card.Footer>
+          </Card.Root>
+
+          <Card.Root variant="outline">
+            <Card.Header>
+              <div className={cardMetaRow}>
+                <Sparkles className={iconAccent} aria-hidden="true" />
+                <Card.Title>Adopt Your Brand &amp; Migration</Card.Title>
+              </div>
+              <Card.Description>URL/repo extraction, ZIP kit, gap synthesis &amp; PR waves</Card.Description>
+            </Card.Header>
+            <Card.Body>
+              Extract computed tokens from any public URL or existing repo, auto-repair WCAG 2.1 AA
+              contrast across Dark and Light modes, synthesize missing components, download a
+              branded kit ZIP with Figma &amp; Paper deliverables, and generate a 4-wave PR plan.
+            </Card.Body>
+            <Card.Footer>
+              <Button variant="solid" size="sm" onClick={() => onNavigate({ kind: "adopt" })}>
+                Adopt Your Brand
               </Button>
             </Card.Footer>
           </Card.Root>

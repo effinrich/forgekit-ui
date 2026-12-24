@@ -38,6 +38,7 @@ export type DocsRoute =
   | { kind: "docs-api" }
   | { kind: "keys" }
   | { kind: "paper" }
+  | { kind: "adopt" }
 
 export type NeutralPresetId = "obsidian" | "slate" | "zinc" | "stone"
 export type AccentPresetId = "emerald" | "cobalt" | "amber" | "rose" | "violet" | "custom"

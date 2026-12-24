@@ -1156,6 +1156,9 @@
   .gap_1\.5 {
     gap: var(--spacing-1\.5);
   }
+  .gap_10 {
+    gap: var(--spacing-10);
+  }
   .gap_2 {
     gap: var(--spacing-2);
   }
@@ -1665,6 +1668,9 @@
   .va_middle {
     vertical-align: middle;
   }
+  .va_top {
+    vertical-align: top;
+  }
   .white-space_nowrap {
     white-space: nowrap;
   }
@@ -1896,6 +1902,9 @@
   .mb_2 {
     margin-bottom: var(--spacing-2);
   }
+  .mb_2\.5 {
+    margin-bottom: var(--spacing-2\.5);
+  }
   .mb_3 {
     margin-bottom: var(--spacing-3);
   }
@@ -1956,6 +1965,12 @@
   .max-h_300px {
     max-height: 300px;
   }
+  .max-h_320px {
+    max-height: 320px;
+  }
+  .max-h_340px {
+    max-height: 340px;
+  }
   .max-h_360px {
     max-height: 360px;
   }
@@ -2001,8 +2016,17 @@
   .max-w_5xl {
     max-width: var(--sizes-5xl);
   }
+  .max-w_62ch {
+    max-width: 62ch;
+  }
+  .max-w_64ch {
+    max-width: 64ch;
+  }
   .max-w_64rem {
     max-width: 64rem;
+  }
+  .max-w_66ch {
+    max-width: 66ch;
   }
   .max-w_75rem {
     max-width: 75rem;
@@ -2109,6 +2133,9 @@
   .min-w_var\(--reference-width\) {
     min-width: var(--reference-width);
   }
+  .pb_16 {
+    padding-bottom: var(--spacing-16);
+  }
   .pb_2\.5 {
     padding-bottom: var(--spacing-2\.5);
   }
@@ -2126,6 +2153,9 @@
   }
   .pb_6 {
     padding-bottom: var(--spacing-6);
+  }
+  .pl_12 {
+    padding-left: var(--spacing-12);
   }
   .pl_3 {
     padding-left: var(--spacing-3);
@@ -2186,6 +2216,9 @@
   }
   .right_4 {
     right: var(--spacing-4);
+  }
+  .scr-mt_20 {
+    scroll-margin-top: var(--spacing-20);
   }
   .top_0 {
     top: var(--spacing-0);
@@ -3148,6 +3181,9 @@
     .md\:fs_3xl {
       font-size: var(--font-sizes-3xl);
     }
+    .md\:grid-tc_1\.4fr_0\.6fr {
+      grid-template-columns: 1.4fr 0.6fr;
+    }
     .md\:grid-tc_repeat\(2\,_minmax\(0\,_1fr\)\) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -3185,6 +3221,9 @@
     }
     .lg\:flex-d_row {
       flex-direction: row;
+    }
+    .lg\:grid-tc_1\.15fr_0\.85fr {
+      grid-template-columns: 1.15fr 0.85fr;
     }
     .lg\:grid-tc_280px_minmax\(0\,_1fr\) {
       grid-template-columns: 280px minmax(0, 1fr);

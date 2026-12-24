@@ -6,7 +6,7 @@ export interface ApiEndpointDoc {
   id: string
   method: "GET" | "POST"
   path: string
-  auth: "None" | "API key" | "Claim token"
+  auth: "None" | "API key" | "Claim token" | "Per-IP rate limit" | "Rate limit + optional Pro token"
   summary: string
   params: string
   curl: string
@@ -129,5 +129,68 @@ export const API_ENDPOINTS: readonly ApiEndpointDoc[] = [
     summary: "OpenAPI contract for this API. Public, no key.",
     params: "None",
     curl: `curl -s ${API_ORIGIN}${OPENAPI_PATH}`
+  }
+]
+
+export const ADOPT_API_ENDPOINTS: readonly ApiEndpointDoc[] = [
+  {
+    id: "adopt-status",
+    method: "GET",
+    path: "/api/adopt/status",
+    auth: "None",
+    summary:
+      "Safe worker capability probe returning { ok, worker, stripeConfigured, exportGateEnabled, endpoints }. Never exposes secrets.",
+    params: "None",
+    curl: `curl -s ${API_ORIGIN}/api/adopt/status`
+  },
+  {
+    id: "adopt-extract",
+    method: "POST",
+    path: "/api/adopt/extract",
+    auth: "Per-IP rate limit",
+    summary:
+      "Inspect a public URL via hardened Playwright + CDP (blocks loopback, private networks, metadata hosts, and non-http(s) schemes; 15s timeout). Returns BrandSpec, WCAG contrast audit, nearest preset, and token artifacts.",
+    params: "JSON body: { url: string, packageName?: string, baseUrl?: string }",
+    curl: `curl -s ${API_ORIGIN}/api/adopt/extract \\
+  -H "Content-Type: application/json" \\
+  -d '{"url":"https://example.com","packageName":"@acme/ui"}'`
+  },
+  {
+    id: "adopt-package",
+    method: "POST",
+    path: "/api/adopt/package",
+    auth: "Rate limit + optional Pro token",
+    summary:
+      "Build and stream a deterministic branded ForgeKit ZIP (application/zip) containing all 85 components, 10 blocks, src/brand/brand.preset.ts, Figma Variables JSON, Paper artboards, and adopt/report.md.",
+    params:
+      "JSON body: { brandSpec, inventory?, packageName, framework: 'react'|'vite'|'next'|'nx'|'turbo', designTargets: ('figma'|'paper')[], privateOnly?: boolean }",
+    curl: `curl -s ${API_ORIGIN}/api/adopt/package \\
+  -H "Content-Type: application/json" \\
+  -H "x-forgekit-export-token: $ADOPT_PRO_EXPORT_TOKEN" \\
+  -d @package-request.json --output acme-forgekit-ui.zip`
+  },
+  {
+    id: "adopt-checkout",
+    method: "POST",
+    path: "/api/adopt/checkout",
+    auth: "Per-IP rate limit",
+    summary:
+      "Create a server-side Stripe Checkout session for Pro Branded Kit Export ($149 one-time) or Team Migration ($499/mo), or return { mode: 'unconfigured' } when Stripe env vars are unset.",
+    params: "JSON body: { tier: 'pro-export' | 'team-migration', packageName?: string }",
+    curl: `curl -s ${API_ORIGIN}/api/adopt/checkout \\
+  -H "Content-Type: application/json" \\
+  -d '{"tier":"pro-export","packageName":"@acme/ui"}'`
+  },
+  {
+    id: "adopt-migration-plan",
+    method: "POST",
+    path: "/api/adopt/migration-plan",
+    auth: "Per-IP rate limit",
+    summary:
+      "Group a repository component inventory into 4 dependency-ordered PR waves (Leaf Primitives -> Form Controls -> Navigation & Overlays -> Page Blocks) plus .github/workflows/forgekit-migration.yml.",
+    params: "JSON body: { packageName: string, inventory: InventoryReport }",
+    curl: `curl -s ${API_ORIGIN}/api/adopt/migration-plan \\
+  -H "Content-Type: application/json" \\
+  -d @inventory-request.json`
   }
 ]

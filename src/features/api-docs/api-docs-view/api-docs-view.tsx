@@ -1,7 +1,7 @@
 import { css } from "styled-system/css"
 import type { DocsRoute } from "../../../shared/types/design-system"
 import { Button, Code, Link } from "../../../shared/ui"
-import { API_BASE, API_ENDPOINTS, OPENAPI_PATH } from "../consts"
+import { ADOPT_API_ENDPOINTS, API_BASE, API_ENDPOINTS, OPENAPI_PATH } from "../consts"
 
 export interface ApiDocsViewProps {
   onNavigate: (route: DocsRoute) => void
@@ -148,12 +148,44 @@ X-Api-Key: $FORGEKIT_API_KEY`}</code>
         </div>
       </section>
 
+      <section id="adopt-api" className={sectionBlock}>
+        <h2 className={sectionTitle}>Brand Adoption Worker API (/api/adopt/*)</h2>
+        <p className={prose}>
+          Served by <Code>server.ts</Code> alongside the docs app. All compute routes enforce a
+          256 KB body limit, per-IP sliding-window rate limiting (<Code>429</Code> with{" "}
+          <Code>Retry-After</Code>), and strict SSRF/DNS validation blocking private networks and
+          cloud metadata hosts before launching Chromium.
+        </p>
+        <div>
+          <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "adopt" })}>
+            Try Adopt Your Brand Interactive UI
+          </Button>
+        </div>
+        <div className={endpointList}>
+          {ADOPT_API_ENDPOINTS.map((endpoint) => (
+            <article key={endpoint.id} id={endpoint.id} className={endpointBlock}>
+              <h3 className={endpointHeading}>
+                <Code>{endpoint.method}</Code>
+                <Code>{endpoint.path}</Code>
+              </h3>
+              <p className={prose}>{endpoint.summary}</p>
+              <p className={metaLine}>Auth / Gate: {endpoint.auth}</p>
+              <p className={metaLine}>Params: {endpoint.params}</p>
+              <pre className={preBlock}>
+                <code>{endpoint.curl}</code>
+              </pre>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="limits" className={sectionBlock}>
         <h2 className={sectionTitle}>Limits</h2>
         <p className={prose}>
-          The free plan allows 1,000 requests per day for each key. Over that limit the API returns{" "}
-          <Code>429</Code>. Pricing for this hosted API is on the pricing page. The component kit
-          itself stays open source.
+          The free catalog API plan allows 1,000 requests per day for each key. The{" "}
+          <Code>/api/adopt/*</Code> worker defaults to 10 requests per minute per IP (configurable
+          via <Code>ADOPT_API_RATE_LIMIT_MAX</Code>). Over either limit the API returns{" "}
+          <Code>429</Code>. The component kit itself stays open source.
         </p>
         <Button variant="outline" size="sm" onClick={() => onNavigate({ kind: "pricing" })}>
           View pricing
