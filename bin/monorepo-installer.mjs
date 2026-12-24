@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  writeFileSync,
+    existsSync,
+    mkdirSync,
+    readdirSync,
+    readFileSync,
+    statSync,
+    writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -465,7 +465,7 @@ function buildLibraryPandaConfig() {
   return `import { defineConfig } from "@pandacss/dev"
 
 export default defineConfig({
-  designSystem: "forgekit-ui",
+  designSystem: "@forgekit/ui",
   jsxFramework: "react",
   outExtension: "js",
   include: ["src/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
@@ -479,7 +479,7 @@ function buildStorybookPandaConfig() {
   return `import { defineConfig } from "@pandacss/dev"
 
 export default defineConfig({
-  designSystem: "forgekit-ui",
+  designSystem: "@forgekit/ui",
   jsxFramework: "react",
   outExtension: "js",
   include: ["src/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
@@ -638,13 +638,13 @@ Open-code ForgeKit UI design-system workspace package (85 Ark UI v5 + Panda CSS 
 
 ## Consuming in Monorepo Apps (Panda CSS v2 \`designSystem\`)
 
-Configure consuming apps with \`designSystem: "forgekit-ui"\` and scan this package's \`src/\` folder so local edits to open-code components extract automatically without listing \`"forgekit-ui"\` in \`include\`:
+Configure consuming apps with \`designSystem: "@forgekit/ui"\` and scan this package's \`src/\` folder so local edits to open-code components extract automatically without listing \`"forgekit-ui"\` in \`include\`:
 
 \`\`\`ts
 import { defineConfig } from "@pandacss/dev"
 
 export default defineConfig({
-  designSystem: "forgekit-ui",
+  designSystem: "@forgekit/ui",
   include: ["src/**/*.{ts,tsx}", "${relFromSampleApp}/src/**/*.{ts,tsx}"],
   exclude: ["${relFromSampleApp}/src/**/*.stories.{ts,tsx}"],
   outdir: "styled-system",
@@ -1644,7 +1644,7 @@ export function installForgekitMonorepo(tree, rawOptions = {}) {
   const tsBase = readTreeJson(tree, 'tsconfig.base.json');
   const composite = Boolean(tsBase?.compilerOptions?.composite);
 
-  // 2. Write Panda v2 configs (designSystem: "forgekit-ui"), 3-line exports package.json, tsconfig, oxlint, README
+  // 2. Write Panda v2 configs (designSystem: "@forgekit/ui"), 3-line exports package.json, tsconfig, oxlint, README
   tree.write(`${libDir}/panda.config.ts`, buildLibraryPandaConfig());
   tree.write(`${libDir}/panda.storybook.config.ts`, buildStorybookPandaConfig());
   writeTreeJson(

@@ -24,16 +24,16 @@ Interactive `nx add nx-forgekit-ui` / `nx g nx-forgekit-ui:init` prompts for one
 
 | Generator | Description |
 | --- | --- |
-| `nx-forgekit-ui:init` | Scaffolds `<packages\|libs>/ui/forgekit-ui` with all 85 open-code components (`src/components/*`) and 10 Page Blocks (`src/blocks/*`) + stories, a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), colocated `.storybook`, `panda.config.ts` (`designSystem: "forgekit-ui"`), `project.json` targets, root `chromatic.config.json`, `nx.json` `^codegen` task dependencies, and selected `--architecture`. |
+| `nx-forgekit-ui:init` | Scaffolds `<packages\|libs>/ui/forgekit-ui` with all 85 open-code components (`src/components/*`) and 10 Page Blocks (`src/blocks/*`) + stories, a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`), colocated `.storybook`, `panda.config.ts` (`designSystem: "@forgekit/ui"`), `project.json` targets, root `chromatic.config.json`, `nx.json` `^codegen` task dependencies, and selected `--architecture`. |
 | `nx-forgekit-ui:eject` | Resets or syncs an individual ForgeKit UI component or block (`--item=button`) + its `.stories.tsx` in `<libDir>/src/components/` or `<libDir>/src/blocks/` from upstream `forgekit-ui`. |
-| `nx-forgekit-ui:app` | Wires an existing Nx app (`--app=apps/web`) with workspace package dependency, `designSystem: "forgekit-ui"` in `<app>/panda.config.ts`, `pandacss()` on the Vite config (`vite.config.mts` / `.ts`), and Panda CSS layers in the app stylesheet. |
+| `nx-forgekit-ui:app` | Wires an existing Nx app (`--app=apps/web`) with workspace package dependency, `designSystem: "@forgekit/ui"` in `<app>/panda.config.ts`, `pandacss()` on the Vite config (`vite.config.mts` / `.ts`), and Panda CSS layers in the app stylesheet. |
 | `nx-forgekit-ui:block` | Scaffolds one of the 10 open-code ForgeKit UI Page Blocks (`--block=ai-chat-workspace --directory=apps/web/src/components/blocks`) rewritten to import from your workspace UI package. |
 | `nx-forgekit-ui:feature` | Scaffolds a feature-based component folder. Positionals work: `nx g nx-forgekit-ui:feature billing invoice-table --app=apps/web`. `--component` still works. |
 
 ## Architecture Enforced
 
-1. **Upstream `panda lib` Manifest + Clean 3-Line Exports**: `forgekit-ui` ships `dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}` on npm, so `<libDir>` sets `designSystem: "forgekit-ui"` and runs `panda codegen` while keeping a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`) and zero internal preset/studio clutter.
-2. **Open-Code Components & Blocks**: `<libDir>/src/components/*` (85 components) and `<libDir>/src/blocks/*` (10 Page Blocks) live as owned TypeScript source; consuming apps set `designSystem: "forgekit-ui"` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local customizations extract automatically.
+1. **Upstream `panda lib` Manifest + Clean 3-Line Exports**: `forgekit-ui` ships `dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}` on npm, so `<libDir>` sets `designSystem: "@forgekit/ui"` and runs `panda codegen` while keeping a clean 3-line `package.json#exports` (`.`, `./blocks`, `./styles.css`) and zero internal preset/studio clutter.
+2. **Open-Code Components & Blocks**: `<libDir>/src/components/*` (85 components) and `<libDir>/src/blocks/*` (10 Page Blocks) live as owned TypeScript source; consuming apps set `designSystem: "@forgekit/ui"` and include `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local customizations extract automatically.
 3. **Isolated Colocated Storybook + Root Chromatic**: Storybook runs on `@storybook/react-vite` inside `<libDir>/.storybook`; stories import sibling modules (`./button`), and root `chromatic.config.json` enables TurboSnap (`onlyChanged: true`, `exitOnceUploaded: true`).
 
 ## Official Nx Community Plugin Registry Submission

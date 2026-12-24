@@ -4,15 +4,15 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  createFsTree,
-  detectMonorepo,
-  detectPackageManager,
-  ejectForgekitItemIntoTree,
-  installForgekitMonorepo,
-  resolvePackageName,
-  runPostInstallSetup,
-  scaffoldFeatureIntoTree,
-  wireConsumingApp,
+    createFsTree,
+    detectMonorepo,
+    detectPackageManager,
+    ejectForgekitItemIntoTree,
+    installForgekitMonorepo,
+    resolvePackageName,
+    runPostInstallSetup,
+    scaffoldFeatureIntoTree,
+    wireConsumingApp,
 } from './monorepo-installer.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -139,7 +139,7 @@ function cmdInit(args) {
   );
   if (summary.wiredApps.length > 0) {
     console.log(
-      `Wired consuming app(s) with designSystem: "forgekit-ui" -> ${summary.wiredApps.join(', ')}`
+      `Wired consuming app(s) with designSystem: "@forgekit/ui" -> ${summary.wiredApps.join(', ')}`
     );
   }
 

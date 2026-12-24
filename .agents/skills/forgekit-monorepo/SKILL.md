@@ -54,14 +54,14 @@ npx turbo gen forgekit-feature --args apps/web billing invoice-table
 ## 2. Non-Negotiable Architecture Rules
 
 1. **Keep `panda lib` exports in upstream `forgekit-ui` and 3-line exports in `<libDir>`**:
-   `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`). `<packages|libs>/ui/forgekit-ui` sets `designSystem: "forgekit-ui"` in `panda.config.ts`, runs `panda codegen` (never `panda lib`), holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`) + stories, and keeps a clean 3-line `package.json#exports` (`"."`, `"./blocks"`, `"./styles.css"`).
+   `forgekit-ui` on npm runs `panda lib` at publish time (`dist-lib/panda/{lib.json,preset.mjs,buildinfo.json}`). `<packages|libs>/ui/forgekit-ui` sets `designSystem: "@forgekit/ui"` in `panda.config.ts`, runs `panda codegen` (never `panda lib`), holds only the exported components (`src/components/*`) and blocks (`src/blocks/*`) + stories, and keeps a clean 3-line `package.json#exports` (`"."`, `"./blocks"`, `"./styles.css"`).
 2. **Consuming App `panda.config.ts`**:
-   Consuming apps configure `designSystem: "forgekit-ui"` and scan `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically without listing `"forgekit-ui"` in `include`:
+   Consuming apps configure `designSystem: "@forgekit/ui"` and scan `<relToLib>/src/{components,blocks}/**/*.{ts,tsx}` so local edits to open-code components extract automatically without listing `"forgekit-ui"` in `include`:
    ```ts
    import { defineConfig } from "@pandacss/dev"
 
    export default defineConfig({
-     designSystem: "forgekit-ui",
+     designSystem: "@forgekit/ui",
      include: ["src/**/*.{ts,tsx}", "../../libs/ui/forgekit-ui/src/{components,blocks}/**/*.{ts,tsx}"],
      exclude: ["../../libs/ui/forgekit-ui/src/**/*.stories.{ts,tsx}"],
      outdir: "styled-system",
