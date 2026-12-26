@@ -27,7 +27,7 @@ function makeTempWorkspace(prefix) {
   return mkdtempSync(path.join(os.tmpdir(), `forgekit-${prefix}-`));
 }
 
-test('nx-forgekit-ui init generator scaffolds libs/ui/forgekit-ui, nx.json ^codegen, chromatic, and wires consuming app', async (t) => {
+void test('nx-forgekit-ui init generator scaffolds libs/ui/forgekit-ui, nx.json ^codegen, chromatic, and wires consuming app', async (t) => {
   const tmpDir = makeTempWorkspace('nx');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -248,7 +248,7 @@ export default defineConfig({
   assert.match(adminPanda, /\.\.\/\.\.\/libs\/ui\/forgekit-ui\/src\/\*\*\/\*\.\{ts,tsx\}/);
 });
 
-test('Turborepo installer + @turbo/gen registers generators and configures turbo.json + packages/ui/forgekit-ui', (t) => {
+void test('Turborepo installer + @turbo/gen registers generators and configures turbo.json + packages/ui/forgekit-ui', (t) => {
   const tmpDir = makeTempWorkspace('turbo');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -339,7 +339,7 @@ test('Turborepo installer + @turbo/gen registers generators and configures turbo
   );
 });
 
-test('feature-based architecture mode installs skill, workflow rules, starter feature, and passes validate.mjs', async (t) => {
+void test('feature-based architecture mode installs skill, workflow rules, starter feature, and passes validate.mjs', async (t) => {
   const tmpDir = makeTempWorkspace('arch-fba');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -400,7 +400,7 @@ test('feature-based architecture mode installs skill, workflow rules, starter fe
   assert.match(validateOut, /OK feature-based architecture/);
 });
 
-test('fsd architecture mode configures feature-sliced-nx on Nx and feature-sliced-design on Turborepo', async (t) => {
+void test('fsd architecture mode configures feature-sliced-nx on Nx and feature-sliced-design on Turborepo', async (t) => {
   // 1. Nx FSD (`feature-sliced-nx`)
   const nxDir = makeTempWorkspace('arch-fsd-nx');
   t.after(() => rmSync(nxDir, { recursive: true, force: true }));
@@ -473,7 +473,7 @@ test('fsd architecture mode configures feature-sliced-nx on Nx and feature-slice
   assert.ok(existsSync(path.join(turboDir, 'apps/web/src/pages/home/ui/home.tsx')));
 });
 
-test('CLI --dry-run previews Nx install without writing files to disk', (t) => {
+void test('CLI --dry-run previews Nx install without writing files to disk', (t) => {
   const tmpDir = makeTempWorkspace('cli-dry');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -503,7 +503,7 @@ test('CLI --dry-run previews Nx install without writing files to disk', (t) => {
   assert.equal(existsSync(path.join(tmpDir, 'packages/ui/forgekit-ui')), false);
 });
 
-test('forgekit-ui and nx-forgekit-ui versions stay in lockstep', () => {
+void test('forgekit-ui and nx-forgekit-ui versions stay in lockstep', () => {
   const core = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   const plugin = JSON.parse(readFileSync(path.join(pluginPkgDir, 'package.json'), 'utf8'));
   const rootGenerators = JSON.parse(readFileSync(path.join(repoRoot, 'generators.json'), 'utf8'));
@@ -516,7 +516,7 @@ test('forgekit-ui and nx-forgekit-ui versions stay in lockstep', () => {
   assert.equal(pluginGenerators.version, core.version);
 });
 
-test('feature generator schema binds the second positional to component', () => {
+void test('feature generator schema binds the second positional to component', () => {
   for (const schemaPath of [
     path.join(repoRoot, 'generators/feature/schema.json'),
     path.join(pluginPkgDir, 'src/generators/feature/schema.json'),
@@ -527,7 +527,7 @@ test('feature generator schema binds the second positional to component', () => 
   }
 });
 
-test('wireConsumingApp patches Nx-style vite.config.mts and is idempotent', (t) => {
+void test('wireConsumingApp patches Nx-style vite.config.mts and is idempotent', (t) => {
   const tmpDir = makeTempWorkspace('vite-wire');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -580,7 +580,7 @@ export default defineConfig(() => ({
   );
 });
 
-test('wireConsumingApp handles object defineConfig, imported CSS, and @import order', (t) => {
+void test('wireConsumingApp handles object defineConfig, imported CSS, and @import order', (t) => {
   const tmpDir = makeTempWorkspace('vite-edge');
   t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
 
@@ -676,7 +676,7 @@ export default defineConfig(() => {
   assert.match(adminVite, /plugins:\s*\[pandacss\(\),\s*react\(\)/);
 });
 
-test('turbo gen forgekit-feature accepts feature+component --args without prompting', async () => {
+void test('turbo gen forgekit-feature accepts feature+component --args without prompting', async () => {
   const registered = new Map();
   registerForgekitGenerators({
     setGenerator(name, config) {
