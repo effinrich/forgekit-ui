@@ -40,7 +40,7 @@ function run(bin, args, cwd, extraEnv = {}) {
   });
 }
 
-test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and registers project graph targets', (t) => {
+void test('real Nx CLI executes `nx g nx-forgekit-ui:init` from packed tarballs and registers project graph targets', (t) => {
   const tmpRoot = mkdtempSync(path.join(os.tmpdir(), 'nx-forgekit-cli-e2e-'));
   t.after(() => rmSync(tmpRoot, { recursive: true, force: true }));
 
