@@ -24,10 +24,10 @@ export const OverviewAndNavigation: Story = {
     await expect(canvas.getByText("Primitives")).toBeInTheDocument()
     await expect(canvas.getByText("Form Controls")).toBeInTheDocument()
 
-    await userEvent.click(canvas.getByRole("button", { name: /Open Theme Builder/i }))
+    await userEvent.click(canvas.getByRole("button", { name: /^Theme Builder$/i }))
     await expect(args.onNavigate).toHaveBeenCalledWith({ kind: "themes" })
 
-    await userEvent.click(canvas.getByRole("button", { name: /AI & MCP Setup/i }))
+    await userEvent.click(canvas.getByRole("button", { name: /^AI & MCP$/i }))
     await expect(args.onNavigate).toHaveBeenCalledWith({ kind: "ai-mcp" })
   }
 }
